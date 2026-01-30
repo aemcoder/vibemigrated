@@ -1,0 +1,83 @@
+/* r-header-11 - Rich Header Block */
+/* Migrated from AstraZeneca homepage */
+
+/* Container overrides */
+.r-header-11-container .r-header-11-wrapper {
+  max-width: unset;
+  padding: 0;
+}
+
+/* Design Tokens */
+.r-header-11 {
+  --r-header-text-color: #ffffff;
+  --r-header-height: 410px;
+  --r-header-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --r-header-heading-size: 42px;
+  --r-header-heading-weight: 300;
+  --r-header-heading-line-height: 48px;
+}
+
+/* Block Container - Background image applied via JS */
+.r-header-11 {
+  position: relative;
+  min-height: var(--r-header-height);
+  height: var(--r-header-height);
+  font-family: var(--r-header-font-family);
+  background-color: #9ca5ad; /* Fallback color matching source gradient */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 60px;
+  padding-left: 40px;
+  box-sizing: border-box;
+}
+
+/* Flatten inner divs using display:contents */
+.r-header-11 > div,
+.r-header-11 > div > div {
+  display: contents;
+}
+
+/* Heading Style */
+.r-header-11 h1,
+.r-header-11 h2,
+.r-header-11 h3 {
+  max-width: 600px;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--r-header-text-color);
+  font-size: var(--r-header-heading-size) !important;
+  font-weight: var(--r-header-heading-weight) !important;
+  line-height: var(--r-header-heading-line-height) !important;
+  font-style: italic;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  z-index: 1;
+  position: relative;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .r-header-11 {
+    --r-header-height: 320px;
+    --r-header-heading-size: 32px;
+    --r-header-heading-line-height: 38px;
+    padding-bottom: 40px;
+    padding-left: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .r-header-11 {
+    --r-header-height: 260px;
+    --r-header-heading-size: 26px;
+    --r-header-heading-line-height: 32px;
+    padding-bottom: 30px;
+    padding-left: 16px;
+  }
+
+  .r-header-11 h1,
+  .r-header-11 h2,
+  .r-header-11 h3 {
+    max-width: calc(100% - 32px);
+  }
+}

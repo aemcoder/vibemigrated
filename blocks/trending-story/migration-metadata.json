@@ -1,0 +1,47 @@
+{
+  "source": {
+    "url": "https://www.astrazeneca.com/",
+    "selector": "#main > div > div:nth-child(2) > div > div > div > div.parsys_column.l-two-block--padded",
+    "capturedAt": "2026-01-30T10:11:18.549Z"
+  },
+  "block": {
+    "name": "trending-story",
+    "basedOn": "Block Collection columns pattern",
+    "files": [
+      "blocks/trending-story/trending-story.js",
+      "blocks/trending-story/trending-story.css"
+    ],
+    "sampleContent": "drafts/block-samples/trending-story.plain.html"
+  },
+  "validation": {
+    "finalScore": 0.9195,
+    "iterations": 4,
+    "acceptedAt": "2026-01-30T10:23:27.966Z"
+  },
+  "tokens": {
+    "colors": [
+      "--trending-story-text: #3c4242",
+      "--trending-story-cta-border: #3c4242",
+      "--trending-story-frame-color: #f4a100",
+      "--trending-story-play-bg: rgba(255, 255, 255, 0.9)"
+    ],
+    "typography": [
+      "--trending-story-font-family: Helvetica Neue, Helvetica, Arial, sans-serif",
+      "--trending-story-heading-size: 23px",
+      "--trending-story-heading-weight: 400",
+      "--trending-story-cta-size: 14px"
+    ],
+    "spacing": [
+      "--trending-story-padding-inline: 20px",
+      "--trending-story-gap: 40px",
+      "--trending-story-content-gap: 30px"
+    ]
+  },
+  "features": [
+    "Two-column responsive layout",
+    "Heading with CTA button",
+    "Video thumbnail with play button overlay",
+    "Yellow branded frame corners",
+    "Mobile-first design"
+  ]
+}

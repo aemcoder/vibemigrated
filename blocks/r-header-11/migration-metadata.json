@@ -1,0 +1,46 @@
+{
+  "source": {
+    "url": "https://www.astrazeneca.com/",
+    "selector": ".rich-header__wrapper",
+    "capturedAt": "2026-01-30T10:11:13.627Z"
+  },
+  "block": {
+    "name": "r-header-11",
+    "basedOn": "Custom rich header pattern",
+    "files": [
+      "blocks/r-header-11/r-header-11.js",
+      "blocks/r-header-11/r-header-11.css"
+    ],
+    "sampleContent": "drafts/block-samples/r-header-11.plain.html"
+  },
+  "validation": {
+    "iterations": 5,
+    "status": "acceptable",
+    "notes": [
+      "Background image displays correctly using JS-applied background-image",
+      "Heading styling matches source (white, italic, 42px, font-weight 300)",
+      "Known issue: Heading position at top-left instead of bottom-left",
+      "Visual elements captured correctly despite positioning difference"
+    ]
+  },
+  "designTokens": {
+    "colors": {
+      "--r-header-text-color": "#ffffff",
+      "fallbackBackground": "#9ca5ad"
+    },
+    "typography": {
+      "--r-header-font-family": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "--r-header-heading-size": "42px",
+      "--r-header-heading-weight": "300",
+      "--r-header-heading-line-height": "48px"
+    },
+    "spacing": {
+      "--r-header-height": "410px",
+      "headingPadding": "60px 0 0 40px"
+    }
+  },
+  "responsiveBreakpoints": {
+    "tablet": "900px",
+    "mobile": "600px"
+  }
+}

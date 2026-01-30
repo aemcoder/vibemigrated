@@ -1,0 +1,60 @@
+{
+  "source": {
+    "url": "https://www.astrazeneca.com/",
+    "selector": "#main > div > div:nth-child(3) > div > div > div > div > section > div",
+    "componentName": "Various Content Blocks",
+    "capturedAt": "2026-01-30T10:11:04.292Z"
+  },
+  "block": {
+    "name": "featured-stories",
+    "basedOn": "Custom block combining Cards and Columns patterns",
+    "files": [
+      "blocks/featured-stories/featured-stories.js",
+      "blocks/featured-stories/featured-stories.css"
+    ],
+    "sampleContent": "drafts/block-samples/featured-stories.plain.html"
+  },
+  "validation": {
+    "finalScore": 0.5882,
+    "finalScorePercent": "58.82%",
+    "iterations": 4,
+    "notes": "Score primarily affected by placeholder images vs real photos. Layout structure achieves visual parity."
+  },
+  "tokens": {
+    "colors": {
+      "--featured-text-color": "#3c4242",
+      "--featured-accent-color": "#830051"
+    },
+    "typography": {
+      "--featured-font-family": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "--featured-heading-size": "28px",
+      "--featured-heading-weight": "400",
+      "--featured-title-size": "23px"
+    },
+    "spacing": {
+      "--featured-gap": "30px",
+      "--featured-main-image-height": "340px",
+      "--featured-item-image-size": "140px"
+    }
+  },
+  "contentModel": {
+    "description": "Two-column featured stories block with main story (left) and trending articles (right)",
+    "structure": [
+      {
+        "row": 1,
+        "purpose": "Main featured story",
+        "columns": ["Image (large)", "Title + Category link"]
+      },
+      {
+        "row": "2-N",
+        "purpose": "Trending story items",
+        "columns": ["Thumbnail image", "Title + Category link"]
+      },
+      {
+        "row": "Last",
+        "purpose": "CTA Button",
+        "columns": ["Button link"]
+      }
+    ]
+  }
+}

@@ -1,0 +1,339 @@
+/* Bottom Block - AstraZeneca Homepage Content Set */
+/* Design tokens extracted from source */
+:root {
+  --bottom-navy: #1e2a5e;
+  --bottom-graphite: #3c4242;
+  --bottom-gold: #c4a000;
+  --bottom-white: #ffffff;
+  --bottom-light-gray: #f5f5f5;
+  --bottom-text-dark: rgb(60, 66, 66);
+  --bottom-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --bottom-gap: 4px;
+  --bottom-padding: 30px 20px;
+  --bottom-border-radius: 2px;
+}
+
+.bottom {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--bottom-padding);
+  font-family: var(--bottom-font-family);
+}
+
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  grid-template-rows: 200px 200px 280px;
+  gap: var(--bottom-gap);
+}
+
+/* Card base styles */
+.bottom-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+}
+
+.bottom-card-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.bottom-card-media picture,
+.bottom-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bottom-card-body {
+  position: relative;
+  z-index: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  flex: 1;
+}
+
+/* Quote Card - Navy background with gold accent */
+.bottom-card-quote {
+  grid-column: span 2;
+  grid-row: span 2;
+  background-color: var(--bottom-navy);
+  color: var(--bottom-white);
+  display: flex;
+  flex-direction: row;
+}
+
+.bottom-card-quote .bottom-card-media {
+  position: relative;
+  width: 45%;
+  flex-shrink: 0;
+}
+
+.bottom-card-quote .bottom-card-body {
+  position: relative;
+  justify-content: center;
+  padding: 30px 40px;
+  flex: 1;
+}
+
+.bottom-card-quote blockquote,
+.bottom-card-quote p:first-of-type {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 400;
+  margin: 0 0 20px;
+  position: relative;
+  padding-left: 0;
+}
+
+.bottom-card-quote blockquote::before,
+.bottom-card-quote p:first-of-type::before {
+  content: "\201C\201C";
+  display: block;
+  font-size: 48px;
+  color: var(--bottom-gold);
+  line-height: 1;
+  margin-bottom: 10px;
+  font-family: Georgia, serif;
+}
+
+.bottom-card-quote cite,
+.bottom-card-quote p:last-of-type:not(:first-of-type) {
+  font-size: 14px;
+  line-height: 20px;
+  font-style: normal;
+  color: rgba(255, 255, 255, 0.8);
+  display: block;
+  margin-top: 10px;
+}
+
+.bottom-card-quote a {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 30px;
+  border: 1px solid var(--bottom-white);
+  color: var(--bottom-white);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 400;
+  background-color: transparent;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.bottom-card-quote a:hover {
+  background-color: var(--bottom-white);
+  color: var(--bottom-navy);
+}
+
+.bottom-card-quote a span {
+  position: relative;
+}
+
+.bottom-card-quote a span::after {
+  content: " >";
+}
+
+/* Stats Card - Navy background with large number */
+.bottom-card-stats {
+  background-color: var(--bottom-navy);
+  color: var(--bottom-white);
+  grid-column: 4;
+  grid-row: span 2;
+}
+
+.bottom-card-stats .bottom-card-body {
+  justify-content: center;
+  padding: 30px;
+  text-align: left;
+}
+
+.bottom-card-stats p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.bottom-card-stats strong {
+  display: block;
+  font-size: 72px;
+  font-weight: 300;
+  line-height: 1;
+  margin: 10px 0;
+  color: var(--bottom-white);
+}
+
+.bottom-card-stats a {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 20px;
+  color: var(--bottom-white);
+  text-decoration: none;
+  font-size: 14px;
+  border: 2px solid var(--bottom-white);
+  padding: 10px 20px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.bottom-card-stats a:hover {
+  background-color: var(--bottom-white);
+  color: var(--bottom-navy);
+}
+
+.bottom-card-stats a::after {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-left: 8px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='white' viewBox='0 0 24 24'%3E%3Cpath d='M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z'/%3E%3C/svg%3E");
+  background-size: contain;
+}
+
+.bottom-card-stats a:hover::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%231e2a5e' viewBox='0 0 24 24'%3E%3Cpath d='M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z'/%3E%3C/svg%3E");
+}
+
+/* Image Card with overlay text */
+.bottom-card-image {
+  background-color: var(--bottom-graphite);
+  background-size: cover;
+  background-position: center;
+}
+
+.bottom-card-image .bottom-card-body {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 100%);
+  color: var(--bottom-white);
+  justify-content: flex-end;
+  padding: 20px;
+}
+
+.bottom-card-image p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.bottom-card-image a {
+  color: var(--bottom-white);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+}
+
+.bottom-card-image a::after {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  margin-left: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='white' viewBox='0 0 24 24'%3E%3Cpath d='M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z'/%3E%3C/svg%3E");
+  background-size: 14px;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Banner Card - Full width with image and title */
+.bottom-card-banner {
+  grid-column: span 2;
+  grid-row: 3;
+  min-height: 280px;
+}
+
+.bottom-card-banner .bottom-card-body {
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.6) 0%, transparent 60%);
+  color: var(--bottom-white);
+  padding: 30px;
+}
+
+.bottom-card-banner h2,
+.bottom-card-banner h3 {
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 30px;
+  margin: 0;
+  max-width: 300px;
+}
+
+.bottom-card-banner h2::before,
+.bottom-card-banner h3::before {
+  content: "";
+  display: block;
+  width: 30px;
+  height: 4px;
+  background-color: var(--bottom-gold);
+  margin-bottom: 15px;
+}
+
+.bottom-card-banner a {
+  color: var(--bottom-white);
+  text-decoration: none;
+}
+
+/* Content Card - Light background */
+.bottom-card-content {
+  background-color: var(--bottom-light-gray);
+}
+
+.bottom-card-content .bottom-card-body {
+  padding: 20px;
+  color: var(--bottom-text-dark);
+}
+
+.bottom-card-content p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.bottom-card-content a {
+  color: var(--bottom-text-dark);
+  text-decoration: none;
+}
+
+/* Divider between sections */
+.bottom-card-divider {
+  grid-column: 1 / -1;
+  height: 1px;
+  background-color: #ddd;
+  margin: 20px 0;
+}
+
+/* Responsive layout */
+@media (max-width: 1024px) {
+  .bottom-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bottom-card-quote {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+
+  .bottom-card-stats {
+    grid-row: span 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bottom-card-quote,
+  .bottom-card-banner {
+    grid-column: span 1;
+  }
+
+  .bottom-card-stats strong {
+    font-size: 56px;
+  }
+}
