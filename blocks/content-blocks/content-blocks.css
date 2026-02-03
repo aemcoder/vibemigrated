@@ -1,0 +1,206 @@
+/* Content Blocks - AstraZeneca Style */
+.content-blocks {
+  /* Design tokens extracted from source */
+  --content-blocks-text-color: rgb(60, 66, 66);
+  --content-blocks-accent-color: #830051;
+  --content-blocks-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --content-blocks-heading-size: 28px;
+  --content-blocks-heading-weight: 400;
+  --content-blocks-heading-line-height: 1.3;
+  --content-blocks-body-size: 23px;
+  --content-blocks-body-line-height: 1.3;
+  --content-blocks-story-title-size: 20px;
+  --content-blocks-gap: 40px;
+
+  font-family: var(--content-blocks-font-family);
+  color: var(--content-blocks-text-color);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.content-blocks-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--content-blocks-gap);
+}
+
+@media (min-width: 900px) {
+  .content-blocks-wrapper {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 60px;
+  }
+}
+
+/* Featured Story (Left Column) */
+.content-blocks-featured {
+  flex: 0 0 42%;
+  max-width: 540px;
+}
+
+.content-blocks-title {
+  font-family: var(--content-blocks-font-family);
+  font-size: var(--content-blocks-heading-size);
+  font-weight: var(--content-blocks-heading-weight);
+  line-height: var(--content-blocks-heading-line-height);
+  color: var(--content-blocks-text-color);
+  margin: 0 0 8px;
+}
+
+.content-blocks-featured-img {
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.content-blocks-featured-img picture {
+  display: block;
+  width: 100%;
+}
+
+.content-blocks-featured-img img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 540 / 300;
+  object-fit: cover;
+  display: block;
+}
+
+.content-blocks-description {
+  font-size: var(--content-blocks-body-size);
+  line-height: var(--content-blocks-body-line-height);
+  color: var(--content-blocks-text-color);
+  margin: 20px 0 0;
+}
+
+.content-blocks-description a {
+  color: var(--content-blocks-text-color);
+  text-decoration: none;
+}
+
+.content-blocks-description a:hover {
+  text-decoration: underline;
+}
+
+.content-blocks-category {
+  display: block;
+  margin-top: 5px;
+}
+
+.content-blocks-category a {
+  color: var(--content-blocks-accent-color);
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.content-blocks-category a:hover {
+  text-decoration: underline;
+}
+
+/* Trending/Featured Articles (Right Column) */
+.content-blocks-trending {
+  flex: 0 0 52%;
+  max-width: 670px;
+}
+
+.content-blocks-story-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.content-blocks-story {
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+}
+
+.content-blocks-story-img {
+  flex-shrink: 0;
+  width: 220px;
+  display: block;
+}
+
+.content-blocks-story-img picture {
+  display: block;
+  width: 100%;
+}
+
+.content-blocks-story-img img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 220 / 145;
+  object-fit: cover;
+  display: block;
+}
+
+.content-blocks-story-content {
+  flex: 1;
+  padding-top: 5px;
+}
+
+.content-blocks-story-title {
+  font-size: var(--content-blocks-story-title-size);
+  line-height: 1.35;
+  color: var(--content-blocks-text-color);
+  margin: 0 0 8px;
+  font-weight: 400;
+}
+
+.content-blocks-story-title a {
+  color: var(--content-blocks-text-color);
+  text-decoration: none;
+}
+
+.content-blocks-story-title a:hover {
+  text-decoration: underline;
+}
+
+/* CTA Button */
+.content-blocks-cta {
+  margin-top: 15px;
+}
+
+.content-blocks-button {
+  display: inline-block;
+  background-color: var(--content-blocks-accent-color);
+  color: white;
+  padding: 12px 20px;
+  text-decoration: none;
+  font-size: 15px;
+  font-style: italic;
+  font-weight: 400;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.content-blocks-button::after {
+  content: " >";
+  margin-left: 6px;
+}
+
+.content-blocks-button:hover {
+  background-color: #6a0042;
+  text-decoration: none;
+  color: white;
+}
+
+/* Responsive adjustments */
+@media (max-width: 899px) {
+  .content-blocks-featured {
+    max-width: 100%;
+  }
+
+  .content-blocks-trending {
+    max-width: 100%;
+  }
+
+  .content-blocks-story {
+    flex-direction: column;
+  }
+
+  .content-blocks-story-img {
+    width: 100%;
+  }
+}

@@ -1,0 +1,145 @@
+/* Articles Block - Migrated from AstraZeneca */
+
+/* Full-width section override for articles block */
+main > .section.full-width > div {
+  max-width: 100%;
+  padding: 0;
+}
+
+/* Design tokens extracted from source */
+.articles {
+  --articles-heading-color: rgb(60, 66, 66);
+  --articles-heading-size: 23px;
+  --articles-heading-weight: 400;
+  --articles-heading-line-height: 30px;
+  --articles-text-color: rgb(60, 66, 66);
+  --articles-cta-color: rgb(60, 66, 66);
+  --articles-cta-border-color: rgb(60, 66, 66);
+  --articles-cta-padding: 15px 45px 15px 15px;
+  --articles-cta-radius: 2px;
+  --articles-gap: 24px;
+  --articles-container-padding: 0 20px;
+}
+
+.articles > div {
+  display: flex;
+  flex-direction: column;
+  padding: var(--articles-container-padding);
+  max-width: 1280px;
+  margin: 0 auto;
+  min-height: 342px;
+  box-sizing: border-box;
+}
+
+.articles img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.articles > div > div {
+  order: 1;
+}
+
+.articles > div > .articles-img-col {
+  order: 0;
+}
+
+.articles > div > .articles-img-col img {
+  display: block;
+}
+
+/* Text column styling */
+.articles .articles-text-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 30px 0;
+}
+
+.articles .articles-text-col h2 {
+  font-size: var(--articles-heading-size);
+  font-weight: var(--articles-heading-weight);
+  line-height: var(--articles-heading-line-height);
+  color: var(--articles-heading-color);
+  margin: 10px 0;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* CTA Button styling - outlined with arrow */
+/* Override default EDS button styling */
+.articles .articles-cta-wrapper {
+  margin-top: 40px;
+  margin-bottom: 10px;
+}
+
+.articles a.button.articles-cta,
+.articles a.articles-cta {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  padding: 15px 45px 15px 15px;
+  color: var(--articles-cta-color);
+  border: 1px solid var(--articles-cta-border-color);
+  border-radius: var(--articles-cta-radius);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  font-style: italic;
+  background-color: transparent !important;
+  transition: background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.articles a.button.articles-cta::after,
+.articles a.articles-cta::after {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--articles-cta-color);
+  border-bottom: 2px solid var(--articles-cta-color);
+  transform: rotate(-45deg);
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  margin-top: -5px;
+}
+
+.articles a.button.articles-cta:hover,
+.articles a.articles-cta:hover {
+  background-color: rgba(60, 66, 66, 0.05) !important;
+  text-decoration: none;
+}
+
+/* Desktop layout */
+@media (width >= 900px) {
+  .articles > div {
+    align-items: center;
+    flex-direction: row;
+    gap: 40px;
+    justify-content: space-between;
+  }
+
+  .articles > div > div {
+    order: unset;
+  }
+
+  .articles .articles-text-col {
+    padding: 0 0 0 0;
+    flex: 0 1 auto;
+    max-width: 530px;
+  }
+
+  .articles .articles-img-col {
+    flex: 0 0 auto;
+    width: 607px;
+    max-width: 607px;
+  }
+
+  .articles .articles-img-col img {
+    width: 607px;
+    height: 342px;
+    object-fit: cover;
+  }
+}

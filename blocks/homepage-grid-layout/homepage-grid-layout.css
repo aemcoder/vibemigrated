@@ -1,0 +1,515 @@
+/* Homepage Grid Layout Block
+   Migrated from: https://www.astrazeneca.com/
+   Selector: #main > div > div.homePageGridLayout4.homePageGridLayout.section
+*/
+
+/* Design Tokens */
+.homepage-grid-layout {
+  /* Colors */
+  --color-navy: #132f49;
+  --color-navy-dark: #0a1f33;
+  --color-white: #ffffff;
+  --color-graphite: #3c4242;
+  --color-light-gray: #f4f4f4;
+  --color-gold: #d4a017;
+  --color-border: #e5e5e5;
+
+  /* Typography */
+  --font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-size-base: 16px;
+  --font-size-body: 18px;
+  --font-size-heading: 23px;
+  --font-size-stats: 96px;
+  --font-size-small: 14px;
+  --line-height-base: 1.5;
+  --line-height-heading: 1.3;
+
+  /* Spacing */
+  --grid-gap: 4px;
+  --padding-card: 24px;
+  --padding-large: 40px;
+  --border-radius: 2px;
+
+  /* Layout */
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--color-graphite);
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Grid Layout - 7 cell asymmetric grid */
+.homepage-grid-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-rows: 320px 300px 280px;
+  gap: var(--grid-gap);
+}
+
+/* Grid Item Base */
+.homepage-grid-layout .grid-item {
+  position: relative;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  min-height: 200px;
+}
+
+.homepage-grid-layout .grid-item > div {
+  height: 100%;
+}
+
+/* Grid Item 1: Quote - spans 3 columns */
+.homepage-grid-layout .grid-item-1 {
+  grid-column: 1 / 4;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  background-color: var(--color-light-gray);
+}
+
+/* Grid Item 2: Content Item (Diversity) - 1 column */
+.homepage-grid-layout .grid-item-2 {
+  grid-column: 4;
+  grid-row: 1;
+}
+
+/* Grid Item 3: Stats Block - 1 column */
+.homepage-grid-layout .grid-item-3 {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+/* Grid Item 4: Content Item (Cell Therapy) - 2 columns */
+.homepage-grid-layout .grid-item-4 {
+  grid-column: 2 / 4;
+  grid-row: 2;
+}
+
+/* Grid Item 5: Content Item (Discovery Centre) - 1 column */
+.homepage-grid-layout .grid-item-5 {
+  grid-column: 4;
+  grid-row: 2;
+}
+
+/* Grid Item 6: Banner (Sustainability) - 3 columns */
+.homepage-grid-layout .grid-item-6 {
+  grid-column: 1 / 4;
+  grid-row: 3;
+}
+
+/* Grid Item 7: Content Item (Media Centre) - 1 column */
+.homepage-grid-layout .grid-item-7 {
+  grid-column: 4;
+  grid-row: 3;
+}
+
+/* ============================================
+   Quote Item Styles
+   ============================================ */
+.homepage-grid-layout .grid-item-quote {
+  background-color: var(--color-light-gray);
+}
+
+.homepage-grid-layout .grid-item-quote .quote-image {
+  position: relative;
+  background-size: cover;
+  background-position: center top;
+}
+
+.homepage-grid-layout .grid-item-quote .quote-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.homepage-grid-layout .grid-item-quote .quote-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.homepage-grid-layout .grid-item-quote .quote-content {
+  padding: var(--padding-large);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.homepage-grid-layout .grid-item-quote blockquote {
+  margin: 0 0 20px;
+  padding: 0;
+  font-size: var(--font-size-body);
+  line-height: 1.6;
+  font-style: italic;
+  color: var(--color-graphite);
+  position: relative;
+}
+
+.homepage-grid-layout .grid-item-quote blockquote::before {
+  content: "\201C\201C";
+  font-size: 36px;
+  color: var(--color-gold);
+  font-style: normal;
+  display: block;
+  margin-bottom: 10px;
+  line-height: 1;
+}
+
+.homepage-grid-layout .grid-item-quote .quote-cite {
+  font-size: var(--font-size-small);
+  font-style: normal;
+  color: var(--color-graphite);
+  margin-top: 16px;
+  display: block;
+}
+
+/* ============================================
+   Stats Item Styles
+   ============================================ */
+.homepage-grid-layout .grid-item-stats {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  min-height: 280px;
+}
+
+.homepage-grid-layout .grid-item-stats > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--padding-large) var(--padding-card);
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.homepage-grid-layout .grid-item-stats p {
+  color: var(--color-white);
+  margin: 0;
+}
+
+.homepage-grid-layout .grid-item-stats .stats-title-top {
+  font-size: var(--font-size-base);
+  margin: 0 0 4px;
+  color: var(--color-white);
+}
+
+.homepage-grid-layout .grid-item-stats span,
+.homepage-grid-layout .grid-item-stats .stats-number {
+  font-size: var(--font-size-stats);
+  font-weight: 300;
+  line-height: 1;
+  display: block;
+  margin: 0 0 4px;
+  color: var(--color-white);
+}
+
+.homepage-grid-layout .grid-item-stats .stats-title-bottom {
+  font-size: var(--font-size-body);
+  margin: 0 0 20px;
+  color: var(--color-white);
+}
+
+.homepage-grid-layout .grid-item-stats a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-white);
+  text-decoration: none;
+  font-size: var(--font-size-small);
+  margin-top: auto;
+  padding: 8px 0;
+  border: none;
+  background: none;
+}
+
+.homepage-grid-layout .grid-item-stats a::after {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--color-white);
+  border-radius: 50%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='M9 18l6-6-6-6'/%3E%3C/svg%3E") center/10px no-repeat;
+  flex-shrink: 0;
+}
+
+/* ============================================
+   Content Item Styles
+   ============================================ */
+.homepage-grid-layout .grid-item-content-item {
+  position: relative;
+  background-color: var(--color-light-gray);
+  min-height: 280px;
+}
+
+.homepage-grid-layout .grid-item-content-item > div:first-child {
+  position: absolute;
+  inset: 0;
+}
+
+.homepage-grid-layout .grid-item-content-item .content-item-image {
+  position: absolute;
+  inset: 0;
+}
+
+.homepage-grid-layout .grid-item-content-item .content-item-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.homepage-grid-layout .grid-item-content-item .content-item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Overlay for content items with images */
+.homepage-grid-layout .grid-item-content-item .content-item-image::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.homepage-grid-layout .grid-item-content-item .content-item-cta {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--padding-card);
+  z-index: 1;
+}
+
+.homepage-grid-layout .grid-item-content-item .content-item-title {
+  color: var(--color-white);
+  font-size: var(--font-size-small);
+  margin: 0 0 8px;
+  font-weight: 400;
+  display: block;
+}
+
+.homepage-grid-layout .grid-item-content-item .content-item-image p {
+  position: absolute;
+  bottom: 50px;
+  left: var(--padding-card);
+  right: var(--padding-card);
+  color: var(--color-white);
+  font-size: var(--font-size-small);
+  margin: 0;
+  z-index: 1;
+}
+
+.homepage-grid-layout .grid-item-content-item .content-item-image p strong {
+  font-weight: 400;
+}
+
+.homepage-grid-layout .grid-item-content-item .button-tertiary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-white);
+  text-decoration: none;
+  font-size: var(--font-size-small);
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.homepage-grid-layout .grid-item-content-item .button-tertiary::after {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--color-white);
+  border-radius: 50%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='M9 18l6-6-6-6'/%3E%3C/svg%3E") center/10px no-repeat;
+  flex-shrink: 0;
+}
+
+/* ============================================
+   Banner Item Styles
+   ============================================ */
+.homepage-grid-layout .grid-item-banner {
+  position: relative;
+  background-color: var(--color-graphite);
+}
+
+.homepage-grid-layout .grid-item-banner > div:first-child {
+  position: absolute;
+  inset: 0;
+}
+
+.homepage-grid-layout .grid-item-banner .banner-image {
+  position: absolute;
+  inset: 0;
+}
+
+.homepage-grid-layout .grid-item-banner .banner-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.homepage-grid-layout .grid-item-banner .banner-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Overlay for banner */
+.homepage-grid-layout .grid-item-banner .banner-image::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.homepage-grid-layout .grid-item-banner .banner-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: var(--padding-card);
+  z-index: 1;
+}
+
+.homepage-grid-layout .grid-item-banner h2 {
+  color: var(--color-white);
+  font-size: var(--font-size-heading);
+  font-weight: 400;
+  line-height: var(--line-height-heading);
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.homepage-grid-layout .grid-item-banner h2::after {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--color-white);
+  border-radius: 50%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='M9 18l6-6-6-6'/%3E%3C/svg%3E") center/12px no-repeat;
+}
+
+.homepage-grid-layout .grid-item-banner .banner-link {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+/* ============================================
+   Button Styles
+   ============================================ */
+.homepage-grid-layout .button-primary {
+  display: inline-block;
+  background-color: var(--color-white);
+  color: var(--color-graphite);
+  padding: 12px 40px 12px 16px;
+  text-decoration: none;
+  font-size: var(--font-size-small);
+  border: 1px solid var(--color-graphite);
+  border-radius: var(--border-radius);
+  position: relative;
+  margin-top: 20px;
+}
+
+.homepage-grid-layout .button-primary::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid var(--color-graphite);
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+}
+
+.homepage-grid-layout .button-primary:hover {
+  background-color: var(--color-graphite);
+  color: var(--color-white);
+}
+
+.homepage-grid-layout .button-primary:hover::after {
+  border-left-color: var(--color-white);
+}
+
+/* ============================================
+   Responsive Adjustments
+   ============================================ */
+@media (max-width: 1024px) {
+  .homepage-grid-layout {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .homepage-grid-layout .grid-item-1 {
+    grid-column: 1 / 3;
+  }
+
+  .homepage-grid-layout .grid-item-2 {
+    grid-column: 1 / 3;
+    grid-row: 2;
+  }
+
+  .homepage-grid-layout .grid-item-3 {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .homepage-grid-layout .grid-item-4 {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .homepage-grid-layout .grid-item-5 {
+    grid-column: 1 / 3;
+    grid-row: 4;
+  }
+
+  .homepage-grid-layout .grid-item-6 {
+    grid-column: 1 / 3;
+    grid-row: 5;
+  }
+
+  .homepage-grid-layout .grid-item-7 {
+    grid-column: 1 / 3;
+    grid-row: 6;
+  }
+}
+
+@media (max-width: 768px) {
+  .homepage-grid-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .homepage-grid-layout .grid-item {
+    grid-column: 1 !important;
+  }
+
+  .homepage-grid-layout .grid-item-1 {
+    grid-template-columns: 1fr;
+  }
+
+  .homepage-grid-layout .grid-item-1 .quote-image {
+    height: 250px;
+  }
+
+  .homepage-grid-layout .grid-item-stats .stats-number {
+    font-size: 64px;
+  }
+}
