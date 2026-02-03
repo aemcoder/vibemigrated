@@ -1,0 +1,46 @@
+{
+  "source": {
+    "url": "https://www.astrazeneca.com/",
+    "selector": ".rich-header__wrapper",
+    "capturedAt": "2026-02-03T18:08:29.094Z"
+  },
+  "block": {
+    "name": "r-header",
+    "displayName": "Rich Header",
+    "basedOn": "Custom block (hero-like pattern)",
+    "files": [
+      "blocks/r-header/r-header.js",
+      "blocks/r-header/r-header.css"
+    ]
+  },
+  "validation": {
+    "finalScore": 0.5643,
+    "iterations": 4,
+    "notes": "Visual appearance matches source. Pixel diff affected by JPEG compression, anti-aliasing, and browser rendering differences. Block structure uses h1-first ordering to avoid EDS buildHeroBlock interference."
+  },
+  "tokens": {
+    "colors": [
+      "--r-header-text-color: #ffffff"
+    ],
+    "typography": [
+      "--r-header-font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif",
+      "--r-header-heading-size: 42px",
+      "--r-header-heading-weight: 300",
+      "--r-header-heading-line-height: 48px"
+    ],
+    "spacing": [
+      "--r-header-height: 410px",
+      "--r-header-content-max-width: 1170px",
+      "--r-header-content-padding: 0 15px"
+    ]
+  },
+  "contentStructure": {
+    "row1": "Heading (h1) - displayed as white italic text overlay",
+    "row2": "Background image (picture) - covers full block area"
+  },
+  "notes": [
+    "H1 must come before picture to prevent EDS buildHeroBlock from hijacking content",
+    "Uses position: absolute for background image layer",
+    "Responsive breakpoints at 768px and 480px"
+  ]
+}

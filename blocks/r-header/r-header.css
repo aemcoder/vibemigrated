@@ -1,0 +1,93 @@
+/* R-Header Block - Rich Header with Background Image */
+/* Migrated from: https://www.astrazeneca.com/ (.rich-header__wrapper) */
+
+/* Remove default container constraints */
+.r-header-container .r-header-wrapper {
+  max-width: unset;
+  padding: 0;
+}
+
+.r-header {
+  /* Design tokens extracted from source */
+  --r-header-height: 410px;
+  --r-header-text-color: #ffffff;
+  --r-header-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --r-header-heading-size: 42px;
+  --r-header-heading-weight: 300;
+  --r-header-heading-line-height: 48px;
+  --r-header-content-max-width: 1170px;
+  --r-header-content-padding: 0 15px;
+
+  position: relative;
+  width: 100%;
+  height: var(--r-header-height);
+  display: block;
+  font-family: var(--r-header-font-family);
+  overflow: hidden;
+}
+
+/* First child div contains the heading - position it on top */
+.r-header > div:first-child {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+}
+
+/* Second child div contains the background image */
+.r-header > div:nth-child(2) {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.r-header > div:nth-child(2) > div {
+  position: absolute;
+  inset: 0;
+}
+
+.r-header picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.r-header img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Content - heading styles */
+.r-header h1 {
+  width: 100%;
+  max-width: var(--r-header-content-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding: var(--r-header-content-padding);
+  font-size: var(--r-header-heading-size);
+  font-weight: var(--r-header-heading-weight);
+  font-style: italic;
+  line-height: var(--r-header-heading-line-height);
+  color: var(--r-header-text-color);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .r-header {
+    --r-header-height: 300px;
+    --r-header-heading-size: 32px;
+    --r-header-heading-line-height: 38px;
+  }
+}
+
+@media (max-width: 480px) {
+  .r-header {
+    --r-header-height: 250px;
+    --r-header-heading-size: 26px;
+    --r-header-heading-line-height: 32px;
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "source": {
+    "url": "https://www.astrazeneca.com/",
+    "selector": "#main > div > div:nth-child(2) > div > div > div > div.parsys_column.l-two-block--padded",
+    "componentName": "Trending Story and Featured Articles",
+    "capturedAt": "2026-02-03T18:08:33.508Z"
+  },
+  "block": {
+    "name": "trending-featured",
+    "basedOn": "Adobe Block Collection columns pattern",
+    "files": [
+      "blocks/trending-featured/trending-featured.js",
+      "blocks/trending-featured/trending-featured.css"
+    ],
+    "sampleContent": "drafts/block-samples/trending-featured.plain.html"
+  },
+  "validation": {
+    "finalScore": 0.8744,
+    "finalSimilarityPercent": 87.44,
+    "iterations": 5,
+    "status": "acceptable",
+    "notes": "Minor differences in font rendering, padding, and play button positioning. Core layout and design preserved."
+  },
+  "tokens": {
+    "colors": {
+      "--tf-heading-color": "rgb(60, 66, 66)",
+      "--tf-text-color": "rgb(60, 66, 66)",
+      "--tf-play-btn-bg": "rgba(255, 255, 255, 0.9)"
+    },
+    "typography": {
+      "--tf-font-family": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "--tf-heading-size": "23px",
+      "--tf-heading-weight": "400",
+      "--tf-heading-line-height": "30px"
+    },
+    "spacing": {
+      "--tf-container-padding": "0 20px",
+      "--tf-btn-padding": "15px 45px 15px 15px"
+    },
+    "other": {
+      "--tf-btn-border-radius": "2px",
+      "--tf-play-btn-size": "60px"
+    }
+  },
+  "features": [
+    "Two-column layout (text + media)",
+    "Heading with configurable styles",
+    "CTA button with arrow icon",
+    "Video thumbnail with play button overlay",
+    "Responsive design (stacks on mobile)"
+  ]
+}

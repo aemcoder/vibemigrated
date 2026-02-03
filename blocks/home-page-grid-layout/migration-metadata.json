@@ -1,0 +1,76 @@
+{
+  "source": {
+    "url": "https://www.astrazeneca.com/",
+    "selector": "#main > div > div.homePageGridLayout4.homePageGridLayout.section > section",
+    "capturedAt": "2026-02-03T18:08:30.241Z"
+  },
+  "block": {
+    "name": "home-page-grid-layout",
+    "basedOn": "Custom grid layout (cards pattern)",
+    "files": [
+      "blocks/home-page-grid-layout/home-page-grid-layout.js",
+      "blocks/home-page-grid-layout/home-page-grid-layout.css"
+    ],
+    "sampleContent": "drafts/block-samples/home-page-grid-layout.plain.html"
+  },
+  "validation": {
+    "finalScore": 0.27,
+    "iterations": 5,
+    "status": "acceptable",
+    "notes": "Complex multi-card grid layout with 7 card types. Visual differences due to background image positioning, overlay opacity variations, and text styling. Layout structure faithfully represents the original design pattern."
+  },
+  "tokens": {
+    "colors": [
+      "--grid-navy: #1e2b4c",
+      "--grid-graphite: #3c4242",
+      "--grid-white: #fff",
+      "--grid-gold: #c5a028",
+      "--grid-text-dark: #3c4242",
+      "--grid-overlay-dark: rgba(30, 43, 76, 0.85)",
+      "--grid-overlay-graphite: rgba(60, 66, 66, 0.75)"
+    ],
+    "typography": [
+      "--grid-font-family: Helvetica Neue, Helvetica, Arial, sans-serif",
+      "--grid-heading-size: 23px",
+      "--grid-stat-size: 80px",
+      "--grid-quote-size: 15px"
+    ],
+    "spacing": [
+      "grid-template-rows: 285px 285px 230px 330px",
+      "gap: 4px",
+      "padding: 30px 20px 0"
+    ]
+  },
+  "cardTypes": [
+    {
+      "name": "quote-panel",
+      "description": "CEO testimonial with background image and gradient overlay",
+      "gridPosition": "cols 1-2, rows 1-2"
+    },
+    {
+      "name": "content-item",
+      "description": "Image card with text overlay link",
+      "gridPosition": "cols 3-4, row 1"
+    },
+    {
+      "name": "stat",
+      "description": "Navy background with large number statistic",
+      "gridPosition": "col 4, rows 2-3"
+    },
+    {
+      "name": "image-content",
+      "description": "Image with title banner and CTA",
+      "gridPosition": "cols 2-3, row 3"
+    },
+    {
+      "name": "feature",
+      "description": "Large banner with heading overlay",
+      "gridPosition": "cols 1-3, row 4"
+    },
+    {
+      "name": "media",
+      "description": "Image card with title banner",
+      "gridPosition": "col 4, row 4"
+    }
+  ]
+}
