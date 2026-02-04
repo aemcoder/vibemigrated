@@ -1,0 +1,103 @@
+/* People Grid Block - Design tokens extracted from source */
+.people-grid {
+  --people-grid-bg: #fff;
+  --people-grid-title-color: #636868;
+  --people-grid-title-font-size: 18px;
+  --people-grid-title-line-height: 22px;
+  --people-grid-desc-color: #636868;
+  --people-grid-desc-font-size: 11px;
+  --people-grid-desc-line-height: 13px;
+  --people-grid-border-color: #e5e5e5;
+  --people-grid-gap: 20px;
+  --people-grid-padding: 0 20px;
+
+  padding: var(--people-grid-padding);
+  background: var(--people-grid-bg);
+}
+
+.people-grid > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--people-grid-gap);
+}
+
+@media (max-width: 900px) {
+  .people-grid > ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .people-grid > ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+.people-grid > ul > li {
+  background-color: var(--people-grid-bg);
+  border-bottom: 1px solid var(--people-grid-border-color);
+  padding-bottom: 16px;
+}
+
+.people-grid .people-grid-card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.people-grid .people-grid-card-link:hover {
+  text-decoration: none;
+}
+
+.people-grid .people-grid-card-image {
+  line-height: 0;
+  margin-bottom: 12px;
+}
+
+.people-grid .people-grid-card-image picture,
+.people-grid .people-grid-card-image img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.people-grid .people-grid-card-body {
+  padding: 0;
+}
+
+.people-grid .people-grid-card-body h2,
+.people-grid .people-grid-card-body h3,
+.people-grid .people-grid-card-body .people-grid-title {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: var(--people-grid-title-font-size);
+  font-style: italic;
+  font-weight: 400;
+  line-height: var(--people-grid-title-line-height);
+  color: var(--people-grid-title-color);
+  margin: 0 0 10px;
+}
+
+.people-grid .people-grid-card-body h2 a,
+.people-grid .people-grid-card-body h3 a {
+  color: var(--people-grid-title-color);
+  text-decoration: none;
+}
+
+.people-grid .people-grid-card-body h2 a:hover,
+.people-grid .people-grid-card-body h3 a:hover {
+  color: var(--people-grid-title-color);
+  text-decoration: none;
+}
+
+.people-grid .people-grid-card-body p {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: var(--people-grid-desc-font-size);
+  font-weight: 400;
+  line-height: var(--people-grid-desc-line-height);
+  color: var(--people-grid-desc-color);
+  margin: 0;
+}
