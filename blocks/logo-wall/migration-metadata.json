@@ -1,0 +1,49 @@
+{
+  "source": {
+    "url": "https://frame.io/",
+    "selector": "#page-wrapper > div:nth-child(1) > section > div.PageSection_pageSection__8v9It > article.LogoWall_container__oRzqn.global_grid__4e_JW.ModuleWrapper_moduleWrapper__BCXKK.decorations_hasSpacerAfter__ofRtM.decorations_hasSpacerBefore__3aTW3",
+    "capturedAt": "2026-02-05T18:10:34.276Z"
+  },
+  "block": {
+    "name": "logo-wall",
+    "basedOn": "Custom block (no Block Collection match)",
+    "files": [
+      "blocks/logo-wall/logo-wall.js",
+      "blocks/logo-wall/logo-wall.css"
+    ],
+    "sampleContent": "drafts/block-samples/logo-wall.plain.html"
+  },
+  "validation": {
+    "finalScore": 0.9292,
+    "iterations": 5,
+    "threshold": 0.90,
+    "status": "PASS"
+  },
+  "tokens": {
+    "colors": {
+      "--logo-wall-bg-start": "#0d0d1a",
+      "--logo-wall-bg-end": "#1a1a2e"
+    },
+    "spacing": {
+      "--logo-wall-padding-block": "62px",
+      "--logo-wall-gap": "48px"
+    },
+    "sizing": {
+      "--logo-wall-logo-width": "120px",
+      "--logo-wall-logo-height": "48px"
+    },
+    "appearance": {
+      "--logo-wall-logo-opacity": "0.6"
+    }
+  },
+  "logos": [
+    "Ogilvy",
+    "Google",
+    "MasterClass",
+    "Fox Sports",
+    "National Geographic Society",
+    "MediaMonks",
+    "Turner",
+    "Vice"
+  ]
+}

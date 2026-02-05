@@ -1,0 +1,70 @@
+/* Text Columns Block - Migrated from frame.io */
+.text-columns {
+  /* Design tokens extracted from source */
+  --text-columns-bg: #0c0c0f;
+  --text-columns-heading-color: #fcfcfc;
+  --text-columns-body-color: rgba(234, 234, 255, 0.5);
+  --text-columns-heading-size: 15px;
+  --text-columns-body-size: 15px;
+  --text-columns-heading-weight: 500;
+  --text-columns-heading-line-height: 1.3;
+  --text-columns-body-line-height: 1.45;
+  --text-columns-gap: 32px;
+  --text-columns-body-margin-top: 4px;
+  --text-columns-padding-top: 24px;
+
+  padding-top: var(--text-columns-padding-top);
+  background-color: var(--text-columns-bg);
+}
+
+.text-columns > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--text-columns-gap);
+}
+
+.text-columns .text-columns-item {
+  flex: 1;
+  min-width: 0;
+}
+
+.text-columns .text-columns-heading {
+  margin: 0;
+  font-size: var(--text-columns-heading-size);
+  font-weight: var(--text-columns-heading-weight);
+  line-height: var(--text-columns-heading-line-height);
+  color: var(--text-columns-heading-color);
+}
+
+.text-columns .text-columns-body {
+  margin: var(--text-columns-body-margin-top) 0 0;
+  font-size: var(--text-columns-body-size);
+  line-height: var(--text-columns-body-line-height);
+  color: var(--text-columns-body-color);
+}
+
+@media (width >= 900px) {
+  .text-columns > div {
+    flex-direction: row;
+    gap: var(--text-columns-gap);
+  }
+
+  .text-columns .text-columns-item {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+/* Full-width dark section wrapper */
+.section.text-columns-container {
+  background-color: #0c0c0f;
+  margin: 0;
+  padding: 0;
+}
+
+.section.text-columns-container > div {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0;
+  box-sizing: border-box;
+}

@@ -1,0 +1,184 @@
+/* Pricing Overview Block - Migrated from frame.io */
+
+/* Design tokens extracted from source */
+.pricing-overview {
+  --pricing-text-color: #fcfcfc;
+  --pricing-text-muted: rgba(145, 149, 174, 0.55);
+  --pricing-bg: #0a0a14;
+  --pricing-bg-card: rgba(255, 255, 255, 0.04);
+  --pricing-bg-highlighted: rgba(255, 255, 255, 0.08);
+  --pricing-border-color: rgba(255, 255, 255, 0.08);
+  --pricing-button-bg: #fff;
+  --pricing-button-text: #000;
+  --pricing-gap: 24px;
+  --pricing-card-padding: 32px 28px;
+  --pricing-card-radius: 16px;
+
+  background: var(--pricing-bg);
+  padding: 24px 0 80px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.pricing-overview .pricing-cards-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--pricing-gap);
+  width: 100%;
+  box-sizing: border-box;
+  align-items: stretch;
+}
+
+/* Pricing Card */
+.pricing-overview .pricing-card {
+  background: var(--pricing-bg-card);
+  border-radius: var(--pricing-card-radius);
+  padding: var(--pricing-card-padding);
+  display: flex;
+  flex-direction: column;
+  color: var(--pricing-text-color);
+  border: 1px solid var(--pricing-border-color);
+  box-sizing: border-box;
+}
+
+/* Highlighted card variant (Enterprise) */
+.pricing-overview .pricing-card.highlighted {
+  background: var(--pricing-bg-highlighted);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Eyebrow */
+.pricing-overview .pricing-card .eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--pricing-text-color);
+  opacity: 0.55;
+  margin-bottom: 8px;
+}
+
+/* Plan Title */
+.pricing-overview .pricing-card h2 {
+  font-size: 32px;
+  font-weight: 600;
+  margin: 0 0 24px;
+  color: var(--pricing-text-color);
+  line-height: 1.2;
+}
+
+/* Price Wrapper */
+.pricing-overview .pricing-card .price-wrapper {
+  margin-bottom: 16px;
+}
+
+.pricing-overview .pricing-card .price {
+  font-size: 48px;
+  font-weight: 600;
+  color: var(--pricing-text-color);
+  line-height: 1;
+}
+
+.pricing-overview .pricing-card .price-context {
+  font-size: 12px;
+  color: var(--pricing-text-color);
+  opacity: 0.55;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+/* Description */
+.pricing-overview .pricing-card .description {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--pricing-text-color);
+  opacity: 0.7;
+  margin-bottom: 24px;
+}
+
+/* Features List Title */
+.pricing-overview .pricing-card .features-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--pricing-text-color);
+  opacity: 0.55;
+  margin-bottom: 16px;
+}
+
+/* Features List */
+.pricing-overview .pricing-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  flex-grow: 1;
+}
+
+.pricing-overview .pricing-card ul li {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--pricing-text-color);
+  padding: 5px 0;
+  padding-left: 16px;
+  position: relative;
+  opacity: 0.85;
+}
+
+.pricing-overview .pricing-card ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 5px;
+  height: 5px;
+  background: var(--pricing-text-color);
+  border-radius: 50%;
+  opacity: 0.3;
+}
+
+/* CTA Button */
+.pricing-overview .pricing-card .button-container {
+  margin-top: auto;
+}
+
+.pricing-overview .pricing-card a.button {
+  display: block;
+  background: var(--pricing-button-bg);
+  color: var(--pricing-button-text);
+  padding: 14px 24px;
+  border-radius: 100px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  width: 100%;
+  box-sizing: border-box;
+  transition: opacity 0.2s ease;
+}
+
+.pricing-overview .pricing-card a.button:hover {
+  opacity: 0.9;
+}
+
+/* Responsive - Tablet */
+@media (max-width: 1024px) {
+  .pricing-overview {
+    padding: 24px 24px 80px;
+  }
+
+  .pricing-overview .pricing-cards-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Responsive - Mobile */
+@media (max-width: 600px) {
+  .pricing-overview .pricing-cards-container {
+    grid-template-columns: 1fr;
+  }
+
+  .pricing-overview .pricing-card .price {
+    font-size: 40px;
+  }
+}

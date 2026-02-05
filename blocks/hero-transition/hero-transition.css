@@ -1,0 +1,125 @@
+/* Hero Transition Block - Migrated from Frame.io */
+
+/* Override section container width for full-width hero */
+main > .section > div:has(.hero-transition) {
+  max-width: 1280px;
+  padding: 0;
+}
+
+/* Design extracted from source: 1280x661.625px container with 1066x599.625px media */
+.hero-transition {
+  --hero-bg: transparent;
+  --hero-text: rgb(252, 252, 252);
+  --hero-padding-block: 24px;
+  --hero-padding-inline: 0;
+  --hero-container-width: 1280px;
+  --hero-media-width: 83.28125%; /* 1066px / 1280px */
+  --hero-media-max-width: 1066px;
+  /* Shadow color extracted from source decorative images */
+  --hero-shadow-color: rgba(15, 15, 25, 0.8);
+}
+
+/* Block Container */
+.hero-transition {
+  display: block;
+  position: relative;
+  padding: var(--hero-padding-block) var(--hero-padding-inline);
+  background: var(--hero-bg);
+  color: var(--hero-text);
+  width: 100%;
+  max-width: var(--hero-container-width);
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Media Container - Grid Layout */
+.hero-transition-media-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  position: relative;
+}
+
+/* Media Inner - Positioning Context */
+.hero-transition-media-inner {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+/* Glass Wrapper Effect */
+.hero-transition-glass-wrapper {
+  position: relative;
+  width: var(--hero-media-width);
+  max-width: var(--hero-media-max-width);
+  z-index: 2;
+}
+
+/* Main Media Element */
+.hero-transition-media {
+  position: relative;
+  width: 100%;
+  /* Multi-layer shadow to simulate the glass frame effect from source */
+  box-shadow:
+    /* Bottom shadow - larger and softer */
+    0 40px 80px -20px var(--hero-shadow-color),
+    0 60px 120px -30px rgba(0, 0, 0, 0.4),
+    /* Right shadow */
+    40px 20px 60px -20px var(--hero-shadow-color),
+    /* Left shadow */
+    -40px 20px 60px -20px var(--hero-shadow-color),
+    /* Ambient glow */
+    0 0 100px 20px rgba(0, 0, 0, 0.15);
+}
+
+.hero-transition-media picture {
+  display: block;
+  width: 100%;
+}
+
+.hero-transition-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Shadow Wrapper - Hide by default, shadows handled by CSS box-shadow */
+.hero-transition-shadow-wrapper {
+  display: none;
+}
+
+/* Hide original block rows */
+.hero-transition > div:not(.hero-transition-media-container) {
+  display: none;
+}
+
+/* Responsive Adjustments */
+@media (width <= 1024px) {
+  .hero-transition {
+    --hero-media-width: 90%;
+    padding: 16px 0;
+  }
+
+  .hero-transition-media {
+    box-shadow:
+      0 30px 60px -15px var(--hero-shadow-color),
+      0 45px 90px -20px rgba(0, 0, 0, 0.3),
+      30px 15px 45px -15px var(--hero-shadow-color),
+      -30px 15px 45px -15px var(--hero-shadow-color);
+  }
+}
+
+@media (width <= 768px) {
+  .hero-transition {
+    --hero-media-width: 95%;
+  }
+
+  .hero-transition-media {
+    box-shadow:
+      0 20px 40px -10px var(--hero-shadow-color),
+      0 30px 60px -15px rgba(0, 0, 0, 0.25);
+  }
+}

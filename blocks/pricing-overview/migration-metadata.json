@@ -1,0 +1,62 @@
+{
+  "source": {
+    "url": "https://frame.io/",
+    "selector": "#page-wrapper > div:nth-child(5) > section > div.PageSection_pageSection__8v9It.PageSection_isNextSectionSameLevel__ujiEc.PageSection_hasRoundedTop__rLxce.PageSection_isCoveringSection__6U2BO > article.PricingOverview_pricingOverview__qEvba.global_grid__4e_JW.ModuleWrapper_moduleWrapper__BCXKK.decorations_hasSpacerAfter__ofRtM.decorations_hasSpacerBefore__3aTW3",
+    "capturedAt": "2026-02-05T18:19:55.024Z"
+  },
+  "block": {
+    "name": "pricing-overview",
+    "basedOn": "Custom pricing card grid",
+    "files": [
+      "blocks/pricing-overview/pricing-overview.js",
+      "blocks/pricing-overview/pricing-overview.css"
+    ],
+    "sampleContent": "drafts/block-samples/pricing-overview.plain.html"
+  },
+  "validation": {
+    "finalScore": 0.8616,
+    "finalSimilarityPercent": "86.16%",
+    "iterations": 5,
+    "status": "PASS",
+    "threshold": 0.85,
+    "notes": "Acceptable visual parity achieved. Minor differences due to info icons on source features not being replicated (intentional semantic simplification)."
+  },
+  "tokens": {
+    "colors": {
+      "--pricing-text-color": "#fcfcfc",
+      "--pricing-text-muted": "rgba(145, 149, 174, 0.55)",
+      "--pricing-bg": "#0a0a14",
+      "--pricing-bg-card": "rgba(255, 255, 255, 0.04)",
+      "--pricing-bg-highlighted": "rgba(255, 255, 255, 0.08)",
+      "--pricing-border-color": "rgba(255, 255, 255, 0.08)",
+      "--pricing-button-bg": "#fff",
+      "--pricing-button-text": "#000"
+    },
+    "spacing": {
+      "--pricing-gap": "24px",
+      "--pricing-card-padding": "32px 28px",
+      "--pricing-card-radius": "16px"
+    }
+  },
+  "contentModel": {
+    "description": "Each row represents one pricing card with 10 columns",
+    "columns": [
+      "Eyebrow (category label)",
+      "Plan Title",
+      "Price",
+      "Price Context (use | for line breaks)",
+      "Description",
+      "Features Title",
+      "Features (newline-separated list)",
+      "CTA Button Text",
+      "CTA Button Link",
+      "Highlighted (optional: 'true' or 'highlighted')"
+    ]
+  },
+  "features": {
+    "responsive": true,
+    "darkTheme": true,
+    "highlightedVariant": true,
+    "gridLayout": "4 columns on desktop, 2 on tablet, 1 on mobile"
+  }
+}

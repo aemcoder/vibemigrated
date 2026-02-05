@@ -1,3 +1,4 @@
+/* Hero Block - Base Styles */
 .hero-container .hero-wrapper {
   max-width: unset;
   padding: 0;
@@ -33,5 +34,249 @@
 @media (width >= 900px) {
   .hero {
     padding: 40px 32px;
+  }
+}
+
+/* Hero Side-by-Side Variant - Frame.io Style */
+.hero.hero-side-by-side {
+  /* Design tokens extracted from source */
+  --hero-bg-start: #0d0d1a;
+  --hero-bg-end: #1a1a2e;
+  --hero-text-primary: #fcfcfc;
+  --hero-text-secondary: #dedff0;
+  --hero-padding-top: 120px;
+  --hero-padding-bottom: 62px;
+  --hero-heading-size: 48px;
+  --hero-heading-line-height: 1.04;
+  --hero-body-size: 16px;
+  --hero-body-line-height: 1.45;
+  --hero-gap: 40px;
+  --hero-button-radius: 100px;
+  --hero-glass-bg: rgba(255, 255, 255, 0.08);
+  --hero-glass-border: rgba(255, 255, 255, 0.12);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--hero-gap);
+  background: linear-gradient(135deg, var(--hero-bg-start) 0%, var(--hero-bg-end) 100%);
+  color: var(--hero-text-primary);
+  padding: var(--hero-padding-top) 24px var(--hero-padding-bottom);
+  min-height: 600px;
+  overflow: hidden;
+}
+
+.hero.hero-side-by-side > div {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Content Column */
+.hero.hero-side-by-side .hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 24px 0 64px;
+}
+
+.hero.hero-side-by-side .hero-content > div {
+  max-width: 500px;
+}
+
+.hero.hero-side-by-side h1 {
+  font-size: var(--hero-heading-size);
+  font-weight: 600;
+  line-height: var(--hero-heading-line-height);
+  color: var(--hero-text-primary);
+  margin: 0 0 16px;
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+
+.hero.hero-side-by-side p {
+  font-size: var(--hero-body-size);
+  line-height: var(--hero-body-line-height);
+  color: var(--hero-text-secondary);
+  margin: 0 0 32px;
+  max-width: 420px;
+}
+
+/* Button Group */
+.hero.hero-side-by-side .hero-button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.hero.hero-side-by-side .button-container {
+  margin: 0;
+}
+
+.hero.hero-side-by-side a.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border-radius: var(--hero-button-radius);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* Primary Button - White solid */
+.hero.hero-side-by-side a.button.button-primary {
+  background-color: #fff;
+  color: #000;
+  border: none;
+}
+
+.hero.hero-side-by-side a.button.button-primary:hover {
+  background-color: #f0f0f0;
+  transform: translateY(-1px);
+}
+
+/* Glass Button - Transparent with border */
+.hero.hero-side-by-side a.button.button-glass {
+  background-color: var(--hero-glass-bg);
+  color: var(--hero-text-primary);
+  border: 1px solid var(--hero-glass-border);
+  backdrop-filter: blur(10px);
+}
+
+.hero.hero-side-by-side a.button.button-glass:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Secondary button default styling */
+.hero.hero-side-by-side a.button.secondary {
+  background-color: var(--hero-glass-bg);
+  color: var(--hero-text-primary);
+  border: 1px solid var(--hero-glass-border);
+  backdrop-filter: blur(10px);
+}
+
+.hero.hero-side-by-side a.button.secondary:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Media Column */
+.hero.hero-side-by-side .hero-media {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 24px;
+}
+
+/* Glass Frame Effect */
+.hero.hero-side-by-side .hero-glass-frame {
+  position: relative;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  padding: 10px;
+  backdrop-filter: blur(24px);
+  box-shadow:
+    0 32px 64px -16px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+    0 0 80px -20px rgba(100, 100, 180, 0.15);
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.hero.hero-side-by-side .hero-glass-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, transparent 40%);
+  pointer-events: none;
+  border-radius: 19px;
+}
+
+.hero.hero-side-by-side .hero-media picture {
+  position: relative;
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.hero.hero-side-by-side .hero-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 560px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+/* Desktop Layout */
+@media (width >= 900px) {
+  .hero.hero-side-by-side {
+    --hero-heading-size: 80px;
+    --hero-body-size: 18px;
+    --hero-padding-top: 180px;
+    --hero-gap: 40px;
+
+    flex-direction: row;
+    padding: var(--hero-padding-top) 32px var(--hero-padding-bottom);
+    min-height: 700px;
+  }
+
+  .hero.hero-side-by-side > div {
+    flex: 1;
+  }
+
+  .hero.hero-side-by-side .hero-content {
+    flex: 0 0 40%;
+    padding-right: 20px;
+    padding-left: 80px;
+  }
+
+  .hero.hero-side-by-side .hero-content > div {
+    max-width: 500px;
+  }
+
+  .hero.hero-side-by-side h1 {
+    margin-bottom: 12px;
+  }
+
+  .hero.hero-side-by-side p {
+    margin-bottom: 32px;
+    max-width: 420px;
+  }
+
+  .hero.hero-side-by-side .hero-media {
+    flex: 0 0 58%;
+    justify-content: flex-start;
+    padding-left: 0;
+    padding-right: 0;
+    margin-right: -60px;
+  }
+
+  .hero.hero-side-by-side .hero-media img {
+    max-width: 720px;
+  }
+}
+
+/* Large Desktop */
+@media (width >= 1200px) {
+  .hero.hero-side-by-side {
+    --hero-padding-top: 200px;
+  }
+
+  .hero.hero-side-by-side .hero-content {
+    padding-left: 100px;
+  }
+
+  .hero.hero-side-by-side .hero-media img {
+    max-width: 800px;
   }
 }

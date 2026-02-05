@@ -1,0 +1,143 @@
+/* CTA Block - Migrated from frame.io */
+
+/* Design tokens extracted from source */
+.cta {
+  --cta-bg: #0d0d1a;
+  --cta-text: rgb(252, 252, 252);
+  --cta-eyebrow-color: rgba(234, 234, 255, 0.5);
+  --cta-heading-color: rgba(234, 234, 255, 0.5);
+  --cta-heading-size: 48px;
+  --cta-heading-weight: 600;
+  --cta-heading-line-height: 1.02;
+  --cta-padding: 32px 24px 32px;
+  --cta-button-radius: 100px;
+  --cta-button-padding: 12px 24px;
+  --cta-eyebrow-size: 12px;
+  --cta-eyebrow-weight: 600;
+  --cta-eyebrow-tracking: 0.1em;
+}
+
+.cta-container {
+  background-color: var(--cta-bg);
+}
+
+.cta-container .cta-wrapper {
+  max-width: unset;
+  padding: 0;
+  background-color: var(--cta-bg);
+}
+
+.cta {
+  padding: var(--cta-padding);
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: var(--cta-bg);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Row styling */
+.cta > div {
+  margin: 0;
+}
+
+.cta > div > div {
+  margin: 0;
+}
+
+/* Button row - first in order */
+.cta .cta-button {
+  order: 1;
+  margin-bottom: 70px;
+}
+
+/* Eyebrow row */
+.cta .cta-eyebrow {
+  order: 2;
+}
+
+/* Heading row */
+.cta .cta-heading {
+  order: 3;
+}
+
+/* Eyebrow text - small label above heading */
+.cta .eyebrow {
+  display: block;
+  font-size: var(--cta-eyebrow-size);
+  font-weight: var(--cta-eyebrow-weight);
+  letter-spacing: var(--cta-eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--cta-eyebrow-color);
+  margin-bottom: 12px;
+}
+
+/* Heading */
+.cta h2 {
+  font-size: var(--cta-heading-size);
+  font-weight: var(--cta-heading-weight);
+  line-height: var(--cta-heading-line-height);
+  color: var(--cta-heading-color);
+  margin: 0;
+  max-width: 600px;
+}
+
+.cta h2 em {
+  font-style: italic;
+}
+
+/* Ghost button style */
+.cta a.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--cta-button-radius);
+  padding: var(--cta-button-padding);
+  color: var(--cta-text);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.cta a.button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.5);
+  text-decoration: none;
+}
+
+/* Arrow icon after button text */
+.cta a.button::after {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 12px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 20' fill='none'%3E%3Cpath d='M20 1l10 9-10 9M0 10h30' stroke='%23fcfcfc' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  margin-left: 4px;
+}
+
+/* Responsive adjustments */
+@media (width >= 900px) {
+  .cta {
+    padding: 32px 32px 32px;
+  }
+
+  .cta h2 {
+    font-size: 48px;
+  }
+}
+
+@media (width < 600px) {
+  .cta {
+    padding: 24px 16px 24px;
+  }
+
+  .cta h2 {
+    font-size: 32px;
+  }
+}

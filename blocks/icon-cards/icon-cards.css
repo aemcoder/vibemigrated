@@ -1,0 +1,91 @@
+/* Icon Cards Block - Design Tokens */
+.icon-cards {
+  --icon-cards-bg: #09090b;
+  --icon-cards-heading-color: rgb(252, 252, 252);
+  --icon-cards-text-color: rgba(234, 234, 255, 0.5);
+  --icon-cards-icon-color: #8952FD;
+  --icon-cards-heading-size: 15px;
+  --icon-cards-heading-weight: 500;
+  --icon-cards-heading-line-height: 1.3;
+  --icon-cards-text-size: 15px;
+  --icon-cards-text-line-height: 1.45;
+  --icon-cards-gap: 24px;
+  --icon-cards-icon-size: 20px;
+  --icon-cards-text-gap: 4px;
+  --icon-cards-icon-margin: 8px;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--icon-cards-gap);
+  background: var(--icon-cards-bg);
+  width: 100%;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Individual card container */
+.icon-cards > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Icon wrapper - first div in each row */
+.icon-cards > div > div:first-child {
+  margin-bottom: var(--icon-cards-icon-margin);
+  line-height: 1;
+}
+
+.icon-cards > div > div:first-child picture,
+.icon-cards > div > div:first-child img {
+  width: var(--icon-cards-icon-size);
+  height: var(--icon-cards-icon-size);
+  object-fit: contain;
+  display: block;
+}
+
+/* Content wrapper - second div in each row */
+.icon-cards > div > div:last-child {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Heading styles */
+.icon-cards h1,
+.icon-cards h2,
+.icon-cards h3,
+.icon-cards h4,
+.icon-cards h5,
+.icon-cards h6 {
+  font-size: var(--icon-cards-heading-size);
+  font-weight: var(--icon-cards-heading-weight);
+  line-height: var(--icon-cards-heading-line-height);
+  color: var(--icon-cards-heading-color);
+  margin: 0;
+  padding: 0;
+}
+
+/* Paragraph styles */
+.icon-cards p {
+  font-size: var(--icon-cards-text-size);
+  line-height: var(--icon-cards-text-line-height);
+  color: var(--icon-cards-text-color);
+  margin: var(--icon-cards-text-gap) 0 0;
+  padding: 0;
+}
+
+/* Responsive: 2 columns on tablet */
+@media (max-width: 1024px) {
+  .icon-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px 24px;
+  }
+}
+
+/* Responsive: 1 column on mobile */
+@media (max-width: 600px) {
+  .icon-cards {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}

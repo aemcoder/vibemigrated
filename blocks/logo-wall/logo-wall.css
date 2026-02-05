@@ -1,0 +1,84 @@
+/* Section wrapper override for full-width */
+main > .section > .logo-wall-wrapper {
+  max-width: 100%;
+  padding: 0;
+}
+
+/* Logo Wall Block - Design Tokens */
+.logo-wall {
+  --logo-wall-bg-start: #0d0d1a;
+  --logo-wall-bg-end: #1a1a2e;
+  --logo-wall-padding-block: 62px;
+  --logo-wall-padding-inline: 0px;
+  --logo-wall-gap: 48px;
+  --logo-wall-logo-width: 120px;
+  --logo-wall-logo-height: 48px;
+  --logo-wall-logo-opacity: 0.6;
+}
+
+/* Block Container */
+.logo-wall {
+  background: linear-gradient(135deg, var(--logo-wall-bg-start) 0%, var(--logo-wall-bg-end) 100%);
+  padding: var(--logo-wall-padding-block) var(--logo-wall-padding-inline);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Logo Container */
+.logo-wall .logo-wall-container {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--logo-wall-gap);
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+/* Individual Logo Items */
+.logo-wall .logo-wall-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logo-wall .logo-wall-item img {
+  width: auto;
+  height: var(--logo-wall-logo-height);
+  max-width: var(--logo-wall-logo-width);
+  object-fit: contain;
+  opacity: var(--logo-wall-logo-opacity);
+  filter: brightness(0) invert(1);
+  transition: opacity 0.3s ease;
+}
+
+.logo-wall .logo-wall-item img:hover {
+  opacity: 1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .logo-wall {
+    --logo-wall-padding-block: 48px;
+    --logo-wall-gap: 32px;
+  }
+
+  .logo-wall .logo-wall-item img {
+    height: 32px;
+    max-width: 80px;
+  }
+}
+
+@media (max-width: 600px) {
+  .logo-wall {
+    --logo-wall-padding-block: 32px;
+    --logo-wall-gap: 24px;
+  }
+
+  .logo-wall .logo-wall-item img {
+    height: 28px;
+    max-width: 70px;
+  }
+}
