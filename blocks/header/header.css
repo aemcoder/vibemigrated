@@ -5,14 +5,14 @@
    ========================================================================== */
 .header.block {
   /* Layout */
-  --header-section-padding: 0.5rem 2rem;
+  --header-section-padding: 0.5rem 1rem;
   --header-background: #fff;
-  --header-max-width: 1280px;
+  --header-max-width: 1400px;
 
   /* Navigation */
-  --header-nav-gap: 1.75rem;
-  --header-nav-font-size: 0.9375rem;
-  --header-nav-font-weight: 400;
+  --header-nav-gap: 2rem;
+  --header-nav-font-size: 1rem;
+  --header-nav-font-weight: 500;
 
   /* Dropdowns */
   --header-dropdown-background: #fff;
@@ -26,15 +26,9 @@
   --header-mobile-breakpoint: 1024px;
   --header-mobile-menu-background: #fff;
 
-  /* AstraZeneca Brand Colors */
-  --az-purple: #830051;
-  --az-dark-gray: #333;
-  --az-link-color: #830051;
-
   /* Block-level styles */
   background: var(--header-background);
   position: relative;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 /* ==========================================================================
@@ -66,13 +60,8 @@ header:has(.header.block) {
    Brand Section
    ========================================================================== */
 .header.block .header-brand img {
-  max-height: 50px;
+  max-height: 40px;
   width: auto;
-}
-
-.header.block .header-brand {
-  padding-top: 0.75rem;
-  padding-bottom: 0.75rem;
 }
 
 /* ==========================================================================
@@ -87,30 +76,22 @@ header:has(.header.block) {
    Utility Section
    ========================================================================== */
 .header.block .header-utility {
-  font-size: 0.8125rem;
-  color: var(--az-dark-gray, #333);
-  border-bottom: 1px solid #e5e5e5;
-  padding: 0.5rem 2rem;
+  font-size: 0.875rem;
 }
 
 .header.block .header-utility ul {
   display: flex;
-  gap: 2rem;
+  gap: 1.5rem;
   list-style: none;
   margin: 0;
   padding: 0;
   justify-content: flex-end;
-  align-items: center;
 }
 
-.header.block .header-utility li {
-  display: flex;
-  align-items: center;
-}
-
-.header.block .header-utility a {
+.header.block .header-utility a,
+.header.block .header-utility a:any-link {
   text-decoration: none;
-  color: var(--az-link-color, #830051);
+  color: inherit;
 }
 
 .header.block .header-utility a:hover {
@@ -124,15 +105,13 @@ header:has(.header.block) {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #e5e5e5;
 }
 
 .header.block .header-main-nav .header-section-content {
   display: flex;
-  justify-content: flex-start;
+  justify-content: space-between;
   align-items: center;
-  gap: 0;
-  width: 100%;
+  gap: 2rem;
 }
 
 /* ==========================================================================
@@ -166,7 +145,8 @@ header:has(.header.block) {
   margin: 0;
 }
 
-.header.block .header-tools-inline a {
+.header.block .header-tools-inline a,
+.header.block .header-tools-inline a:any-link {
   text-decoration: none;
   color: inherit;
 }
@@ -184,45 +164,41 @@ header:has(.header.block) {
 
 .header.block .header-nav-list {
   display: flex;
-  gap: 0;
+  gap: var(--header-nav-gap);
   list-style: none;
   margin: 0;
   padding: 0;
-  width: 100%;
-  justify-content: flex-start;
 }
 
 .header.block .header-nav-item {
   position: relative;
 }
 
-.header.block .header-nav-item > a {
+.header.block .header-nav-item > a,
+.header.block .header-nav-item > a:any-link {
   display: block;
-  padding: 1rem 1.25rem;
+  padding: 0.75rem 0;
   font-size: var(--header-nav-font-size);
   font-weight: var(--header-nav-font-weight);
   text-decoration: none;
-  color: var(--az-dark-gray, #333);
-  white-space: nowrap;
+  color: inherit;
 }
 
 .header.block .header-nav-item > a:hover {
-  color: var(--az-purple, #830051);
+  text-decoration: underline;
 }
 
 /* Dropdown indicator for items with children */
 .header.block .header-nav-item.has-dropdown > a::after {
   content: '';
   display: inline-block;
-  width: 0.35em;
-  height: 0.35em;
-  margin-left: 0.4em;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
+  width: 0.4em;
+  height: 0.4em;
+  margin-left: 0.5em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
   transform: rotate(45deg);
   vertical-align: middle;
-  position: relative;
-  top: -1px;
 }
 
 /* ==========================================================================
@@ -257,7 +233,8 @@ header:has(.header.block) {
   margin: 0;
 }
 
-.header.block .header-dropdown--simple a {
+.header.block .header-dropdown--simple a,
+.header.block .header-dropdown--simple a:any-link {
   display: block;
   padding: 0.5rem 0;
   text-decoration: none;
@@ -304,7 +281,8 @@ header:has(.header.block) {
   gap: 0.5rem;
 }
 
-.header.block .header-dropdown--mega > ul > li > a {
+.header.block .header-dropdown--mega > ul > li > a,
+.header.block .header-dropdown--mega > ul > li > a:any-link {
   color: var(--link-color, #0066cc);
   text-decoration: none;
 }
@@ -399,11 +377,11 @@ header:has(.header.block) {
   .header.block .header-nav {
     display: block;
     flex: 1;
-    justify-content: flex-start;
+    justify-content: center;
   }
 
   .header.block .header-nav-list {
-    justify-content: flex-start;
+    justify-content: center;
   }
 
   .header.block .header-menu-toggle {
@@ -562,7 +540,9 @@ header:has(.header.block) {
    Accessibility
    ========================================================================== */
 .header.block .header-nav-item > a:focus,
+.header.block .header-nav-item > a:any-link:focus,
 .header.block .header-dropdown a:focus,
+.header.block .header-dropdown a:any-link:focus,
 .header.block .header-menu-toggle:focus {
   outline: 2px solid currentColor;
   outline-offset: 2px;
@@ -580,4 +560,76 @@ header:has(.header.block) {
 
 .header.block .header-skip-link:focus {
   top: 0;
+}
+
+/* ==========================================================================
+   AstraZeneca Brand Customizations
+   ========================================================================== */
+
+/* Brand colors and typography */
+.header.block {
+  --header-background: #fff;
+  --header-nav-font-size: 16px;
+  --header-nav-font-weight: 400;
+  --header-nav-gap: 1.5rem;
+  --header-section-padding: 0.75rem 1.5rem;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* Brand logo sizing */
+.header.block .header-brand img {
+  max-height: 50px;
+  width: auto;
+}
+
+/* Navigation link styling - AstraZeneca purple on hover */
+.header.block .header-nav-item > a,
+.header.block .header-nav-item > a:any-link {
+  color: #333;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.header.block .header-nav-item > a:hover {
+  color: #830051;
+}
+
+/* Utility section - smaller text, right aligned */
+.header.block .header-utility {
+  font-size: 14px;
+  color: #666;
+}
+
+.header.block .header-utility ul {
+  gap: 1rem;
+}
+
+.header.block .header-utility a,
+.header.block .header-utility a:any-link {
+  color: #333;
+}
+
+.header.block .header-utility a:hover {
+  color: #830051;
+}
+
+/* Dropdown styling */
+.header.block .header-dropdown--simple {
+  border-top: 3px solid #830051;
+}
+
+.header.block .header-dropdown--simple a:hover {
+  color: #830051;
+}
+
+/* Compact header layout */
+@media (min-width: 1024px) {
+  .header.block .header-section {
+    padding: 0.5rem 1rem;
+  }
+
+  .header.block .header-nav-list {
+    gap: 1.25rem;
+  }
 }
