@@ -1,0 +1,87 @@
+{
+  "source": {
+    "url": "https://www.astrazeneca.com/",
+    "selector": "#main > div > div.homePageGridLayout4.homePageGridLayout.section > section",
+    "capturedAt": "2026-02-05T15:24:23.376Z",
+    "componentName": "Home Page Grid Layout"
+  },
+  "block": {
+    "name": "home-grid",
+    "basedOn": "Custom bento-box grid layout",
+    "files": [
+      "blocks/home-grid/home-grid.js",
+      "blocks/home-grid/home-grid.css"
+    ],
+    "sampleContent": "drafts/block-samples/home-grid.plain.html"
+  },
+  "validation": {
+    "finalScore": 0.36,
+    "iterations": 4,
+    "notes": "Score affected by image content differences. Layout, colors, and typography match source well."
+  },
+  "tokens": {
+    "colors": {
+      "--color-navy": "#1e2a5e",
+      "--color-white": "#fff",
+      "--color-graphite": "#3c4242",
+      "--color-gold": "#c9a227",
+      "--color-beige": "#f5f5f0"
+    },
+    "typography": {
+      "--grid-font-family": "Helvetica Neue, Helvetica, Arial, sans-serif",
+      "--quote-font-size": "18px",
+      "--title-font-size": "16px",
+      "--stat-number-size": "72px"
+    },
+    "spacing": {
+      "--grid-gap": "4px",
+      "--card-padding": "20px",
+      "--quote-padding": "40px"
+    }
+  },
+  "gridLayout": {
+    "columns": 6,
+    "rows": [
+      { "description": "Row 1: Quote panel (4 cols) + Image card (2 cols)" },
+      { "description": "Row 2: Stats block (2 cols) + Image cards (2+2 cols)" },
+      { "description": "Row 3: Wide panels (3+3 cols)" }
+    ]
+  },
+  "components": [
+    {
+      "type": "quote-panel",
+      "position": "row1-left",
+      "features": ["CEO image", "blockquote", "citation", "CTA button"]
+    },
+    {
+      "type": "image-card",
+      "position": "row1-right",
+      "features": ["full-bleed image", "text overlay with gradient"]
+    },
+    {
+      "type": "stats-block",
+      "position": "row2-left",
+      "features": ["navy background", "large number", "label text", "CTA button"]
+    },
+    {
+      "type": "image-card",
+      "position": "row2-center",
+      "features": ["full-bleed image", "text link with arrow"]
+    },
+    {
+      "type": "image-card",
+      "position": "row2-right",
+      "features": ["full-bleed image", "title text", "text link with arrow"]
+    },
+    {
+      "type": "wide-panel",
+      "position": "row3-left",
+      "features": ["full-bleed image", "h2 title link with arrow"]
+    },
+    {
+      "type": "wide-panel",
+      "position": "row3-right",
+      "features": ["full-bleed image", "text link with arrow"]
+    }
+  ]
+}
