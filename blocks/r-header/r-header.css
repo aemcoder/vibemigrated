@@ -1,0 +1,86 @@
+/* R-Header Block - Rich Header/Hero */
+/* Design tokens extracted from AstraZeneca source */
+
+/* Section container styling */
+.r-header-container .r-header-wrapper {
+  max-width: unset;
+  padding: 0;
+}
+
+.r-header-container {
+  margin-bottom: 0;
+}
+
+/* Block styling */
+.r-header {
+  /* Design tokens */
+  --r-header-height: 410px;
+  --r-header-text-color: rgb(255, 255, 255);
+  --r-header-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --r-header-title-size: 42px;
+  --r-header-title-weight: 300;
+  --r-header-title-line-height: 48px;
+
+  position: relative;
+  min-height: var(--r-header-height);
+  padding: 90px 24px 40px;
+  font-family: var(--r-header-font-family);
+  box-sizing: border-box;
+}
+
+/* Background image - absolute positioning */
+.r-header picture {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  box-sizing: border-box;
+}
+
+.r-header img {
+  object-fit: cover;
+  object-position: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* Title styling */
+.r-header h1 {
+  max-width: 1140px;
+  margin: 28px auto 10px 0;
+  font-size: var(--r-header-title-size);
+  font-weight: var(--r-header-title-weight);
+  line-height: var(--r-header-title-line-height);
+  color: var(--r-header-text-color);
+  font-style: italic;
+  padding: 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* Hide extra divs from block structure */
+.r-header > div {
+  display: contents;
+}
+
+.r-header > div > div {
+  display: contents;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .r-header {
+    --r-header-height: 300px;
+    --r-header-title-size: 32px;
+    --r-header-title-line-height: 38px;
+    padding: 60px 16px 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .r-header {
+    --r-header-height: 250px;
+    --r-header-title-size: 24px;
+    --r-header-title-line-height: 30px;
+    padding: 40px 16px 24px;
+  }
+}

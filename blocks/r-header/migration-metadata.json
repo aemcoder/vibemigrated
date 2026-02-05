@@ -1,0 +1,52 @@
+{
+  "source": {
+    "url": "https://www.astrazeneca.com/",
+    "selector": ".richHeader",
+    "capturedAt": "2026-02-05T13:17:20.004Z",
+    "dimensions": {
+      "width": 1280,
+      "height": 410
+    }
+  },
+  "block": {
+    "name": "r-header",
+    "displayName": "Rich Header",
+    "description": "Full-width hero banner with background image and overlay text",
+    "basedOn": "Custom block inspired by AEM Block Collection hero pattern",
+    "files": [
+      "blocks/r-header/r-header.js",
+      "blocks/r-header/r-header.css"
+    ],
+    "sampleContent": "drafts/block-samples/r-header.plain.html"
+  },
+  "validation": {
+    "finalScore": 0.46,
+    "iterations": 5,
+    "notes": [
+      "Height difference: source 410px vs rendered 380px due to image aspect ratio",
+      "Visual fidelity is good - text styling, image, and positioning match well",
+      "Similarity score impacted by image scaling during comparison"
+    ]
+  },
+  "tokens": {
+    "colors": {
+      "--r-header-text-color": "rgb(255, 255, 255)"
+    },
+    "typography": {
+      "--r-header-font-family": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "--r-header-title-size": "42px",
+      "--r-header-title-weight": "300",
+      "--r-header-title-line-height": "48px"
+    },
+    "spacing": {
+      "--r-header-height": "410px"
+    }
+  },
+  "contentModel": {
+    "structure": "Single row with picture and heading",
+    "elements": {
+      "picture": "Background image (absolute positioned, covers block)",
+      "h1": "Title text (italic, white, positioned over image)"
+    }
+  }
+}

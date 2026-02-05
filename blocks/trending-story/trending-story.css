@@ -1,0 +1,240 @@
+/* Trending Story Block
+ * Migrated from: https://www.astrazeneca.com/
+ * Source selector: #main > div > div:nth-child(2) > div > div > div > div.parsys_column.l-two-block--padded
+ */
+
+/* Design Tokens */
+.trending-story {
+  --trending-story-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --trending-story-text-color: rgb(60, 66, 66);
+  --trending-story-heading-size: 23px;
+  --trending-story-heading-weight: 400;
+  --trending-story-heading-line-height: 30px;
+  --trending-story-bg: #ffffff;
+  --trending-story-btn-padding: 15px 45px 15px 15px;
+  --trending-story-btn-border-radius: 2px;
+  --trending-story-btn-border-color: rgb(60, 66, 66);
+  --trending-story-spacing: 20px;
+  --trending-story-play-btn-size: 60px;
+  --trending-story-play-btn-bg: rgba(255, 255, 255, 0.9);
+}
+
+/* Container */
+.trending-story {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  background: var(--trending-story-bg);
+  font-family: var(--trending-story-font);
+  padding: 0 var(--trending-story-spacing);
+  max-width: 100%;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Row */
+.trending-story > div {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+/* Content Column (Left) */
+.trending-story .trending-story-content {
+  flex: 1;
+  min-width: 300px;
+  max-width: 50%;
+  padding: 20px 20px 20px 0;
+}
+
+/* Heading */
+.trending-story h2 {
+  font-size: var(--trending-story-heading-size);
+  font-weight: var(--trending-story-heading-weight);
+  line-height: var(--trending-story-heading-line-height);
+  color: var(--trending-story-text-color);
+  margin: 0 0 50px;
+}
+
+/* CTA Wrapper */
+.trending-story .trending-story-cta-wrapper {
+  margin-top: 10px;
+}
+
+/* Override EDS default button styling */
+.trending-story p {
+  margin: 0;
+}
+
+.trending-story a:any-link {
+  color: var(--trending-story-text-color);
+  text-decoration: none;
+  background: transparent;
+}
+
+/* Strong override for EDS button class */
+.trending-story .button-container {
+  margin: 0;
+  padding: 0;
+}
+
+.trending-story a.button,
+.trending-story a.button:any-link,
+.trending-story a.button.primary,
+.trending-story .button-container a {
+  display: inline-flex;
+  align-items: center;
+  padding: 15px 45px 15px 15px;
+  border: 1px solid var(--trending-story-btn-border-color);
+  border-radius: var(--trending-story-btn-border-radius);
+  color: var(--trending-story-text-color);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 400;
+  font-style: italic;
+  background: transparent !important;
+  position: relative;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.trending-story a.button::after,
+.trending-story .button-container a::after {
+  content: '';
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid var(--trending-story-text-color);
+  border-bottom: 1px solid var(--trending-story-text-color);
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+.trending-story a.button:hover,
+.trending-story .button-container a:hover {
+  background-color: var(--trending-story-text-color) !important;
+  color: #fff;
+}
+
+.trending-story a.button:hover::after,
+.trending-story .button-container a:hover::after {
+  border-color: #fff;
+}
+
+/* CTA Button */
+.trending-story .trending-story-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 15px 45px 15px 15px;
+  border: 1px solid var(--trending-story-btn-border-color);
+  border-radius: var(--trending-story-btn-border-radius);
+  color: var(--trending-story-text-color);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 400;
+  font-style: italic;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  position: relative;
+  background: transparent;
+}
+
+.trending-story .trending-story-cta::after {
+  content: '';
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid var(--trending-story-text-color);
+  border-bottom: 1px solid var(--trending-story-text-color);
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+.trending-story .trending-story-cta:hover {
+  background-color: var(--trending-story-text-color);
+  color: #fff;
+}
+
+.trending-story .trending-story-cta:hover::after {
+  border-color: #fff;
+}
+
+/* Media Column (Right) */
+.trending-story .trending-story-media {
+  flex: 1;
+  min-width: 300px;
+  max-width: 620px;
+}
+
+/* Video Wrapper */
+.trending-story .trending-story-video-wrapper {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+/* Image */
+.trending-story .trending-story-media picture {
+  display: block;
+  width: 100%;
+}
+
+.trending-story .trending-story-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  max-height: 342px;
+}
+
+/* Play Button Overlay */
+.trending-story .trending-story-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: var(--trending-story-play-btn-size);
+  height: var(--trending-story-play-btn-size);
+  background: var(--trending-story-play-btn-bg);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.trending-story .trending-story-play-btn::before {
+  content: '';
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 10px 0 10px 18px;
+  border-color: transparent transparent transparent rgb(60, 66, 66);
+  margin-left: 4px;
+}
+
+.trending-story .trending-story-play-btn:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+  background: #fff;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .trending-story > div {
+    flex-direction: column;
+  }
+
+  .trending-story .trending-story-content {
+    padding-right: 0;
+    text-align: center;
+  }
+
+  .trending-story .trending-story-media {
+    max-width: 100%;
+  }
+}

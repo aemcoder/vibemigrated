@@ -1,0 +1,244 @@
+/* Quote Section Block - Design Tokens */
+.quote-section {
+  /* Colors */
+  --quote-bg: #fff;
+  --quote-text: rgb(60, 66, 66);
+  --quote-accent: #830051;
+  --quote-button-bg: #830051;
+  --quote-button-text: #fff;
+
+  /* Typography */
+  --quote-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --quote-title-size: 28px;
+  --quote-title-weight: 400;
+  --quote-title-line-height: 1.3;
+  --quote-headline-size: 23px;
+  --quote-headline-line-height: 1.3;
+  --quote-card-headline-size: 18px;
+  --quote-category-size: 14px;
+
+  /* Spacing */
+  --quote-padding-y: 60px;
+  --quote-padding-x: 0px;
+  --quote-gap: 50px;
+  --quote-card-gap: 20px;
+
+  /* Layout */
+  background: var(--quote-bg);
+  color: var(--quote-text);
+  font-family: var(--quote-font-family);
+  padding: var(--quote-padding-y) var(--quote-padding-x);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+}
+
+.quote-section-wrapper {
+  display: flex;
+  gap: var(--quote-gap);
+  max-width: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Feature Story (Left Column) */
+.quote-section-feature {
+  flex: 0 0 44%;
+  max-width: 44%;
+}
+
+.quote-section h2,
+.quote-section .quote-section-title {
+  font-size: var(--quote-title-size);
+  font-weight: var(--quote-title-weight);
+  font-style: normal !important;
+  line-height: var(--quote-title-line-height);
+  color: var(--quote-text);
+  margin: 0 0 15px;
+  font-family: var(--quote-font-family);
+}
+
+.quote-section-feature-img {
+  width: 100%;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.quote-section-feature-img picture {
+  display: block;
+  width: 100%;
+}
+
+.quote-section-feature-img img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.quote-section-feature-content {
+  margin-top: 10px;
+}
+
+.quote-section-feature-headline {
+  font-size: var(--quote-headline-size);
+  font-style: normal;
+  font-weight: 400;
+  line-height: var(--quote-headline-line-height);
+  color: var(--quote-text);
+  margin: 0 0 8px;
+}
+
+.quote-section-feature-headline a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.quote-section-feature-headline a:hover {
+  text-decoration: underline;
+}
+
+/* Category Links */
+.quote-section-category {
+  display: block;
+  margin-top: 8px;
+}
+
+.quote-section-category a {
+  color: var(--quote-accent);
+  text-decoration: none;
+  font-size: var(--quote-category-size);
+  font-weight: 400;
+}
+
+.quote-section-category a:hover {
+  text-decoration: underline;
+}
+
+/* Trending Section (Right Column) */
+.quote-section-trending {
+  flex: 1;
+  max-width: 52%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Article Cards */
+.quote-section-card {
+  display: flex;
+  gap: 16px;
+  margin-bottom: var(--quote-card-gap);
+}
+
+.quote-section-card-img {
+  flex: 0 0 200px;
+  width: 200px;
+  overflow: hidden;
+}
+
+.quote-section-card-img picture {
+  display: block;
+  width: 100%;
+}
+
+.quote-section-card-img img {
+  width: 100%;
+  height: 130px;
+  display: block;
+  object-fit: cover;
+}
+
+.quote-section-card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.quote-section-card-headline {
+  font-size: var(--quote-card-headline-size);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--quote-text);
+  margin: 0 0 8px;
+}
+
+.quote-section-card-headline a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.quote-section-card-headline a:hover {
+  text-decoration: underline;
+}
+
+/* CTA Button */
+.quote-section-cta {
+  margin-top: 20px;
+}
+
+.quote-section-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--quote-button-bg);
+  color: var(--quote-button-text);
+  padding: 14px 24px;
+  font-size: 16px;
+  font-weight: 400;
+  text-decoration: none;
+  border-radius: 0;
+  transition: background 0.2s ease;
+}
+
+.quote-section-button:hover {
+  background: #6a0042;
+}
+
+.quote-section-button::after {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  margin-left: 4px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .quote-section-wrapper {
+    flex-direction: column;
+  }
+
+  .quote-section-feature,
+  .quote-section-trending {
+    max-width: 100%;
+  }
+
+  .quote-section-card-img {
+    flex: 0 0 140px;
+    width: 140px;
+  }
+}
+
+@media (max-width: 600px) {
+  .quote-section {
+    --quote-title-size: 24px;
+    --quote-headline-size: 20px;
+    --quote-card-headline-size: 16px;
+    --quote-padding-y: 40px;
+  }
+
+  .quote-section-card {
+    flex-direction: column;
+  }
+
+  .quote-section-card-img {
+    flex: none;
+    width: 100%;
+  }
+}
