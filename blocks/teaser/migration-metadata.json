@@ -1,0 +1,50 @@
+{
+  "source": {
+    "url": "https://wknd.site/us/en.html",
+    "selector": "div.teaser.cmp-teaser--hero.cmp-teaser--imagebottom.aem-GridColumn.aem-GridColumn--default--12",
+    "capturedAt": "2026-02-06T16:11:15.640Z"
+  },
+  "block": {
+    "name": "teaser",
+    "basedOn": "Block Collection hero pattern",
+    "files": [
+      "blocks/teaser/teaser.js",
+      "blocks/teaser/teaser.css"
+    ],
+    "sampleContent": "drafts/block-samples/teaser.plain.html"
+  },
+  "validation": {
+    "finalScore": 0.6365,
+    "iterations": 4,
+    "notes": "Visual fidelity is high. Score affected by width scaling (1200px rendered vs 1280px source) and image cropping differences."
+  },
+  "tokens": {
+    "colors": {
+      "--teaser-text-color": "rgb(32, 32, 32)",
+      "--teaser-cta-bg": "rgb(255, 234, 0)"
+    },
+    "typography": {
+      "--teaser-font-family": "\"Source Sans Pro\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "--teaser-heading-size": "36px",
+      "--teaser-heading-weight": "400",
+      "--teaser-heading-line-height": "54px",
+      "--teaser-body-size": "18px",
+      "--teaser-body-line-height": "27px"
+    },
+    "spacing": {
+      "--teaser-heading-margin": "16px 0 0",
+      "--teaser-cta-padding": "14px 35px",
+      "--teaser-image-height": "480px",
+      "--teaser-total-height": "680px"
+    }
+  },
+  "contentModel": {
+    "structure": "Two rows - first row contains heading, description paragraph, and CTA link; second row contains the image",
+    "elements": [
+      "h2 - Title/heading",
+      "p - Description text",
+      "p > a - Call-to-action button link",
+      "picture > img - Hero image"
+    ]
+  }
+}

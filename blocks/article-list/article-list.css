@@ -1,0 +1,101 @@
+/* Article List Block - Migrated from WKND Image List */
+
+.article-list {
+  /* Design tokens extracted from source */
+  --article-list-font-family: "Source Sans Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --article-list-font-size: 18px;
+  --article-list-line-height: 27px;
+  --article-list-text-color: rgb(32, 32, 32);
+  --article-list-title-color: rgb(0, 69, 255);
+  --article-list-bg: transparent;
+  --article-list-image-height: 200px;
+  --article-list-gap: 24px;
+  --article-list-padding: 0 14px;
+  --article-list-max-width: 1164px;
+
+  font-family: var(--article-list-font-family);
+  font-size: var(--article-list-font-size);
+  line-height: var(--article-list-line-height);
+  color: var(--article-list-text-color);
+  background: var(--article-list-bg);
+  padding: var(--article-list-padding);
+  max-width: var(--article-list-max-width);
+  margin: 0 auto;
+}
+
+.article-list > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 22px;
+}
+
+.article-list > ul > li {
+  flex: 0 0 260px;
+  max-width: 260px;
+  display: flex;
+  flex-direction: column;
+}
+
+.article-list picture {
+  display: block;
+  width: 260px;
+  height: 200px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.article-list picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.article-list .article-list-card-body {
+  padding: 0;
+}
+
+.article-list .article-list-card-body h3,
+.article-list .article-list-card-body h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.article-list .article-list-card-body h3 a,
+.article-list .article-list-card-body h2 a {
+  color: var(--article-list-title-color);
+  text-decoration: none;
+}
+
+.article-list .article-list-card-body h3 a:hover,
+.article-list .article-list-card-body h2 a:hover {
+  text-decoration: underline;
+}
+
+.article-list .article-list-card-body p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--article-list-text-color);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .article-list > ul > li {
+    flex: 0 0 calc(50% - 12px);
+    max-width: calc(50% - 12px);
+  }
+}
+
+@media (max-width: 600px) {
+  .article-list > ul > li {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}

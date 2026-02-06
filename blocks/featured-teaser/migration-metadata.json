@@ -1,0 +1,49 @@
+{
+  "source": {
+    "url": "https://wknd.site/us/en.html",
+    "selector": "#featured-teaser-home",
+    "capturedAt": "2026-02-06T16:11:19.150Z"
+  },
+  "block": {
+    "name": "featured-teaser",
+    "basedOn": "Custom Standalone block (no direct Block Collection match)",
+    "files": [
+      "blocks/featured-teaser/featured-teaser.js",
+      "blocks/featured-teaser/featured-teaser.css"
+    ],
+    "sampleContent": "drafts/block-samples/featured-teaser.plain.html"
+  },
+  "validation": {
+    "finalScore": 0.9511,
+    "iterations": 5,
+    "threshold": 0.95
+  },
+  "tokens": {
+    "colors": [
+      "--ft-text-color: rgb(32, 32, 32)",
+      "--ft-button-bg: rgb(255, 234, 0)",
+      "--ft-button-color: rgb(32, 32, 32)"
+    ],
+    "typography": [
+      "--ft-font-family: Source Sans Pro, Helvetica Neue, Helvetica, Arial, sans-serif",
+      "--ft-heading-size: 36px",
+      "--ft-heading-weight: 400",
+      "--ft-body-size: 18px",
+      "--ft-pretitle-size: 14px"
+    ],
+    "spacing": [
+      "--ft-min-height: 533px",
+      "--ft-button-padding: 14px 35px",
+      "--ft-image-width: 62.5%",
+      "--ft-content-width: 37.5%"
+    ]
+  },
+  "contentModel": {
+    "type": "Standalone",
+    "structure": [
+      "Row 1: Content column + Image column",
+      "Content: pre-title (p), heading (h2), description (p), CTA button (p > a)",
+      "Image: picture > img"
+    ]
+  }
+}

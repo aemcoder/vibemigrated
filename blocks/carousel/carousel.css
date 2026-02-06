@@ -1,0 +1,242 @@
+/* Carousel Block - WKND Hero Style */
+
+/* Design Tokens */
+.carousel {
+  --carousel-bg: #fff;
+  --carousel-text-color: #202020;
+  --carousel-font-family: "Source Sans Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --carousel-heading-size: 36px;
+  --carousel-heading-weight: 400;
+  --carousel-heading-line-height: 54px;
+  --carousel-body-size: 18px;
+  --carousel-body-line-height: 27px;
+  --carousel-cta-bg: #ffea00;
+  --carousel-cta-color: #202020;
+  --carousel-cta-padding: 14px 35px;
+  --carousel-image-height: 480px;
+  --carousel-indicator-bg: #ccc;
+  --carousel-indicator-active: #202020;
+  --carousel-nav-color: #202020;
+}
+
+.carousel {
+  position: relative;
+}
+
+.carousel .carousel-slides-container {
+  position: static;
+}
+
+.carousel .carousel-slides,
+.carousel .carousel-slide-indicators {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.carousel .carousel-slides {
+  display: flex;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  overflow: scroll clip;
+}
+
+.carousel .carousel-slides::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel .carousel-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  position: relative;
+  width: 100%;
+  font-family: var(--carousel-font-family);
+  background-color: var(--carousel-bg);
+}
+
+/* Image section - fixed height at top */
+.carousel .carousel-slide .carousel-slide-image {
+  position: relative;
+  width: 100%;
+  height: var(--carousel-image-height);
+  overflow: hidden;
+}
+
+.carousel .carousel-slide .carousel-slide-image picture {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.carousel .carousel-slide .carousel-slide-image picture > img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* Content section - below image with white background */
+.carousel .carousel-slide .carousel-slide-content {
+  background-color: var(--carousel-bg);
+  color: var(--carousel-text-color);
+  padding: 24px 32px 32px;
+  text-align: left;
+}
+
+.carousel .carousel-slide .carousel-slide-content h1,
+.carousel .carousel-slide .carousel-slide-content h2,
+.carousel .carousel-slide .carousel-slide-content h3 {
+  font-size: var(--carousel-heading-size);
+  font-weight: var(--carousel-heading-weight);
+  line-height: var(--carousel-heading-line-height);
+  color: var(--carousel-text-color);
+  margin: 18px 0 0;
+}
+
+.carousel .carousel-slide .carousel-slide-content p {
+  font-size: var(--carousel-body-size);
+  line-height: var(--carousel-body-line-height);
+  color: var(--carousel-text-color);
+  margin: 0;
+}
+
+/* CTA Button - WKND yellow style */
+.carousel .carousel-slide .carousel-slide-content p:last-child {
+  margin-top: 20px;
+}
+
+.carousel .carousel-slide .carousel-slide-content a {
+  display: inline-block;
+  background-color: var(--carousel-cta-bg);
+  color: var(--carousel-cta-color);
+  padding: var(--carousel-cta-padding);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-radius: 24px;
+  transition: background-color 0.2s;
+}
+
+.carousel .carousel-slide .carousel-slide-content a:hover {
+  background-color: #e6d400;
+}
+
+/* Slide Indicators - WKND dot style */
+.carousel nav[aria-label="Carousel Slide Controls"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  background-color: var(--carousel-bg);
+  position: relative;
+}
+
+.carousel .carousel-slide-indicators {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  line-height: 0;
+}
+
+.carousel .carousel-slide-indicator button {
+  width: 10px;
+  height: 10px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--carousel-indicator-bg);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.carousel .carousel-slide-indicator button:hover {
+  background-color: #999;
+}
+
+.carousel .carousel-slide-indicator button:disabled {
+  background-color: var(--carousel-indicator-active);
+  cursor: default;
+}
+
+/* Navigation Buttons - WKND arrow style - positioned in indicator row */
+.carousel .carousel-slides-container {
+  position: static;
+}
+
+.carousel .carousel-navigation-buttons {
+  position: absolute;
+  right: 24px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  z-index: 2;
+}
+
+.carousel .carousel-navigation-buttons button {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.carousel .carousel-navigation-buttons button:hover {
+  opacity: 0.7;
+}
+
+.carousel .carousel-navigation-buttons button::after {
+  display: block;
+  content: '';
+  border: 1.5px solid var(--carousel-nav-color);
+  border-bottom: 0;
+  border-left: 0;
+  height: 8px;
+  width: 8px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-135deg);
+}
+
+.carousel .carousel-navigation-buttons button.slide-next::after {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* Responsive adjustments */
+@media (width >= 600px) {
+  .carousel {
+    --carousel-image-height: 540px;
+  }
+
+  .carousel .carousel-slide .carousel-slide-content {
+    padding: 24px 48px 40px;
+  }
+}
+
+@media (width >= 900px) {
+  .carousel {
+    --carousel-image-height: 540px;
+    --carousel-heading-size: 36px;
+  }
+
+  .carousel .carousel-slide .carousel-slide-content {
+    padding: 18px 40px 24px;
+  }
+
+  .carousel .carousel-navigation-buttons {
+    bottom: 14px;
+    right: 32px;
+  }
+}

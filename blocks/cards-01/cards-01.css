@@ -1,0 +1,101 @@
+/* Cards-01 Block - WKND Adventure Cards Style */
+/* Design tokens extracted from source */
+.cards-01 {
+  --cards-01-text-color: rgb(32, 32, 32);
+  --cards-01-title-color: rgb(90, 90, 90);
+  --cards-01-font-family: "Source Sans Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --cards-01-font-size: 18px;
+  --cards-01-line-height: 27px;
+  --cards-01-font-weight: 400;
+  --cards-01-image-width: 260px;
+  --cards-01-image-height: 200px;
+  --cards-01-gap: 18px;
+  --cards-01-bg-color: transparent;
+
+  padding: 0;
+  font-family: var(--cards-01-font-family);
+  font-size: var(--cards-01-font-size);
+  line-height: var(--cards-01-line-height);
+  font-weight: var(--cards-01-font-weight);
+  color: var(--cards-01-text-color);
+  max-width: 1164px;
+}
+
+.cards-01 > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--cards-01-gap);
+  justify-content: flex-start;
+}
+
+.cards-01 > ul > li {
+  flex: 0 0 auto;
+  width: var(--cards-01-image-width);
+  background-color: var(--cards-01-bg-color);
+}
+
+.cards-01 .cards-01-card-image {
+  line-height: 0;
+}
+
+.cards-01 .cards-01-card-image a {
+  display: block;
+}
+
+.cards-01 > ul > li img {
+  width: var(--cards-01-image-width);
+  height: var(--cards-01-image-height);
+  object-fit: cover;
+  display: block;
+}
+
+.cards-01 .cards-01-card-body {
+  margin-top: 18px;
+  padding-bottom: 20px;
+}
+
+/* Title link - uppercase, dark gray, no background */
+.cards-01 .cards-01-card-body p:first-child {
+  margin: 0 0 10px 0;
+}
+
+.cards-01 .cards-01-card-body p:first-child a {
+  color: var(--cards-01-title-color);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  display: block;
+  background: none;
+  padding: 0;
+}
+
+.cards-01 .cards-01-card-body p:first-child a:hover {
+  text-decoration: underline;
+}
+
+/* Description - single line truncated */
+.cards-01 .cards-01-card-body p:last-child {
+  margin: 0;
+  color: var(--cards-01-title-color);
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Responsive: stack on smaller screens */
+@media (max-width: 600px) {
+  .cards-01 > ul {
+    flex-direction: column;
+    align-items: center;
+  }
+}
