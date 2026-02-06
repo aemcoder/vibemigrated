@@ -1,0 +1,106 @@
+/* Cards-02 Block - Rhythm Cards Grid */
+/* Migrated from breathe-app.com .rhythm-grid */
+
+.cards-02 {
+  /* Design tokens extracted from source */
+  --cards02-text-color: rgb(238, 246, 255);
+  --cards02-text-color-secondary: rgba(238, 246, 255, 0.7);
+  --cards02-card-bg: rgb(28, 40, 54);
+  --cards02-placeholder-bg: rgb(52, 68, 86);
+  --cards02-font-family: Manrope, "Trebuchet MS", sans-serif;
+  --cards02-heading-size: 18.72px;
+  --cards02-heading-weight: 700;
+  --cards02-paragraph-size: 16px;
+  --cards02-line-height: 1.6;
+  --cards02-gap: 22px;
+  --cards02-border-radius: 16px;
+  --cards02-card-padding: 16px;
+  --cards02-image-height: 120px;
+}
+
+.cards-02 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--cards02-gap);
+  font-family: var(--cards02-font-family);
+  color: var(--cards02-text-color);
+  max-width: 612px;
+}
+
+.cards-02 > ul {
+  display: contents;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cards-02 > ul > li {
+  display: flex;
+  flex-direction: column;
+  background: var(--cards02-card-bg);
+  border-radius: var(--cards02-border-radius);
+  padding: var(--cards02-card-padding);
+  padding-bottom: 26px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.cards-02 .cards-card-image {
+  margin-bottom: 12px;
+}
+
+.cards-02 .cards-card-image picture {
+  display: block;
+}
+
+.cards-02 .cards-card-image img {
+  display: block;
+  width: 100%;
+  height: var(--cards02-image-height);
+  object-fit: cover;
+  border-radius: var(--cards02-border-radius);
+}
+
+/* Placeholder for custom rhythm card (no image) */
+.cards-02 .cards-card-image p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: var(--cards02-image-height);
+  margin: 0;
+  background: var(--cards02-placeholder-bg);
+  border-radius: var(--cards02-border-radius);
+  color: var(--cards02-text-color-secondary);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.cards-02 .cards-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.cards-02 .cards-card-body h3 {
+  font-size: var(--cards02-heading-size);
+  font-weight: var(--cards02-heading-weight);
+  line-height: 1.6;
+  color: var(--cards02-text-color);
+  margin: 0;
+}
+
+.cards-02 .cards-card-body p {
+  font-size: var(--cards02-paragraph-size);
+  line-height: var(--cards02-line-height);
+  color: var(--cards02-text-color-secondary);
+  margin: 0;
+}
+
+/* Responsive: Stack on mobile */
+@media (max-width: 600px) {
+  .cards-02 {
+    grid-template-columns: 1fr;
+  }
+}

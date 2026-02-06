@@ -1,0 +1,92 @@
+/* Cards-01 Block - Grid of image cards with text below */
+
+.cards-01 {
+  /* Design tokens extracted from source */
+  --cards-01-gap: 22px;
+  --cards-01-text-color: rgb(238, 246, 255);
+  --cards-01-card-bg: rgb(30, 41, 59);
+  --cards-01-font-family: Manrope, "Trebuchet MS", sans-serif;
+  --cards-01-heading-size: 16px;
+  --cards-01-heading-weight: 700;
+  --cards-01-line-height: 25.6px;
+  --cards-01-image-height: 160px;
+  --cards-01-card-radius: 16px;
+  --cards-01-badge-bg: rgba(255, 255, 255, 0.15);
+
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--cards-01-gap);
+  font-family: var(--cards-01-font-family);
+  color: var(--cards-01-text-color);
+  padding: 0;
+  margin: 0;
+  max-width: 610px;
+}
+
+.cards-01 > div {
+  position: relative;
+  border-radius: var(--cards-01-card-radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--cards-01-card-bg);
+}
+
+.cards-01 > div > div:first-child {
+  position: relative;
+  width: 100%;
+  height: var(--cards-01-image-height);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.cards-01 > div > div:first-child picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cards-01 > div > div:first-child img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cards-01 > div > div:last-child {
+  padding: 16px;
+  background: var(--cards-01-card-bg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-grow: 1;
+}
+
+.cards-01 > div > div:last-child h3 {
+  font-size: var(--cards-01-heading-size);
+  font-weight: var(--cards-01-heading-weight);
+  line-height: var(--cards-01-line-height);
+  color: var(--cards-01-text-color);
+  margin: 0;
+  padding: 0;
+}
+
+.cards-01 > div > div:last-child p,
+.cards-01 > div > div:last-child .media-type {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: var(--cards-01-text-color);
+  background: var(--cards-01-badge-bg);
+  padding: 6px 12px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .cards-01 {
+    grid-template-columns: 1fr;
+  }
+}

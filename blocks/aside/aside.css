@@ -1,0 +1,114 @@
+/**
+ * Aside block - App screenshot carousel
+ * Design tokens extracted from breathe-app.com
+ */
+
+.aside {
+  /* Design tokens from source */
+  --aside-width: 460px;
+  --aside-height: 776px;
+  --aside-image-width: 406px;
+  --aside-image-height: 722px;
+  --aside-text-color: rgb(238, 246, 255);
+  --aside-bg: transparent;
+  --aside-dot-color: rgba(238, 246, 255, 0.4);
+  --aside-dot-active: rgb(238, 246, 255);
+  --aside-transition: 0.5s ease-in-out;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: var(--aside-width);
+  max-width: 100%;
+  height: var(--aside-height);
+  background: var(--aside-bg);
+  color: var(--aside-text-color);
+  font-family: Manrope, "Trebuchet MS", sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Carousel wrapper */
+.aside .aside-carousel-wrapper {
+  width: var(--aside-image-width);
+  height: var(--aside-image-height);
+  overflow: hidden;
+  border-radius: 32px;
+  position: relative;
+}
+
+/* Carousel track */
+.aside .aside-carousel {
+  display: flex;
+  height: 100%;
+  transition: transform var(--aside-transition);
+}
+
+/* Individual slides */
+.aside .aside-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.aside .aside-slide picture {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.aside .aside-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 32px;
+}
+
+/* Navigation dots */
+.aside .aside-dots {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 20px;
+  padding: 10px;
+}
+
+.aside .aside-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: var(--aside-dot-color);
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.aside .aside-dot:hover {
+  transform: scale(1.2);
+}
+
+.aside .aside-dot.active {
+  background: var(--aside-dot-active);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .aside {
+    --aside-width: 100%;
+    --aside-height: auto;
+    --aside-image-width: 320px;
+    --aside-image-height: 568px;
+  }
+
+  .aside .aside-carousel-wrapper {
+    border-radius: 24px;
+  }
+
+  .aside .aside-slide img {
+    border-radius: 24px;
+  }
+}

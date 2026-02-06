@@ -1,20 +1,39 @@
 footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
+  /* Design tokens extracted from breathe-app.com footer */
+  --footer-bg: #0e1216;
+  --footer-text: rgba(255, 255, 255, 0.72);
+  --footer-font-size: 16px;
+  --footer-line-height: 1.6;
+  --footer-padding-top: 36px;
+  --footer-padding-bottom: 46px;
+  --footer-padding-inline: 77px;
+
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  font-family: var(--body-font-family);
+  font-size: var(--footer-font-size);
+  line-height: var(--footer-line-height);
+}
+
+footer .footer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: var(--footer-padding-top) var(--footer-padding-inline) var(--footer-padding-bottom);
 }
 
 footer .footer > div {
-  margin: auto;
-  max-width: 1200px;
-  padding: 40px 24px 24px;
+  margin: 0;
+  max-width: none;
+  padding: 0;
 }
 
 footer .footer p {
   margin: 0;
 }
 
-@media (width >= 900px) {
-  footer .footer > div {
-    padding: 40px 32px 24px;
+@media (width < 900px) {
+  footer {
+    --footer-padding-inline: 24px;
   }
 }
