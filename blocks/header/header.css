@@ -7,12 +7,12 @@
   /* Layout */
   --header-section-padding: 0.5rem 1rem;
   --header-background: #fff;
-  --header-max-width: 1280px;
+  --header-max-width: 1400px;
 
   /* Navigation */
-  --header-nav-gap: 1.5rem;
-  --header-nav-font-size: 16px;
-  --header-nav-font-weight: 400;
+  --header-nav-gap: 2rem;
+  --header-nav-font-size: 1rem;
+  --header-nav-font-weight: 500;
 
   /* Dropdowns */
   --header-dropdown-background: #fff;
@@ -26,18 +26,9 @@
   --header-mobile-breakpoint: 1024px;
   --header-mobile-menu-background: #fff;
 
-  /* AstraZeneca specific */
-  --header-brand-color: #830051;
-  --header-text-color: #000;
-  --header-link-hover: #830051;
-
   /* Block-level styles */
   background: var(--header-background);
   position: relative;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 16px;
-  line-height: 20px;
-  color: var(--header-text-color);
 }
 
 /* ==========================================================================
@@ -68,31 +59,9 @@ header:has(.header.block) {
 /* ==========================================================================
    Brand Section
    ========================================================================== */
-.header.block .header-brand {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.75rem 1rem;
-  border-bottom: 1px solid #e5e5e5;
-}
-
 .header.block .header-brand img {
-  max-height: 50px;
+  max-height: 40px;
   width: auto;
-}
-
-.header.block .header-brand + .header-utility {
-  position: absolute;
-  right: 1rem;
-  top: 0.75rem;
-}
-
-/* Combined brand and utility row */
-.header.block .header-section.header-brand + .header-section.header-utility {
-  position: absolute;
-  top: 0;
-  right: 0;
-  padding: 0.75rem 1rem;
 }
 
 /* ==========================================================================
@@ -107,38 +76,22 @@ header:has(.header.block) {
    Utility Section
    ========================================================================== */
 .header.block .header-utility {
-  font-size: 14px;
-  background: transparent;
-}
-
-.header.block .header-utility .header-section-content {
-  display: flex;
-  justify-content: flex-end;
+  font-size: 0.875rem;
 }
 
 .header.block .header-utility ul {
   display: flex;
-  gap: 1rem;
+  gap: 1.5rem;
   list-style: none;
   margin: 0;
   padding: 0;
   justify-content: flex-end;
-  align-items: center;
-}
-
-.header.block .header-utility li {
-  display: flex;
-  align-items: center;
-}
-
-.header.block .header-utility li::before {
-  display: none;
 }
 
 .header.block .header-utility a,
 .header.block .header-utility a:any-link {
   text-decoration: none;
-  color: var(--header-brand-color, #830051);
+  color: inherit;
 }
 
 .header.block .header-utility a:hover {
@@ -152,25 +105,13 @@ header:has(.header.block) {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: #fff;
-  border-bottom: 1px solid #e5e5e5;
 }
 
 .header.block .header-main-nav .header-section-content {
   display: flex;
-  justify-content: flex-start;
+  justify-content: space-between;
   align-items: center;
-  gap: 0;
-  width: 100%;
-}
-
-.header.block .header-main-nav .header-nav {
-  flex: 1;
-}
-
-.header.block .header-main-nav .header-nav-list {
-  justify-content: flex-start;
-  gap: 0;
+  gap: 2rem;
 }
 
 /* ==========================================================================
@@ -239,18 +180,16 @@ header:has(.header.block) {
 .header.block .header-nav-item > p > a,
 .header.block .header-nav-item > p > a:any-link {
   display: block;
-  padding: 1rem 1.25rem;
+  padding: 0.75rem 0;
   font-size: var(--header-nav-font-size);
   font-weight: var(--header-nav-font-weight);
   text-decoration: none;
-  color: #000;
-  white-space: nowrap;
+  color: inherit;
 }
 
 .header.block .header-nav-item > a:hover,
 .header.block .header-nav-item > p > a:hover {
-  color: var(--header-brand-color, #830051);
-  text-decoration: none;
+  text-decoration: underline;
 }
 
 /* Dropdown indicator for items with children */
@@ -259,12 +198,12 @@ header:has(.header.block) {
 .header.block .header-nav-item.has-dropdown > p > a::after {
   content: '';
   display: inline-block;
-  width: 5px;
-  height: 5px;
-  margin-left: 6px;
-  border-right: 1px solid currentColor;
-  border-bottom: 1px solid currentColor;
-  transform: rotate(45deg) translateY(-2px);
+  width: 0.4em;
+  height: 0.4em;
+  margin-left: 0.5em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
   vertical-align: middle;
 }
 
@@ -444,27 +383,15 @@ header:has(.header.block) {
   .header.block .header-nav {
     display: block;
     flex: 1;
+    justify-content: center;
   }
 
   .header.block .header-nav-list {
-    justify-content: flex-start;
+    justify-content: center;
   }
 
   .header.block .header-menu-toggle {
     display: none;
-  }
-
-  /* AstraZeneca specific - combined brand and utility row */
-  .header.block .header-brand {
-    padding-right: 250px; /* Make room for utility on same row */
-  }
-
-  .header.block .header-utility {
-    position: absolute;
-    top: 0;
-    right: 0;
-    padding: 1rem;
-    background: transparent;
   }
 }
 

@@ -1,84 +1,96 @@
-/* R-Header Block - Rich Header Hero */
-/* Source: AstraZeneca .richHeader component */
+/* R-Header Block - Rich Header/Hero Component */
+/* Migrated from AstraZeneca .richHeader */
 
-/* Design tokens extracted from source */
 .r-header {
+  /* Design tokens extracted from source */
   --r-header-height: 410px;
-  --r-header-min-height: 300px;
-  --r-header-padding: 0;
-  --r-header-title-size: 42px;
-  --r-header-title-weight: 300;
-  --r-header-title-line-height: 48px;
-  --r-header-title-color: #fff;
-  --r-header-content-max-width: 1200px;
-  --r-header-content-padding: 0 24px;
-}
+  --r-header-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --r-header-heading-size: 42px;
+  --r-header-heading-weight: 300;
+  --r-header-heading-line-height: 48px;
+  --r-header-heading-color: #fff;
+  --r-header-content-padding: 0 40px;
+  --r-header-content-max-width: 100%;
 
-/* Container overrides */
-.r-header-container .r-header-wrapper {
-  max-width: unset;
-  padding: 0;
-}
-
-/* Main block styling */
-.r-header {
   position: relative;
-  display: flex;
-  align-items: center;
-  min-height: var(--r-header-min-height);
+  width: 100vw;
   height: var(--r-header-height);
   overflow: hidden;
+  font-family: var(--r-header-font-family);
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
 }
 
-/* Background image */
-.r-header picture {
+.r-header .r-header-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Background image styling */
+.r-header .r-header-asset {
   position: absolute;
-  inset: 0;
-  z-index: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
 }
 
-.r-header picture img {
+.r-header .r-header-asset picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.r-header .r-header-asset img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
 }
 
-/* Content area */
+/* Content overlay */
 .r-header .r-header-content {
-  position: relative;
-  z-index: 1;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   width: 100%;
-  max-width: var(--r-header-content-max-width);
-  margin: 0 auto;
+  height: 100%;
   padding: var(--r-header-content-padding);
   box-sizing: border-box;
 }
 
-/* Title styling */
-.r-header h1 {
+/* Heading styling */
+.r-header .r-header-title {
+  max-width: 50%;
+}
+
+.r-header .r-header-title h1,
+.r-header .r-header-title h2,
+.r-header .r-header-title h3 {
   margin: 0;
-  padding: 28px 0 10px;
-  font-size: var(--r-header-title-size);
-  font-weight: var(--r-header-title-weight);
-  line-height: var(--r-header-title-line-height);
-  color: var(--r-header-title-color);
-  font-family: var(--body-font-family);
+  padding: 0;
+  font-size: var(--r-header-heading-size);
+  font-weight: var(--r-header-heading-weight);
+  line-height: var(--r-header-heading-line-height);
+  color: var(--r-header-heading-color);
   font-style: italic;
 }
 
 /* Responsive adjustments */
-@media (width >= 900px) {
+@media (max-width: 768px) {
   .r-header {
-    --r-header-content-padding: 0 32px;
+    --r-header-height: 300px;
+    --r-header-heading-size: 28px;
+    --r-header-heading-line-height: 34px;
   }
-}
 
-@media (width < 600px) {
-  .r-header {
-    --r-header-height: auto;
-    --r-header-min-height: 250px;
-    --r-header-title-size: 32px;
-    --r-header-title-line-height: 38px;
+  .r-header .r-header-title {
+    max-width: 80%;
   }
 }

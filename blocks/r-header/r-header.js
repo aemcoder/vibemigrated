@@ -1,51 +1,43 @@
-/**
- * R-Header Block - Rich Header Hero
- * Decorates a hero banner with full-width background image and overlaid title
- * Source: AstraZeneca .richHeader component
- */
 export default function decorate(block) {
-  // Get the content from the block rows
+  // Get the content from the block
   const rows = [...block.children];
 
-  // Clear the block for restructuring
-  block.textContent = '';
+  if (rows.length === 0) return;
 
-  // Find the picture and heading elements
-  let picture = null;
-  let heading = null;
+  // First row contains the image and heading
+  const firstRow = rows[0];
+  const cols = [...firstRow.children];
 
-  rows.forEach((row) => {
-    const pics = row.querySelectorAll('picture');
-    const headings = row.querySelectorAll('h1, h2, h3, h4, h5, h6');
+  // Find the picture/image element
+  const picture = block.querySelector('picture');
+  const heading = block.querySelector('h1, h2, h3');
 
-    if (pics.length > 0 && !picture) {
-      picture = pics[0].cloneNode(true);
-    }
+  // Create the wrapper structure
+  const wrapper = document.createElement('div');
+  wrapper.className = 'r-header-wrapper';
 
-    if (headings.length > 0 && !heading) {
-      heading = headings[0].cloneNode(true);
-      // Ensure it's an h1 for semantic purposes
-      if (heading.tagName !== 'H1') {
-        const h1 = document.createElement('h1');
-        h1.innerHTML = heading.innerHTML;
-        heading = h1;
-      }
-    }
-  });
-
-  // Add background image
+  // Create asset wrapper for background image
   if (picture) {
-    block.appendChild(picture);
+    const assetWrapper = document.createElement('div');
+    assetWrapper.className = 'r-header-asset';
+    assetWrapper.append(picture);
+    wrapper.append(assetWrapper);
   }
 
-  // Create content wrapper
-  const content = document.createElement('div');
-  content.className = 'r-header-content';
+  // Create content wrapper for heading
+  const contentWrapper = document.createElement('div');
+  contentWrapper.className = 'r-header-content';
 
-  // Add heading
   if (heading) {
-    content.appendChild(heading);
+    const headingWrapper = document.createElement('div');
+    headingWrapper.className = 'r-header-title';
+    headingWrapper.append(heading);
+    contentWrapper.append(headingWrapper);
   }
 
-  block.appendChild(content);
+  wrapper.append(contentWrapper);
+
+  // Clear and rebuild block
+  block.textContent = '';
+  block.append(wrapper);
 }

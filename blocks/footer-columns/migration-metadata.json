@@ -1,0 +1,60 @@
+{
+  "source": {
+    "url": "https://www.astrazeneca.com/",
+    "selector": ".footer__top-region",
+    "capturedAt": "2026-02-06T07:06:48.311Z"
+  },
+  "block": {
+    "name": "footer-columns",
+    "basedOn": "Block Collection columns pattern",
+    "files": [
+      "blocks/footer-columns/footer-columns.js",
+      "blocks/footer-columns/footer-columns.css"
+    ],
+    "sampleContent": "drafts/block-samples/footer-columns.plain.html"
+  },
+  "validation": {
+    "finalScore": 0.9533,
+    "iterations": 3,
+    "threshold": 0.95,
+    "status": "PASS"
+  },
+  "tokens": {
+    "colors": [
+      "--footer-bg: #1a1a2e",
+      "--footer-text: #fff"
+    ],
+    "typography": [
+      "--footer-heading-size: 23px",
+      "--footer-heading-weight: 400",
+      "--footer-body-size: 10px",
+      "--footer-link-size: 13px",
+      "--footer-line-height: 1.3"
+    ],
+    "spacing": [
+      "--footer-padding: 36px 20px",
+      "--footer-gap: 36px",
+      "--footer-column-gap: 50px"
+    ],
+    "components": [
+      "--footer-social-icon-size: 40px"
+    ]
+  },
+  "structure": {
+    "columns": 4,
+    "columnTypes": [
+      "info (title, description, metadata)",
+      "links (Resources)",
+      "links (Quick links)",
+      "social (Social Media icons)"
+    ]
+  },
+  "features": [
+    "4-column responsive layout",
+    "Dark background with white text",
+    "Link lists with hover effects",
+    "Social media icons with circular borders",
+    "SVG icons for social platforms",
+    "Horizontal rule separator"
+  ]
+}
