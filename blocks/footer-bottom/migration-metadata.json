@@ -1,0 +1,44 @@
+{
+  "source": {
+    "url": "https://www.astrazeneca.com/",
+    "selector": ".footer__bottom-region",
+    "capturedAt": "2026-02-06T13:55:28.440Z"
+  },
+  "block": {
+    "name": "footer-bottom",
+    "basedOn": "Custom block (no Block Collection match)",
+    "files": [
+      "blocks/footer-bottom/footer-bottom.js",
+      "blocks/footer-bottom/footer-bottom.css"
+    ]
+  },
+  "validation": {
+    "finalScore": 0.9716,
+    "iterations": 1
+  },
+  "tokens": {
+    "colors": [
+      "--footer-bottom-bg: #3c1053",
+      "--footer-bottom-text: #d2d2d2",
+      "--footer-bottom-copyright: #fff",
+      "--footer-bottom-link-hover: #fff"
+    ],
+    "typography": [
+      "--footer-bottom-font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif",
+      "--footer-bottom-font-size: 14px",
+      "--footer-bottom-copyright-size: 10px"
+    ],
+    "spacing": [
+      "--footer-bottom-padding: 30px 20px",
+      "--footer-bottom-gap: 20px"
+    ]
+  },
+  "structure": {
+    "description": "Footer bottom region with logo, utility links, and copyright",
+    "rows": [
+      { "name": "logo", "content": "AstraZeneca logo image" },
+      { "name": "links", "content": "Utility navigation links (Legal, Privacy, Sitemap, Contact, Cookies)" },
+      { "name": "copyright", "content": "Copyright text" }
+    ]
+  }
+}

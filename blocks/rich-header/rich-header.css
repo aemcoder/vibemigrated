@@ -1,0 +1,129 @@
+/**
+ * Rich Header Block Styles
+ * Migrated from AstraZeneca .richHeader component
+ * Design tokens extracted from source computed styles
+ */
+
+/* Section wrapper override for full-bleed */
+main > .section > div:has(.rich-header) {
+  max-width: unset;
+  padding: 0;
+}
+
+main > .section:has(.rich-header) {
+  margin: 0;
+}
+
+/* Design Tokens */
+.rich-header {
+  /* Colors */
+  --rich-header-text-color: #ffffff;
+  --rich-header-gradient-start: rgba(115, 115, 120, 0.85);
+  --rich-header-gradient-mid: rgba(140, 140, 145, 0.5);
+  --rich-header-gradient-end: rgba(180, 180, 185, 0);
+
+  /* Typography */
+  --rich-header-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --rich-header-title-size: 42px;
+  --rich-header-title-weight: 300;
+  --rich-header-title-line-height: 48px;
+
+  /* Spacing */
+  --rich-header-height: 410px;
+  --rich-header-content-left: 40px;
+
+  /* Layout */
+  position: relative;
+  width: 100%;
+  height: var(--rich-header-height);
+  overflow: hidden;
+  font-family: var(--rich-header-font-family);
+  box-sizing: border-box;
+}
+
+/* Wrapper */
+.rich-header .rich-header-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Asset/Image Layer */
+.rich-header .rich-header-asset {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Gradient overlay for text readability - matching source */
+.rich-header .rich-header-asset::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    var(--rich-header-gradient-start) 0%,
+    var(--rich-header-gradient-mid) 50%,
+    var(--rich-header-gradient-end) 100%
+  );
+  z-index: 2;
+}
+
+.rich-header .rich-header-asset picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.rich-header .rich-header-asset img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Content Layer - centered vertically, left aligned */
+.rich-header .rich-header-content {
+  position: absolute;
+  top: 50%;
+  left: var(--rich-header-content-left);
+  transform: translateY(-50%);
+  z-index: 3;
+  box-sizing: border-box;
+}
+
+/* Title - italic style matching source */
+.rich-header .rich-header-title {
+  color: var(--rich-header-text-color);
+  font-size: var(--rich-header-title-size);
+  font-weight: var(--rich-header-title-weight);
+  font-style: italic;
+  line-height: var(--rich-header-title-line-height);
+  margin: 0;
+  padding: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .rich-header {
+    --rich-header-height: 300px;
+    --rich-header-title-size: 32px;
+    --rich-header-title-line-height: 38px;
+    --rich-header-content-left: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .rich-header {
+    --rich-header-height: 250px;
+    --rich-header-title-size: 24px;
+    --rich-header-title-line-height: 30px;
+    --rich-header-content-left: 16px;
+  }
+}

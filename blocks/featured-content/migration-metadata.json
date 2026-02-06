@@ -1,0 +1,59 @@
+{
+  "source": {
+    "url": "https://www.astrazeneca.com/",
+    "selector": "#main > div > div:nth-child(2) > div > div > div > div.parsys_column.l-two-block--padded",
+    "componentName": "Trending and Featured Articles Block",
+    "capturedAt": "2026-02-06T13:51:17.713Z"
+  },
+  "block": {
+    "name": "featured-content",
+    "basedOn": "Custom (columns pattern)",
+    "files": [
+      "blocks/featured-content/featured-content.js",
+      "blocks/featured-content/featured-content.css"
+    ],
+    "sampleContent": "drafts/block-samples/featured-content.plain.html"
+  },
+  "validation": {
+    "finalScore": 0.8402,
+    "finalPercent": "84.02%",
+    "iterations": 5,
+    "status": "acceptable",
+    "notes": "Visual similarity above 80%. Main differences due to viewport sizing and minor text rendering variations."
+  },
+  "tokens": {
+    "colors": {
+      "--featured-content-heading-color": "rgb(60, 66, 66)",
+      "--featured-content-button-color": "rgb(60, 66, 66)",
+      "--featured-content-bracket-color": "#d5a10e",
+      "--featured-content-play-bg": "rgba(255, 255, 255, 0.9)"
+    },
+    "typography": {
+      "--featured-content-font-family": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "--featured-content-heading-size": "23px",
+      "--featured-content-heading-weight": "400",
+      "--featured-content-heading-line-height": "30px",
+      "--featured-content-button-font-size": "14px",
+      "--featured-content-button-font-weight": "700"
+    },
+    "spacing": {
+      "--featured-content-gap": "40px",
+      "--featured-content-padding": "0 20px",
+      "--featured-content-max-width": "1280px",
+      "--featured-content-button-padding": "15px 45px 15px 15px",
+      "--featured-content-bracket-length": "60px",
+      "--featured-content-bracket-width": "4px"
+    },
+    "other": {
+      "--featured-content-button-radius": "2px",
+      "--featured-content-play-size": "50px"
+    }
+  },
+  "features": [
+    "Two-column responsive layout",
+    "Outlined CTA button with arrow indicator",
+    "Video/image with play button overlay",
+    "Decorative golden corner brackets",
+    "Mobile-responsive design"
+  ]
+}

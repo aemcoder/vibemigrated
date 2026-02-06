@@ -1,0 +1,46 @@
+{
+  "source": {
+    "url": "https://www.astrazeneca.com/",
+    "selector": "#main > div > div:nth-child(3) > div > div > div > div > section > div",
+    "capturedAt": "2026-02-06T13:51:13.513Z"
+  },
+  "block": {
+    "name": "quote-block",
+    "displayName": "Quote Block",
+    "description": "A featured stories component with a main trending story on the left and a list of featured article cards on the right, plus a CTA button.",
+    "basedOn": "Custom implementation combining hero and cards patterns",
+    "files": [
+      "blocks/quote-block/quote-block.js",
+      "blocks/quote-block/quote-block.css"
+    ],
+    "sampleContent": "drafts/block-samples/quote-block.plain.html"
+  },
+  "validation": {
+    "finalScore": 0.7749,
+    "iterations": 5,
+    "status": "acceptable",
+    "notes": "77.49% similarity achieved. Remaining differences are primarily due to viewport width differences (1200px vs 1280px source) and the visual diff tool's resize operation. The functional layout matches the source design."
+  },
+  "tokens": {
+    "colors": {
+      "--quote-text-color": "#3c4242",
+      "--quote-accent-color": "#830051"
+    },
+    "typography": {
+      "--quote-font-family": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "--quote-heading-size": "28px",
+      "--quote-heading-weight": "400",
+      "--quote-text-size": "23px",
+      "--quote-small-heading-size": "18px",
+      "--quote-category-size": "14px"
+    },
+    "spacing": {
+      "--quote-gap": "40px",
+      "--quote-card-gap": "15px"
+    }
+  },
+  "structure": {
+    "contentModel": "Two-row block: Row 1 = Featured story (image + headline + category), Row 2 = Featured articles (heading + article cards + CTA)",
+    "htmlPattern": "<div class='quote-block'><div>[featured story row]</div><div>[articles section row]</div></div>"
+  }
+}

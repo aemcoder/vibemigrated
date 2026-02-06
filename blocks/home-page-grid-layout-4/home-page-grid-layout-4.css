@@ -1,0 +1,559 @@
+/* Home Page Grid Layout 4 - Design Tokens */
+.home-page-grid-layout-4 {
+  /* Colors */
+  --grid-bg: #ffffff;
+  --grid-text-dark: #3c4242;
+  --grid-text-light: #ffffff;
+  --grid-heading-color: #ffffff;
+  --grid-quote-accent: #d4a844;
+  --grid-navy: #1e2d3c;
+  --grid-graphite: #4a4a4a;
+  --grid-border: #e0e0e0;
+  --grid-overlay-bg: rgba(255, 255, 255, 0.95);
+
+  /* Typography */
+  --grid-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --grid-heading-size: 23px;
+  --grid-heading-weight: 400;
+  --grid-heading-line-height: 30px;
+  --grid-body-size: 18px;
+  --grid-body-line-height: 26px;
+  --grid-stat-size: 72px;
+  --grid-stat-weight: 300;
+  --grid-quote-size: 18px;
+  --grid-quote-line-height: 28px;
+  --grid-cite-size: 14px;
+  --grid-cta-size: 14px;
+
+  /* Spacing */
+  --grid-padding: 30px 20px 0;
+  --grid-gap: 4px;
+  --grid-cell-padding: 20px;
+
+  /* Layout */
+  --grid-max-width: 1280px;
+
+  font-family: var(--grid-font-family);
+  max-width: var(--grid-max-width);
+  margin: 0 auto;
+  padding: var(--grid-padding);
+  background: var(--grid-bg);
+  box-sizing: border-box;
+}
+
+.home-page-grid-layout-4 *,
+.home-page-grid-layout-4 *::before,
+.home-page-grid-layout-4 *::after {
+  box-sizing: border-box;
+}
+
+/* Grid Container */
+.home-page-grid-layout-4.grid-container {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: 385px 385px 385px;
+  gap: var(--grid-gap);
+}
+
+/* All cells base styles */
+.home-page-grid-layout-4 .grid-cell {
+  position: relative;
+  overflow: hidden;
+}
+
+.home-page-grid-layout-4 .grid-cell > div {
+  height: 100%;
+}
+
+/* Hide default link arrows from EDS and reset link styles */
+.home-page-grid-layout-4 a::after {
+  display: none !important;
+}
+
+.home-page-grid-layout-4 a {
+  color: inherit;
+  text-decoration: none;
+  background: none;
+}
+
+.home-page-grid-layout-4 .button-container a {
+  background: none;
+}
+
+/* Cell 0 - Quote Panel (large left - 7 columns) */
+.home-page-grid-layout-4 .cell-0 {
+  grid-column: 1 / 8;
+  grid-row: 1;
+  display: flex;
+  flex-direction: row;
+  background: #f5f5f5;
+}
+
+.home-page-grid-layout-4 .cell-0 > div:first-child {
+  width: 50%;
+  flex-shrink: 0;
+  height: 100%;
+}
+
+.home-page-grid-layout-4 .cell-0 > div:first-child picture {
+  display: block;
+  height: 100%;
+}
+
+.home-page-grid-layout-4 .cell-0 > div:first-child img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.home-page-grid-layout-4 .cell-0 > div:last-child {
+  width: 50%;
+  padding: 25px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  height: 100%;
+}
+
+.home-page-grid-layout-4 .cell-0 blockquote {
+  margin: 0;
+  padding: 0;
+}
+
+.home-page-grid-layout-4 .cell-0 blockquote::before {
+  content: '❝';
+  display: block;
+  font-size: 28px;
+  color: var(--grid-quote-accent);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.home-page-grid-layout-4 .cell-0 blockquote p {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--grid-text-dark);
+  margin: 0 0 15px;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.home-page-grid-layout-4 .cell-0 cite {
+  font-size: 12px;
+  font-style: normal;
+  color: var(--grid-text-dark);
+  display: block;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.home-page-grid-layout-4 .cell-0 .button-container {
+  margin: 0;
+  margin-top: auto;
+}
+
+.home-page-grid-layout-4 .cell-0 .button-container a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--grid-navy);
+  color: var(--grid-text-light) !important;
+  padding: 12px 20px;
+  text-decoration: none;
+  font-size: var(--grid-cta-size);
+  font-weight: 500;
+  border: none;
+}
+
+.home-page-grid-layout-4 .cell-0 .button-container a span::after {
+  content: ' ›';
+  font-size: 16px;
+}
+
+/* Cell 1 - Top right card (5 columns) */
+.home-page-grid-layout-4 .cell-1 {
+  grid-column: 8 / 13;
+  grid-row: 1;
+}
+
+.home-page-grid-layout-4 .cell-1 > div:first-child {
+  height: 100%;
+}
+
+.home-page-grid-layout-4 .cell-1 > div:first-child picture {
+  display: block;
+  height: 100%;
+}
+
+.home-page-grid-layout-4 .cell-1 > div:first-child img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.home-page-grid-layout-4 .cell-1 > div:last-child {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--grid-overlay-bg) !important;
+  padding: 15px 20px;
+  height: auto !important;
+}
+
+.home-page-grid-layout-4 .cell-1 > div:last-child p {
+  margin: 0;
+}
+
+.home-page-grid-layout-4 .cell-1 > div:last-child .button-container {
+  margin: 0;
+  padding: 0;
+}
+
+.home-page-grid-layout-4 .cell-1 > div:last-child a,
+.home-page-grid-layout-4 .cell-1 > div:last-child .button-container a {
+  color: var(--grid-text-dark) !important;
+  text-decoration: none !important;
+  font-size: var(--grid-cta-size);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: transparent !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+.home-page-grid-layout-4 .cell-1 > div:last-child a::after {
+  content: '›' !important;
+  display: inline !important;
+  font-size: 18px;
+  margin-left: auto;
+}
+
+/* Cell 2 - Stats block (navy - 3 columns) */
+.home-page-grid-layout-4 .cell-2 {
+  grid-column: 1 / 4;
+  grid-row: 2;
+  background: var(--grid-navy);
+  color: var(--grid-text-light);
+  padding: var(--grid-cell-padding);
+  display: flex;
+  flex-direction: column;
+}
+
+.home-page-grid-layout-4 .cell-2 > div {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.home-page-grid-layout-4 .cell-2 p {
+  margin: 0;
+  font-size: var(--grid-cta-size);
+  color: var(--grid-text-light);
+}
+
+.home-page-grid-layout-4 .cell-2 em {
+  font-style: normal;
+  font-size: var(--grid-stat-size);
+  font-weight: var(--grid-stat-weight);
+  line-height: 1.1;
+  display: block;
+  margin: 5px 0;
+}
+
+.home-page-grid-layout-4 .cell-2 .button-container {
+  margin-top: auto;
+}
+
+.home-page-grid-layout-4 .cell-2 .button-container a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--grid-text-light) !important;
+  text-decoration: none;
+  font-size: var(--grid-cta-size);
+  border: 1px solid var(--grid-text-light);
+  padding: 10px 16px;
+  border-radius: 20px;
+  background: transparent;
+}
+
+.home-page-grid-layout-4 .cell-2 .button-container a span::after {
+  content: ' ⓘ';
+  font-size: 12px;
+}
+
+/* Cell 3 - Middle card (Cell therapy - 4 columns) */
+.home-page-grid-layout-4 .cell-3 {
+  grid-column: 4 / 8;
+  grid-row: 2;
+}
+
+.home-page-grid-layout-4 .cell-3 > div:first-child {
+  height: 100%;
+}
+
+.home-page-grid-layout-4 .cell-3 > div:first-child picture {
+  display: block;
+  height: 100%;
+}
+
+.home-page-grid-layout-4 .cell-3 > div:first-child img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.home-page-grid-layout-4 .cell-3 > div:last-child {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--grid-overlay-bg) !important;
+  padding: 15px 20px;
+  height: auto !important;
+}
+
+.home-page-grid-layout-4 .cell-3 > div:last-child p {
+  margin: 0;
+}
+
+.home-page-grid-layout-4 .cell-3 > div:last-child .button-container {
+  margin: 0;
+  padding: 0;
+}
+
+.home-page-grid-layout-4 .cell-3 > div:last-child a,
+.home-page-grid-layout-4 .cell-3 > div:last-child .button-container a {
+  color: var(--grid-text-dark) !important;
+  text-decoration: none !important;
+  font-size: var(--grid-cta-size);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: transparent !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+.home-page-grid-layout-4 .cell-3 > div:last-child a::after {
+  content: '›' !important;
+  display: inline !important;
+  font-size: 18px;
+  margin-left: auto;
+}
+
+/* Cell 4 - Right card with title overlay (Discovery Centre - 5 columns) */
+.home-page-grid-layout-4 .cell-4 {
+  grid-column: 8 / 13;
+  grid-row: 2;
+}
+
+.home-page-grid-layout-4 .cell-4 > div:first-child {
+  height: 100%;
+  position: relative;
+}
+
+.home-page-grid-layout-4 .cell-4 > div:first-child picture {
+  display: block;
+  height: 100%;
+}
+
+.home-page-grid-layout-4 .cell-4 > div:first-child img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.home-page-grid-layout-4 .cell-4 h3 {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  color: var(--grid-text-light);
+  font-size: 20px;
+  font-weight: var(--grid-heading-weight);
+  line-height: 26px;
+  margin: 0;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+}
+
+.home-page-grid-layout-4 .cell-4 > div:last-child {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--grid-overlay-bg) !important;
+  padding: 15px 20px;
+  height: auto !important;
+}
+
+.home-page-grid-layout-4 .cell-4 > div:last-child p {
+  margin: 0;
+}
+
+.home-page-grid-layout-4 .cell-4 > div:last-child .button-container {
+  margin: 0;
+  padding: 0;
+}
+
+.home-page-grid-layout-4 .cell-4 > div:last-child a,
+.home-page-grid-layout-4 .cell-4 > div:last-child .button-container a {
+  color: var(--grid-text-dark) !important;
+  text-decoration: none !important;
+  font-size: var(--grid-cta-size);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: transparent !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+.home-page-grid-layout-4 .cell-4 > div:last-child a::after {
+  content: '›' !important;
+  display: inline !important;
+  font-size: 18px;
+  margin-left: auto;
+}
+
+/* Cell 5 - Sustainability panel (wide bottom left - 8 columns) */
+.home-page-grid-layout-4 .cell-5 {
+  grid-column: 1 / 9;
+  grid-row: 3;
+}
+
+.home-page-grid-layout-4 .cell-5 > div {
+  height: 100%;
+  position: relative;
+}
+
+.home-page-grid-layout-4 .cell-5 picture {
+  display: block;
+  height: 100%;
+}
+
+.home-page-grid-layout-4 .cell-5 img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.home-page-grid-layout-4 .cell-5 h2 {
+  position: absolute;
+  bottom: 30px;
+  left: 30px;
+  color: var(--grid-text-light);
+  font-size: 20px;
+  font-weight: var(--grid-heading-weight);
+  line-height: var(--grid-heading-line-height);
+  margin: 0;
+  background: var(--grid-graphite);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.home-page-grid-layout-4 .cell-5 h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.home-page-grid-layout-4 .cell-5 h2 a span::after {
+  content: ' ›';
+  font-size: 20px;
+}
+
+/* Cell 6 - Media Centre (bottom right - 4 columns) */
+.home-page-grid-layout-4 .cell-6 {
+  grid-column: 9 / 13;
+  grid-row: 3;
+}
+
+.home-page-grid-layout-4 .cell-6 > div {
+  height: 100%;
+  position: relative;
+}
+
+.home-page-grid-layout-4 .cell-6 picture {
+  display: block;
+  height: 100%;
+}
+
+.home-page-grid-layout-4 .cell-6 img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.home-page-grid-layout-4 .cell-6 h3 {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  color: var(--grid-text-light);
+  font-size: 16px;
+  font-weight: 400;
+  margin: 0;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+  text-decoration: underline;
+}
+
+.home-page-grid-layout-4 .cell-6 h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .home-page-grid-layout-4.grid-container {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+
+  .home-page-grid-layout-4 .cell-0,
+  .home-page-grid-layout-4 .cell-5 {
+    grid-column: 1 / -1;
+  }
+
+  .home-page-grid-layout-4 .cell-1,
+  .home-page-grid-layout-4 .cell-2,
+  .home-page-grid-layout-4 .cell-3,
+  .home-page-grid-layout-4 .cell-4,
+  .home-page-grid-layout-4 .cell-6 {
+    grid-column: span 1;
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 768px) {
+  .home-page-grid-layout-4.grid-container {
+    grid-template-columns: 1fr;
+  }
+
+  .home-page-grid-layout-4 [class^="cell-"] {
+    grid-column: 1 / -1;
+    min-height: 280px;
+  }
+
+  .home-page-grid-layout-4 .cell-0 {
+    flex-direction: column;
+  }
+
+  .home-page-grid-layout-4 .cell-0 > div:first-child,
+  .home-page-grid-layout-4 .cell-0 > div:last-child {
+    width: 100%;
+  }
+
+  .home-page-grid-layout-4 .cell-0 > div:first-child {
+    height: 200px;
+  }
+}
