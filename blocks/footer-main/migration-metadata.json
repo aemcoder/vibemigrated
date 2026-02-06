@@ -1,0 +1,49 @@
+{
+  "source": {
+    "url": "https://www.lumen.com/en-us/home.html",
+    "selector": "body > div:nth-of-type(2) > div > div > footer > div > div > div > div > div > div",
+    "capturedAt": "2026-02-06T10:32:08.138Z"
+  },
+  "block": {
+    "name": "footer-main",
+    "basedOn": "Custom block (no Block Collection match)",
+    "files": [
+      "blocks/footer-main/footer-main.js",
+      "blocks/footer-main/footer-main.css"
+    ]
+  },
+  "validation": {
+    "finalScore": 0.9683,
+    "iterations": 4
+  },
+  "tokens": {
+    "colors": [
+      "--footer-bg: #0d2c2f",
+      "--footer-text: #ffffff",
+      "--footer-link: #ffffff",
+      "--footer-link-hover: #4fd1c5",
+      "--footer-heading: #ffffff",
+      "--footer-border: rgba(255, 255, 255, 0.2)",
+      "--footer-search-bg: rgba(255, 255, 255, 0.1)",
+      "--footer-search-border: rgba(255, 255, 255, 0.3)"
+    ],
+    "typography": [
+      "--footer-font: 'Gotham', Arial, Helvetica, sans-serif",
+      "--footer-font-size: 16px",
+      "--footer-line-height: 24px"
+    ],
+    "spacing": [
+      "--footer-padding: 40px",
+      "--footer-gap: 40px",
+      "--footer-column-gap: 60px"
+    ]
+  },
+  "features": [
+    "4-column link layout",
+    "Search input field",
+    "Section headings (WHY LUMEN, RESOURCES)",
+    "Disclaimer row with border",
+    "Responsive design (tablet/mobile)"
+  ],
+  "sampleContent": "drafts/block-samples/footer-main.plain.html"
+}

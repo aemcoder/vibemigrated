@@ -1,0 +1,186 @@
+/* News Release Block - Design Tokens */
+.news-release {
+  --news-release-header-bg: #1e3c3c;
+  --news-release-header-text: #fff;
+  --news-release-content-bg: #fff;
+  --news-release-content-text: #333;
+  --news-release-link-color: #007981;
+  --news-release-border-color: #d9d9d9;
+  --news-release-font-family: Gotham, Arial, Helvetica, sans-serif;
+  --news-release-headline-size: 24px;
+  --news-release-headline-weight: 700;
+  --news-release-headline-line-height: 32px;
+  --news-release-date-size: 16px;
+  --news-release-date-color: #333;
+  --news-release-header-padding: 16px 24px;
+  --news-release-content-padding: 24px 48px 32px;
+  --news-release-border-radius: 8px;
+
+  font-family: var(--news-release-font-family);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Accordion Container */
+.news-release .news-release-accordion {
+  overflow: hidden;
+}
+
+/* Header Button */
+.news-release .news-release-header {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: var(--news-release-header-padding);
+  background: var(--news-release-header-bg);
+  color: var(--news-release-header-text);
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  gap: 12px;
+  border-radius: var(--news-release-border-radius) var(--news-release-border-radius) 0 0;
+}
+
+.news-release .news-release-header:hover {
+  background: #153030;
+}
+
+/* Icon */
+.news-release .news-release-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.news-release .news-release-icon img {
+  width: 30px;
+  height: 30px;
+  filter: brightness(0) invert(1);
+}
+
+/* Title */
+.news-release .news-release-title {
+  flex: 1;
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Chevron */
+.news-release .news-release-chevron {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.news-release .news-release-chevron svg {
+  width: 24px;
+  height: 24px;
+}
+
+.news-release .news-release-header[aria-expanded="false"] .news-release-chevron {
+  transform: rotate(180deg);
+}
+
+/* Content Panel */
+.news-release .news-release-panel {
+  background: var(--news-release-content-bg);
+  padding: var(--news-release-content-padding);
+  border: 1px solid var(--news-release-border-color);
+  border-top: none;
+  border-radius: 0 0 var(--news-release-border-radius) var(--news-release-border-radius);
+  transition: max-height 0.3s ease, padding 0.3s ease, opacity 0.3s ease;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 8%);
+}
+
+.news-release .news-release-panel.collapsed {
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  opacity: 0;
+  border: none;
+}
+
+/* Date */
+.news-release .news-release-date {
+  font-size: var(--news-release-date-size);
+  color: var(--news-release-date-color);
+  margin-bottom: 8px;
+  line-height: 24px;
+}
+
+/* Headline */
+.news-release .news-release-headline {
+  font-size: var(--news-release-headline-size);
+  font-weight: var(--news-release-headline-weight);
+  line-height: var(--news-release-headline-line-height);
+  color: #000;
+  margin-bottom: 12px;
+}
+
+.news-release .news-release-headline p {
+  margin: 0;
+}
+
+.news-release .news-release-headline b,
+.news-release .news-release-headline strong {
+  font-weight: var(--news-release-headline-weight);
+}
+
+/* CTA Link */
+.news-release .news-release-cta {
+  margin-top: 8px;
+}
+
+.news-release .news-release-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--news-release-link-color);
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  gap: 8px;
+  transition: color 0.2s ease;
+}
+
+.news-release .news-release-link::after {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 12px;
+  background: currentcolor;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'%3E%3Cpath d='M18 0l6 6-6 6M0 6h24' fill='none' stroke='currentColor' stroke-width='2'/%3E%3C/svg%3E");
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}
+
+.news-release .news-release-link:hover {
+  color: #005a60;
+  text-decoration: none;
+}
+
+/* Override global link styles */
+.news-release a:any-link {
+  color: var(--news-release-link-color);
+}
+
+.news-release a:hover {
+  text-decoration: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .news-release {
+    --news-release-headline-size: 18px;
+    --news-release-headline-line-height: 26px;
+    --news-release-content-padding: 20px 24px 24px;
+  }
+
+  .news-release .news-release-title {
+    font-size: 16px;
+  }
+}

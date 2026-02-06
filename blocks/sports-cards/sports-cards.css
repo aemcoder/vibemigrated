@@ -1,0 +1,163 @@
+/* Sports Cards Block - Design Tokens */
+.sports-cards {
+  /* Colors */
+  --sports-cards-heading-color: rgb(15, 49, 51);
+  --sports-cards-text-color: rgb(65, 68, 72);
+  --sports-cards-link-color: rgb(17, 18, 19);
+  --sports-cards-link-border: rgb(212, 84, 45);
+  --sports-cards-link-hover: rgb(15, 49, 51);
+  --sports-cards-bg: transparent;
+  --sports-cards-card-bg: #fff;
+
+  /* Typography */
+  --sports-cards-font-family: 'Gotham-book', Arial, Helvetica, sans-serif;
+  --sports-cards-heading-size: 20px;
+  --sports-cards-heading-weight: 700;
+  --sports-cards-heading-line-height: 30px;
+  --sports-cards-text-size: 18px;
+  --sports-cards-text-line-height: 27px;
+  --sports-cards-link-size: 18px;
+
+  /* Spacing */
+  --sports-cards-gap: 20px;
+  --sports-cards-card-padding: 0;
+  --sports-cards-heading-margin: 0 0 16px;
+  --sports-cards-text-margin: 0 0 32px;
+
+  /* Layout */
+  --sports-cards-image-width: 285px;
+  --sports-cards-image-height: auto;
+}
+
+/* Container */
+.sports-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sports-cards-gap);
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: var(--sports-cards-font-family);
+  background: var(--sports-cards-bg);
+}
+
+/* Individual Card */
+.sports-cards .sports-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--sports-cards-card-bg);
+  border-radius: 0;
+  overflow: visible;
+  position: relative;
+}
+
+/* Card Image Container - Appears FIRST (top) */
+.sports-cards .sports-card-image {
+  order: 1;
+  width: 100%;
+  overflow: hidden;
+  margin-bottom: 24px;
+  /* Organic rounded shape - larger radius on top-left and bottom-right */
+  border-radius: 100px 12px 100px 12px;
+}
+
+.sports-cards .sports-card-image picture,
+.sports-cards .sports-card-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 656 / 858;
+  object-fit: cover;
+}
+
+/* Card Content Container - Appears SECOND (bottom) */
+.sports-cards .sports-card-content {
+  order: 2;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Title */
+.sports-cards .sports-card-title {
+  font-size: var(--sports-cards-heading-size);
+  font-weight: var(--sports-cards-heading-weight);
+  line-height: var(--sports-cards-heading-line-height);
+  color: var(--sports-cards-heading-color);
+  margin: var(--sports-cards-heading-margin);
+}
+
+/* Description */
+.sports-cards .sports-card-description {
+  font-size: var(--sports-cards-text-size);
+  line-height: var(--sports-cards-text-line-height);
+  color: var(--sports-cards-text-color);
+  margin: var(--sports-cards-text-margin);
+}
+
+/* Link Container */
+.sports-cards .sports-card-link-container {
+  margin: 0;
+}
+
+/* Link/CTA - Circular arrow button style */
+.sports-cards .sports-card-link-container a.sports-card-link,
+.sports-cards a.sports-card-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--sports-cards-link-border);
+  border-radius: 50%;
+  color: var(--sports-cards-link-border);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+.sports-cards .sports-card-link-container a.sports-card-link:hover,
+.sports-cards a.sports-card-link:hover {
+  background: var(--sports-cards-link-border);
+  color: #fff;
+}
+
+.sports-cards .sports-card-link .arrow-icon {
+  display: inline-block;
+  font-size: var(--sports-cards-link-size);
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.sports-cards .sports-card-link:hover .arrow-icon {
+  transform: translateX(2px);
+}
+
+/* Responsive - Tablet */
+@media (max-width: 1024px) {
+  .sports-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    padding: 0 20px;
+  }
+}
+
+/* Responsive - Mobile */
+@media (max-width: 600px) {
+  .sports-cards {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 0 16px;
+  }
+
+  .sports-cards .sports-card-title {
+    font-size: 18px;
+  }
+
+  .sports-cards .sports-card-description {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}

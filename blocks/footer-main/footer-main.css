@@ -1,0 +1,192 @@
+/* Footer Main Block - Design Tokens */
+.footer-main {
+  --footer-bg: #0d2c2f;
+  --footer-text: #ffffff;
+  --footer-link: #ffffff;
+  --footer-link-hover: #4fd1c5;
+  --footer-heading: #ffffff;
+  --footer-border: rgba(255, 255, 255, 0.2);
+  --footer-search-bg: rgba(255, 255, 255, 0.1);
+  --footer-search-border: rgba(255, 255, 255, 0.3);
+  --footer-font: 'Gotham', Arial, Helvetica, sans-serif;
+  --footer-font-size: 16px;
+  --footer-line-height: 24px;
+  --footer-padding: 40px 40px 40px;
+  --footer-gap: 40px;
+  --footer-column-gap: 60px;
+}
+
+/* Block container */
+.footer-main {
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  font-family: var(--footer-font);
+  font-size: var(--footer-font-size);
+  line-height: var(--footer-line-height);
+  padding: var(--footer-padding);
+  width: 100%;
+  box-sizing: border-box;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Header row with search */
+.footer-main-header {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--footer-column-gap);
+  margin-bottom: 40px;
+}
+
+.footer-main-header > div {
+  display: flex;
+  align-items: flex-start;
+}
+
+.footer-main-header > div:last-child {
+  justify-content: flex-end;
+}
+
+/* Search field */
+.footer-search-field {
+  background-color: var(--footer-search-bg);
+  border: 1px solid var(--footer-search-border);
+  border-radius: 4px;
+  color: var(--footer-text);
+  font-family: var(--footer-font);
+  font-size: var(--footer-font-size);
+  padding: 12px 16px;
+  width: 180px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.footer-search-field::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.footer-search-field:focus {
+  border-color: var(--footer-link-hover);
+}
+
+/* Link columns row */
+.footer-main-columns {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--footer-column-gap);
+  margin-bottom: 40px;
+}
+
+/* Individual column */
+.footer-main-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Column headings */
+.footer-column-heading {
+  color: var(--footer-heading);
+  font-size: var(--footer-font-size);
+  font-weight: 700;
+  line-height: var(--footer-line-height);
+  margin: 0 0 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.footer-column-heading strong,
+.footer-column-heading b {
+  font-weight: 700;
+}
+
+/* Link items */
+.footer-link-item {
+  margin: 0;
+  padding: 0;
+}
+
+.footer-main-column p {
+  margin: 0;
+  padding: 0;
+}
+
+/* Links - remove default button styling */
+.footer-main a,
+.footer-main a:link,
+.footer-main a:visited,
+.footer-main a:active,
+.footer-main p a,
+.footer-main .footer-link-item a,
+.footer-main .footer-main-column a {
+  color: var(--footer-link) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+  font-weight: 500;
+  background: none !important;
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  display: inline !important;
+  box-shadow: none !important;
+}
+
+.footer-main a:hover,
+.footer-main p a:hover,
+.footer-main .footer-link-item a:hover,
+.footer-main .footer-main-column a:hover {
+  color: var(--footer-link-hover) !important;
+  background: none !important;
+  background-color: transparent !important;
+}
+
+/* Disclaimer row */
+.footer-main-disclaimer {
+  color: var(--footer-text);
+  font-size: var(--footer-font-size);
+  font-weight: 700;
+  line-height: var(--footer-line-height);
+  padding-top: 40px;
+  margin-top: 40px;
+  border-top: 1px solid var(--footer-border);
+}
+
+.footer-main-disclaimer > div {
+  max-width: 100%;
+}
+
+.footer-main-disclaimer p {
+  margin: 0;
+}
+
+.footer-main-disclaimer a {
+  color: var(--footer-link-hover) !important;
+  text-decoration: underline !important;
+}
+
+.footer-main-disclaimer a:hover {
+  color: var(--footer-link) !important;
+}
+
+/* Responsive styles */
+@media (max-width: 1024px) {
+  .footer-main-header,
+  .footer-main-columns {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-main {
+    --footer-padding: 40px 20px;
+  }
+
+  .footer-main-header,
+  .footer-main-columns {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "source": {
+    "url": "https://www.lumen.com/en-us/home.html",
+    "selector": "#teasercontainer-4c01426546 > div.cards.wrapper",
+    "componentName": "AI Cards",
+    "capturedAt": "2026-02-06T12:21:39.262Z"
+  },
+  "block": {
+    "name": "ai-cards",
+    "displayName": "AI Cards",
+    "basedOn": "Adobe Block Collection cards pattern",
+    "files": [
+      "blocks/ai-cards/ai-cards.js",
+      "blocks/ai-cards/ai-cards.css"
+    ],
+    "sampleContent": "drafts/block-samples/ai-cards.plain.html"
+  },
+  "validation": {
+    "finalScore": 0.9549,
+    "finalPercent": "95.49%",
+    "iterations": 3,
+    "passedThreshold": true,
+    "threshold": 0.95
+  },
+  "tokens": {
+    "colors": {
+      "--ai-cards-bg": "#ffffff",
+      "--ai-cards-heading-color": "#0f3133",
+      "--ai-cards-text-color": "#414448",
+      "--ai-cards-cta-border": "#0f3133",
+      "--ai-cards-cta-arrow": "#0f3133"
+    },
+    "spacing": {
+      "--ai-cards-padding": "72px 40px",
+      "--ai-cards-gap-row": "40px",
+      "--ai-cards-gap-col": "20px"
+    },
+    "typography": {
+      "--ai-cards-heading-size": "48px",
+      "--ai-cards-heading-weight": "700",
+      "--ai-cards-card-title-size": "24px",
+      "--ai-cards-text-size": "18px",
+      "--ai-cards-text-line-height": "1.5"
+    }
+  },
+  "structure": {
+    "layout": "2x2 grid",
+    "cards": [
+      {
+        "type": "header",
+        "content": ["h2 title", "p description"]
+      },
+      {
+        "type": "industry",
+        "content": ["h2 title", "p description", "CTA button", "optional image"]
+      }
+    ]
+  },
+  "features": [
+    "Responsive 2-column to 1-column grid",
+    "Circular arrow CTA buttons with hover state",
+    "Header card with larger typography",
+    "Industry cards with title, description, and CTA",
+    "Optional image support below content"
+  ]
+}

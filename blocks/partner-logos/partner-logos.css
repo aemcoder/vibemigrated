@@ -1,0 +1,72 @@
+/* Partner Logos Block - Marquee Style */
+.partner-logos {
+  --partner-logos-bg: #1d7a85;
+  --partner-logos-padding-top: 64px;
+  --partner-logos-padding-bottom: 127px;
+  --partner-logos-gap: 80px;
+  --partner-logos-item-height: 32px;
+  --partner-logos-animation-duration: 30s;
+
+  background-color: var(--partner-logos-bg);
+  padding: var(--partner-logos-padding-top) 0 var(--partner-logos-padding-bottom);
+  overflow: hidden;
+  width: 100%;
+}
+
+.partner-logos-track {
+  display: flex;
+  width: max-content;
+  animation: scroll var(--partner-logos-animation-duration) linear infinite;
+}
+
+.partner-logos-group {
+  display: flex;
+  align-items: center;
+  gap: var(--partner-logos-gap);
+  padding-right: var(--partner-logos-gap);
+}
+
+.partner-logo-item {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.partner-logo-item picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.partner-logo-item img {
+  height: var(--partner-logos-item-height);
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
+}
+
+/* Marquee scroll animation */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Pause animation on hover for accessibility */
+.partner-logos:hover .partner-logos-track {
+  animation-play-state: paused;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .partner-logos {
+    --partner-logos-padding-top: 40px;
+    --partner-logos-padding-bottom: 40px;
+    --partner-logos-gap: 48px;
+    --partner-logos-item-height: 24px;
+  }
+}

@@ -1,0 +1,172 @@
+/* AI Cards Block - Lumen AI Era Design */
+
+/* Design Tokens */
+.ai-cards {
+  --ai-cards-bg: #ffffff;
+  --ai-cards-heading-color: #0f3133;
+  --ai-cards-text-color: #414448;
+  --ai-cards-cta-border: #0f3133;
+  --ai-cards-cta-arrow: #0f3133;
+  --ai-cards-padding: 72px 40px;
+  --ai-cards-gap-row: 40px;
+  --ai-cards-gap-col: 20px;
+  --ai-cards-heading-size: 48px;
+  --ai-cards-heading-weight: 700;
+  --ai-cards-heading-line-height: 1.25;
+  --ai-cards-card-title-size: 24px;
+  --ai-cards-card-title-weight: 700;
+  --ai-cards-text-size: 18px;
+  --ai-cards-text-line-height: 1.5;
+  --ai-cards-font-family: system-ui, -apple-system, 'Segoe UI', roboto, 'Helvetica Neue', arial, sans-serif;
+}
+
+.ai-cards {
+  background: var(--ai-cards-bg);
+  padding: var(--ai-cards-padding);
+  font-family: var(--ai-cards-font-family);
+}
+
+.ai-cards > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--ai-cards-gap-row) var(--ai-cards-gap-col);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Individual card styling */
+.ai-cards > ul > li {
+  display: flex;
+  flex-direction: column;
+  background: var(--ai-cards-bg);
+}
+
+/* Header card (first card) - larger text, no image */
+.ai-cards > ul > li.ai-cards-header {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.ai-cards > ul > li.ai-cards-header h2 {
+  font-size: var(--ai-cards-heading-size);
+  font-weight: var(--ai-cards-heading-weight);
+  line-height: var(--ai-cards-heading-line-height);
+  color: var(--ai-cards-heading-color);
+  margin: 0 0 16px 0;
+}
+
+.ai-cards > ul > li.ai-cards-header p {
+  font-size: var(--ai-cards-text-size);
+  line-height: var(--ai-cards-text-line-height);
+  color: var(--ai-cards-text-color);
+  margin: 0;
+}
+
+/* Regular cards */
+.ai-cards > ul > li:not(.ai-cards-header) h2 {
+  font-size: var(--ai-cards-card-title-size);
+  font-weight: var(--ai-cards-card-title-weight);
+  line-height: 1.3;
+  color: var(--ai-cards-heading-color);
+  margin: 0 0 12px 0;
+}
+
+.ai-cards > ul > li:not(.ai-cards-header) p {
+  font-size: var(--ai-cards-text-size);
+  line-height: var(--ai-cards-text-line-height);
+  color: var(--ai-cards-text-color);
+  margin: 0 0 20px 0;
+}
+
+/* Card body */
+.ai-cards .ai-cards-card-body {
+  flex: 0 0 auto;
+}
+
+/* Card image */
+.ai-cards .ai-cards-card-image {
+  line-height: 0;
+  margin-top: auto;
+}
+
+.ai-cards .ai-cards-card-image img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+/* CTA Button - Circular arrow (outline style) */
+.ai-cards .ai-cards-cta,
+.ai-cards a.ai-cards-cta {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--ai-cards-cta-border) !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  text-decoration: none !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  box-sizing: border-box;
+  padding: 0 !important;
+  color: transparent !important;
+}
+
+.ai-cards .ai-cards-cta:hover {
+  background: var(--ai-cards-heading-color) !important;
+}
+
+.ai-cards .ai-cards-cta:hover .ai-cards-cta-arrow {
+  border-color: #fff;
+}
+
+.ai-cards .ai-cards-cta:hover .ai-cards-cta-arrow::after {
+  background-color: #fff;
+}
+
+.ai-cards .ai-cards-cta-arrow {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-top: 1.5px solid var(--ai-cards-cta-arrow);
+  border-right: 1.5px solid var(--ai-cards-cta-arrow);
+  transform: rotate(45deg);
+  position: relative;
+  margin-left: -3px;
+}
+
+.ai-cards .ai-cards-cta-arrow::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 1.5px;
+  background-color: var(--ai-cards-cta-arrow);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  transform-origin: center;
+}
+
+/* Responsive - Stack on mobile */
+@media (max-width: 900px) {
+  .ai-cards {
+    --ai-cards-padding: 48px 24px;
+    --ai-cards-heading-size: 36px;
+  }
+
+  .ai-cards > ul {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .ai-cards > ul > li.ai-cards-header {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}

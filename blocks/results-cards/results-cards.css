@@ -1,0 +1,103 @@
+/* Results Cards Block - Design Tokens */
+.results-cards {
+  --results-cards-stat-color: #0f3133;
+  --results-cards-stat-font-size: 90px;
+  --results-cards-stat-line-height: 99px;
+  --results-cards-stat-font-weight: 400;
+  --results-cards-title-color: #111213;
+  --results-cards-title-font-size: 20px;
+  --results-cards-title-line-height: 30px;
+  --results-cards-title-font-weight: 700;
+  --results-cards-text-color: #333;
+  --results-cards-text-font-size: 16px;
+  --results-cards-text-line-height: 24px;
+  --results-cards-divider-color: #0f3133;
+  --results-cards-divider-width: 48px;
+  --results-cards-divider-height: 4px;
+  --results-cards-gap: 24px;
+  --results-cards-card-gap: 24px;
+  --results-cards-font-family: "Gotham-book", Arial, Helvetica, sans-serif;
+}
+
+/* Container layout */
+.results-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--results-cards-gap);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 0 260px;
+  font-family: var(--results-cards-font-family);
+}
+
+/* Individual card */
+.results-cards .results-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.results-cards .results-card > div {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Stat number styling */
+.results-cards .results-card-stat {
+  color: var(--results-cards-stat-color);
+  font-size: var(--results-cards-stat-font-size);
+  line-height: var(--results-cards-stat-line-height);
+  font-weight: var(--results-cards-stat-font-weight);
+  margin: 0 0 24px;
+  padding-bottom: 24px;
+  border-bottom: var(--results-cards-divider-height) solid var(--results-cards-divider-color);
+}
+
+/* Title styling */
+.results-cards .results-card-title {
+  color: var(--results-cards-title-color);
+  font-size: var(--results-cards-title-font-size);
+  line-height: var(--results-cards-title-line-height);
+  font-weight: var(--results-cards-title-font-weight);
+  margin: 0 0 24px;
+}
+
+/* Description styling */
+.results-cards .results-card-description {
+  color: var(--results-cards-text-color);
+  font-size: var(--results-cards-text-font-size);
+  line-height: var(--results-cards-text-line-height);
+  margin: 0;
+}
+
+/* Hide image column by default (used for hover states) */
+.results-cards .results-card-image {
+  display: none;
+}
+
+/* Responsive: 2 columns on tablet */
+@media (max-width: 1024px) {
+  .results-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px var(--results-cards-gap);
+    padding: 32px 24px;
+  }
+
+  .results-cards .results-card-stat {
+    font-size: 72px;
+    line-height: 80px;
+  }
+}
+
+/* Responsive: 1 column on mobile */
+@media (max-width: 600px) {
+  .results-cards {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 24px 16px;
+  }
+
+  .results-cards .results-card-stat {
+    font-size: 56px;
+    line-height: 64px;
+  }
+}

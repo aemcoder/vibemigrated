@@ -1,0 +1,282 @@
+/* Industry Selector Block - Design Tokens */
+.industry-selector {
+  --industry-bg: #0d3c3c;
+  --industry-text: #fff;
+  --industry-eyebrow-size: 14px;
+  --industry-title-size: 36px;
+  --industry-description-size: 16px;
+  --industry-font-family: "Gotham", Arial, Helvetica, sans-serif;
+  --industry-padding: 48px 56px;
+  --industry-dropdown-bg: #fff;
+  --industry-dropdown-text: #333;
+  --industry-dropdown-border: #ccc;
+  --industry-cta-color: #ff6b35;
+  --industry-label-size: 12px;
+  --industry-company-size: 14px;
+}
+
+/* Full-bleed container */
+.industry-selector-container,
+.industry-selector-wrapper {
+  max-width: unset !important;
+  padding: 0 !important;
+}
+
+.industry-selector .industry-selector-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 700px;
+}
+
+@media (width >= 900px) {
+  .industry-selector .industry-selector-container {
+    flex-direction: row;
+    min-height: 750px;
+  }
+}
+
+/* Image Section */
+.industry-selector .industry-selector-img-section {
+  flex: 1;
+  position: relative;
+  min-height: 400px;
+  overflow: hidden;
+}
+
+@media (width >= 900px) {
+  .industry-selector .industry-selector-img-section {
+    flex: 0 0 50%;
+    min-height: 600px;
+  }
+}
+
+.industry-selector .industry-selector-image {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.industry-selector .industry-selector-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.industry-selector .industry-selector-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Decorative orange arc overlay */
+.industry-selector .industry-selector-image::after {
+  content: '';
+  position: absolute;
+  top: -10%;
+  left: -30%;
+  width: 80%;
+  height: 120%;
+  border: 40px solid #ff6b00;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Content Section */
+.industry-selector .industry-selector-content-section {
+  flex: 1;
+  background-color: var(--industry-bg);
+  color: var(--industry-text);
+  padding: 40px 24px;
+  font-family: var(--industry-font-family);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (width >= 900px) {
+  .industry-selector .industry-selector-content-section {
+    flex: 0 0 50%;
+    padding: 40px 56px;
+  }
+}
+
+/* Eyebrow */
+.industry-selector .industry-selector-eyebrow {
+  font-size: var(--industry-eyebrow-size);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+  font-weight: 500;
+  color: var(--industry-text);
+  opacity: 0.9;
+}
+
+/* Dropdown */
+.industry-selector .dropdown-container {
+  position: relative;
+  margin-bottom: 40px;
+  max-width: 340px;
+}
+
+.industry-selector .dropdown-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--industry-dropdown-bg);
+  color: var(--industry-dropdown-text);
+  padding: 14px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  border: 1px solid var(--industry-dropdown-border);
+  transition: border-color 0.2s ease;
+}
+
+.industry-selector .dropdown-header:hover {
+  border-color: #999;
+}
+
+.industry-selector .dropdown-arrow {
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--industry-dropdown-text);
+  transition: transform 0.2s ease;
+}
+
+.industry-selector .dropdown-container.open .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+.industry-selector .dropdown-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--industry-dropdown-bg);
+  border: 1px solid var(--industry-dropdown-border);
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+  max-height: 0;
+  overflow: hidden;
+  z-index: 100;
+  transition: max-height 0.3s ease;
+}
+
+.industry-selector .dropdown-container.open .dropdown-list {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.industry-selector .dropdown-option {
+  padding: 12px 20px;
+  color: var(--industry-dropdown-text);
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.15s ease;
+}
+
+.industry-selector .dropdown-option:hover {
+  background-color: #f5f5f5;
+}
+
+.industry-selector .dropdown-option.active {
+  background-color: #e8e8e8;
+  font-weight: 500;
+}
+
+/* Content Panels */
+.industry-selector .industry-panels {
+  flex: 1;
+}
+
+.industry-selector .industry-panel {
+  display: none;
+}
+
+.industry-selector .industry-panel.active {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Text Section */
+.industry-selector .industry-selector-text-section {
+  color: var(--industry-text);
+}
+
+.industry-selector .industry-selector-label {
+  font-size: var(--industry-label-size);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  opacity: 0.9;
+}
+
+.industry-selector .industry-selector-company {
+  font-size: var(--industry-company-size);
+  margin-bottom: 16px;
+  opacity: 0.85;
+}
+
+.industry-selector .industry-selector-title {
+  font-size: var(--industry-title-size);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 24px;
+}
+
+@media (width >= 900px) {
+  .industry-selector .industry-selector-title {
+    font-size: 38px;
+  }
+}
+
+.industry-selector .industry-selector-description {
+  font-size: var(--industry-description-size);
+  line-height: 1.6;
+  opacity: 0.9;
+  margin-bottom: 24px;
+  column-count: 1;
+}
+
+@media (width >= 1100px) {
+  .industry-selector .industry-selector-description {
+    column-count: 2;
+    column-gap: 32px;
+  }
+}
+
+.industry-selector .industry-selector-description p {
+  margin: 0 0 12px;
+}
+
+/* CTA Link - Button Style */
+.industry-selector .industry-selector-cta {
+  margin-top: 32px;
+}
+
+.industry-selector .industry-selector-cta-link {
+  display: inline-block;
+  color: var(--industry-text);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 12px 28px;
+  border: 2px solid var(--industry-text);
+  border-radius: 30px;
+  background-color: transparent;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.industry-selector .industry-selector-cta-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}

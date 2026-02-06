@@ -1,0 +1,59 @@
+/* Text Block - Extracted from Lumen homepage */
+.text {
+  /* Design tokens extracted from source */
+  --text-color: rgb(15, 49, 51);
+  --text-font-size: 48px;
+  --text-font-weight: 700;
+  --text-line-height: 60px;
+  --text-max-width: 670px;
+  --text-margin-bottom: 64px;
+}
+
+/* Target all paragraphs within the text block structure */
+.text p {
+  color: var(--text-color);
+  font-family: Gotham, Arial, Helvetica;
+  font-size: var(--text-font-size);
+  font-weight: var(--text-font-weight);
+  line-height: var(--text-line-height);
+  max-width: var(--text-max-width);
+  margin: 0 0 var(--text-margin-bottom);
+  display: inline-block;
+  text-align: start;
+  position: relative;
+}
+
+/* Also target direct div children that may contain text */
+.text > div > div {
+  color: var(--text-color);
+  font-family: Gotham, Arial, Helvetica;
+  font-size: var(--text-font-size);
+  font-weight: var(--text-font-weight);
+  line-height: var(--text-line-height);
+  max-width: var(--text-max-width);
+}
+
+/* Remove default wrapper margins */
+.text-container .text-wrapper {
+  padding: 0;
+}
+
+/* First paragraph should not have top margin */
+.text p:first-child {
+  margin-top: 0;
+}
+
+/* Last paragraph should not have bottom margin */
+.text p:last-child {
+  margin-bottom: 0;
+}
+
+/* Responsive adjustments */
+@media (width < 900px) {
+  .text {
+    --text-font-size: 32px;
+    --text-line-height: 40px;
+    --text-max-width: 100%;
+    --text-margin-bottom: 40px;
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "source": {
+    "url": "https://www.lumen.com/en-us/home.html",
+    "selector": "#herobanner-9b4a79e62f",
+    "capturedAt": "2026-02-06T10:23:01.510Z"
+  },
+  "block": {
+    "name": "hero-banner",
+    "basedOn": "Adobe Block Collection hero",
+    "files": [
+      "blocks/hero-banner/hero-banner.js",
+      "blocks/hero-banner/hero-banner.css"
+    ],
+    "sampleContent": "drafts/block-samples/hero-banner.plain.html"
+  },
+  "validation": {
+    "finalScore": 0.6027,
+    "iterations": 5,
+    "notes": [
+      "Viewport width difference (1280px source vs 1200px dev server) affects layout scaling",
+      "Font family difference (Gotham-book vs system fonts) affects text metrics and wrapping",
+      "Core layout pattern successfully replicated: white card overlay with rounded top-left corner"
+    ]
+  },
+  "tokens": {
+    "colors": {
+      "--hero-heading-color": "rgb(15, 49, 51)",
+      "--hero-description-color": "rgb(65, 68, 72)",
+      "--hero-card-bg": "#ffffff"
+    },
+    "typography": {
+      "--hero-heading-size": "90px",
+      "--hero-heading-weight": "700",
+      "--hero-heading-line-height": "99px",
+      "--hero-description-size": "16px",
+      "--hero-description-line-height": "24px"
+    },
+    "spacing": {
+      "--hero-height": "720px",
+      "--hero-card-padding": "48px 56px 56px 56px",
+      "--hero-card-radius": "80px"
+    }
+  },
+  "contentModel": {
+    "row1": "Background image (picture element)",
+    "row2": "Heading (h1) + Description paragraph"
+  }
+}

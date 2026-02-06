@@ -1,0 +1,52 @@
+{
+  "source": {
+    "url": "https://www.lumen.com/en-us/home.html",
+    "selector": "body > div:nth-of-type(2) > div > div > main > div > div:nth-of-type(9)",
+    "capturedAt": "2026-02-06T10:24:51.215Z"
+  },
+  "block": {
+    "name": "teaser-container",
+    "basedOn": "Custom block inspired by Block Collection cards pattern",
+    "files": [
+      "blocks/teaser-container/teaser-container.js",
+      "blocks/teaser-container/teaser-container.css"
+    ]
+  },
+  "validation": {
+    "finalScore": 0.9528,
+    "iterations": 2,
+    "passThreshold": 0.95
+  },
+  "tokens": {
+    "colors": [
+      "--teaser-bg: #f5f5f5",
+      "--teaser-card-bg: #fff",
+      "--teaser-heading-color: #0f3133",
+      "--teaser-text-color: #414448",
+      "--teaser-card-title-color: #0f3133",
+      "--teaser-card-text-color: #414448",
+      "--teaser-link-color: #0f3133"
+    ],
+    "typography": [
+      "--teaser-heading-size: 48px",
+      "--teaser-heading-weight: 700",
+      "--teaser-text-size: 18px",
+      "--teaser-card-title-size: 24px",
+      "--teaser-card-title-weight: 700",
+      "--teaser-card-text-size: 16px"
+    ],
+    "spacing": [
+      "--teaser-card-radius: 16px",
+      "--teaser-card-padding: 32px 24px",
+      "--teaser-gap: 16px",
+      "--teaser-section-padding: 64px 24px"
+    ]
+  },
+  "structure": {
+    "description": "Header section with title and description, followed by 4 cards in a grid",
+    "contentModel": {
+      "row1": "Header content (h2 title + paragraph description)",
+      "row2-5": "Cards (icon image + h3 title + paragraph description)"
+    }
+  }
+}
