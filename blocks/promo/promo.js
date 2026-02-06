@@ -1,36 +1,39 @@
+/**
+ * Promo Block
+ * Two-column promotional section with text/CTA and media
+ */
 export default function decorate(block) {
-  const cols = [...block.firstElementChild.children];
-  block.classList.add(`promo-cols-${cols.length}`);
+  // Get the columns
+  const columns = [...block.children];
 
-  // Process each column
-  [...block.children].forEach((row) => {
-    [...row.children].forEach((col) => {
-      // Check if column contains an image
-      const pic = col.querySelector('picture');
-      if (pic) {
-        col.classList.add('promo-image-col');
-        // Check for video link
-        const link = col.querySelector('a');
-        if (link && (link.href.includes('youtube') || link.href.includes('vid=') || link.href.includes('video'))) {
-          col.classList.add('promo-video');
-          // Hide the video link visually but keep it accessible
-          link.classList.add('promo-video-link');
-          link.setAttribute('aria-label', 'Play video');
+  if (columns.length > 0) {
+    const row = columns[0];
+    const cols = [...row.children];
+
+    if (cols.length >= 2) {
+      // Left column - content
+      cols[0].classList.add('promo-content');
+
+      // Right column - media
+      cols[1].classList.add('promo-media');
+
+      // Style any video links with play overlay
+      const videoLinks = cols[1].querySelectorAll('a[href*="vid="], a[href*="youtube"], a[href*="video"]');
+      videoLinks.forEach(link => {
+        link.classList.add('promo-video-link');
+        // Add play overlay if not already present
+        if (!link.querySelector('.promo-play-overlay')) {
+          const playOverlay = document.createElement('span');
+          playOverlay.classList.add('promo-play-overlay');
+          link.appendChild(playOverlay);
         }
-      } else {
-        col.classList.add('promo-text-col');
-        // Only add button styling to links in text column (not image column)
-        const buttons = col.querySelectorAll('a');
-        buttons.forEach((btn) => {
-          if (!btn.querySelector('picture')) {
-            btn.classList.add('promo-button');
-            // Wrap in button container if not already wrapped
-            if (btn.parentElement.tagName === 'P') {
-              btn.parentElement.classList.add('promo-button-container');
-            }
-          }
-        });
-      }
-    });
-  });
+      });
+
+      // Style buttons/CTAs
+      const buttons = cols[0].querySelectorAll('a');
+      buttons.forEach(btn => {
+        btn.classList.add('promo-button');
+      });
+    }
+  }
 }

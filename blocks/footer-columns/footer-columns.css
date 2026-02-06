@@ -1,7 +1,7 @@
-/* Footer Columns Block - Migrated from AstraZeneca */
+/* Footer Columns Block - Migrated from AstraZeneca .footer__top-region */
 .footer-columns {
   /* Design tokens extracted from source */
-  --footer-bg: #1e1e1e;
+  --footer-bg: #1a1a1a;
   --footer-text: #fff;
   --footer-heading-size: 23px;
   --footer-heading-weight: 400;
@@ -9,9 +9,10 @@
   --footer-link-size: 13px;
   --footer-line-height: 1.3;
   --footer-padding: 40px 20px;
-  --footer-gap: 32px;
-  --footer-column-gap: 40px;
+  --footer-gap: 24px;
+  --footer-column-gap: 32px;
   --footer-social-icon-size: 40px;
+  --footer-divider-color: rgba(255, 255, 255, 0.3);
 
   background-color: var(--footer-bg);
   color: var(--footer-text);
@@ -35,15 +36,19 @@
 
 /* Info column (first column) */
 .footer-columns .footer-columns-info {
-  max-width: 280px;
+  max-width: 250px;
 }
 
 .footer-columns .footer-columns-title {
   font-size: var(--footer-heading-size);
   font-weight: var(--footer-heading-weight);
   line-height: 1.3;
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   color: var(--footer-text);
+}
+
+.footer-columns .footer-columns-info .footer-columns-title {
+  margin-bottom: 12px;
 }
 
 .footer-columns .footer-columns-info p {
@@ -51,19 +56,18 @@
   line-height: var(--footer-line-height);
   margin: 0 0 10px;
   color: var(--footer-text);
-  opacity: 0.95;
 }
 
 .footer-columns .footer-columns-info hr {
   border: none;
-  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  border-top: 1px solid var(--footer-divider-color);
   margin: 16px 0;
 }
 
 /* Link columns */
 .footer-columns .footer-columns-links .footer-columns-title {
   font-size: var(--footer-heading-size);
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 
 .footer-columns .footer-columns-link-list {
@@ -73,15 +77,16 @@
 }
 
 .footer-columns .footer-columns-link-list li {
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .footer-columns .footer-columns-link-list a {
   color: var(--footer-text);
   text-decoration: none;
   font-size: var(--footer-link-size);
-  line-height: 1.6;
+  line-height: 1.5;
   transition: opacity 0.2s ease;
+  display: inline-block;
 }
 
 .footer-columns .footer-columns-link-list a:hover {
@@ -94,9 +99,12 @@
   max-width: 220px;
 }
 
+.footer-columns .footer-columns-social h3,
 .footer-columns .footer-columns-social .footer-columns-title {
   font-size: var(--footer-heading-size);
-  margin-bottom: 16px;
+  font-weight: var(--footer-heading-weight);
+  margin: 0 0 16px;
+  color: var(--footer-text);
 }
 
 .footer-columns .footer-columns-social ul {
@@ -105,8 +113,8 @@
   margin: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  max-width: 216px;
+  gap: 10px;
+  max-width: 220px;
 }
 
 .footer-columns .footer-columns-social li {
@@ -119,7 +127,7 @@
   justify-content: center;
   width: var(--footer-social-icon-size);
   height: var(--footer-social-icon-size);
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.6);
   border-radius: 50%;
   color: var(--footer-text);
   text-decoration: none;
@@ -128,7 +136,7 @@
 }
 
 .footer-columns .footer-columns-social a:hover {
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.15);
   border-color: var(--footer-text);
 }
 
@@ -205,17 +213,17 @@
   }
 
   .footer-columns .footer-columns-info {
-    flex: 0 0 20%;
-    max-width: 260px;
+    flex: 0 0 22%;
+    max-width: 270px;
   }
 
   .footer-columns .footer-columns-links {
     flex: 1;
-    min-width: 180px;
+    min-width: 200px;
   }
 
   .footer-columns .footer-columns-social {
-    flex: 0 0 180px;
+    flex: 0 0 200px;
   }
 }
 

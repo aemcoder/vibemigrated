@@ -51,13 +51,13 @@ main > .section:has(.trending-story) > div {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
-  gap: 40px;
+  gap: 35px;
 }
 
 /* Featured Story (Left Column) */
 .trending-story .featured-story {
-  flex: 0 0 545px;
-  max-width: 545px;
+  flex: 0 0 560px;
+  max-width: 560px;
   padding-right: 0;
 }
 
@@ -72,7 +72,7 @@ main > .section:has(.trending-story) > div {
 
 .trending-story .featured-story .featured-image {
   width: 100%;
-  height: 330px;
+  height: 355px;
   overflow: hidden;
   margin-bottom: 0;
   background-color: #e8eef0;
@@ -142,8 +142,8 @@ main > .section:has(.trending-story) > div {
 
 /* Featured Articles (Right Column) */
 .trending-story .featured-articles {
-  flex: 0 0 695px;
-  max-width: 695px;
+  flex: 0 0 680px;
+  max-width: 680px;
 }
 
 .trending-story .featured-articles .section-title {
@@ -153,7 +153,7 @@ main > .section:has(.trending-story) > div {
 .trending-story .articles-list {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 25px;
   margin-bottom: 20px;
 }
 
@@ -166,9 +166,9 @@ main > .section:has(.trending-story) > div {
 }
 
 .trending-story .article-card .article-image {
-  flex: 0 0 195px;
-  width: 195px;
-  height: 115px;
+  flex: 0 0 215px;
+  width: 215px;
+  height: 145px;
   overflow: hidden;
   background-color: #f0f0f0;
 }
@@ -200,6 +200,7 @@ main > .section:has(.trending-story) > div {
   margin: 0 0 8px;
   font-weight: 700;
   font-family: var(--trending-story-font-family);
+  max-width: 280px;
 }
 
 .trending-story .article-card .article-title a {

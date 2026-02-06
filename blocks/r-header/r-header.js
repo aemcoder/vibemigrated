@@ -1,33 +1,51 @@
+/**
+ * R-Header Block (Rich Header)
+ * A hero banner with a full-width background image and overlay text
+ * Migrated from AstraZeneca .richHeader component
+ */
 export default function decorate(block) {
-  // Get the first row/cell which contains the content
-  const firstRow = block.querySelector(':scope > div');
-  if (!firstRow) return;
+  // Get content from the block
+  const rows = [...block.children];
 
-  const firstCell = firstRow.querySelector(':scope > div');
-  if (!firstCell) return;
+  if (rows.length === 0) return;
 
-  // Find the picture element for the background
-  const picture = firstCell.querySelector('picture');
-  const heading = firstCell.querySelector('h1, h2');
+  // Extract image and text content
+  const firstRow = rows[0];
+  const columns = [...firstRow.children];
 
+  // Find image element
+  const picture = block.querySelector('picture');
+  const img = picture?.querySelector('img');
+
+  // Find heading text
+  const heading = block.querySelector('h1, h2, h3');
+
+  // Clear the block
+  block.innerHTML = '';
+
+  // Create wrapper structure
+  const wrapper = document.createElement('div');
+  wrapper.className = 'r-header-wrapper';
+
+  // Create image container
   if (picture) {
-    // Create background container
-    const bgContainer = document.createElement('div');
-    bgContainer.className = 'r-header-background';
-    bgContainer.append(picture);
-    block.prepend(bgContainer);
+    const imageWrapper = document.createElement('div');
+    imageWrapper.className = 'r-header-image';
+    imageWrapper.appendChild(picture);
+    wrapper.appendChild(imageWrapper);
   }
+
+  // Create content container
+  const contentWrapper = document.createElement('div');
+  contentWrapper.className = 'r-header-content';
 
   if (heading) {
-    // Create content wrapper for the heading
-    const contentWrapper = document.createElement('div');
-    contentWrapper.className = 'r-header-content';
-    contentWrapper.append(heading);
-    block.append(contentWrapper);
+    const headingWrapper = document.createElement('div');
+    headingWrapper.className = 'r-header-title';
+    headingWrapper.appendChild(heading);
+    contentWrapper.appendChild(headingWrapper);
   }
 
-  // Remove the original row structure if we've restructured
-  if (picture || heading) {
-    firstRow.remove();
-  }
+  wrapper.appendChild(contentWrapper);
+  block.appendChild(wrapper);
 }

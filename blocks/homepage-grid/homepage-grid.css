@@ -1,0 +1,456 @@
+/* Homepage Grid Layout Block */
+/* Design tokens extracted from AstraZeneca homepage */
+
+.homepage-grid {
+  --grid-bg-navy: #1e2a5e;
+  --grid-bg-graphite: #3c4242;
+  --grid-bg-light: #f5f5f5;
+  --grid-text-white: #fff;
+  --grid-text-dark: #3c4242;
+  --grid-accent-gold: #d4a017;
+  --grid-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --grid-gap: 4px;
+  --grid-padding: 30px 20px 0;
+  --grid-border-radius: 0;
+  --grid-cta-padding: 15px 45px 15px 15px;
+  --grid-heading-size: 23px;
+  --grid-stat-size: 72px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 280px 280px 300px;
+  gap: var(--grid-gap);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--grid-padding);
+  font-family: var(--grid-font-family);
+}
+
+/* Grid item base */
+.homepage-grid > div {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--grid-bg-graphite);
+}
+
+/* Reset default link styles */
+.homepage-grid a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Override EDS button defaults */
+.homepage-grid a.button,
+.homepage-grid a.button:any-link {
+  all: unset;
+  cursor: pointer;
+}
+
+/* Grid cell */
+.homepage-grid-cell {
+  height: 100%;
+}
+
+/* Image handling */
+.homepage-grid picture {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.homepage-grid picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Grid layout positioning - matching AstraZeneca layout */
+/* Item 1: Quote panel - spans rows 1-2, column 1 */
+.homepage-grid-item-1 {
+  grid-column: 1;
+  grid-row: 1 / 3;
+}
+
+/* Item 2: Woman tablet - column 2, row 1 */
+.homepage-grid-item-2 {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* Item 3: Stats "198" - column 3, row 1 */
+.homepage-grid-item-3 {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+/* Item 4: Cell therapy - column 2, row 2 */
+.homepage-grid-item-4 {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+/* Item 5: Discovery Centre - column 3, row 2 */
+.homepage-grid-item-5 {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+/* Item 6: Sustainability - spans columns 1-2, row 3 */
+.homepage-grid-item-6 {
+  grid-column: 1 / 3;
+  grid-row: 3;
+}
+
+/* Item 7: Media Centre - column 3, row 3 */
+.homepage-grid-item-7 {
+  grid-column: 3;
+  grid-row: 3;
+}
+
+/* ========================================
+   QUOTE CARD (Item 1) - CEO Feature
+   ======================================== */
+.homepage-grid-quote {
+  background-color: var(--grid-bg-navy);
+  color: var(--grid-text-white);
+}
+
+.homepage-grid-quote .homepage-grid-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.homepage-grid-quote picture {
+  display: none; /* Hide placeholder image - original uses CSS background-image */
+}
+
+.homepage-grid-quote blockquote {
+  padding: 30px 25px 15px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-style: italic;
+  flex: 1;
+}
+
+.homepage-grid-quote blockquote::before {
+  content: "\201C\201C";
+  display: block;
+  color: var(--grid-accent-gold);
+  font-size: 32px;
+  font-style: normal;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.homepage-grid-quote blockquote p {
+  margin: 0 0 12px;
+}
+
+.homepage-grid-quote .homepage-grid-cite {
+  display: block;
+  margin-top: 12px;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.4;
+  opacity: 0.9;
+}
+
+.homepage-grid-quote p:last-child {
+  padding: 0 25px 25px;
+  margin: 0;
+}
+
+.homepage-grid-quote .homepage-grid-cta {
+  display: inline-block;
+  padding: 12px 40px 12px 15px;
+  background: var(--grid-text-white) !important;
+  color: var(--grid-text-dark) !important;
+  text-decoration: none !important;
+  font-size: 14px;
+  font-weight: 400;
+  border-radius: 2px;
+  position: relative;
+  border: none !important;
+}
+
+.homepage-grid-quote .homepage-grid-cta::after {
+  content: ">";
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* ========================================
+   STATISTICS CARD (Item 3)
+   ======================================== */
+.homepage-grid-stat {
+  background-color: var(--grid-bg-navy);
+  color: var(--grid-text-white);
+}
+
+.homepage-grid-stat .homepage-grid-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 25px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.homepage-grid-stat p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.homepage-grid-stat-number {
+  display: block;
+  font-size: var(--grid-stat-size);
+  font-weight: 300;
+  line-height: 1;
+  margin: 8px 0;
+}
+
+.homepage-grid-stat .homepage-grid-cta {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 15px;
+  padding: 8px 0;
+  color: var(--grid-text-white) !important;
+  text-decoration: none !important;
+  font-size: 14px;
+  border-bottom: none;
+  width: fit-content;
+  background: transparent !important;
+  border: none !important;
+}
+
+.homepage-grid-stat .homepage-grid-cta::after {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-left: 8px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='white' viewBox='0 0 24 24'%3E%3Cpath d='M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z'/%3E%3C/svg%3E") center/10px no-repeat;
+}
+
+/* ========================================
+   IMAGE CARDS WITH OVERLAY CTA (Items 2, 3, 4, 5, 7)
+   ======================================== */
+.homepage-grid-item-2,
+.homepage-grid-item-4,
+.homepage-grid-item-5,
+.homepage-grid-item-7 {
+  position: relative;
+}
+
+.homepage-grid-item-2 .homepage-grid-cell,
+.homepage-grid-item-4 .homepage-grid-cell,
+.homepage-grid-item-5 .homepage-grid-cell,
+.homepage-grid-item-7 .homepage-grid-cell {
+  position: relative;
+  height: 100%;
+}
+
+.homepage-grid-item-2 picture,
+.homepage-grid-item-4 picture,
+.homepage-grid-item-5 picture,
+.homepage-grid-item-7 picture {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* Title overlay for Discovery Centre (item 5) */
+.homepage-grid-item-5 .homepage-grid-title {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  right: 15px;
+  z-index: 2;
+  color: var(--grid-text-white);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.35;
+  margin: 0;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 50%);
+}
+
+/* CTA overlay at bottom */
+.homepage-grid-item-2 .homepage-grid-cta,
+.homepage-grid-item-4 .homepage-grid-cta,
+.homepage-grid-item-5 .homepage-grid-cta,
+.homepage-grid-item-7 .homepage-grid-cta {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  padding: 12px 40px 12px 15px;
+  background: rgb(255 255 255 / 95%) !important;
+  color: var(--grid-text-dark) !important;
+  text-decoration: none !important;
+  font-size: 13px;
+  line-height: 1.4;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+.homepage-grid-item-2 .homepage-grid-cta::after,
+.homepage-grid-item-4 .homepage-grid-cta::after,
+.homepage-grid-item-5 .homepage-grid-cta::after,
+.homepage-grid-item-7 .homepage-grid-cta::after {
+  content: ">";
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--grid-text-dark);
+  font-size: 16px;
+}
+
+/* ========================================
+   LARGE SUSTAINABILITY PANEL (Item 6)
+   ======================================== */
+.homepage-grid-item-6 {
+  position: relative;
+}
+
+.homepage-grid-item-6 .homepage-grid-cell {
+  position: relative;
+  height: 100%;
+}
+
+.homepage-grid-item-6 a {
+  display: block;
+  height: 100%;
+  position: relative;
+}
+
+.homepage-grid-item-6 picture {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.homepage-grid-item-6 .homepage-grid-title {
+  position: absolute;
+  bottom: 25px;
+  left: 25px;
+  z-index: 2;
+  color: var(--grid-text-white);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.3;
+  margin: 0;
+  padding: 10px 40px 10px 15px;
+  background: var(--grid-bg-graphite);
+}
+
+.homepage-grid-item-6 .homepage-grid-title::after {
+  content: ">";
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* ========================================
+   RESPONSIVE ADJUSTMENTS
+   ======================================== */
+@media (max-width: 900px) {
+  .homepage-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+
+  .homepage-grid-item-1 {
+    grid-column: 1 / 3;
+    grid-row: 1;
+    min-height: 350px;
+  }
+
+  .homepage-grid-item-2 {
+    grid-column: 1;
+    grid-row: 2;
+    min-height: 250px;
+  }
+
+  .homepage-grid-item-3 {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .homepage-grid-item-4 {
+    grid-column: 1;
+    grid-row: 3;
+    min-height: 250px;
+  }
+
+  .homepage-grid-item-5 {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .homepage-grid-item-6 {
+    grid-column: 1 / 3;
+    grid-row: 4;
+    min-height: 280px;
+  }
+
+  .homepage-grid-item-7 {
+    grid-column: 1 / 3;
+    grid-row: 5;
+    min-height: 250px;
+  }
+}
+
+@media (max-width: 600px) {
+  .homepage-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .homepage-grid-item-1,
+  .homepage-grid-item-2,
+  .homepage-grid-item-3,
+  .homepage-grid-item-4,
+  .homepage-grid-item-5,
+  .homepage-grid-item-6,
+  .homepage-grid-item-7 {
+    grid-column: 1;
+    grid-row: auto;
+    min-height: 280px;
+  }
+
+  .homepage-grid-quote .homepage-grid-cell {
+    grid-template-columns: 1fr;
+    grid-template-rows: 200px auto auto;
+  }
+
+  .homepage-grid-quote picture {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .homepage-grid-quote blockquote {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .homepage-grid-quote p:last-child {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .homepage-grid-stat-number {
+    font-size: 56px;
+  }
+}
