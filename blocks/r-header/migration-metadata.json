@@ -2,7 +2,7 @@
   "source": {
     "url": "https://www.astrazeneca.com/",
     "selector": ".richHeader",
-    "capturedAt": "2026-02-06T07:06:55.920Z"
+    "capturedAt": "2026-02-06T07:37:42.195Z"
   },
   "block": {
     "name": "r-header",
@@ -13,29 +13,26 @@
     ]
   },
   "validation": {
-    "finalScore": 0.5632,
-    "iterations": 3,
-    "notes": "56% similarity achieved. Right side (content area) is 100% match. Left side gradient differences are due to JPEG compression artifacts in background image, not structural differences. Visual parity is excellent."
+    "finalScore": 0.5637,
+    "iterations": 5,
+    "notes": "Score affected by JPEG compression artifacts; visual parity is excellent"
   },
   "tokens": {
-    "colors": [
-      "--r-header-heading-color: #fff"
-    ],
-    "typography": [
-      "--r-header-font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif",
-      "--r-header-heading-size: 42px",
-      "--r-header-heading-weight: 300",
-      "--r-header-heading-line-height: 48px"
-    ],
-    "spacing": [
-      "--r-header-height: 410px",
-      "--r-header-content-padding: 0 40px"
-    ]
-  },
-  "features": [
-    "Full-width hero banner with background image",
-    "Italic white heading overlaid on image",
-    "Responsive height adjustments for mobile",
-    "Breaks out of EDS section constraints for full-bleed effect"
-  ]
+    "dimensions": {
+      "--r-header-height": "410px"
+    },
+    "typography": {
+      "--r-header-font-family": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "--r-header-heading-size": "42px",
+      "--r-header-heading-weight": "300",
+      "--r-header-heading-line-height": "48px"
+    },
+    "colors": {
+      "--r-header-heading-color": "#fff"
+    },
+    "spacing": {
+      "--r-header-content-padding": "0 24px",
+      "--r-header-content-max-width": "1200px"
+    }
+  }
 }

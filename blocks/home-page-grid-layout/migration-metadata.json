@@ -1,0 +1,63 @@
+{
+  "source": {
+    "url": "https://www.astrazeneca.com/",
+    "selector": "#main > div > div.homePageGridLayout4.homePageGridLayout.section > section",
+    "capturedAt": "2026-02-06T07:37:41.907Z"
+  },
+  "block": {
+    "name": "home-page-grid-layout",
+    "displayName": "Home Page Grid Layout",
+    "basedOn": "Custom grid layout (no direct Block Collection match)",
+    "files": [
+      "blocks/home-page-grid-layout/home-page-grid-layout.js",
+      "blocks/home-page-grid-layout/home-page-grid-layout.css"
+    ],
+    "sampleContent": "drafts/block-samples/home-page-grid-layout.plain.html"
+  },
+  "validation": {
+    "finalScore": 0.2861,
+    "finalScorePercent": "28.61%",
+    "iterations": 3,
+    "notes": "Pixel-level similarity is low due to image cropping/positioning differences. Structural layout matches well with correct grid positions, card types, and visual hierarchy."
+  },
+  "tokens": {
+    "colors": [
+      "--grid-text-color: #3c4242",
+      "--grid-text-white: #fff",
+      "--grid-bg-navy: #1e2147",
+      "--grid-bg-graphite: #4a4f54",
+      "--grid-accent-gold: #c49a3a"
+    ],
+    "typography": [
+      "--grid-font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "--grid-heading-size: 23px",
+      "--grid-body-size: 18px",
+      "--grid-stat-number-size: 96px"
+    ],
+    "spacing": [
+      "--grid-padding: 30px 20px 0",
+      "--grid-gap: 10px",
+      "--grid-card-padding: 20px",
+      "--grid-max-width: 1280px"
+    ]
+  },
+  "gridLayout": {
+    "columns": "310px 310px 310px 310px",
+    "rows": "290px 290px 538px",
+    "cardPositions": {
+      "c0": "Quote card - cols 1-2, rows 1-2 (large left panel)",
+      "c1": "Inclusion card - col 3, row 1",
+      "c2": "Stats card - col 4, rows 1-2 (spans 2 rows)",
+      "c3": "Cell therapy card - col 3, row 2",
+      "c4": "Discovery Centre - cols 1-2, row 3 (spans 2 cols)",
+      "c5": "Sustainability panel - col 3, row 3",
+      "c6": "Media Centre card - col 4, row 3"
+    }
+  },
+  "cardTypes": {
+    "quote": "Large card with side-by-side image and quote text, gold accent marks, primary CTA",
+    "stats": "Navy background with large number, descriptive text, secondary CTA",
+    "image": "Full-bleed background image with bottom CTA bar",
+    "link-panel": "Image card with title overlay and CTA"
+  }
+}

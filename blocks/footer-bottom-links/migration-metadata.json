@@ -1,0 +1,47 @@
+{
+  "source": {
+    "url": "https://www.astrazeneca.com/",
+    "selector": ".footer__bottom-region",
+    "capturedAt": "2026-02-06T07:37:42.567Z"
+  },
+  "block": {
+    "name": "footer-bottom-links",
+    "basedOn": "Custom block (no Block Collection match)",
+    "files": [
+      "blocks/footer-bottom-links/footer-bottom-links.js",
+      "blocks/footer-bottom-links/footer-bottom-links.css"
+    ]
+  },
+  "validation": {
+    "finalScore": 0.9787,
+    "iterations": 5,
+    "passedThreshold": true,
+    "threshold": 0.95
+  },
+  "tokens": {
+    "colors": [
+      "--footer-bottom-bg: #1a1a2e",
+      "--footer-bottom-text: #d2d2d2",
+      "--footer-bottom-link-color: #d2d2d2",
+      "--footer-bottom-link-hover: #fff",
+      "--footer-bottom-copyright-color: #d2d2d2"
+    ],
+    "typography": [
+      "--footer-bottom-font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "--footer-bottom-font-size: 13px"
+    ],
+    "spacing": [
+      "--footer-bottom-padding: 30px 20px 20px",
+      "--footer-bottom-gap: 30px",
+      "--footer-bottom-logo-height: 32px"
+    ]
+  },
+  "content": {
+    "elements": [
+      "Logo (AstraZeneca)",
+      "Utility links (Legal notice, Privacy notice, Site map, Contact us, Cookie preferences)",
+      "Copyright text"
+    ],
+    "layout": "Horizontal row with logo left, links center, copyright right"
+  }
+}

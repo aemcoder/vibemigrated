@@ -1,4 +1,10 @@
 /* Trending Story Block - Migrated from AstraZeneca */
+/* Override parent container max-width for this block */
+main > .section:has(.trending-story) > div {
+  max-width: 1280px;
+  padding: 0;
+}
+
 .trending-story {
   /* Design tokens extracted from source */
   --trending-story-text-color: rgb(60, 66, 66);
@@ -50,8 +56,8 @@
 
 /* Featured Story (Left Column) */
 .trending-story .featured-story {
-  flex: 1;
-  max-width: 560px;
+  flex: 0 0 545px;
+  max-width: 545px;
   padding-right: 0;
 }
 
@@ -136,8 +142,8 @@
 
 /* Featured Articles (Right Column) */
 .trending-story .featured-articles {
-  flex: 1;
-  max-width: 600px;
+  flex: 0 0 695px;
+  max-width: 695px;
 }
 
 .trending-story .featured-articles .section-title {
@@ -147,8 +153,8 @@
 .trending-story .articles-list {
   display: flex;
   flex-direction: column;
-  gap: 25px;
-  margin-bottom: 30px;
+  gap: 15px;
+  margin-bottom: 20px;
 }
 
 /* Individual Article Card */
@@ -160,9 +166,9 @@
 }
 
 .trending-story .article-card .article-image {
-  flex: 0 0 175px;
-  width: 175px;
-  height: 100px;
+  flex: 0 0 195px;
+  width: 195px;
+  height: 115px;
   overflow: hidden;
   background-color: #f0f0f0;
 }
@@ -188,10 +194,10 @@
 }
 
 .trending-story .article-card .article-title {
-  font-size: 16px;
-  line-height: 22px;
+  font-size: 18px;
+  line-height: 24px;
   color: var(--trending-story-text-color);
-  margin: 0 0 5px;
+  margin: 0 0 8px;
   font-weight: 700;
   font-family: var(--trending-story-font-family);
 }

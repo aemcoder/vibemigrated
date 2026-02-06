@@ -9,8 +9,8 @@
   --grid-text-white: #fff;
   --grid-bg-navy: #1e2147;
   --grid-bg-graphite: #4a4f54;
-  --grid-bg-gold: #c49a3a;
-  --grid-accent-gold: #d4a843;
+  --grid-bg-light-gray: #e8e8e8;
+  --grid-accent-gold: #c49a3a;
   --grid-heading-size: 23px;
   --grid-heading-weight: 400;
   --grid-heading-line-height: 30px;
@@ -20,7 +20,7 @@
   --grid-stat-number-size: 96px;
   --grid-padding: 30px 20px 0;
   --grid-gap: 10px;
-  --grid-card-padding: 25px;
+  --grid-card-padding: 20px;
   --grid-border-radius: 2px;
   --grid-max-width: 1280px;
 }
@@ -45,8 +45,8 @@ main > .section.home-page-grid-layout-container > div {
 /* Grid Container */
 .home-page-grid-layout .grid-container {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: 300px 280px 538px;
+  grid-template-columns: 310px 310px 310px 310px;
+  grid-template-rows: 290px 290px 538px;
   gap: var(--grid-gap);
   width: 100%;
 }
@@ -55,7 +55,6 @@ main > .section.home-page-grid-layout-container > div {
 .home-page-grid-layout .grid-card {
   position: relative;
   overflow: hidden;
-  min-height: 200px;
   box-sizing: border-box;
 }
 
@@ -64,86 +63,96 @@ main > .section.home-page-grid-layout-container > div {
 .home-page-grid-layout .grid-card--c0 {
   grid-column: 1 / 3;
   grid-row: 1 / 3;
-  min-height: 420px;
 }
 
-/* c1 - Content card top right */
+/* c1 - Inclusion card top center */
 .home-page-grid-layout .grid-card--c1 {
   grid-column: 3 / 4;
   grid-row: 1 / 2;
 }
 
-/* c2 - Stats card middle right */
+/* c2 - Stats card right side spanning 2 rows */
 .home-page-grid-layout .grid-card--c2 {
   grid-column: 4 / 5;
   grid-row: 1 / 3;
 }
 
-/* c3 - Content card */
+/* c3 - Cell therapy card */
 .home-page-grid-layout .grid-card--c3 {
   grid-column: 3 / 4;
   grid-row: 2 / 3;
 }
 
-/* c4 - Image card spanning bottom left 2 columns */
+/* c4 - Discovery Centre card bottom left spanning 2 columns */
 .home-page-grid-layout .grid-card--c4 {
   grid-column: 1 / 3;
   grid-row: 3 / 4;
 }
 
-/* c5 - Link image panel */
+/* c5 - Sustainability panel */
 .home-page-grid-layout .grid-card--c5 {
   grid-column: 3 / 4;
   grid-row: 3 / 4;
 }
 
-/* c6 - Content card bottom right */
+/* c6 - Media Centre card bottom right */
 .home-page-grid-layout .grid-card--c6 {
   grid-column: 4 / 5;
   grid-row: 3 / 4;
 }
 
-/* Quote Card Styles */
+/* ==========================================
+   Quote Card Styles (c0)
+   ========================================== */
 .home-page-grid-layout .grid-card--quote {
   background-color: var(--grid-bg-graphite);
-  background-size: cover;
-  background-position: center;
-  color: var(--grid-text-white);
   display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
+  flex-direction: row;
+  color: var(--grid-text-white);
 }
 
-.home-page-grid-layout .grid-card--quote.has-bg-image {
-  background-blend-mode: overlay;
+.home-page-grid-layout .grid-card--quote .card-image-side {
+  width: 50%;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.home-page-grid-layout .grid-card--quote .card-image-side picture,
+.home-page-grid-layout .grid-card--quote .card-image-side img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .home-page-grid-layout .grid-card--quote .card-content {
-  padding: var(--grid-card-padding);
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 100%);
-  min-height: 50%;
+  width: 50%;
+  padding: 30px 25px;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.home-page-grid-layout .card-quote-marks {
+  margin-bottom: 10px;
+}
+
+.home-page-grid-layout .card-quote-marks span {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background-color: var(--grid-accent-gold);
+  border-radius: 50%;
+  margin-right: 3px;
 }
 
 .home-page-grid-layout .card-quote {
   margin: 0 0 15px 0;
   padding: 0;
-  padding-left: 0;
-  font-size: var(--grid-body-size);
-  line-height: var(--grid-body-line-height);
+  font-size: 16px;
+  line-height: 24px;
   font-style: italic;
-  position: relative;
-}
-
-.home-page-grid-layout .card-quote::before {
-  content: '\201C\201C';
-  font-size: 24px;
-  color: var(--grid-accent-gold);
-  font-style: normal;
-  display: block;
-  margin-bottom: 10px;
 }
 
 .home-page-grid-layout .card-quote p {
@@ -153,15 +162,46 @@ main > .section.home-page-grid-layout-container > div {
 
 .home-page-grid-layout .card-cite {
   font-style: normal;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 12px;
+  line-height: 18px;
   color: var(--grid-text-white);
   opacity: 0.9;
   margin-bottom: 20px;
   display: block;
 }
 
-/* Stats Card Styles */
+.home-page-grid-layout .card-cta-wrapper-quote {
+  margin-top: auto;
+}
+
+.home-page-grid-layout .grid-card--quote .card-cta--primary {
+  background-color: var(--grid-accent-gold);
+  color: #000;
+  padding: 12px 40px 12px 20px;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: var(--grid-border-radius);
+  position: relative;
+}
+
+.home-page-grid-layout .grid-card--quote .card-cta--primary::after {
+  content: '>';
+  position: absolute;
+  right: 15px;
+  font-weight: bold;
+}
+
+.home-page-grid-layout .grid-card--quote .card-cta--primary:hover {
+  background-color: #b8902f;
+}
+
+/* ==========================================
+   Stats Card Styles (c2)
+   ========================================== */
 .home-page-grid-layout .grid-card--stats {
   background-color: var(--grid-bg-navy);
   color: var(--grid-text-white);
@@ -195,7 +235,7 @@ main > .section.home-page-grid-layout-container > div {
 
 .home-page-grid-layout .stat-title--bottom {
   margin-top: 10px;
-  margin-bottom: 20px;
+  margin-bottom: 25px;
 }
 
 .home-page-grid-layout .stat-number {
@@ -209,7 +249,32 @@ main > .section.home-page-grid-layout-container > div {
   display: block;
 }
 
-/* Image Card Styles */
+.home-page-grid-layout .grid-card--stats .card-cta--secondary {
+  background-color: transparent;
+  color: var(--grid-text-white);
+  padding: 10px 20px;
+  border: 1px solid var(--grid-text-white);
+  border-radius: 20px;
+  text-decoration: none;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.home-page-grid-layout .grid-card--stats .card-cta--secondary::after {
+  content: '\2192';
+  margin-left: 8px;
+  font-size: 16px;
+}
+
+.home-page-grid-layout .grid-card--stats .card-cta--secondary:hover {
+  background-color: var(--grid-text-white);
+  color: var(--grid-bg-navy);
+}
+
+/* ==========================================
+   Image Card Styles (c1, c3, c4, c6)
+   ========================================== */
 .home-page-grid-layout .grid-card--image {
   background-color: var(--grid-bg-graphite);
   position: relative;
@@ -230,14 +295,15 @@ main > .section.home-page-grid-layout-container > div {
   object-fit: cover;
 }
 
+/* Title overlay for heading cards (c4, c6) */
 .home-page-grid-layout .card-title-overlay {
   position: absolute;
   bottom: 60px;
   left: 0;
   right: 0;
-  padding: 15px var(--grid-card-padding);
+  padding: 0 var(--grid-card-padding);
   color: var(--grid-text-white);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: var(--grid-heading-weight);
   line-height: 24px;
   z-index: 1;
@@ -253,7 +319,6 @@ main > .section.home-page-grid-layout-container > div {
   top: 50%;
   transform: translateY(-50%);
   text-align: left;
-  padding: 20px var(--grid-card-padding);
 }
 
 .home-page-grid-layout .card-title-overlay--heading span {
@@ -261,58 +326,19 @@ main > .section.home-page-grid-layout-container > div {
   padding: 8px 12px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
-  font-size: var(--grid-heading-size);
-  line-height: 1.8;
+  font-size: 18px;
+  line-height: 2;
+  display: inline;
 }
 
-/* Content Card Styles */
-.home-page-grid-layout .grid-card--content {
-  background-color: var(--grid-bg-graphite);
-  background-size: cover;
-  background-position: center;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-}
-
-.home-page-grid-layout .grid-card--content .card-image {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-}
-
-.home-page-grid-layout .grid-card--content .card-image picture,
-.home-page-grid-layout .grid-card--content .card-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.home-page-grid-layout .grid-card--content .card-content {
-  padding: var(--grid-card-padding);
-  position: relative;
-  z-index: 1;
-}
-
-.home-page-grid-layout .card-title {
-  margin: 0 0 15px 0;
-  font-size: var(--grid-heading-size);
-  font-weight: var(--grid-heading-weight);
-  line-height: var(--grid-heading-line-height);
-  color: var(--grid-text-white);
-}
-
-/* CTA Wrapper */
+/* CTA Wrapper at bottom of image cards */
 .home-page-grid-layout .card-cta-wrapper {
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
-  padding: 15px var(--grid-card-padding);
-  background: rgba(74, 79, 84, 0.85);
+  padding: 12px var(--grid-card-padding);
+  background: rgba(74, 79, 84, 0.9);
   z-index: 2;
 }
 
@@ -321,56 +347,108 @@ main > .section.home-page-grid-layout-container > div {
   display: inline-block;
   text-decoration: none;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 400;
   border-radius: var(--grid-border-radius);
   transition: all 0.2s ease;
   cursor: pointer;
 }
 
-.home-page-grid-layout .card-cta--primary {
-  background-color: var(--grid-accent-gold);
-  color: #000;
-  padding: 12px 24px;
-  border: none;
-}
-
-.home-page-grid-layout .card-cta--primary:hover {
-  background-color: #b8902f;
-}
-
-.home-page-grid-layout .card-cta--secondary {
-  background-color: transparent;
-  color: var(--grid-text-white);
-  padding: 12px 24px;
-  border: 1px solid var(--grid-text-white);
-}
-
-.home-page-grid-layout .card-cta--secondary:hover {
-  background-color: var(--grid-text-white);
-  color: var(--grid-bg-navy);
-}
-
 .home-page-grid-layout .card-cta--tertiary {
   background-color: transparent;
   color: var(--grid-text-white);
-  padding: 15px 45px 15px 15px;
+  padding: 0;
   position: relative;
 }
 
 .home-page-grid-layout .card-cta--tertiary::after {
-  content: '→';
-  position: absolute;
-  right: 15px;
-  top: 50%;
-  transform: translateY(-50%);
+  content: '\2192';
+  margin-left: 8px;
   transition: transform 0.2s ease;
+  display: inline-block;
 }
 
 .home-page-grid-layout .card-cta--tertiary:hover::after {
-  transform: translateY(-50%) translateX(5px);
+  transform: translateX(5px);
 }
 
-/* Responsive Design */
+/* ==========================================
+   Link Panel Styles (c5 - Sustainability)
+   ========================================== */
+.home-page-grid-layout .grid-card--link-panel {
+  background-color: var(--grid-bg-graphite);
+  position: relative;
+}
+
+.home-page-grid-layout .grid-card--link-panel .card-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.home-page-grid-layout .grid-card--link-panel .card-image picture,
+.home-page-grid-layout .grid-card--link-panel .card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-page-grid-layout .grid-card--link-panel .card-title-overlay--panel {
+  position: absolute;
+  bottom: 60px;
+  left: 0;
+  padding: 10px var(--grid-card-padding);
+  z-index: 1;
+}
+
+.home-page-grid-layout .grid-card--link-panel .card-title-overlay--panel span {
+  background-color: var(--grid-bg-graphite);
+  color: var(--grid-text-white);
+  padding: 8px 12px;
+  font-size: 18px;
+  font-weight: var(--grid-heading-weight);
+  line-height: 2;
+  display: inline;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.home-page-grid-layout .grid-card--link-panel .card-cta-wrapper {
+  background: rgba(74, 79, 84, 0.9);
+}
+
+/* ==========================================
+   Special Card Modifiers
+   ========================================== */
+
+/* Cards with heading overlay (c4, c6) */
+.home-page-grid-layout .grid-card--with-heading .card-title-overlay {
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+}
+
+.home-page-grid-layout .grid-card--with-heading .card-title-overlay span {
+  background-color: var(--grid-bg-graphite);
+  color: var(--grid-text-white);
+  padding: 8px 12px;
+  font-size: 18px;
+  line-height: 2;
+  display: inline;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* ==========================================
+   Responsive Design
+   ========================================== */
+@media (max-width: 1280px) {
+  .home-page-grid-layout .grid-container {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
 @media (max-width: 1024px) {
   .home-page-grid-layout .grid-container {
     grid-template-columns: repeat(2, 1fr);
@@ -386,31 +464,37 @@ main > .section.home-page-grid-layout-container > div {
   .home-page-grid-layout .grid-card--c1 {
     grid-column: 1 / 2;
     grid-row: 2 / 3;
+    min-height: 250px;
   }
 
   .home-page-grid-layout .grid-card--c2 {
     grid-column: 2 / 3;
     grid-row: 2 / 3;
+    min-height: 250px;
   }
 
   .home-page-grid-layout .grid-card--c3 {
     grid-column: 1 / 2;
     grid-row: 3 / 4;
+    min-height: 250px;
   }
 
   .home-page-grid-layout .grid-card--c4 {
     grid-column: 2 / 3;
     grid-row: 3 / 4;
+    min-height: 250px;
   }
 
   .home-page-grid-layout .grid-card--c5 {
     grid-column: 1 / 2;
     grid-row: 4 / 5;
+    min-height: 250px;
   }
 
   .home-page-grid-layout .grid-card--c6 {
     grid-column: 2 / 3;
     grid-row: 4 / 5;
+    min-height: 250px;
   }
 
   .home-page-grid-layout .stat-number {
@@ -426,6 +510,20 @@ main > .section.home-page-grid-layout-container > div {
   .home-page-grid-layout .grid-card {
     grid-column: 1 / -1 !important;
     grid-row: auto !important;
+    min-height: 280px;
+  }
+
+  .home-page-grid-layout .grid-card--quote {
+    flex-direction: column;
+  }
+
+  .home-page-grid-layout .grid-card--quote .card-image-side {
+    width: 100%;
+    height: 200px;
+  }
+
+  .home-page-grid-layout .grid-card--quote .card-content {
+    width: 100%;
   }
 
   .home-page-grid-layout .stat-number {

@@ -16,28 +16,31 @@ export default function decorate(block) {
 
     const cells = [...row.children];
 
-    // Determine card type from content
-    const hasBlockquote = row.querySelector('blockquote') ||
-                          cells.some(c => c.textContent.includes('quote'));
-    const hasStats = cells.some(c => /^\d+$/.test(c.textContent.trim()));
-    const hasImage = row.querySelector('picture, img');
-
-    if (hasBlockquote || (index === 0 && cells.length >= 3)) {
-      // Quote card (large left card)
+    // Determine card type based on position and content
+    if (index === 0) {
+      // c0: Quote card (large left card)
       card.classList.add('grid-card--quote');
       decorateQuoteCard(card, cells);
-    } else if (hasStats || (index === 2 && /\d+/.test(row.textContent))) {
-      // Stats card
+    } else if (index === 2) {
+      // c2: Stats card
       card.classList.add('grid-card--stats');
       decorateStatsCard(card, cells);
-    } else if (hasImage) {
-      // Image card
-      card.classList.add('grid-card--image');
+    } else if (index === 4) {
+      // c4: Discovery Centre - special heading card
+      card.classList.add('grid-card--image', 'grid-card--with-heading');
+      decorateImageCard(card, cells);
+    } else if (index === 5) {
+      // c5: Sustainability panel - link panel
+      card.classList.add('grid-card--link-panel');
+      decorateLinkPanel(card, cells);
+    } else if (index === 6) {
+      // c6: Media Centre - heading card without CTA
+      card.classList.add('grid-card--image', 'grid-card--with-heading');
       decorateImageCard(card, cells);
     } else {
-      // Content card
-      card.classList.add('grid-card--content');
-      decorateContentCard(card, cells);
+      // c1, c3: Image cards with bottom CTA
+      card.classList.add('grid-card--image');
+      decorateImageCard(card, cells);
     }
 
     gridContainer.appendChild(card);
@@ -47,21 +50,32 @@ export default function decorate(block) {
 }
 
 function decorateQuoteCard(card, cells) {
-  // Background image (first cell usually)
-  const imgCell = cells.find(c => c.querySelector('picture, img'));
+  // Create image container for left side
+  const imgCell = cells.find((c) => c.querySelector('picture, img'));
   if (imgCell) {
+    const imgContainer = document.createElement('div');
+    imgContainer.className = 'card-image-side';
     const picture = imgCell.querySelector('picture');
     if (picture) {
-      card.style.backgroundImage = `url('${picture.querySelector('img')?.src || ''}')`;
-      card.classList.add('has-bg-image');
+      imgContainer.appendChild(picture.cloneNode(true));
+    } else {
+      const img = imgCell.querySelector('img');
+      if (img) imgContainer.appendChild(img.cloneNode(true));
     }
+    card.appendChild(imgContainer);
   }
 
   const contentWrapper = document.createElement('div');
   contentWrapper.className = 'card-content';
 
+  // Quote marks
+  const quoteMarks = document.createElement('div');
+  quoteMarks.className = 'card-quote-marks';
+  quoteMarks.innerHTML = '<span></span><span></span>';
+  contentWrapper.appendChild(quoteMarks);
+
   // Quote text
-  const quoteCell = cells.find(c => !c.querySelector('picture, img') && c.textContent.trim().length > 50);
+  const quoteCell = cells.find((c) => !c.querySelector('picture, img') && !c.querySelector('a') && c.textContent.trim().length > 50);
   if (quoteCell) {
     const blockquote = document.createElement('blockquote');
     blockquote.className = 'card-quote';
@@ -74,7 +88,7 @@ function decorateQuoteCard(card, cells) {
   }
 
   // Citation/author
-  const citeCell = cells.find(c => c.textContent.includes(',') && c.textContent.length < 200 && c !== quoteCell);
+  const citeCell = cells.find((c) => c.textContent.includes(',') && c.textContent.length < 200 && c !== quoteCell && !c.querySelector('a'));
   if (citeCell) {
     const cite = document.createElement('cite');
     cite.className = 'card-cite';
@@ -83,14 +97,19 @@ function decorateQuoteCard(card, cells) {
   }
 
   // CTA button
-  const linkCell = cells.find(c => c.querySelector('a'));
+  const linkCell = cells.find((c) => c.querySelector('a'));
   if (linkCell) {
     const link = linkCell.querySelector('a');
+    const ctaWrapper = document.createElement('div');
+    ctaWrapper.className = 'card-cta-wrapper-quote';
     const cta = document.createElement('a');
     cta.href = link.href;
     cta.className = 'card-cta card-cta--primary';
-    cta.textContent = link.textContent.trim();
-    contentWrapper.appendChild(cta);
+    const span = document.createElement('span');
+    span.textContent = link.textContent.trim();
+    cta.appendChild(span);
+    ctaWrapper.appendChild(cta);
+    contentWrapper.appendChild(ctaWrapper);
   }
 
   card.appendChild(contentWrapper);
@@ -197,7 +216,7 @@ function decorateContentCard(card, cells) {
   contentWrapper.className = 'card-content';
 
   // Title (if exists)
-  const headingCell = cells.find(c => c.querySelector('h1, h2, h3, h4, h5, h6'));
+  const headingCell = cells.find((c) => c.querySelector('h1, h2, h3, h4, h5, h6'));
   if (headingCell) {
     const heading = headingCell.querySelector('h1, h2, h3, h4, h5, h6');
     const title = document.createElement('h2');
@@ -207,7 +226,7 @@ function decorateContentCard(card, cells) {
   }
 
   // CTA
-  const linkCell = cells.find(c => c.querySelector('a'));
+  const linkCell = cells.find((c) => c.querySelector('a'));
   if (linkCell) {
     const link = linkCell.querySelector('a');
     const ctaWrapper = document.createElement('div');
@@ -223,5 +242,45 @@ function decorateContentCard(card, cells) {
 
   if (contentWrapper.children.length > 0) {
     card.appendChild(contentWrapper);
+  }
+}
+
+function decorateLinkPanel(card, cells) {
+  // Background image
+  const imgCell = cells.find((c) => c.querySelector('picture, img'));
+  if (imgCell) {
+    const imgWrapper = document.createElement('div');
+    imgWrapper.className = 'card-image';
+    const picture = imgCell.querySelector('picture') || imgCell.querySelector('img');
+    if (picture) {
+      imgWrapper.appendChild(picture.cloneNode(true));
+    }
+    card.appendChild(imgWrapper);
+  }
+
+  // Title overlay
+  const headingCell = cells.find((c) => c.querySelector('h1, h2, h3, h4, h5, h6'));
+  if (headingCell) {
+    const heading = headingCell.querySelector('h1, h2, h3, h4, h5, h6');
+    const titleOverlay = document.createElement('div');
+    titleOverlay.className = 'card-title-overlay card-title-overlay--panel';
+    const titleSpan = document.createElement('span');
+    titleSpan.textContent = heading.textContent.trim();
+    titleOverlay.appendChild(titleSpan);
+    card.appendChild(titleOverlay);
+  }
+
+  // CTA at bottom
+  const linkCell = cells.find((c) => c.querySelector('a') && !c.querySelector('h1, h2, h3, h4, h5, h6'));
+  if (linkCell) {
+    const link = linkCell.querySelector('a');
+    const ctaWrapper = document.createElement('div');
+    ctaWrapper.className = 'card-cta-wrapper';
+    const cta = document.createElement('a');
+    cta.href = link.href;
+    cta.className = 'card-cta card-cta--tertiary';
+    cta.textContent = link.textContent.trim();
+    ctaWrapper.appendChild(cta);
+    card.appendChild(ctaWrapper);
   }
 }
