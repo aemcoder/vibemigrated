@@ -1,0 +1,180 @@
+/* Two Block - Design tokens extracted from AstraZeneca */
+.two-block {
+  --two-block-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --two-block-text-color: rgb(60, 66, 66);
+  --two-block-heading-size: 23px;
+  --two-block-heading-weight: 400;
+  --two-block-heading-line-height: 30px;
+  --two-block-paragraph-size: 14px;
+  --two-block-paragraph-line-height: 20px;
+  --two-block-padding: 0 20px;
+  --two-block-gap: 0;
+  --two-block-cta-padding: 15px 45px 15px 15px;
+  --two-block-cta-border-radius: 2px;
+  --two-block-cta-bg: rgb(128, 0, 128);
+  --two-block-cta-color: #fff;
+
+  font-family: var(--two-block-font-family);
+  color: var(--two-block-text-color);
+  padding: var(--two-block-padding);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.two-block > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--two-block-gap);
+}
+
+.two-block > div > div {
+  order: 1;
+  box-sizing: border-box;
+}
+
+.two-block > div > .two-block-img-col {
+  order: 0;
+}
+
+/* Headings */
+.two-block h2 {
+  font-size: var(--two-block-heading-size);
+  font-weight: var(--two-block-heading-weight);
+  line-height: var(--two-block-heading-line-height);
+  color: var(--two-block-text-color);
+  margin: 10px 0;
+}
+
+/* Paragraphs */
+.two-block p {
+  font-size: var(--two-block-paragraph-size);
+  line-height: var(--two-block-paragraph-line-height);
+  color: var(--two-block-text-color);
+  margin: 10px 0;
+}
+
+.two-block p b i,
+.two-block p i b,
+.two-block p strong em,
+.two-block p em strong {
+  font-style: italic;
+  font-weight: 700;
+}
+
+/* Images */
+.two-block img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 0;
+}
+
+.two-block picture {
+  display: block;
+}
+
+/* CTA Button */
+.two-block .two-block-cta,
+.two-block a.button {
+  display: inline-block;
+  padding: var(--two-block-cta-padding);
+  background-color: var(--two-block-cta-bg);
+  color: var(--two-block-cta-color);
+  text-decoration: none;
+  border-radius: var(--two-block-cta-border-radius);
+  font-size: var(--two-block-paragraph-size);
+  position: relative;
+  font-weight: 400;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.two-block .two-block-cta:hover,
+.two-block a.button:hover {
+  background-color: rgb(100, 0, 100);
+}
+
+.two-block .two-block-cta::after,
+.two-block a.button::after {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentcolor;
+  border-bottom: 2px solid currentcolor;
+  transform: rotate(-45deg);
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  margin-top: -4px;
+}
+
+/* Video thumbnail with play overlay */
+.two-block p.video-thumbnail {
+  position: relative;
+  margin: 10px 0;
+}
+
+.two-block .two-block-video-link {
+  display: block;
+  position: relative;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  border-radius: 0;
+  text-decoration: none;
+}
+
+.two-block .two-block-video-link::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 70px;
+  height: 70px;
+  background-color: rgb(128, 0, 128);
+  border-radius: 50%;
+  z-index: 1;
+  opacity: 0.9;
+}
+
+.two-block .two-block-video-link::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-35%, -50%);
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 12px 0 12px 20px;
+  border-color: transparent transparent transparent #fff;
+  z-index: 2;
+}
+
+/* Desktop layout */
+@media (width >= 900px) {
+  .two-block > div {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .two-block > div > div {
+    order: unset;
+    flex: 1;
+  }
+
+  .two-block > div > div:first-child {
+    padding-right: 20px;
+    box-sizing: border-box;
+  }
+
+  .two-block > div > div:last-child {
+    padding-left: 0;
+    box-sizing: border-box;
+  }
+}

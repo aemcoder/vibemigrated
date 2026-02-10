@@ -1,0 +1,230 @@
+/* Article Grid Block - Design tokens extracted from AstraZeneca */
+.article-grid {
+  /* Colors */
+  --article-grid-text: rgb(60, 66, 66);
+  --article-grid-category: #830051;
+  --article-grid-category-hover: #6a0042;
+  --article-grid-button-bg: #830051;
+  --article-grid-button-text: #fff;
+
+  /* Typography */
+  --article-grid-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --article-grid-title-size: 23px;
+  --article-grid-title-line-height: 30px;
+  --article-grid-section-title-size: 28px;
+  --article-grid-section-title-weight: 400;
+  --article-grid-category-size: 14px;
+  --article-grid-card-title-size: 16px;
+  --article-grid-card-title-line-height: 22px;
+
+  /* Spacing */
+  --article-grid-gap: 20px;
+
+  font-family: var(--article-grid-font);
+  color: var(--article-grid-text);
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.article-grid-wrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: var(--article-grid-gap);
+  width: 100%;
+}
+
+/* Featured article section (left column - 55%) */
+.article-grid-featured {
+  flex: 0 0 55%;
+  max-width: 55%;
+  display: flex;
+  flex-direction: column;
+}
+
+.article-grid-section-title {
+  font-size: var(--article-grid-section-title-size);
+  font-weight: var(--article-grid-section-title-weight);
+  line-height: 36.5px;
+  color: var(--article-grid-text);
+  margin: 0 0 15px;
+}
+
+.article-grid-featured .article-grid-image {
+  width: 100%;
+  height: 0;
+  padding-bottom: 55.56%; /* Approx 9:5 aspect ratio */
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 0;
+}
+
+.article-grid-featured .article-grid-image img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.article-grid-featured .article-grid-content {
+  padding-top: 0;
+}
+
+.article-grid-featured .article-grid-title {
+  font-size: var(--article-grid-title-size);
+  line-height: var(--article-grid-title-line-height);
+  font-weight: 400;
+  margin: 25px 0 5px;
+}
+
+.article-grid-featured .article-grid-title a {
+  color: var(--article-grid-text);
+  text-decoration: none;
+}
+
+.article-grid-featured .article-grid-title a:hover {
+  text-decoration: underline;
+}
+
+/* Right column - cards section (45%) */
+.article-grid-cards {
+  flex: 0 0 calc(45% - 20px);
+  max-width: calc(45% - 20px);
+  display: flex;
+  flex-direction: column;
+}
+
+.article-grid-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Regular article cards (horizontal layout) */
+.article-grid-card {
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+  align-items: flex-start;
+}
+
+.article-grid-card .article-grid-image {
+  flex: 0 0 170px;
+  width: 170px;
+  height: 128px;
+  overflow: hidden;
+}
+
+.article-grid-card .article-grid-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.article-grid-card .article-grid-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 0;
+}
+
+.article-grid-card .article-grid-title {
+  font-size: var(--article-grid-card-title-size);
+  line-height: var(--article-grid-card-title-line-height);
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.article-grid-card .article-grid-title a {
+  color: var(--article-grid-text);
+  text-decoration: none;
+}
+
+.article-grid-card .article-grid-title a:hover {
+  text-decoration: underline;
+}
+
+/* Category links */
+.article-grid-category {
+  font-size: var(--article-grid-category-size);
+  margin-top: 5px;
+  display: block;
+}
+
+.article-grid-category a {
+  color: var(--article-grid-category);
+  text-decoration: none;
+  font-weight: 400;
+}
+
+.article-grid-category a:hover {
+  color: var(--article-grid-category-hover);
+  text-decoration: underline;
+}
+
+/* CTA section */
+.article-grid-cta {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 20px;
+  padding-top: 0;
+}
+
+.article-grid-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--article-grid-button-bg);
+  color: var(--article-grid-button-text);
+  padding: 14px 24px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 400;
+  border-radius: 0;
+  border: none;
+  transition: background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.article-grid-button::after {
+  content: "›";
+  font-size: 20px;
+  font-weight: 300;
+  margin-left: 5px;
+}
+
+.article-grid-button:hover {
+  background-color: var(--article-grid-category-hover);
+  color: var(--article-grid-button-text);
+}
+
+/* Responsive adjustments */
+@media (max-width: 899px) {
+  .article-grid-wrapper {
+    flex-direction: column;
+  }
+
+  .article-grid-featured,
+  .article-grid-cards {
+    flex: 1;
+    max-width: 100%;
+  }
+
+  .article-grid-card {
+    flex-direction: row;
+    gap: 15px;
+  }
+
+  .article-grid-card .article-grid-image {
+    flex: 0 0 120px;
+    width: 120px;
+    height: 90px;
+  }
+}
