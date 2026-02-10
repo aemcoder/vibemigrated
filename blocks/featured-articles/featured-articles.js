@@ -40,4 +40,3 @@ export default function decorate(block) {
   const articlesRow = rows[1];
   articlesRow.classList.add('articles-list');
 }
-
