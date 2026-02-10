@@ -1,0 +1,261 @@
+/* Footer Links Block - Design tokens extracted from AstraZeneca */
+.footer-links {
+  --footer-bg: #1b1b1b;
+  --footer-text: #ffffff;
+  --footer-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --footer-heading-size: 23px;
+  --footer-heading-weight: 400;
+  --footer-heading-line-height: 30px;
+  --footer-body-size: 14px;
+  --footer-body-line-height: 20px;
+  --footer-small-size: 10px;
+  --footer-small-line-height: 13px;
+  --footer-link-hover: #cccccc;
+  --footer-padding: 40px 20px;
+  --footer-gap: 40px;
+  --footer-social-icon-size: 40px;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--footer-gap);
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  font-family: var(--footer-font-family);
+  padding: var(--footer-padding);
+  box-sizing: border-box;
+}
+
+/* Column layout */
+.footer-links-column {
+  flex: 1;
+  min-width: 200px;
+}
+
+.footer-links-column-1 {
+  flex: 1.2;
+  max-width: 280px;
+}
+
+.footer-links-column-2,
+.footer-links-column-3 {
+  flex: 1.5;
+}
+
+.footer-links-column-4 {
+  flex: 1;
+  max-width: 260px;
+}
+
+/* Headings */
+.footer-links .footer-links-title,
+.footer-links h2,
+.footer-links h3 {
+  font-size: var(--footer-heading-size);
+  font-weight: var(--footer-heading-weight);
+  line-height: var(--footer-heading-line-height);
+  color: var(--footer-text);
+  margin: 0 0 16px 0;
+}
+
+.footer-links .footer-links-title a,
+.footer-links h2 a,
+.footer-links h3 a {
+  color: var(--footer-text);
+  text-decoration: none;
+}
+
+.footer-links .footer-links-title a:hover,
+.footer-links h2 a:hover,
+.footer-links h3 a:hover {
+  color: var(--footer-link-hover);
+}
+
+/* Paragraphs / description text */
+.footer-links p {
+  font-size: var(--footer-small-size);
+  line-height: var(--footer-small-line-height);
+  color: var(--footer-text);
+  margin: 10px 0;
+}
+
+.footer-links-column-1 p:first-of-type {
+  font-size: var(--footer-small-size);
+  line-height: var(--footer-small-line-height);
+}
+
+/* Links lists */
+.footer-links-list,
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links-list li,
+.footer-links ul li {
+  margin-bottom: 6px;
+}
+
+.footer-links-list a,
+.footer-links ul a {
+  color: var(--footer-text);
+  text-decoration: none;
+  font-size: var(--footer-body-size);
+  line-height: var(--footer-body-line-height);
+  transition: color 0.2s ease;
+}
+
+.footer-links-list a:hover,
+.footer-links ul a:hover {
+  color: var(--footer-link-hover);
+}
+
+/* Social media column */
+.footer-links-social h2,
+.footer-links-social h3,
+.footer-links-column-4 h2,
+.footer-links-column-4 h3 {
+  /* Hide "Social Media" heading as icons are self-explanatory in the visual */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.footer-links-social ul,
+.footer-links-column-4 ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.footer-links-social li,
+.footer-links-column-4 li {
+  margin: 0;
+}
+
+.footer-links-social a,
+.footer-links-column-4 a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--footer-social-icon-size);
+  height: var(--footer-social-icon-size);
+  border: 1px solid var(--footer-text);
+  border-radius: 50%;
+  color: var(--footer-text);
+  text-decoration: none;
+  font-size: 0;
+  overflow: hidden;
+  text-indent: -9999px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Ensure pseudo-element is visible */
+.footer-links-social a::before,
+.footer-links-column-4 a::before {
+  text-indent: 0;
+}
+
+.footer-links-social a:hover,
+.footer-links-column-4 a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Social icons using CSS pseudo-elements */
+.footer-links-social a::before,
+.footer-links-column-4 a::before {
+  font-size: 18px;
+  font-family: Arial, sans-serif;
+}
+
+.social-linkedin::before,
+.footer-links-column-4 li:nth-child(1) a::before {
+  content: "in";
+  font-weight: 700;
+}
+
+.social-instagram::before,
+.footer-links-column-4 li:nth-child(2) a::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.social-facebook::before,
+.footer-links-column-4 li:nth-child(3) a::before {
+  content: "f";
+  font-weight: 700;
+}
+
+.social-twitter::before,
+.footer-links-column-4 li:nth-child(4) a::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.social-youtube::before,
+.footer-links-column-4 li:nth-child(5) a::before {
+  content: "";
+  width: 20px;
+  height: 14px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.social-glassdoor::before,
+.footer-links-column-4 li:nth-child(6) a::before {
+  content: "";
+  width: 16px;
+  height: 18px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M17.144 20.572H5.428v-2.285h11.716v-2.286H3.143V2.857h14.001v17.715zm0-20.572H3.143A3.143 3.143 0 0 0 0 3.143v18.286a2.57 2.57 0 0 0 2.572 2.571h14.572a3.143 3.143 0 0 0 3.143-3.143V3.143A3.143 3.143 0 0 0 17.144 0z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Horizontal rule/spacer */
+.footer-links hr {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  margin: 16px 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .footer-links {
+    flex-direction: column;
+  }
+
+  .footer-links-column {
+    max-width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .footer-links-social h2,
+  .footer-links-social h3,
+  .footer-links-column-4 h2,
+  .footer-links-column-4 h3 {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 0;
+    margin: 0 0 16px 0;
+    overflow: visible;
+    clip: auto;
+  }
+}

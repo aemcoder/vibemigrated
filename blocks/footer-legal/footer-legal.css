@@ -1,0 +1,154 @@
+/* Footer Legal Block
+ * Migrated from AstraZeneca .footer__bottom-region
+ * Displays logo, utility links, and copyright in a horizontal bar
+ */
+
+/* Design tokens extracted from source */
+.footer-legal {
+  --footer-legal-bg: #2d2d2d;
+  --footer-legal-text: #ffffff;
+  --footer-legal-link: #d2d2d2;
+  --footer-legal-link-hover: #ffffff;
+  --footer-legal-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --footer-legal-font-size: 12px;
+  --footer-legal-line-height: 1.3;
+  --footer-legal-padding: 30px 20px;
+  --footer-legal-max-width: 1280px;
+  --footer-legal-logo-height: 40px;
+  --footer-legal-gap: 24px;
+
+  background-color: var(--footer-legal-bg);
+  color: var(--footer-legal-text);
+  font-family: var(--footer-legal-font-family);
+  font-size: var(--footer-legal-font-size);
+  line-height: var(--footer-legal-line-height);
+  width: 100%;
+}
+
+/* Container layout */
+.footer-legal .footer-legal-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: var(--footer-legal-max-width);
+  margin: 0 auto;
+  padding: var(--footer-legal-padding);
+}
+
+@media (width >= 768px) {
+  .footer-legal .footer-legal-container {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* Logo */
+.footer-legal .footer-legal-logo {
+  flex-shrink: 0;
+  order: 1;
+}
+
+.footer-legal .footer-legal-logo img {
+  height: var(--footer-legal-logo-height);
+  width: auto;
+  display: block;
+  filter: brightness(0) invert(1);
+}
+
+/* Utility links */
+.footer-legal .footer-legal-links {
+  order: 2;
+  flex: 1;
+}
+
+/* Reset all button wrapper styles */
+.footer-legal .footer-legal-links .button-container,
+.footer-legal .footer-legal-links p {
+  margin: 0;
+  padding: 0;
+}
+
+.footer-legal .footer-legal-links a.button,
+.footer-legal .footer-legal-links a.button.primary,
+.footer-legal .footer-legal-links a.button.secondary {
+  all: unset;
+  cursor: pointer;
+}
+
+.footer-legal .footer-legal-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px var(--footer-legal-gap);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  justify-content: flex-start;
+}
+
+@media (width >= 768px) {
+  .footer-legal .footer-legal-links ul {
+    justify-content: center;
+  }
+}
+
+.footer-legal .footer-legal-links li {
+  margin: 0;
+}
+
+.footer-legal .footer-legal-links a {
+  color: var(--footer-legal-link);
+  text-decoration: none;
+  font-size: var(--footer-legal-font-size);
+  transition: color 0.2s ease;
+  white-space: nowrap;
+  /* Override EDS button styles */
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  font-weight: 400;
+}
+
+.footer-legal .footer-legal-links a:hover,
+.footer-legal .footer-legal-links a:focus {
+  color: var(--footer-legal-link-hover);
+  text-decoration: underline;
+}
+
+/* Copyright */
+.footer-legal .footer-legal-copyright {
+  order: 3;
+  font-size: var(--footer-legal-font-size);
+  color: var(--footer-legal-text);
+  white-space: nowrap;
+  margin: 0;
+}
+
+@media (width >= 768px) {
+  .footer-legal .footer-legal-copyright {
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+}
+
+/* Mobile-first adjustments */
+@media (width < 768px) {
+  .footer-legal .footer-legal-container {
+    padding: 24px 16px;
+  }
+
+  .footer-legal .footer-legal-logo {
+    order: 1;
+  }
+
+  .footer-legal .footer-legal-links {
+    order: 2;
+  }
+
+  .footer-legal .footer-legal-copyright {
+    order: 3;
+  }
+}

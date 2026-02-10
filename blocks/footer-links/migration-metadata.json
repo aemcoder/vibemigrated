@@ -1,0 +1,66 @@
+{
+  "source": {
+    "url": "https://www.astrazeneca.com/",
+    "selector": ".footer__top-region",
+    "capturedAt": "2026-02-10T14:47:53.953Z"
+  },
+  "block": {
+    "name": "footer-links",
+    "basedOn": "Custom (inspired by columns pattern)",
+    "files": [
+      "blocks/footer-links/footer-links.js",
+      "blocks/footer-links/footer-links.css"
+    ],
+    "sampleContent": "drafts/block-samples/footer-links.plain.html"
+  },
+  "validation": {
+    "finalScore": 0.957,
+    "iterations": 2,
+    "iterationLog": [
+      {
+        "iteration": 1,
+        "score": 0.9568,
+        "adjustments": "Initial implementation with design tokens"
+      },
+      {
+        "iteration": 2,
+        "score": 0.957,
+        "adjustments": "Fixed social icon text visibility, adjusted list item spacing"
+      }
+    ]
+  },
+  "tokens": {
+    "colors": [
+      "--footer-bg: #1b1b1b",
+      "--footer-text: #ffffff",
+      "--footer-link-hover: #cccccc"
+    ],
+    "typography": [
+      "--footer-font-family: Helvetica Neue, Helvetica, Arial, sans-serif",
+      "--footer-heading-size: 23px",
+      "--footer-heading-weight: 400",
+      "--footer-body-size: 14px",
+      "--footer-small-size: 10px"
+    ],
+    "spacing": [
+      "--footer-padding: 40px 20px",
+      "--footer-gap: 40px",
+      "--footer-social-icon-size: 40px"
+    ]
+  },
+  "structure": {
+    "columns": 4,
+    "column1": "Site info with title, description, and metadata",
+    "column2": "Resources links list (8 items)",
+    "column3": "Quick links list (9 items)",
+    "column4": "Social media icons (6 platforms)"
+  },
+  "socialPlatforms": [
+    "LinkedIn",
+    "Instagram",
+    "Facebook",
+    "X (Twitter)",
+    "YouTube",
+    "Glassdoor"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "source": {
+    "url": "https://www.astrazeneca.com/",
+    "selector": ".footer__bottom-region",
+    "capturedAt": "2026-02-10T14:37:20.756Z"
+  },
+  "block": {
+    "name": "footer-legal",
+    "basedOn": "Custom block (no Block Collection match)",
+    "files": [
+      "blocks/footer-legal/footer-legal.js",
+      "blocks/footer-legal/footer-legal.css"
+    ],
+    "sampleContent": "drafts/block-samples/footer-legal.plain.html"
+  },
+  "validation": {
+    "finalScore": 0.9725,
+    "iterations": 2,
+    "threshold": 0.95
+  },
+  "tokens": {
+    "colors": {
+      "--footer-legal-bg": "#2d2d2d",
+      "--footer-legal-text": "#ffffff",
+      "--footer-legal-link": "#d2d2d2",
+      "--footer-legal-link-hover": "#ffffff"
+    },
+    "typography": {
+      "--footer-legal-font-family": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "--footer-legal-font-size": "12px",
+      "--footer-legal-line-height": "1.3"
+    },
+    "spacing": {
+      "--footer-legal-padding": "30px 20px",
+      "--footer-legal-gap": "24px",
+      "--footer-legal-logo-height": "40px",
+      "--footer-legal-max-width": "1280px"
+    }
+  },
+  "content": {
+    "elements": [
+      {
+        "type": "logo",
+        "description": "Brand logo displayed in white (inverted filter applied)"
+      },
+      {
+        "type": "links",
+        "description": "Horizontal list of utility/legal links",
+        "items": [
+          "Legal notice and Terms of Use",
+          "Privacy notice",
+          "Site map",
+          "Contact us",
+          "Cookie preferences"
+        ]
+      },
+      {
+        "type": "copyright",
+        "description": "Copyright text with current year"
+      }
+    ]
+  }
+}
