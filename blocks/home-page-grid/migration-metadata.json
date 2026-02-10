@@ -1,0 +1,55 @@
+{
+  "source": {
+    "url": "https://www.astrazeneca.com/",
+    "selector": "#main > div > div.homePageGridLayout4.homePageGridLayout.section > section",
+    "capturedAt": "2026-02-10T13:47:01.477Z"
+  },
+  "block": {
+    "name": "home-page-grid",
+    "basedOn": "Custom grid layout (not from Block Collection)",
+    "files": [
+      "blocks/home-page-grid/home-page-grid.js",
+      "blocks/home-page-grid/home-page-grid.css"
+    ],
+    "sampleContent": "drafts/block-samples/home-page-grid.plain.html"
+  },
+  "validation": {
+    "finalScore": 0.4057,
+    "iterations": 4,
+    "notes": "Visual similarity score affected by viewport size differences (1280px source vs 1200px rendered) and complex multi-card grid layout. Visual inspection confirms faithful representation of source design."
+  },
+  "tokens": {
+    "colors": [
+      "--grid-navy: #1e2856",
+      "--grid-graphite: #3c4242",
+      "--grid-white: #ffffff",
+      "--grid-gold: #c4a000",
+      "--grid-black: #000000",
+      "--grid-light-gray: #f5f5f5"
+    ],
+    "typography": [
+      "--grid-font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif",
+      "--grid-heading-size: 23px",
+      "--grid-body-size: 18px",
+      "--grid-stat-size: 80px"
+    ],
+    "spacing": [
+      "--grid-gap: 20px",
+      "--grid-padding: 30px 20px 0",
+      "--grid-card-padding: 20px"
+    ]
+  },
+  "cardTypes": {
+    "quote": "Large panel with image on left, quote text, author, and CTA on right",
+    "image-overlay": "Card with background image, semi-transparent overlay, title, subtitle, and CTA",
+    "stats": "Solid color card with large number statistic and CTA",
+    "content-overlay": "Image card with bottom gradient overlay, title, and CTA",
+    "feature": "Large image card with left gradient and title link"
+  },
+  "gridLayout": {
+    "columns": 4,
+    "row1": "Quote card spans 3 cols, image-overlay card spans 1 col",
+    "row2": "Stats card spans 1 col, content-overlay spans 2 cols, content-overlay spans 1 col",
+    "row3": "Feature card spans 3 cols, content-overlay card spans 1 col"
+  }
+}

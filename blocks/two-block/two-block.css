@@ -1,0 +1,171 @@
+/* Two Block - Design Tokens from AstraZeneca */
+.two-block {
+  /* Colors */
+  --two-block-text-color: rgb(60, 66, 66);
+  --two-block-bg: transparent;
+  --two-block-button-border: rgb(60, 66, 66);
+  --two-block-button-bg: transparent;
+  --two-block-button-hover-bg: rgb(60, 66, 66);
+  --two-block-button-hover-text: #fff;
+
+  /* Typography */
+  --two-block-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --two-block-heading-size: 23px;
+  --two-block-heading-weight: 400;
+  --two-block-heading-line-height: 30px;
+  --two-block-text-size: 14px;
+  --two-block-text-line-height: 20px;
+
+  /* Spacing */
+  --two-block-padding: 0 20px;
+  --two-block-gap: 30px;
+  --two-block-vertical-spacing: 10px;
+  --two-block-button-padding: 15px 45px 15px 15px;
+
+  /* Styles */
+  font-family: var(--two-block-font-family);
+  color: var(--two-block-text-color);
+  background: var(--two-block-bg);
+  padding: var(--two-block-padding);
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.two-block > div {
+  display: flex;
+  gap: var(--two-block-gap);
+  align-items: flex-start;
+}
+
+.two-block > div > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.two-block > div > div:first-child {
+  flex: 0 0 48%;
+}
+
+.two-block > div > div:last-child {
+  flex: 0 0 50%;
+}
+
+/* Heading styles */
+.two-block h2 {
+  font-size: var(--two-block-heading-size);
+  font-weight: var(--two-block-heading-weight);
+  line-height: var(--two-block-heading-line-height);
+  color: var(--two-block-text-color);
+  margin: var(--two-block-vertical-spacing) 0;
+}
+
+/* Paragraph styles */
+.two-block p {
+  font-size: var(--two-block-text-size);
+  line-height: var(--two-block-text-line-height);
+  color: var(--two-block-text-color);
+  margin: var(--two-block-vertical-spacing) 0;
+}
+
+/* Italic text above image */
+.two-block > div > div:last-child > p:first-child {
+  font-style: italic;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+/* Override EDS default button styles - use high specificity */
+.two-block p.button-container {
+  margin-top: 20px;
+}
+
+.two-block p.button-container a.button,
+.two-block a.button {
+  display: inline-block;
+  padding: var(--two-block-button-padding) !important;
+  border: 1px solid var(--two-block-button-border) !important;
+  border-radius: 2px !important;
+  background: var(--two-block-button-bg) !important;
+  color: var(--two-block-text-color) !important;
+  text-decoration: none !important;
+  font-size: var(--two-block-text-size) !important;
+  font-weight: 400 !important;
+  position: relative;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.two-block p.button-container a.button::after,
+.two-block a.button::after {
+  content: ">";
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: 300;
+}
+
+.two-block p.button-container a.button:hover,
+.two-block a.button:hover {
+  background: var(--two-block-button-hover-bg) !important;
+  color: var(--two-block-button-hover-text) !important;
+}
+
+/* Image container */
+.two-block > div > div:last-child picture {
+  display: block;
+  width: 100%;
+}
+
+.two-block > div > div:last-child img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Video play overlay */
+.two-block .video-container {
+  position: relative;
+}
+
+.two-block .video-container .play-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.two-block .video-container:hover .play-overlay {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.two-block .video-container .play-overlay::after {
+  content: "";
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 10px 0 10px 18px;
+  border-color: transparent transparent transparent #fff;
+  margin-left: 4px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .two-block > div {
+    flex-direction: column;
+  }
+
+  .two-block > div > div:first-child,
+  .two-block > div > div:last-child {
+    flex: 1 1 100%;
+  }
+}
