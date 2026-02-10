@@ -1,0 +1,207 @@
+/* Bottom Section Content Block */
+/* Design tokens extracted from AstraZeneca homepage */
+
+.bottom-section-content {
+  /* Design Tokens */
+  --bsc-text-color: rgb(60, 66, 66);
+  --bsc-accent-color: #830051;
+  --bsc-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --bsc-heading-size: 28px;
+  --bsc-heading-weight: 400;
+  --bsc-heading-line-height: 1.3;
+  --bsc-text-size: 23px;
+  --bsc-text-line-height: 30px;
+  --bsc-small-text-size: 16px;
+  --bsc-category-size: 14px;
+  --bsc-gap: 40px;
+
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: var(--bsc-gap);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0;
+  font-family: var(--bsc-font-family);
+  color: var(--bsc-text-color);
+}
+
+/* Reset link styles within the block */
+.bottom-section-content a:any-link {
+  all: unset;
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+}
+
+.bottom-section-content a:hover {
+  text-decoration: underline;
+}
+
+/* Left Column - Featured Story */
+.bottom-section-content > div:first-child {
+  flex: 0 0 42%;
+  max-width: 540px;
+}
+
+.bottom-section-content > div:first-child > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.bottom-section-content h2 {
+  font-size: var(--bsc-heading-size);
+  font-weight: var(--bsc-heading-weight);
+  line-height: var(--bsc-heading-line-height);
+  color: var(--bsc-text-color);
+  margin: 0 0 15px;
+}
+
+/* Featured Image */
+.bottom-section-content > div:first-child picture {
+  display: block;
+  margin-bottom: 25px;
+}
+
+.bottom-section-content > div:first-child img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Featured Content Text */
+.bottom-section-content > div:first-child p {
+  margin: 0 0 5px;
+  font-size: var(--bsc-text-size);
+  line-height: var(--bsc-text-line-height);
+  color: var(--bsc-text-color);
+}
+
+/* Category styling */
+.bottom-section-content p.category {
+  font-size: var(--bsc-category-size) !important;
+  color: var(--bsc-accent-color) !important;
+  margin-top: 5px !important;
+}
+
+/* Right Column - Featured Articles */
+.bottom-section-content > div:last-child {
+  flex: 0 0 55%;
+  max-width: 620px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Article Cards */
+.bottom-section-content .article-card {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.bottom-section-content .article-card .card-image {
+  flex-shrink: 0;
+  width: 200px;
+}
+
+.bottom-section-content .article-card .card-image picture {
+  display: block;
+  margin: 0;
+}
+
+.bottom-section-content .article-card .card-image img {
+  width: 200px;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.bottom-section-content .article-card .card-text {
+  flex: 1;
+}
+
+.bottom-section-content .article-card .card-text p {
+  margin: 0 0 5px;
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--bsc-text-color);
+}
+
+.bottom-section-content .article-card .card-text p strong {
+  font-weight: 700;
+}
+
+/* CTA Button */
+.bottom-section-content .cta {
+  margin-top: 10px;
+}
+
+.bottom-section-content .cta p {
+  margin: 0;
+}
+
+.bottom-section-content .cta a:any-link {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--bsc-accent-color);
+  color: #fff;
+  padding: 12px 24px;
+  font-size: var(--bsc-small-text-size);
+  font-weight: 400;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.bottom-section-content .cta a::after {
+  content: ">";
+  font-size: 14px;
+}
+
+.bottom-section-content .cta a:hover {
+  background-color: #6a0042;
+  text-decoration: none;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .bottom-section-content {
+    flex-direction: column;
+    gap: 40px;
+    padding: 30px 20px;
+  }
+
+  .bottom-section-content > div:first-child,
+  .bottom-section-content > div:last-child {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .bottom-section-content {
+    --bsc-heading-size: 24px;
+    --bsc-text-size: 18px;
+    --bsc-text-line-height: 26px;
+  }
+
+  .bottom-section-content .article-card {
+    flex-direction: column;
+  }
+
+  .bottom-section-content .article-card .card-image {
+    width: 100%;
+  }
+
+  .bottom-section-content .article-card .card-image img {
+    width: 100%;
+  }
+}

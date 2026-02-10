@@ -1,20 +1,209 @@
+/* AstraZeneca Footer - Design tokens extracted from source */
 footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
+  --footer-bg: rgb(27, 27, 27);
+  --footer-text: rgb(255, 255, 255);
+  --footer-text-muted: rgba(255, 255, 255, 0.7);
+  --footer-border: rgba(255, 255, 255, 0.2);
+  --footer-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --footer-heading-size: 23px;
+  --footer-body-size: 14px;
+  --footer-small-size: 10px;
+  --footer-link-size: 14px;
+  --footer-max-width: 1200px;
+  --footer-padding: 40px 24px 10px;
+  --footer-social-icon-size: 40px;
+
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  font-family: var(--footer-font);
+  font-size: var(--footer-body-size);
 }
 
 footer .footer > div {
   margin: auto;
-  max-width: 1200px;
-  padding: 40px 24px 24px;
+  max-width: var(--footer-max-width);
+  padding: var(--footer-padding);
 }
 
-footer .footer p {
+/* Top region with columns */
+footer .footer .footer-top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--footer-border);
+}
+
+@media (min-width: 900px) {
+  footer .footer .footer-top {
+    grid-template-columns: 1.2fr 1fr 1fr auto;
+    gap: 40px;
+  }
+}
+
+/* Column styling */
+footer .footer .footer-column {
+  min-width: 0;
+}
+
+/* Headings */
+footer .footer h3,
+footer .footer .footer-column > p:first-child strong {
+  font-size: var(--footer-heading-size);
+  font-weight: 400;
+  line-height: 1.3;
+  margin: 0 0 16px;
+  color: var(--footer-text);
+}
+
+footer .footer h3 a {
+  color: var(--footer-text);
+  text-decoration: none;
+}
+
+footer .footer h3 a:hover {
+  text-decoration: underline;
+}
+
+/* Description text in first column */
+footer .footer .footer-column:first-child p {
+  font-size: var(--footer-body-size);
+  line-height: 1.5;
+  margin: 0 0 16px;
+  color: var(--footer-text);
+}
+
+/* Veeva ID / small text */
+footer .footer .footer-column:first-child p:last-of-type {
+  font-size: var(--footer-small-size);
+  color: var(--footer-text);
+  margin-top: 24px;
+  line-height: 1.4;
+}
+
+/* Links lists */
+footer .footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+footer .footer ul li {
+  margin: 0 0 8px;
+}
+
+footer .footer ul li a {
+  color: var(--footer-text);
+  font-size: var(--footer-link-size);
+  text-decoration: none;
+  line-height: 1.7;
+}
+
+footer .footer ul li a:hover {
+  text-decoration: underline;
+}
+
+/* Social media column */
+footer .footer .footer-social {
+  display: grid;
+  grid-template-columns: repeat(5, var(--footer-social-icon-size));
+  gap: 8px;
+  width: fit-content;
+}
+
+footer .footer .footer-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--footer-social-icon-size);
+  height: var(--footer-social-icon-size);
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+footer .footer .footer-social a:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+footer .footer .footer-social .icon {
+  width: 20px;
+  height: 20px;
+}
+
+footer .footer .footer-social .icon img,
+footer .footer .footer-social .icon svg {
+  width: 100%;
+  height: 100%;
+  filter: brightness(0) invert(1);
+}
+
+/* Bottom region */
+footer .footer .footer-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 20px;
+  align-items: flex-start;
+}
+
+@media (min-width: 900px) {
+  footer .footer .footer-bottom {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* Logo */
+footer .footer .footer-logo {
+  display: block;
+}
+
+footer .footer .footer-logo img {
+  height: 32px;
+  width: auto;
+}
+
+/* Utility links */
+footer .footer .footer-utility {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+footer .footer .footer-utility li {
   margin: 0;
 }
 
-@media (width >= 900px) {
+footer .footer .footer-utility a {
+  color: var(--footer-text);
+  font-size: var(--footer-small-size);
+  text-decoration: none;
+}
+
+footer .footer .footer-utility a:hover {
+  text-decoration: underline;
+}
+
+/* Copyright */
+footer .footer .footer-copyright {
+  font-size: var(--footer-small-size);
+  color: var(--footer-text);
+  margin: 0;
+  white-space: nowrap;
+}
+
+@media (min-width: 900px) {
   footer .footer > div {
-    padding: 40px 32px 24px;
+    padding: 40px 32px 10px;
   }
+}
+
+/* Reset default paragraph margins */
+footer .footer p {
+  margin: 0;
 }
