@@ -1,0 +1,119 @@
+/* Footer Bottom Block Styles */
+.footer-bottom {
+  /* Design tokens extracted from source */
+  --footer-bottom-bg: #007d8a;
+  --footer-bottom-text: #fff;
+  --footer-bottom-font-size: 12px;
+  --footer-bottom-line-height: 16px;
+  --footer-bottom-padding-y: 20px;
+  --footer-bottom-padding-x: 24px;
+  --footer-bottom-link-gap: 24px;
+
+  background-color: var(--footer-bottom-bg);
+  color: var(--footer-bottom-text);
+  font-family: var(--body-font-family, "Gotham", "Arial", "Helvetica", sans-serif);
+  font-size: var(--footer-bottom-font-size);
+  line-height: var(--footer-bottom-line-height);
+  padding: var(--footer-bottom-padding-y) var(--footer-bottom-padding-x);
+  text-align: center;
+}
+
+.footer-bottom > div {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Country selector */
+.footer-bottom-country {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  cursor: pointer;
+}
+
+.footer-bottom-country p {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-bottom-flag {
+  width: 20px;
+  height: 14px;
+  object-fit: cover;
+}
+
+.footer-bottom-chevron {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--footer-bottom-text);
+  border-bottom: 2px solid var(--footer-bottom-text);
+  transform: rotate(45deg);
+  margin-left: 4px;
+}
+
+/* Legal links */
+.footer-bottom-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px var(--footer-bottom-link-gap);
+  padding: 10px 0;
+}
+
+.footer-bottom-links p {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px var(--footer-bottom-link-gap);
+}
+
+.footer-bottom-link,
+.footer-bottom-links a {
+  color: var(--footer-bottom-text);
+  text-decoration: none;
+  font-size: var(--footer-bottom-font-size);
+  line-height: var(--footer-bottom-line-height);
+  white-space: nowrap;
+}
+
+.footer-bottom-link:hover,
+.footer-bottom-links a:hover {
+  text-decoration: underline;
+}
+
+/* Copyright */
+.footer-bottom-copyright {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.footer-bottom-copyright p {
+  margin: 0;
+  font-size: var(--footer-bottom-font-size);
+  line-height: var(--footer-bottom-line-height);
+}
+
+/* Responsive adjustments */
+@media (width >= 900px) {
+  .footer-bottom {
+    --footer-bottom-padding-x: 32px;
+  }
+}
+
+@media (width < 600px) {
+  .footer-bottom-links {
+    gap: 8px 16px;
+  }
+
+  .footer-bottom {
+    --footer-bottom-padding-x: 16px;
+  }
+}

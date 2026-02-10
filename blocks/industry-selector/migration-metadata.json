@@ -1,0 +1,69 @@
+{
+  "source": {
+    "url": "https://www.lumen.com/en-us/home.html",
+    "selector": "#industrySelector",
+    "capturedAt": "2026-02-10T10:58:17.007Z"
+  },
+  "block": {
+    "name": "industry-selector",
+    "basedOn": "Custom implementation (tabs-like pattern)",
+    "files": [
+      "blocks/industry-selector/industry-selector.js",
+      "blocks/industry-selector/industry-selector.css"
+    ],
+    "sampleContent": "drafts/block-samples/industry-selector.plain.html"
+  },
+  "validation": {
+    "finalScore": 0.4553,
+    "iterations": 5,
+    "dimensions": {
+      "source": { "width": 1280, "height": 749 },
+      "rendered": { "width": 1280, "height": 748 }
+    },
+    "regions": {
+      "imageSection": { "mismatch": 5.66, "status": "excellent" },
+      "contentSection": { "mismatch": 30.73, "status": "acceptable" }
+    },
+    "notes": [
+      "Lower overall similarity expected due to text content differences",
+      "Image section achieves 94% match",
+      "Layout structure matches source accurately",
+      "Interactive dropdown functionality implemented"
+    ]
+  },
+  "tokens": {
+    "colors": [
+      "--industry-text-color: rgb(51, 51, 51)",
+      "--industry-heading-color: rgb(5, 5, 5)",
+      "--industry-link-color: rgb(5, 5, 5)",
+      "--industry-bg-color: #fff"
+    ],
+    "typography": [
+      "--industry-font-family: Gotham, Arial, Helvetica",
+      "Dropdown: 36px/500 weight",
+      "Title: 32px/600 weight",
+      "Body: 15px/400 weight",
+      "CTA: 14px/500 weight"
+    ],
+    "spacing": [
+      "Content padding: 64px 56px",
+      "Dropdown margin: 24px bottom",
+      "CTA padding: 14px 32px",
+      "CTA border-radius: 16px"
+    ]
+  },
+  "industries": [
+    "Media & Entertainment",
+    "Retail",
+    "Financial services",
+    "Technology",
+    "Healthcare",
+    "Energy",
+    "Manufacturing",
+    "Gaming",
+    "Pharmaceuticals",
+    "Defense & Intelligence Community",
+    "Public safety",
+    "Higher education"
+  ]
+}

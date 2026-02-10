@@ -1,0 +1,91 @@
+/* Customer Results Cards Block */
+/* Design tokens extracted from source */
+.customer-results-cards {
+  --card-stat-color: #0f3133;
+  --card-stat-size: 90px;
+  --card-stat-line-height: 99px;
+  --card-title-color: #111213;
+  --card-title-size: 20px;
+  --card-title-weight: 700;
+  --card-title-line-height: 30px;
+  --card-text-color: #333333;
+  --card-text-size: 16px;
+  --card-text-line-height: 24px;
+  --card-accent-color: #0f3133;
+  --card-gap-row: 48px;
+  --card-gap-column: 24px;
+  --card-font-family: "Gotham-book", Arial, Helvetica, sans-serif;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--card-gap-row) var(--card-gap-column);
+  font-family: var(--card-font-family);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* Card container (direct child divs) */
+.customer-results-cards > div {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Card content wrapper */
+.customer-results-cards > div > div {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Large statistic number - first paragraph */
+.customer-results-cards > div > div > p:first-child {
+  font-size: var(--card-stat-size);
+  line-height: var(--card-stat-line-height);
+  color: var(--card-stat-color);
+  font-weight: 400;
+  margin: 0 0 24px 0;
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--card-accent-color);
+}
+
+/* Card title - h2 heading */
+.customer-results-cards > div > div > h2 {
+  font-size: var(--card-title-size);
+  font-weight: var(--card-title-weight);
+  line-height: var(--card-title-line-height);
+  color: var(--card-title-color);
+  margin: 0 0 24px 0;
+}
+
+/* Card description - second paragraph (after p and h2) */
+.customer-results-cards > div > div > p:nth-of-type(2) {
+  font-size: var(--card-text-size);
+  line-height: var(--card-text-line-height);
+  color: var(--card-text-color);
+  margin: 0;
+  flex-grow: 1;
+}
+
+/* CTA link container - hidden by default to match source */
+.customer-results-cards > div > div > p:last-child:has(a) {
+  display: none;
+}
+
+/* Responsive - tablet */
+@media (max-width: 1024px) {
+  .customer-results-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Responsive - mobile */
+@media (max-width: 600px) {
+  .customer-results-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .customer-results-cards > div > div > p:first-child {
+    font-size: 60px;
+    line-height: 66px;
+  }
+}

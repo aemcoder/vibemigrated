@@ -1,0 +1,172 @@
+/* Solutions Cards Block - Migrated from Lumen */
+
+/* Design tokens extracted from source */
+.solutions-cards {
+  --card-gap: 20px;
+  --card-heading-color: #0f3133;
+  --card-heading-size: 20px;
+  --card-heading-weight: 700;
+  --card-heading-line-height: 30px;
+  --card-text-color: #414448;
+  --card-text-size: 18px;
+  --card-text-line-height: 27px;
+  --card-link-color: #111213;
+  --card-link-border-color: #c83a1a;
+  --card-image-radius: 60px;
+}
+
+.solutions-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--card-gap);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* Individual card */
+.solutions-cards .solutions-card {
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+}
+
+/* Card image container */
+.solutions-cards .solutions-card-image,
+.solutions-cards > div > div:first-child {
+  margin-bottom: 24px;
+}
+
+.solutions-cards .solutions-card-image picture,
+.solutions-cards > div > div:first-child picture {
+  display: block;
+}
+
+.solutions-cards .solutions-card-image img,
+.solutions-cards > div > div:first-child img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 285 / 373;
+  object-fit: cover;
+  border-radius: 60px 0 60px 0;
+}
+
+/* Card content */
+.solutions-cards .solutions-card-content {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+/* Headings */
+.solutions-cards h2 {
+  color: var(--card-heading-color);
+  font-size: var(--card-heading-size);
+  font-weight: var(--card-heading-weight);
+  line-height: var(--card-heading-line-height);
+  margin: 0 0 16px;
+}
+
+/* Description paragraphs */
+.solutions-cards p {
+  color: var(--card-text-color);
+  font-size: var(--card-text-size);
+  line-height: var(--card-text-line-height);
+  margin: 0 0 32px;
+}
+
+/* Paragraph containing the CTA link */
+.solutions-cards p:has(a),
+.solutions-cards .button-container {
+  margin: 0;
+  flex-grow: 0;
+}
+
+/* CTA Link with arrow - override default button styles */
+.solutions-cards .solutions-card-link,
+.solutions-cards a,
+.solutions-cards p a,
+.solutions-cards .button-container a,
+.solutions-cards a.button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  padding: 0 !important;
+  border: 2px solid #c83a1a !important;
+  border-radius: 50% !important;
+  color: #111213 !important;
+  text-decoration: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  font-size: 0 !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+}
+
+.solutions-cards .solutions-card-link:hover,
+.solutions-cards a:hover,
+.solutions-cards p a:hover,
+.solutions-cards .button-container a:hover,
+.solutions-cards a.button:hover {
+  background-color: #c83a1a !important;
+  color: #fff !important;
+}
+
+.solutions-cards .solutions-card-link .arrow-icon,
+.solutions-cards a::after {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.solutions-cards a::after,
+.solutions-cards p a::after,
+.solutions-cards .button-container a::after,
+.solutions-cards a.button::after {
+  content: '' !important;
+  width: 20px !important;
+  height: 20px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23c83a1a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='5' y1='12' x2='19' y2='12'%3E%3C/line%3E%3Cpolyline points='12 5 19 12 12 19'%3E%3C/polyline%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  font-size: 0 !important;
+}
+
+.solutions-cards a:hover::after,
+.solutions-cards p a:hover::after,
+.solutions-cards .button-container a:hover::after,
+.solutions-cards a.button:hover::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='5' y1='12' x2='19' y2='12'%3E%3C/line%3E%3Cpolyline points='12 5 19 12 12 19'%3E%3C/polyline%3E%3C/svg%3E") !important;
+}
+
+.solutions-cards .solutions-card-link .arrow-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Responsive: Tablet */
+@media (max-width: 1024px) {
+  .solutions-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    padding: 0 20px;
+  }
+}
+
+/* Responsive: Mobile */
+@media (max-width: 600px) {
+  .solutions-cards {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 0 16px;
+  }
+
+  .solutions-cards .solutions-card-image img {
+    aspect-ratio: 16 / 10;
+    border-radius: calc(var(--card-image-radius) * 0.6) 0 calc(var(--card-image-radius) * 0.6) 0;
+  }
+}

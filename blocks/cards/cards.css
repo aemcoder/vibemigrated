@@ -1,27 +1,183 @@
+/* Cards Block - Lumen Style */
+
+/* Design Tokens extracted from source */
+.cards {
+  --cards-heading-color: #0f3133;
+  --cards-text-color: #414448;
+  --cards-bg-color: transparent;
+  --cards-padding: 72px 40px;
+  --cards-gap-row: 40px;
+  --cards-gap-col: 20px;
+  --cards-heading-size: 48px;
+  --cards-heading-weight: 700;
+  --cards-heading-line-height: 1.25;
+  --cards-body-size: 18px;
+  --cards-body-line-height: 1.5;
+  --cards-cta-color: #0f3133;
+  --cards-cta-border-color: #0f3133;
+  --cards-cta-size: 48px;
+}
+
 .cards > ul {
   list-style: none;
   margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(257px, 1fr));
-  gap: 24px;
+  padding: var(--cards-padding);
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: var(--cards-gap-row);
+  column-gap: var(--cards-gap-col);
+  justify-content: flex-start;
+  align-items: flex-start;
+  background-color: var(--cards-bg-color);
+  width: 1280px;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .cards > ul > li {
-  border: 1px solid #dadada;
   background-color: var(--background-color);
+  flex: 0 0 calc(50% - var(--cards-gap-col) / 2);
+  max-width: calc(50% - var(--cards-gap-col) / 2);
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* First card - header style with large heading */
+.cards > ul > li:first-child {
+  justify-content: flex-start;
+}
+
+.cards > ul > li:first-child .cards-card-body h2 {
+  font-size: var(--cards-heading-size);
+  font-weight: var(--cards-heading-weight);
+  line-height: var(--cards-heading-line-height);
+  color: var(--cards-heading-color);
+  margin: 0 0 16px 0;
+}
+
+.cards > ul > li:first-child .cards-card-body p {
+  font-size: var(--cards-body-size);
+  line-height: var(--cards-body-line-height);
+  color: var(--cards-text-color);
+  margin: 0;
+}
+
+/* Content cards */
+.cards > ul > li:not(:first-child) {
+  position: relative;
 }
 
 .cards .cards-card-body {
-  margin: 16px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
+.cards .cards-card-body h2 {
+  font-size: 24px;
+  font-weight: var(--cards-heading-weight);
+  line-height: 1.3;
+  color: var(--cards-heading-color);
+  margin: 0;
+}
+
+.cards .cards-card-body p {
+  font-size: var(--cards-body-size);
+  line-height: var(--cards-body-line-height);
+  color: var(--cards-text-color);
+  margin: 0;
+}
+
+/* CTA button - circular arrow style */
+.cards .cards-card-body p.button-container {
+  margin-top: 8px;
+}
+
+.cards .cards-card-body a.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cards-cta-size);
+  height: var(--cards-cta-size);
+  border-radius: 50%;
+  border: 1px solid var(--cards-cta-border-color);
+  background-color: transparent;
+  color: var(--cards-cta-color);
+  padding: 0;
+  margin: 0;
+  transition: all 0.3s ease;
+  font-size: 20px;
+}
+
+.cards .cards-card-body a.button::after {
+  content: "\2192";
+  font-size: 20px;
+  line-height: 1;
+}
+
+.cards .cards-card-body a.button:hover,
+.cards .cards-card-body a.button:focus {
+  background-color: var(--cards-cta-color);
+  color: white;
+}
+
+/* Hide button text, show only arrow */
+.cards .cards-card-body a.button {
+  font-size: 0;
+}
+
+/* Card image */
 .cards .cards-card-image {
   line-height: 0;
+  margin-top: auto;
+  padding-top: 24px;
 }
 
 .cards > ul > li img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  max-width: 590px;
+  height: auto;
   object-fit: cover;
+}
+
+/* First card has no image typically */
+.cards > ul > li:first-child .cards-card-image {
+  display: none;
+}
+
+/* Second card (Retail) - no image in source */
+.cards > ul > li:nth-child(2) .cards-card-image {
+  display: none;
+}
+
+/* Third card - image-only card */
+.cards > ul > li:nth-child(3) {
+  padding-top: 48px;
+}
+
+.cards > ul > li:nth-child(3) .cards-card-image {
+  padding-top: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .cards {
+    --cards-heading-size: 36px;
+    --cards-padding: 48px 24px;
+  }
+
+  .cards > ul > li {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .cards {
+    --cards-heading-size: 28px;
+    --cards-body-size: 16px;
+    --cards-padding: 32px 16px;
+  }
 }

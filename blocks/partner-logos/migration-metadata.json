@@ -1,0 +1,68 @@
+{
+  "source": {
+    "url": "https://www.lumen.com/en-us/home.html",
+    "selector": "#container-af20e2d7e9 > div.partnerstory > div:nth-child(2)",
+    "capturedAt": "2026-02-10T10:58:06.331Z",
+    "componentType": "Logo Marquee Carousel"
+  },
+  "block": {
+    "name": "partner-logos",
+    "displayName": "Partner Logos",
+    "basedOn": "Custom implementation (no matching Block Collection pattern)",
+    "files": [
+      "blocks/partner-logos/partner-logos.js",
+      "blocks/partner-logos/partner-logos.css"
+    ],
+    "sampleContent": "drafts/block-samples/partner-logos.plain.html"
+  },
+  "validation": {
+    "finalScore": 0.9669,
+    "iterations": 2,
+    "passedThreshold": true,
+    "notes": "Remaining differences due to animated carousel scroll position timing"
+  },
+  "tokens": {
+    "colors": {
+      "--partner-logos-bg": "#2a7f8d"
+    },
+    "spacing": {
+      "--partner-logos-padding-top": "64px",
+      "--partner-logos-padding-bottom": "127px",
+      "--partner-logos-logo-gap": "80px"
+    },
+    "dimensions": {
+      "--partner-logos-logo-height": "32px"
+    },
+    "animation": {
+      "--partner-logos-animation-duration": "30s"
+    }
+  },
+  "features": [
+    "Infinite horizontal scrolling marquee animation",
+    "Grayscale-to-white logo filter",
+    "Pause on hover for accessibility",
+    "Reduced motion support (disables animation)",
+    "Responsive logo sizing for mobile"
+  ],
+  "logos": [
+    "Accertify",
+    "Alorica",
+    "AWS",
+    "Ball Corporation",
+    "UC Berkeley",
+    "Google Cloud",
+    "IGT",
+    "Intelsat",
+    "Konica Minolta",
+    "LVMH",
+    "Markel",
+    "Mary Kay",
+    "Microsoft",
+    "MTN",
+    "Pemco",
+    "Ralph Lauren",
+    "Seattle Seahawks",
+    "Worldpay",
+    "Zoom"
+  ]
+}

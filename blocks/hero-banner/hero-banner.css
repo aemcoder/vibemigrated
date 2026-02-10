@@ -1,0 +1,125 @@
+/* Hero Banner Block
+ * Migrated from: https://www.lumen.com/en-us/home.html
+ * Selector: #herobanner-9b4a79e62f
+ */
+
+/* Design Tokens */
+.hero-banner {
+  --hero-heading-color: rgb(15, 49, 51);
+  --hero-text-color: rgb(65, 68, 72);
+  --hero-heading-size: 90px;
+  --hero-heading-weight: 700;
+  --hero-heading-line-height: 99px;
+  --hero-text-size: 18px;
+  --hero-text-line-height: 27px;
+  --hero-font-family: Gotham-book, Arial, Helvetica, sans-serif;
+  --hero-content-max-width: 500px;
+  --hero-content-padding-left: 66px;
+  --hero-content-padding-top: 180px;
+  --hero-height: 720px;
+}
+
+/* Remove section wrapper margins for full-width hero */
+.section.hero-banner-container {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.section.hero-banner-container > .hero-banner-wrapper {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Block Container - Grid overlay pattern for stacking image and content */
+.hero-banner {
+  position: relative;
+  display: grid;
+  grid-template-areas: "content";
+  width: 100%;
+  height: var(--hero-height);
+  overflow: hidden;
+}
+
+/* All direct children stack in same grid area */
+.hero-banner > div {
+  grid-area: content;
+}
+
+/* First row: Content Overlay */
+.hero-banner > div:first-child {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+}
+
+.hero-banner > div:first-child > div {
+  max-width: var(--hero-content-max-width);
+  padding-left: var(--hero-content-padding-left);
+  padding-top: var(--hero-content-padding-top);
+  font-family: var(--hero-font-family);
+}
+
+/* Second row: Background Image */
+.hero-banner > div:nth-child(2) {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-banner > div:nth-child(2) > div {
+  height: 100%;
+}
+
+.hero-banner > div:nth-child(2) picture {
+  display: block;
+  width: 100%;
+  height: var(--hero-height);
+}
+
+.hero-banner > div:nth-child(2) img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Heading */
+.hero-banner h1 {
+  font-size: var(--hero-heading-size);
+  font-weight: var(--hero-heading-weight);
+  line-height: var(--hero-heading-line-height);
+  color: var(--hero-heading-color);
+  margin: 0 0 24px 0;
+  letter-spacing: -0.01em;
+}
+
+/* Description */
+.hero-banner p {
+  font-size: var(--hero-text-size);
+  line-height: var(--hero-text-line-height);
+  color: var(--hero-text-color);
+  margin: 0;
+  max-width: 420px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .hero-banner {
+    --hero-heading-size: 64px;
+    --hero-heading-line-height: 72px;
+    --hero-content-padding-left: 40px;
+    --hero-content-padding-top: 120px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-banner {
+    --hero-height: 500px;
+    --hero-heading-size: 48px;
+    --hero-heading-line-height: 54px;
+    --hero-content-padding-left: 24px;
+    --hero-content-padding-top: 80px;
+    --hero-content-max-width: 100%;
+  }
+}

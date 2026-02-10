@@ -1,0 +1,95 @@
+/* Partner Logos Block
+ * Infinite horizontal scrolling marquee for partner/client logos
+ */
+
+:root {
+  /* Partner Logos Design Tokens - extracted from source */
+  --partner-logos-bg: #2a7f8d;
+  --partner-logos-padding-top: 64px;
+  --partner-logos-padding-bottom: 127px;
+  --partner-logos-logo-height: 32px;
+  --partner-logos-logo-gap: 80px;
+  --partner-logos-animation-duration: 30s;
+}
+
+.partner-logos {
+  background-color: var(--partner-logos-bg);
+  padding: var(--partner-logos-padding-top) 0 var(--partner-logos-padding-bottom);
+  overflow: hidden;
+  width: 100%;
+}
+
+.partner-logos .partner-logos-scroll {
+  display: flex;
+  width: max-content;
+  animation: partner-logos-scroll var(--partner-logos-animation-duration) linear infinite;
+}
+
+.partner-logos .partner-logos-group {
+  display: flex;
+  align-items: center;
+  gap: var(--partner-logos-logo-gap);
+  padding-right: var(--partner-logos-logo-gap);
+}
+
+.partner-logos .partner-logos-item {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.partner-logos .partner-logos-item img {
+  height: var(--partner-logos-logo-height);
+  width: auto;
+  max-width: 200px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
+  transition: opacity 0.3s ease;
+}
+
+.partner-logos .partner-logos-item img:hover {
+  opacity: 1;
+}
+
+/* Infinite scroll animation */
+@keyframes partner-logos-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Pause animation on hover for accessibility */
+.partner-logos:hover .partner-logos-scroll {
+  animation-play-state: paused;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .partner-logos .partner-logos-scroll {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    gap: 40px;
+    padding: 0 20px;
+  }
+
+  .partner-logos .partner-logos-group:last-child {
+    display: none;
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  :root {
+    --partner-logos-logo-height: 24px;
+    --partner-logos-logo-gap: 48px;
+    --partner-logos-padding-top: 40px;
+    --partner-logos-padding-bottom: 40px;
+  }
+}

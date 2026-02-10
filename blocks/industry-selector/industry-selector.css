@@ -1,0 +1,269 @@
+/**
+ * Industry Selector Block Styles
+ * Migrated from: https://www.lumen.com/en-us/home.html #industrySelector
+ */
+
+/* Design Tokens - extracted from source */
+.industry-selector {
+  --industry-text-color: rgb(51, 51, 51);
+  --industry-bg-color: #fff;
+  --industry-heading-color: rgb(5, 5, 5);
+  --industry-link-color: rgb(5, 5, 5);
+  --industry-font-family: 'Gotham', Arial, Helvetica, sans-serif;
+}
+
+/* Wrapper overrides - make block full-width */
+.industry-selector-container {
+  max-width: unset !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.industry-selector-container > .industry-selector-wrapper {
+  max-width: unset;
+  padding: 0;
+  margin: 0;
+}
+
+.industry-selector {
+  width: 100%;
+  margin: 0;
+  font-family: var(--industry-font-family);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--industry-text-color);
+}
+
+/* Main container - side by side layout matching source: 1280x748 */
+.industry-selector .industry-selector-container {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 748px;
+  background-color: var(--industry-bg-color);
+}
+
+/* Image section (left) - source: 640x748 */
+.industry-selector .industry-selector-image-section {
+  width: 50%;
+  height: 100%;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.industry-selector .industry-selector-image-section picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.industry-selector .industry-selector-image-section img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Content section (right) - source: 640x748 */
+.industry-selector .industry-selector-content-section {
+  width: 50%;
+  height: 100%;
+  padding: 64px 56px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow-y: auto;
+}
+
+/* Eyebrow text - "Industries we serve" */
+.industry-selector .industry-selector-eyebrow {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--industry-text-color);
+  margin: 0 0 16px 0;
+  line-height: 24px;
+}
+
+/* Dropdown styles - inline display, no box by default */
+.industry-selector .industry-selector-dropdown-container {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  margin-bottom: 24px;
+}
+
+.industry-selector .industry-selector-dropdown-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 36px;
+  font-weight: 500;
+  color: var(--industry-heading-color);
+  line-height: 1.1;
+  gap: 12px;
+}
+
+.industry-selector .industry-selector-dropdown-header:hover,
+.industry-selector .industry-selector-dropdown-header:focus {
+  outline: none;
+}
+
+.industry-selector .industry-selector-selected {
+  flex: 0 0 auto;
+}
+
+.industry-selector .industry-selector-arrow {
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid var(--industry-heading-color);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.industry-selector .industry-selector-dropdown-header.open .industry-selector-arrow {
+  transform: rotate(180deg);
+}
+
+.industry-selector .industry-selector-dropdown-list {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+.industry-selector .industry-selector-option {
+  padding: 12px 16px;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--industry-text-color);
+  transition: background-color 0.15s ease;
+}
+
+.industry-selector .industry-selector-option:hover,
+.industry-selector .industry-selector-option:focus {
+  background-color: #f5f5f5;
+}
+
+.industry-selector .industry-selector-option.selected {
+  background-color: #f5f5f5;
+  font-weight: 500;
+}
+
+/* Case study content */
+.industry-selector .industry-selector-case-study {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.industry-selector .industry-selector-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.industry-selector .industry-selector-item[hidden] {
+  display: none;
+}
+
+/* Case study typography - matching source */
+.industry-selector .industry-selector-item .case-study-label {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--industry-text-color);
+  margin: 0 0 4px 0;
+  line-height: 1.4;
+}
+
+.industry-selector .industry-selector-item .case-study-company {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--industry-heading-color);
+  margin: 0 0 12px 0;
+  line-height: 1.4;
+}
+
+.industry-selector .industry-selector-item h2,
+.industry-selector .industry-selector-item h3,
+.industry-selector .industry-selector-item .case-study-title {
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--industry-heading-color);
+  margin: 0 0 12px 0;
+  line-height: 1.15;
+}
+
+.industry-selector .industry-selector-item p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--industry-text-color);
+  margin: 0 0 8px 0;
+}
+
+/* CTA Link styling - source: padding 14px 32px, border-radius 16px */
+.industry-selector .industry-selector-item a {
+  display: inline-block;
+  padding: 14px 32px;
+  background-color: transparent;
+  border: 2px solid var(--industry-link-color);
+  border-radius: 16px;
+  color: var(--industry-link-color);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  text-align: center;
+  width: fit-content;
+  margin-top: 16px;
+  line-height: 1.25;
+}
+
+.industry-selector .industry-selector-item a:hover,
+.industry-selector .industry-selector-item a:focus {
+  background-color: var(--industry-link-color);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Responsive - mobile first adjustments */
+@media (max-width: 899px) {
+  .industry-selector .industry-selector-container {
+    flex-direction: column;
+    height: auto;
+    min-height: 600px;
+  }
+
+  .industry-selector .industry-selector-image-section {
+    width: 100%;
+    height: 300px;
+  }
+
+  .industry-selector .industry-selector-content-section {
+    width: 100%;
+    height: auto;
+    padding: 32px 24px;
+  }
+
+  .industry-selector .industry-selector-dropdown-header {
+    font-size: 24px;
+  }
+
+  .industry-selector .industry-selector-item h2,
+  .industry-selector .industry-selector-item h3,
+  .industry-selector .industry-selector-item .case-study-title {
+    font-size: 24px;
+  }
+}

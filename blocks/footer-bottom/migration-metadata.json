@@ -1,0 +1,42 @@
+{
+  "source": {
+    "url": "https://www.lumen.com/en-us/home.html",
+    "selector": "body > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div > div > div > div > div > div",
+    "capturedAt": "2026-02-10T11:00:44.161Z"
+  },
+  "block": {
+    "name": "footer-bottom",
+    "basedOn": "Custom block (no Block Collection match)",
+    "files": [
+      "blocks/footer-bottom/footer-bottom.js",
+      "blocks/footer-bottom/footer-bottom.css"
+    ],
+    "sampleContent": "drafts/block-samples/footer-bottom.plain.html"
+  },
+  "validation": {
+    "finalScore": 0.958,
+    "similarityPercent": 95.8,
+    "iterations": 1,
+    "status": "PASS"
+  },
+  "tokens": {
+    "colors": {
+      "--footer-bottom-bg": "#007d8a",
+      "--footer-bottom-text": "#fff"
+    },
+    "typography": {
+      "--footer-bottom-font-size": "12px",
+      "--footer-bottom-line-height": "16px"
+    },
+    "spacing": {
+      "--footer-bottom-padding-y": "20px",
+      "--footer-bottom-padding-x": "24px",
+      "--footer-bottom-link-gap": "24px"
+    }
+  },
+  "structure": {
+    "row1": "Country selector with flag icon and chevron dropdown indicator",
+    "row2": "Legal navigation links (About Us, Accessibility, Careers, etc.)",
+    "row3": "Copyright text"
+  }
+}

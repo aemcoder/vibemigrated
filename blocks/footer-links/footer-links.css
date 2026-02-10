@@ -1,0 +1,186 @@
+/* Footer Links Block Styles */
+
+/* Design tokens extracted from source */
+:root {
+  --footer-links-bg: #000720;
+  --footer-links-text: #ffffff;
+  --footer-links-link-color: #ffffff;
+  --footer-links-link-hover: #00c7ff;
+  --footer-links-heading-color: #ffffff;
+  --footer-links-font-family: 'Gotham', Arial, Helvetica, sans-serif;
+  --footer-links-font-size: 16px;
+  --footer-links-line-height: 24px;
+  --footer-links-heading-size: 16px;
+  --footer-links-heading-weight: 500;
+  --footer-links-item-spacing: 10px;
+}
+
+.footer-links {
+  background-color: var(--footer-links-bg);
+  color: var(--footer-links-text);
+  font-family: var(--footer-links-font-family);
+  font-size: var(--footer-links-font-size);
+  line-height: var(--footer-links-line-height);
+  padding: 100px 0 60px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Links row - main grid */
+.footer-links > div:first-child {
+  display: grid;
+  grid-template-columns: 130px 170px 190px 190px 1fr;
+  gap: 0 55px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 75px;
+  align-items: start;
+}
+
+/* All columns */
+.footer-links > div:first-child > div {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Column headings */
+.footer-links strong,
+.footer-links b {
+  display: block;
+  color: var(--footer-links-heading-color);
+  font-size: var(--footer-links-heading-size);
+  font-weight: var(--footer-links-heading-weight);
+  line-height: var(--footer-links-line-height);
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+/* Reset ALL link styling - remove button appearance */
+.footer-links a,
+.footer-links p a,
+.footer-links a:any-link {
+  all: unset;
+  cursor: pointer;
+  color: var(--footer-links-link-color) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
+  background: none !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: inline !important;
+  font-size: var(--footer-links-font-size);
+  font-family: var(--footer-links-font-family);
+  line-height: var(--footer-links-line-height);
+  font-weight: 400;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: var(--footer-links-link-hover) !important;
+}
+
+/* Remove any ::after pseudo-elements on links */
+.footer-links a::after,
+.footer-links a::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* Link items / paragraphs */
+.footer-links p {
+  margin: 0 0 var(--footer-links-item-spacing);
+  padding: 0;
+  background: none;
+  border: none;
+}
+
+/* Search placeholder (last column) */
+.footer-links > div:first-child > div:last-child {
+  justify-self: end;
+}
+
+.footer-links .search-placeholder {
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: 4px !important;
+  padding: 14px 28px !important;
+  color: rgba(255, 255, 255, 0.65) !important;
+  font-size: 16px;
+  min-width: 200px;
+  margin: 0;
+  text-decoration: none !important;
+}
+
+/* Disclaimer row */
+.footer-links > div:nth-child(2) {
+  max-width: 1280px;
+  margin: 70px auto 0;
+  padding: 0 75px;
+}
+
+.footer-links > div:nth-child(2) > div {
+  width: 100%;
+}
+
+.footer-links > div:nth-child(2) p {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--footer-links-text);
+  margin: 0;
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+.footer-links > div:nth-child(2) strong {
+  text-transform: none;
+  font-weight: 700;
+  margin-bottom: 0;
+  display: inline;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .footer-links {
+    padding: 60px 0 40px;
+  }
+
+  .footer-links > div:first-child {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px 30px;
+    padding: 0 40px;
+  }
+
+  .footer-links > div:first-child > div:last-child {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .footer-links > div:nth-child(2) {
+    padding: 0 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-links {
+    padding: 40px 0 32px;
+  }
+
+  .footer-links > div:first-child {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 0 24px;
+  }
+
+  .footer-links > div:nth-child(2) {
+    padding: 0 24px;
+    margin-top: 40px;
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "source": {
+    "url": "https://www.lumen.com/en-us/home.html",
+    "selector": "#teasercontainer-7ec8a2b35a > div.cards.wrapper",
+    "componentName": "Lumen is where support meets solutions",
+    "capturedAt": "2026-02-10T10:58:06.830Z"
+  },
+  "block": {
+    "name": "support-cards",
+    "basedOn": "Block Collection cards",
+    "files": [
+      "blocks/support-cards/support-cards.js",
+      "blocks/support-cards/support-cards.css"
+    ],
+    "sampleContent": "drafts/block-samples/support-cards.plain.html"
+  },
+  "validation": {
+    "finalScore": 0.9657,
+    "iterations": 2,
+    "passThreshold": 0.95
+  },
+  "tokens": {
+    "colors": {
+      "--support-cards-bg": "#f5f5f5",
+      "--support-cards-card-bg": "#ffffff",
+      "--support-cards-heading-color": "#0f3133",
+      "--support-cards-text-color": "#414448",
+      "--support-cards-link-color": "#000000"
+    },
+    "spacing": {
+      "--support-cards-gap": "20px",
+      "--support-cards-padding": "24px 0",
+      "--support-cards-card-padding": "32px 24px",
+      "--support-cards-card-radius": "16px"
+    },
+    "typography": {
+      "--support-cards-heading-size": "24px",
+      "--support-cards-text-size": "18px",
+      "--support-cards-icon-size": "56px"
+    }
+  },
+  "content": {
+    "cards": [
+      {
+        "title": "Explore APIs",
+        "description": "Find the right API to power and launch your applications.",
+        "cta": "Read more",
+        "link": "https://developer.lumen.com/devcenter/overview"
+      },
+      {
+        "title": "Get support",
+        "description": "Connect with sales, tech support and billing.",
+        "cta": "Contact us",
+        "link": "/en-us/contact-us.html"
+      },
+      {
+        "title": "Find products",
+        "description": "Discover solutions you need and expertise you can trust.",
+        "cta": "Read more",
+        "link": "/en-us/resources/product-finder.html"
+      },
+      {
+        "title": "Browse insights",
+        "description": "Get the latest news from industry leaders.",
+        "cta": "Read more",
+        "link": "https://blog.lumen.com/"
+      }
+    ]
+  }
+}
