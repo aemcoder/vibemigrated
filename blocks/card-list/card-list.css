@@ -1,0 +1,92 @@
+/* Card List Block - Design tokens extracted from olive.ie */
+.card-list {
+  --card-list-bg: transparent;
+  --card-list-text: rgb(19, 19, 19);
+  --card-list-heading-size: 18px;
+  --card-list-heading-weight: 700;
+  --card-list-body-size: 16px;
+  --card-list-line-height: 1.6;
+  --card-list-link-color: #436464;
+  --card-list-image-size: 200px;
+  --card-list-gap: 32px;
+  --card-list-padding: 0;
+}
+
+.card-list > ul {
+  list-style: none;
+  margin: 0;
+  padding: var(--card-list-padding);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--card-list-gap);
+  background: var(--card-list-bg);
+}
+
+.card-list > ul > li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: var(--card-list-bg);
+}
+
+.card-list .card-list-card-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.card-list .card-list-card-image picture {
+  display: flex;
+  justify-content: center;
+}
+
+.card-list .card-list-card-image img {
+  width: var(--card-list-image-size);
+  height: auto;
+  max-height: var(--card-list-image-size);
+  object-fit: contain;
+}
+
+.card-list .card-list-card-body {
+  color: var(--card-list-text);
+  text-align: center;
+}
+
+.card-list .card-list-card-body h4 {
+  font-size: var(--card-list-heading-size);
+  font-weight: var(--card-list-heading-weight);
+  line-height: var(--card-list-line-height);
+  color: var(--card-list-text);
+  margin: 12px 0;
+}
+
+.card-list .card-list-card-body p {
+  font-size: var(--card-list-body-size);
+  line-height: var(--card-list-line-height);
+  color: var(--card-list-text);
+  margin: 8px 0;
+}
+
+.card-list .card-list-card-body a {
+  color: var(--card-list-link-color);
+  text-decoration: none;
+}
+
+.card-list .card-list-card-body a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive - 2 columns on tablet, 1 column on mobile */
+@media (width <= 1024px) {
+  .card-list > ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (width <= 600px) {
+  .card-list > ul {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,34 @@
+/* Footer Below Block - website credit/attribution */
+.footer-below {
+  /* Design tokens extracted from source */
+  --footer-below-bg: transparent;
+  --footer-below-text-color: rgb(0, 0, 0);
+  --footer-below-link-color: rgb(0, 0, 238);
+  --footer-below-font-size: 16px;
+  --footer-below-font-family: "Times New Roman", Times, serif;
+  --footer-below-padding: 16px 0;
+
+  background: var(--footer-below-bg);
+  padding: var(--footer-below-padding);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.footer-below p,
+.footer-below .footer-below-text {
+  color: var(--footer-below-text-color);
+  font-family: var(--footer-below-font-family);
+  font-size: var(--footer-below-font-size);
+  font-weight: 400;
+  margin: 0;
+  text-align: left;
+}
+
+.footer-below a {
+  color: var(--footer-below-link-color);
+  text-decoration: none;
+}
+
+.footer-below a:hover {
+  text-decoration: underline;
+}
