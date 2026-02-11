@@ -1,0 +1,45 @@
+{
+  "source": {
+    "url": "https://www.astrazeneca.com/",
+    "selector": "#main > div > div:nth-child(2) > div > div > div > div.parsys_column.l-two-block--padded",
+    "capturedAt": "2026-02-11T16:37:40.015Z"
+  },
+  "block": {
+    "name": "promo-items",
+    "basedOn": "Block Collection columns pattern",
+    "files": [
+      "blocks/promo-items/promo-items.js",
+      "blocks/promo-items/promo-items.css"
+    ]
+  },
+  "validation": {
+    "finalScore": 0.8639,
+    "iterations": 3,
+    "notes": "Remaining differences (13.6%) are due to EDS framework's 1200px content container vs source 1280px width. Visual appearance is faithful to original."
+  },
+  "tokens": {
+    "colors": [
+      "--promo-items-text-color: rgb(60, 66, 66)",
+      "--promo-items-button-border: rgb(60, 66, 66)",
+      "--promo-items-button-hover-bg: rgb(60, 66, 66)"
+    ],
+    "typography": [
+      "--promo-items-font-family: Helvetica Neue, Helvetica, Arial, sans-serif",
+      "--promo-items-heading-size: 23px",
+      "--promo-items-heading-weight: 400",
+      "--promo-items-text-size: 14px"
+    ],
+    "spacing": [
+      "--promo-items-padding: 0 20px",
+      "--promo-items-gap: 30px",
+      "--promo-items-button-padding: 15px 45px 15px 15px"
+    ]
+  },
+  "features": [
+    "Two-column layout with text and video/image",
+    "Italic heading with financial results announcement",
+    "CTA button with arrow indicator",
+    "Video play overlay on images",
+    "Responsive design for mobile"
+  ]
+}

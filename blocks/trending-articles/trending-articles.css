@@ -1,0 +1,283 @@
+/* Trending Articles Block - Design Tokens */
+.trending-articles {
+  --ta-text-color: rgb(60, 66, 66);
+  --ta-accent-color: #830051;
+  --ta-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ta-heading-size: 28px;
+  --ta-heading-weight: 400;
+  --ta-heading-line-height: 1.3;
+  --ta-title-size: 23px;
+  --ta-title-line-height: 1.3;
+  --ta-category-size: 14px;
+  --ta-featured-title-size: 18px;
+  --ta-gap: 40px;
+  --ta-image-radius: 0;
+  --ta-cta-bg: #830051;
+  --ta-cta-text: #fff;
+  --ta-cta-padding: 12px 24px;
+
+  font-family: var(--ta-font-family);
+  color: var(--ta-text-color);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.trending-articles .trending-articles-wrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 60px;
+  width: 100%;
+}
+
+/* Section Titles */
+.trending-articles .section-title {
+  font-size: var(--ta-heading-size);
+  font-weight: var(--ta-heading-weight);
+  line-height: var(--ta-heading-line-height);
+  color: var(--ta-text-color);
+  margin: 0 0 15px;
+  font-style: normal;
+  font-family: var(--ta-font-family);
+}
+
+/* Trending Story (Left Column) */
+.trending-articles .trending-story {
+  flex: 0 0 45%;
+  max-width: 45%;
+}
+
+.trending-articles .trending-story-image {
+  width: 100%;
+  margin-bottom: 0;
+  overflow: hidden;
+  border-radius: var(--ta-image-radius);
+}
+
+.trending-articles .trending-story-image picture {
+  display: block;
+  width: 100%;
+}
+
+.trending-articles .trending-story-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.trending-articles .trending-story-content {
+  margin-top: 25px;
+}
+
+.trending-articles .trending-story-title {
+  font-size: var(--ta-title-size);
+  line-height: var(--ta-title-line-height);
+  margin: 0 0 5px;
+  font-weight: 400;
+}
+
+.trending-articles .trending-story-title a,
+.trending-articles .trending-story-title a:any-link {
+  color: var(--ta-text-color);
+  text-decoration: none;
+  background: none;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  margin: 0;
+  font-weight: 400;
+  display: inline;
+}
+
+.trending-articles .trending-story-title a:hover {
+  text-decoration: underline;
+}
+
+.trending-articles .trending-story-category {
+  display: block;
+  margin-top: 5px;
+}
+
+.trending-articles .trending-story-category a,
+.trending-articles .trending-story-category a:any-link {
+  color: var(--ta-accent-color);
+  text-decoration: none;
+  font-size: var(--ta-category-size);
+  background: none;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  font-weight: 400;
+  margin: 0;
+  display: inline;
+}
+
+.trending-articles .trending-story-category a:hover {
+  text-decoration: underline;
+}
+
+/* Featured Articles (Right Column) */
+.trending-articles .featured-articles {
+  flex: 0 0 50%;
+  max-width: 50%;
+  display: flex;
+  flex-direction: column;
+}
+
+.trending-articles .featured-articles-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.trending-articles .featured-article {
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+  align-items: flex-start;
+}
+
+.trending-articles .featured-article-image {
+  flex: 0 0 200px;
+  width: 200px;
+  min-width: 200px;
+  overflow: hidden;
+  border-radius: var(--ta-image-radius);
+}
+
+.trending-articles .featured-article-image a {
+  display: block;
+}
+
+.trending-articles .featured-article-image picture {
+  display: block;
+  width: 100%;
+}
+
+.trending-articles .featured-article-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.trending-articles .featured-article-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.trending-articles .featured-article-title {
+  font-size: var(--ta-featured-title-size);
+  line-height: 1.4;
+  margin: 0 0 5px;
+  font-weight: 700;
+}
+
+.trending-articles .featured-article-title a,
+.trending-articles .featured-article-title a:any-link {
+  color: var(--ta-text-color);
+  text-decoration: none;
+  background: none;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  margin: 0;
+  font-weight: 700;
+  display: inline;
+}
+
+.trending-articles .featured-article-title a:hover {
+  text-decoration: underline;
+}
+
+.trending-articles .featured-article-category {
+  display: block;
+  margin-top: 5px;
+}
+
+.trending-articles .featured-article-category a,
+.trending-articles .featured-article-category a:any-link {
+  color: var(--ta-accent-color);
+  text-decoration: none;
+  font-size: var(--ta-category-size);
+  background: none;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  font-weight: 400;
+  margin: 0;
+  display: inline;
+}
+
+.trending-articles .featured-article-category a:hover {
+  text-decoration: underline;
+}
+
+/* CTA Button */
+.trending-articles .featured-articles-cta {
+  margin-top: 15px;
+}
+
+.trending-articles .cta-button,
+.trending-articles .cta-button:any-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--ta-cta-bg);
+  color: var(--ta-cta-text);
+  padding: 14px 20px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 400;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  margin: 0;
+}
+
+.trending-articles .cta-button::after {
+  content: '›';
+  font-size: 18px;
+  line-height: 1;
+}
+
+.trending-articles .cta-button:hover {
+  background-color: #6a0042;
+  text-decoration: none;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .trending-articles .trending-articles-wrapper {
+    flex-direction: column;
+  }
+
+  .trending-articles .trending-story,
+  .trending-articles .featured-articles {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  .trending-articles .featured-article-image {
+    flex: 0 0 150px;
+    width: 150px;
+  }
+}
+
+@media (max-width: 600px) {
+  .trending-articles .featured-article {
+    flex-direction: column;
+  }
+
+  .trending-articles .featured-article-image {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+}

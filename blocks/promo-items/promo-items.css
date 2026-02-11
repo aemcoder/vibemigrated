@@ -1,0 +1,175 @@
+/* Promo Items Block - Design Tokens from AstraZeneca */
+.promo-items {
+  /* Colors */
+  --promo-items-text-color: rgb(60, 66, 66);
+  --promo-items-bg: transparent;
+  --promo-items-button-border: rgb(60, 66, 66);
+  --promo-items-button-bg: transparent;
+  --promo-items-button-hover-bg: rgb(60, 66, 66);
+  --promo-items-button-hover-text: #fff;
+
+  /* Typography */
+  --promo-items-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --promo-items-heading-size: 23px;
+  --promo-items-heading-weight: 400;
+  --promo-items-heading-line-height: 30px;
+  --promo-items-text-size: 14px;
+  --promo-items-text-line-height: 20px;
+
+  /* Spacing */
+  --promo-items-padding: 0 20px;
+  --promo-items-gap: 30px;
+  --promo-items-vertical-spacing: 10px;
+  --promo-items-button-padding: 15px 45px 15px 15px;
+
+  /* Styles */
+  font-family: var(--promo-items-font-family);
+  color: var(--promo-items-text-color);
+  background: var(--promo-items-bg);
+  padding: var(--promo-items-padding);
+  margin: 0 auto;
+  box-sizing: border-box;
+  max-width: 1280px;
+  width: 100%;
+}
+
+.promo-items > div {
+  display: flex;
+  gap: var(--promo-items-gap);
+  align-items: flex-start;
+}
+
+.promo-items > div > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.promo-items > div > div:first-child {
+  flex: 0 0 48%;
+}
+
+.promo-items > div > div:last-child {
+  flex: 0 0 50%;
+}
+
+/* Heading styles */
+.promo-items h2 {
+  font-family: var(--promo-items-font-family) !important;
+  font-size: var(--promo-items-heading-size) !important;
+  font-weight: var(--promo-items-heading-weight) !important;
+  line-height: var(--promo-items-heading-line-height) !important;
+  color: var(--promo-items-text-color);
+  margin: var(--promo-items-vertical-spacing) 0;
+  font-style: italic;
+}
+
+/* Paragraph styles */
+.promo-items p {
+  font-size: var(--promo-items-text-size);
+  line-height: var(--promo-items-text-line-height);
+  color: var(--promo-items-text-color);
+  margin: var(--promo-items-vertical-spacing) 0;
+}
+
+/* Italic text above image */
+.promo-items > div > div:last-child > p:first-child {
+  font-style: italic;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+/* Override EDS default button styles - use high specificity */
+.promo-items p.button-container {
+  margin-top: 20px;
+}
+
+.promo-items p.button-container a.button,
+.promo-items a.button {
+  display: inline-block;
+  padding: var(--promo-items-button-padding) !important;
+  border: 1px solid var(--promo-items-button-border) !important;
+  border-radius: 2px !important;
+  background: var(--promo-items-button-bg) !important;
+  color: var(--promo-items-text-color) !important;
+  text-decoration: none !important;
+  font-size: var(--promo-items-text-size) !important;
+  font-weight: 400 !important;
+  position: relative;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.promo-items p.button-container a.button::after,
+.promo-items a.button::after {
+  content: ">";
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: 300;
+}
+
+.promo-items p.button-container a.button:hover,
+.promo-items a.button:hover {
+  background: var(--promo-items-button-hover-bg) !important;
+  color: var(--promo-items-button-hover-text) !important;
+}
+
+/* Image container */
+.promo-items > div > div:last-child picture {
+  display: block;
+  width: 100%;
+}
+
+.promo-items > div > div:last-child img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Video play overlay */
+.promo-items .video-container {
+  position: relative;
+}
+
+.promo-items .video-container .play-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.promo-items .video-container:hover .play-overlay {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.promo-items .video-container .play-overlay::after {
+  content: "";
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 10px 0 10px 18px;
+  border-color: transparent transparent transparent #fff;
+  margin-left: 4px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .promo-items > div {
+    flex-direction: column;
+  }
+
+  .promo-items > div > div:first-child,
+  .promo-items > div > div:last-child {
+    flex: 1 1 100%;
+  }
+}

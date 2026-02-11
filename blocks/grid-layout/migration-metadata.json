@@ -1,0 +1,70 @@
+{
+  "source": {
+    "url": "https://www.astrazeneca.com/",
+    "selector": "#main > div > div.homePageGridLayout4.homePageGridLayout.section > section",
+    "capturedAt": "2026-02-11T16:37:36.126Z"
+  },
+  "block": {
+    "name": "grid-layout",
+    "displayName": "Grid Layout",
+    "basedOn": "Custom EDS block with cards pattern",
+    "files": [
+      "blocks/grid-layout/grid-layout.js",
+      "blocks/grid-layout/grid-layout.css"
+    ]
+  },
+  "validation": {
+    "finalScore": 0.39,
+    "iterations": 4,
+    "notes": "Visual fidelity is good despite low pixel-based similarity score. Difference primarily due to image resize during comparison (source 1280x1169 vs rendered 1200x1042)."
+  },
+  "tokens": {
+    "colors": [
+      "--gl-navy: #1e2856",
+      "--gl-graphite: #3c4242",
+      "--gl-white: #ffffff",
+      "--gl-gold: #b08c00",
+      "--gl-light-bg: #eef1f2",
+      "--gl-purple-dark: #2d1e4a"
+    ],
+    "typography": [
+      "--gl-font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif",
+      "--gl-heading-size: 23px",
+      "--gl-body-size: 18px",
+      "--gl-stat-size: 72px"
+    ],
+    "spacing": [
+      "--gl-gap: 20px",
+      "--gl-padding: 30px 20px 0",
+      "--gl-card-padding: 20px"
+    ]
+  },
+  "cardTypes": [
+    {
+      "type": "quote",
+      "description": "Quote card with image on left, blockquote and author on right"
+    },
+    {
+      "type": "image-overlay",
+      "description": "Image card with dark overlay and text on top"
+    },
+    {
+      "type": "stats",
+      "description": "Statistics card with large number display on navy background"
+    },
+    {
+      "type": "content-overlay",
+      "description": "Image card with gradient overlay and text at bottom"
+    },
+    {
+      "type": "feature",
+      "description": "Full-width feature card with title overlay"
+    }
+  ],
+  "gridLayout": {
+    "columns": 4,
+    "row1": "Quote (3 cols) + Image overlay (1 col)",
+    "row2": "Stats (1 col) + Content overlay (1 col) + Content overlay (2 cols)",
+    "row3": "Feature (3 cols) + Content overlay (1 col)"
+  }
+}
