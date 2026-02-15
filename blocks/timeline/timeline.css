@@ -1,0 +1,86 @@
+.timeline {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.timeline .timeline-list {
+  position: relative;
+  padding-left: 40px;
+}
+
+/* Vertical line */
+.timeline .timeline-list::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--az-mulberry);
+}
+
+.timeline .timeline-entry {
+  position: relative;
+  display: flex;
+  gap: 24px;
+  padding-bottom: 32px;
+}
+
+/* Dot on the line */
+.timeline .timeline-entry::before {
+  content: '';
+  position: absolute;
+  left: -34px;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--az-mulberry);
+  border: 2px solid #fff;
+  z-index: 1;
+}
+
+.timeline .timeline-year {
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-l);
+  font-weight: 700;
+  color: var(--az-mulberry);
+  min-width: 60px;
+  flex-shrink: 0;
+  line-height: 1.2;
+}
+
+.timeline .timeline-body {
+  font-size: var(--body-font-size-m);
+  color: var(--text-color);
+  line-height: 1.6;
+  padding-top: 2px;
+}
+
+/* Last entry - no bottom padding */
+.timeline .timeline-entry:last-child {
+  padding-bottom: 0;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .timeline .timeline-list {
+    padding-left: 32px;
+  }
+
+  .timeline .timeline-entry {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .timeline .timeline-year {
+    font-size: var(--heading-font-size-m);
+  }
+
+  .timeline .timeline-entry::before {
+    left: -26px;
+    width: 10px;
+    height: 10px;
+  }
+}

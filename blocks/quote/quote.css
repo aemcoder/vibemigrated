@@ -1,0 +1,147 @@
+.quote-container .quote-wrapper {
+  max-width: unset;
+  padding: 0;
+}
+
+.quote {
+  position: relative;
+  min-height: 400px;
+  overflow: hidden;
+}
+
+.quote > div {
+  display: flex;
+  min-height: 400px;
+}
+
+/* Image column - full bleed background */
+.quote .quote-image {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.quote .quote-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.quote .quote-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Content column */
+.quote .quote-content {
+  flex: 1;
+  padding: 48px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--az-dark);
+  color: #fff;
+}
+
+.quote blockquote {
+  font-family: lexia, Times, "Times New Roman", serif;
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: var(--az-gold);
+  margin: 0 0 20px;
+  padding: 0;
+  border: none;
+  font-weight: 300;
+  font-style: italic;
+}
+
+.quote blockquote::before {
+  content: "\201C";
+  font-size: 3rem;
+  line-height: 0;
+  vertical-align: -0.4em;
+  color: var(--az-gold);
+}
+
+.quote blockquote::after {
+  content: "\201D";
+  font-size: 3rem;
+  line-height: 0;
+  vertical-align: -0.4em;
+  color: var(--az-gold);
+}
+
+.quote .quote-cite {
+  font-size: 0.85rem;
+  color: #9db0ac;
+  margin: 0 0 24px;
+  font-style: normal;
+}
+
+.quote a.button.primary {
+  background: var(--az-magenta);
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 0;
+  font-size: 0.9rem;
+  text-decoration: none;
+  display: inline-block;
+  align-self: flex-start;
+}
+
+.quote a.button.primary:hover {
+  background: var(--az-mulberry);
+}
+
+/* Light variant — white background, dark text, used on sustainability sub-pages */
+.quote.light .quote-content {
+  background: var(--background-color);
+  color: var(--text-color);
+}
+
+.quote.light blockquote {
+  color: var(--dark-color);
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-l);
+  font-style: normal;
+  line-height: 1.3;
+}
+
+.quote.light blockquote::before,
+.quote.light blockquote::after {
+  color: var(--az-gold);
+}
+
+.quote.light .quote-content p {
+  color: var(--text-color);
+  font-size: var(--body-font-size-s);
+  margin: 4px 0;
+}
+
+.quote.light .quote-content p:first-of-type {
+  font-weight: 700;
+  margin-top: 16px;
+}
+
+/* Mobile layout */
+@media (max-width: 899px) {
+  .quote > div {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .quote .quote-image {
+    max-height: 250px;
+  }
+
+  .quote .quote-content {
+    padding: 32px 24px;
+  }
+
+  .quote blockquote {
+    font-size: 1.1rem;
+  }
+}

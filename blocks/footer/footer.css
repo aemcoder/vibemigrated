@@ -1,20 +1,234 @@
+/* AstraZeneca Footer — matches original dark footer design */
 footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
+  background-color: var(--az-dark, #1b1b1b);
+  color: #fff;
+  font-family: var(--body-font-family);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+footer .footer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
 }
 
 footer .footer > div {
-  margin: auto;
-  max-width: 1200px;
-  padding: 40px 24px 24px;
+  padding: 0;
 }
 
-footer .footer p {
+/* All footer headings */
+footer h3 {
+  font-family: var(--heading-font-family);
+  font-weight: 400;
+  font-size: 23px;
+  color: #fff;
+  margin: 0;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--az-graphite, #3c4242);
+  cursor: pointer;
+}
+
+/* All footer text */
+footer p {
+  color: #fff;
+  margin: 8px 0;
+  font-size: 10px;
+}
+
+/* All footer links */
+footer a:any-link {
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+footer a:hover {
+  text-decoration: underline;
+  color: #fff;
+}
+
+/* All footer lists */
+footer ul {
+  list-style: none;
+  padding: 0;
   margin: 0;
 }
 
+footer li {
+  padding: 6px 0;
+}
+
+/* Section 1: AstraZeneca Websites info */
+footer .footer > div > div:first-child {
+  padding: 40px 0 20px;
+  border-bottom: 1px solid var(--az-graphite, #3c4242);
+}
+
+footer .footer > div > div:first-child h3 {
+  border-bottom: none;
+  padding-bottom: 12px;
+}
+
+footer .footer > div > div:first-child h3 a {
+  font-size: 23px;
+  color: #fff;
+}
+
+footer .footer > div > div:first-child p {
+  font-size: 10px;
+  color: #fff;
+  line-height: 1.6;
+  max-width: 700px;
+}
+
+/* Section 2: Resources + Quick links (accordion tabs) */
+footer .footer > div > div:nth-child(2) h3 {
+  font-size: 23px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--az-graphite, #3c4242);
+  position: relative;
+}
+
+footer .footer > div > div:nth-child(2) h3::after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 24px;
+  font-weight: 300;
+  color: #fff;
+}
+
+footer .footer > div > div:nth-child(2) ul {
+  display: none;
+  padding: 12px 0;
+}
+
+footer .footer > div > div:nth-child(2) ul.open {
+  display: block;
+}
+
+footer .footer > div > div:nth-child(2) h3.open::after {
+  content: "\2212";
+}
+
+footer .footer > div > div:nth-child(2) ul li a {
+  font-size: 14px;
+  color: #fff;
+}
+
+/* Section 3: Social Media */
+footer .footer > div > div:nth-child(3) {
+  padding: 30px 0;
+  text-align: center;
+}
+
+footer .footer > div > div:nth-child(3) h3 {
+  border-bottom: none;
+  font-size: 0;
+  height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+footer .footer > div > div:nth-child(3) ul {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  padding: 0;
+}
+
+footer .footer > div > div:nth-child(3) li {
+  padding: 0;
+}
+
+footer .footer > div > div:nth-child(3) li a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #666;
+  border-radius: 50%;
+  font-size: 0;
+  transition: border-color 0.2s;
+}
+
+footer .footer > div > div:nth-child(3) li a::before {
+  font-size: 14px;
+  color: #fff;
+}
+
+/* Social icon labels (first letter approach) */
+footer .footer > div > div:nth-child(3) li a {
+  font-size: 11px;
+  color: #fff;
+  text-align: center;
+}
+
+footer .footer > div > div:nth-child(3) li a:hover {
+  border-color: #fff;
+  text-decoration: none;
+}
+
+/* Section 4: Utility links + copyright */
+footer .footer > div > div:last-child {
+  padding: 20px 0 40px;
+  text-align: center;
+  border-top: 1px solid var(--az-graphite, #3c4242);
+}
+
+footer .footer > div > div:last-child ul {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0;
+  padding: 16px 0;
+}
+
+footer .footer > div > div:last-child li {
+  padding: 0;
+}
+
+footer .footer > div > div:last-child li a {
+  font-size: 10px;
+  padding: 0 12px;
+  border-right: 1px solid #666;
+}
+
+footer .footer > div > div:last-child li:last-child a {
+  border-right: none;
+}
+
+footer .footer > div > div:last-child p {
+  font-size: 10px;
+  text-align: center;
+  color: #fff;
+  margin-top: 16px;
+}
+
+/* Responsive: desktop */
 @media (width >= 900px) {
-  footer .footer > div {
-    padding: 40px 32px 24px;
+  footer .footer {
+    padding: 0 32px;
+  }
+}
+
+/* Responsive: mobile */
+@media (max-width: 899px) {
+  footer .footer > div > div:nth-child(3) ul {
+    flex-wrap: wrap;
+  }
+
+  footer .footer > div > div:last-child ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  footer .footer > div > div:last-child li a {
+    border-right: none;
   }
 }

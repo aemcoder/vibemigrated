@@ -10,6 +10,14 @@ export default function decorate(block) {
       if (div.children.length === 1 && div.querySelector('picture')) div.className = 'cards-card-image';
       else div.className = 'cards-card-body';
     });
+    // Detect stat cards: no image, has <strong> with a stat-like number (not dates)
+    const hasImage = li.querySelector('.cards-card-image');
+    const strongEls = li.querySelectorAll('strong');
+    const isStatLike = (text) => /^[>~$€£]?\d[\d,.]*\s*(%|bn|m|k|\+|x|years)?$/i.test(text.trim());
+    const hasStatNumber = [...strongEls].some((s) => isStatLike(s.textContent));
+    if (!hasImage && hasStatNumber) {
+      li.classList.add('cards-card-stat');
+    }
     ul.append(li);
   });
   ul.querySelectorAll('picture > img').forEach((img) => img.closest('picture').replaceWith(createOptimizedPicture(img.src, img.alt, false, [{ width: '750' }])));

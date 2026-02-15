@@ -1,0 +1,295 @@
+/* Homepage feature — compound grid: quote + cards */
+.homepage-feature-wrapper {
+  max-width: unset;
+  padding: 0;
+}
+
+.homepage-feature {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  grid-template-rows: auto auto;
+  gap: 0;
+}
+
+/* ── Quote area (top-left) ── */
+.homepage-feature .hp-quote {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  min-height: 380px;
+  overflow: hidden;
+}
+
+.homepage-feature .hp-quote-image {
+  flex: 0 0 55%;
+  overflow: hidden;
+}
+
+.homepage-feature .hp-quote-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.homepage-feature .hp-quote-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.homepage-feature .hp-quote-content {
+  flex: 1;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--az-dark);
+  color: #fff;
+}
+
+.homepage-feature .hp-quote-text {
+  font-family: lexia, Times, "Times New Roman", serif;
+  font-size: 1.1rem;
+  line-height: 1.55;
+  color: var(--az-gold);
+  margin: 0 0 16px;
+  padding: 0;
+  border: none;
+  font-weight: 300;
+  font-style: italic;
+}
+
+.homepage-feature .hp-quote-text::before {
+  content: "\201C";
+  font-size: 2.5rem;
+  line-height: 0;
+  vertical-align: -0.35em;
+  color: var(--az-gold);
+}
+
+.homepage-feature .hp-quote-text::after {
+  content: "\201D";
+  font-size: 2.5rem;
+  line-height: 0;
+  vertical-align: -0.35em;
+  color: var(--az-gold);
+}
+
+.homepage-feature .hp-quote-cite {
+  font-size: 0.8rem;
+  color: #9db0ac;
+  margin: 0 0 20px;
+  font-style: normal;
+}
+
+.homepage-feature .hp-quote-cta {
+  display: inline-block;
+  background: var(--az-magenta);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  font-size: 0.85rem;
+  text-decoration: none;
+  align-self: flex-start;
+}
+
+.homepage-feature .hp-quote-cta:hover {
+  background: var(--az-mulberry);
+}
+
+/* ── Featured card (top-right, alongside quote) ── */
+.homepage-feature .hp-card-featured {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.homepage-feature .hp-card-featured .hp-card-image {
+  position: absolute;
+  inset: 0;
+}
+
+.homepage-feature .hp-card-featured .hp-card-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.homepage-feature .hp-card-featured .hp-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.homepage-feature .hp-card-featured .hp-card-body {
+  position: relative;
+  z-index: 1;
+  padding: 24px;
+  color: #fff;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.2));
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.homepage-feature .hp-card-featured .hp-card-body h3 {
+  font-size: var(--heading-font-size-l);
+  color: #fff;
+  margin: 0 0 8px;
+}
+
+.homepage-feature .hp-card-featured .hp-card-body p {
+  color: #fff;
+  margin: 4px 0;
+  font-size: var(--body-font-size-s);
+}
+
+.homepage-feature .hp-card-featured .hp-card-body a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.homepage-feature .hp-card-featured .hp-card-body a:hover {
+  text-decoration: underline;
+}
+
+/* ── Bottom cards row ── */
+.homepage-feature .hp-bottom-cards {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: 1fr 2fr 2fr;
+  gap: 0;
+}
+
+/* ── Stat card (197 pipeline) ── */
+.homepage-feature .hp-card-stat {
+  background: var(--az-graphite);
+  color: #fff;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.homepage-feature .hp-card-stat .hp-card-body {
+  color: #fff;
+}
+
+.homepage-feature .hp-card-stat .hp-card-body p {
+  margin: 2px 0;
+  color: #fff;
+}
+
+.homepage-feature .hp-card-stat .hp-card-body strong {
+  display: block;
+  color: #fff;
+  font-weight: 700;
+}
+
+.homepage-feature .hp-card-stat .hp-card-body p:nth-child(2) strong {
+  font-size: 48px;
+  line-height: 1.1;
+  font-weight: 300;
+  font-family: var(--heading-font-family);
+}
+
+.homepage-feature .hp-card-stat .hp-card-body a {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.homepage-feature .hp-card-stat .hp-card-body a:hover {
+  text-decoration: underline;
+}
+
+/* ── Image overlay cards (cell therapy, discovery centre) ── */
+.homepage-feature .hp-card:not(.hp-card-stat):not(.hp-card-featured) {
+  position: relative;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+}
+
+.homepage-feature .hp-card:not(.hp-card-stat):not(.hp-card-featured) .hp-card-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.homepage-feature .hp-card:not(.hp-card-stat):not(.hp-card-featured) .hp-card-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.homepage-feature .hp-card:not(.hp-card-stat):not(.hp-card-featured) .hp-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.homepage-feature .hp-card:not(.hp-card-stat):not(.hp-card-featured) .hp-card-body {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding: 16px 20px;
+  color: #fff;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent);
+}
+
+.homepage-feature .hp-card:not(.hp-card-stat):not(.hp-card-featured) .hp-card-body p {
+  color: #fff;
+  margin: 4px 0;
+  font-size: var(--body-font-size-s);
+}
+
+.homepage-feature .hp-card:not(.hp-card-stat):not(.hp-card-featured) .hp-card-body a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.homepage-feature .hp-card:not(.hp-card-stat):not(.hp-card-featured) .hp-card-body a:hover {
+  text-decoration: underline;
+}
+
+/* ── Mobile layout ── */
+@media (max-width: 899px) {
+  .homepage-feature {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .homepage-feature .hp-quote {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .homepage-feature .hp-quote-image {
+    flex: 0 0 auto;
+    max-height: 250px;
+  }
+
+  .homepage-feature .hp-quote-content {
+    padding: 24px 20px;
+  }
+
+  .homepage-feature .hp-card-featured {
+    min-height: 250px;
+  }
+
+  .homepage-feature .hp-bottom-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .homepage-feature .hp-card:not(.hp-card-stat):not(.hp-card-featured) {
+    min-height: 200px;
+  }
+}

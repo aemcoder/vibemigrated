@@ -11,62 +11,61 @@
  */
 
 :root {
-  /* colors */
-  --background-color: white;
+  /* AstraZeneca brand colors — extracted from astrazeneca.com Feb 2026 */
+  --background-color: #fff;
   --light-color: #f8f8f8;
-  --dark-color: #505050;
-  --text-color: #131313;
-  --link-color: #3b63fb;
-  --link-hover-color: #1d3ecf;
+  --dark-color: #3c4242;
+  --text-color: #3c4242;
+  --link-color: #830051;
+  --link-hover-color: #6b0043;
+  --az-mulberry: #830051;
+  --az-magenta: #d0006f;
+  --az-navy: #003865;
+  --az-gold: #f0ab00;
+  --az-teal: #68d2df;
+  --az-green: #c4d600;
+  --az-purple: #3c1053;
+  --az-graphite: #3c4242;
+  --az-graphite-light: #4f5757;
+  --az-dark: #1b1b1b;
+  --az-border-light: #ebefee;
+  --az-border: #d8dfde;
+  --overlay-white: rgba(255, 255, 255, 0.95);
 
   /* fonts */
-  --body-font-family: roboto, roboto-fallback, sans-serif;
-  --heading-font-family: roboto-condensed, roboto-condensed-fallback, sans-serif;
+  --body-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --heading-font-family: "Roboto Slab", lexia, Times, "Times New Roman", serif;
 
   /* body sizes */
-  --body-font-size-m: 22px;
-  --body-font-size-s: 19px;
-  --body-font-size-xs: 17px;
+  --body-font-size-m: 16px;
+  --body-font-size-s: 14px;
+  --body-font-size-xs: 12px;
 
   /* heading sizes */
-  --heading-font-size-xxl: 55px;
-  --heading-font-size-xl: 44px;
-  --heading-font-size-l: 34px;
-  --heading-font-size-m: 27px;
-  --heading-font-size-s: 24px;
-  --heading-font-size-xs: 22px;
+  --heading-font-size-xxl: 42px;
+  --heading-font-size-xl: 28px;
+  --heading-font-size-l: 23px;
+  --heading-font-size-m: 20px;
+  --heading-font-size-s: 18px;
+  --heading-font-size-xs: 16px;
 
   /* nav height */
-  --nav-height: 64px;
+  --nav-height: 61px;
 }
 
 /* fallback fonts */
 @font-face {
-  font-family: roboto-condensed-fallback;
-  size-adjust: 88.82%;
-  src: local('Arial');
+  font-family: lexia-fallback;
+  size-adjust: 105%;
+  src: local('Times New Roman');
 }
 
-@font-face {
-  font-family: roboto-fallback;
-  size-adjust: 99.529%;
-  src: local('Arial');
-}
-
-@media (width >= 900px) {
+/* Mobile: scale down headings for narrow viewports */
+@media (max-width: 599px) {
   :root {
-    /* body sizes */
-    --body-font-size-m: 18px;
-    --body-font-size-s: 16px;
-    --body-font-size-xs: 14px;
-
-    /* heading sizes */
-    --heading-font-size-xxl: 45px;
-    --heading-font-size-xl: 36px;
-    --heading-font-size-l: 28px;
-    --heading-font-size-m: 22px;
-    --heading-font-size-s: 20px;
-    --heading-font-size-xs: 18px;
+    --heading-font-size-xxl: 30px;
+    --heading-font-size-xl: 24px;
+    --heading-font-size-l: 20px;
   }
 }
 
@@ -77,7 +76,7 @@ body {
   color: var(--text-color);
   font-family: var(--body-font-family);
   font-size: var(--body-font-size-m);
-  line-height: 1.6;
+  line-height: 1.4;
 }
 
 body.appear {
@@ -107,8 +106,9 @@ h6 {
   margin-top: 0.8em;
   margin-bottom: 0.25em;
   font-family: var(--heading-font-family);
-  font-weight: 600;
-  line-height: 1.25;
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--dark-color);
   scroll-margin: 40px;
 }
 
@@ -173,7 +173,7 @@ button {
   max-width: 100%;
   margin: 12px 0;
   border: 2px solid transparent;
-  border-radius: 2.4em;
+  border-radius: 0;
   padding: 0.5em 1.2em;
   font-family: var(--body-font-family);
   font-style: normal;
@@ -254,4 +254,153 @@ main .section.highlight {
   background-color: var(--light-color);
   margin: 0;
   padding: 40px 0;
+}
+
+/* AstraZeneca dark/graphite section themes (identical styling) */
+main .section.dark,
+main .section.graphite {
+  background-color: var(--az-graphite);
+  color: #fff;
+  margin: 0;
+  padding: 40px 0;
+}
+
+main .section.dark h1,
+main .section.dark h2,
+main .section.dark h3,
+main .section.dark h4,
+main .section.graphite h1,
+main .section.graphite h2,
+main .section.graphite h3 {
+  color: #fff;
+}
+
+main .section.dark a:any-link,
+main .section.graphite a:any-link {
+  color: #fff;
+}
+
+main .section.mulberry {
+  background-color: var(--az-mulberry);
+  color: #fff;
+  margin: 0;
+  padding: 40px 0;
+}
+
+main .section.mulberry h1,
+main .section.mulberry h2,
+main .section.mulberry h3 {
+  color: #fff;
+}
+
+main .section.mulberry a:any-link {
+  color: #fff;
+}
+
+main .section.mulberry a.button:any-link {
+  background: none;
+  border: 2px solid #fff;
+  color: #fff;
+  font-weight: 600;
+}
+
+main .section.mulberry a.button:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Full-width sections (no max-width constraint) */
+main .section.full-width > div {
+  max-width: none;
+  padding: 0;
+}
+
+/* Stacked hero — full-width image then text content below */
+main .section.full-width > .default-content-wrapper > p:first-child:has(picture) {
+  margin: 0;
+  line-height: 0;
+}
+
+main .section.full-width > .default-content-wrapper > p:first-child img {
+  width: 100%;
+  height: auto;
+  max-height: 430px;
+  object-fit: cover;
+  display: block;
+}
+
+main .section.full-width > .default-content-wrapper > h1 {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 24px 32px 0;
+}
+
+main .section.full-width > .default-content-wrapper > p:nth-child(3) {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 32px 16px;
+}
+
+/* Dark section footnote */
+main .section.dark > .default-content-wrapper > p:last-child {
+  font-size: var(--body-font-size-xs);
+  opacity: 0.7;
+  margin-top: 24px;
+}
+
+/* Dark section heading styling */
+main .section.dark > .default-content-wrapper > h2 {
+  margin-bottom: 16px;
+}
+
+/* Decorative separator — thin mulberry line (used under headings) */
+main .section hr {
+  border: none;
+  border-top: 2px solid var(--az-mulberry);
+  width: 60px;
+  margin: 12px 0 24px;
+}
+
+/* Dark section hr inherits from .section hr above — no override needed */
+
+/* References section — smaller text */
+main .section:last-of-type > .default-content-wrapper > p {
+  font-size: var(--body-font-size-xs);
+  line-height: 1.5;
+}
+
+main .section:last-of-type > .default-content-wrapper > p > em {
+  font-size: var(--body-font-size-s);
+  font-weight: 600;
+  font-style: normal;
+}
+
+/* Blockquote styling to match AZ gold-quote pattern */
+blockquote {
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-l);
+  font-weight: 300;
+  line-height: 1.3;
+  color: var(--dark-color);
+  margin: 1em 0;
+  padding: 0;
+  border: none;
+}
+
+blockquote::before {
+  content: "\201C\201C";
+  display: block;
+  font-size: 2em;
+  color: var(--az-gold);
+  line-height: 1;
+  margin-bottom: 0.2em;
+}
+
+blockquote::after {
+  content: "\201D\201D";
+  display: inline;
+  font-size: 2em;
+  color: var(--az-gold);
+  line-height: 1;
 }

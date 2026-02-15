@@ -1,0 +1,115 @@
+.people.people-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.people-card {
+  border: 1px solid var(--az-border);
+  background: var(--background-color);
+  display: flex;
+  flex-direction: column;
+}
+
+.people-card-header {
+  padding: 20px;
+}
+
+.people-card-header h3 {
+  margin: 0 0 6px;
+  font-size: var(--heading-font-size-m);
+  font-family: var(--heading-font-family);
+  color: var(--az-graphite);
+}
+
+.people-card-title {
+  margin: 0;
+  font-size: var(--body-font-size-s);
+  color: var(--az-graphite);
+  line-height: 1.4;
+}
+
+.people-card details {
+  border-top: 1px solid var(--az-border);
+  margin-top: auto;
+}
+
+.people-card details summary {
+  padding: 12px 40px 12px 20px;
+  font-size: var(--body-font-size-s);
+  font-weight: 600;
+  color: var(--az-mulberry);
+  cursor: pointer;
+  list-style: none;
+  position: relative;
+}
+
+.people-card details summary::after {
+  content: '+';
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  font-weight: 300;
+  color: var(--az-mulberry);
+}
+
+.people-card details[open] summary::after {
+  content: '\2212';
+}
+
+.people-card details summary::-webkit-details-marker {
+  display: none;
+}
+
+.people-bio {
+  padding: 0 20px 20px;
+}
+
+.people-bio p {
+  margin: 0 0 10px;
+  font-size: var(--body-font-size-s);
+  line-height: 1.6;
+  color: var(--az-graphite);
+}
+
+.people-bio p:last-child {
+  margin-bottom: 0;
+}
+
+/* Dark section variant */
+.dark .people-card {
+  border-color: var(--az-graphite-light);
+  background: var(--az-graphite-light);
+}
+
+.dark .people-card-header h3 {
+  color: #fff;
+}
+
+.dark .people-card-title {
+  color: #ddd;
+}
+
+.dark .people-card details {
+  border-top-color: rgba(255, 255, 255, 0.15);
+}
+
+.dark .people-card details summary {
+  color: var(--az-teal);
+}
+
+.dark .people-card details summary::after {
+  color: var(--az-teal);
+}
+
+.dark .people-bio p {
+  color: #ddd;
+}
+
+@media (max-width: 600px) {
+  .people.people-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -25,3 +25,202 @@
   aspect-ratio: 4 / 3;
   object-fit: cover;
 }
+
+/* Cards inside dark/graphite sections */
+.dark .cards > ul > li,
+.graphite .cards > ul > li {
+  border: none;
+  background-color: var(--az-graphite-light);
+}
+
+.dark .cards .cards-card-body,
+.graphite .cards .cards-card-body {
+  color: #fff;
+}
+
+.dark .cards .cards-card-body h3,
+.graphite .cards .cards-card-body h3 {
+  color: #fff;
+  font-size: var(--heading-font-size-l);
+}
+
+.dark .cards .cards-card-body a:any-link,
+.graphite .cards .cards-card-body a:any-link {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.dark .cards .cards-card-body a:any-link::after {
+  content: " \203A";
+}
+
+.dark .cards .cards-card-body a:hover,
+.graphite .cards .cards-card-body a:hover {
+  text-decoration: underline;
+  color: var(--az-border-light);
+}
+
+/* Override button styling in dark cards */
+.dark .cards .cards-card-body a.button:any-link,
+.graphite .cards .cards-card-body a.button:any-link {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 4px 0;
+  font-weight: 700;
+  text-align: left;
+  white-space: normal;
+  display: inline;
+}
+
+.dark .cards .cards-card-body .button-container {
+  margin: 0;
+}
+
+/* Override auto-button styling in cards — show as text links */
+.cards .cards-card-body a.button:any-link {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 4px 0;
+  color: var(--link-color);
+  font-weight: 600;
+  text-align: left;
+  white-space: normal;
+  display: inline;
+  font-size: var(--body-font-size-s);
+}
+
+.cards .cards-card-body a.button:hover {
+  background: none;
+  color: var(--link-hover-color);
+  text-decoration: underline;
+}
+
+.cards .cards-card-body .button-container {
+  margin: 4px 0 0;
+}
+
+/* Strategy cards variant — colored backgrounds per card */
+.cards.strategy > ul {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.cards.strategy > ul > li {
+  border: none;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.cards.strategy > ul > li .cards-card-image {
+  height: 200px;
+  overflow: hidden;
+}
+
+.cards.strategy > ul > li img {
+  aspect-ratio: auto;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cards.strategy > ul > li .cards-card-body {
+  padding: 20px 24px 32px;
+  color: #fff;
+  flex: 1;
+}
+
+.cards.strategy > ul > li .cards-card-body h3 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.cards.strategy > ul > li .cards-card-body h3 a:any-link {
+  color: #fff;
+  text-decoration: none;
+}
+
+.cards.strategy > ul > li .cards-card-body h3 a:hover {
+  text-decoration: underline;
+}
+
+.cards.strategy > ul > li .cards-card-body p {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Card 1: Clinical Strategy — Magenta */
+.cards.strategy > ul > li:nth-child(1) .cards-card-body {
+  background-color: var(--az-magenta);
+}
+
+/* Card 2: Medicines — Navy */
+.cards.strategy > ul > li:nth-child(2) .cards-card-body {
+  background-color: var(--az-navy);
+}
+
+/* Card 3: Patient Experience — Purple */
+.cards.strategy > ul > li:nth-child(3) .cards-card-body {
+  background-color: var(--az-purple);
+}
+
+/* Card 4: Our People & Culture — Gold (dark text for contrast) */
+.cards.strategy > ul > li:nth-child(4) .cards-card-body {
+  background-color: var(--az-gold);
+  color: var(--az-graphite);
+}
+
+.cards.strategy > ul > li:nth-child(4) .cards-card-body h3 a:any-link {
+  color: var(--az-graphite);
+}
+
+@media (max-width: 600px) {
+  .cards.strategy > ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Stat card variant — dark background, large number */
+.cards > ul > li.cards-card-stat {
+  background-color: var(--az-graphite);
+  color: #fff;
+  border: none;
+  display: flex;
+  align-items: center;
+}
+
+.cards > ul > li.cards-card-stat .cards-card-body {
+  color: #fff;
+  padding: 24px 20px;
+}
+
+.cards > ul > li.cards-card-stat .cards-card-body p {
+  margin: 2px 0;
+}
+
+.cards > ul > li.cards-card-stat .cards-card-body strong {
+  display: block;
+  color: #fff;
+  font-weight: 700;
+  font-family: var(--body-font-family);
+}
+
+/* Large stat number */
+.cards > ul > li.cards-card-stat .cards-card-body p:nth-child(2) strong {
+  font-size: 56px;
+  line-height: 1.1;
+  font-weight: 300;
+  font-family: var(--heading-font-family);
+}
+
+.cards > ul > li.cards-card-stat .cards-card-body a.button:any-link {
+  color: #fff;
+  font-weight: 700;
+}
+
+.cards > ul > li.cards-card-stat .cards-card-body a.button:hover {
+  color: var(--az-border-light);
+}

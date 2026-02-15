@@ -1,0 +1,91 @@
+.accordion details {
+  border-bottom: 1px solid var(--az-border);
+}
+
+.accordion details summary {
+  padding: 16px 40px 16px 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--az-graphite);
+  cursor: pointer;
+  list-style: none;
+  position: relative;
+}
+
+.accordion details summary::after {
+  content: '+';
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 24px;
+  font-weight: 300;
+  color: var(--az-mulberry);
+  transition: transform 0.2s;
+}
+
+.accordion details[open] summary::after {
+  content: '\2212';
+}
+
+.accordion details summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion details > div {
+  padding: 0 0 20px;
+}
+
+.accordion details > div p {
+  margin: 0 0 12px;
+  line-height: 1.6;
+}
+
+.accordion details > div ul {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+
+.accordion details > div li {
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.accordion details > div table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin: 0 0 16px;
+}
+
+.accordion details > div th,
+.accordion details > div td {
+  padding: 8px 10px;
+  border: 1px solid var(--az-border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.accordion details > div th {
+  background: var(--az-graphite);
+  color: #fff;
+  font-weight: 600;
+}
+
+.accordion details > div tbody tr:nth-child(even) {
+  background: #f8f9fa;
+}
+
+.accordion details > div h4 {
+  margin: 16px 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--az-graphite);
+}
+
+@media (max-width: 900px) {
+  .accordion details > div {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}

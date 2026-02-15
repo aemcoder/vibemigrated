@@ -1,0 +1,38 @@
+.hero-section-wrapper {
+  background: var(--az-mulberry);
+  color: #fff;
+}
+
+.hero-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.hero-section h2 {
+  color: #fff;
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.hero-section p {
+  color: #fff;
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
+.hero-section a {
+  display: inline-block;
+  background: #fff;
+  color: var(--az-mulberry);
+  padding: 12px 32px;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.hero-section a:hover {
+  background: #f0f0f0;
+}

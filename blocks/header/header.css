@@ -266,6 +266,47 @@ header nav .nav-sections ul > li > ul > li {
   }
 }
 
+/* mobile: collapsible nav sections (accordion behavior) */
+@media (width < 900px) {
+  header nav .nav-sections .default-content-wrapper > ul > li > ul {
+    display: none;
+  }
+
+  header nav .nav-sections .default-content-wrapper > ul > li[aria-expanded='true'] > ul {
+    display: block;
+    padding-left: 16px;
+  }
+
+  header nav .nav-sections .default-content-wrapper > ul > li {
+    border-bottom: 1px solid #ebefee;
+    padding: 12px 0;
+  }
+
+  header nav .nav-sections .default-content-wrapper > ul > li > ul > li {
+    padding: 8px 0;
+  }
+
+  header nav .nav-sections .default-content-wrapper > ul > li.nav-drop {
+    position: relative;
+    cursor: pointer;
+  }
+
+  header nav .nav-sections .default-content-wrapper > ul > li.nav-drop::after {
+    content: '+';
+    position: absolute;
+    right: 8px;
+    top: 10px;
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--az-mulberry, #830051);
+  }
+
+  header nav .nav-sections .default-content-wrapper > ul > li.nav-drop[aria-expanded='true']::after {
+    content: '\2212';
+  }
+}
+
 /* tools */
 header nav .nav-tools {
   grid-area: tools;
