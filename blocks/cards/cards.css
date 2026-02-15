@@ -224,3 +224,81 @@
 .cards > ul > li.cards-card-stat .cards-card-body a.button:hover {
   color: var(--az-border-light);
 }
+
+/* Overlay cards variant — background image with text overlay */
+.cards.overlay > ul {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+}
+
+.cards.overlay > ul > li {
+  position: relative;
+  min-height: 300px;
+  overflow: hidden;
+  border: none;
+  background: var(--az-graphite);
+}
+
+.cards.overlay > ul > li .cards-card-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.cards.overlay > ul > li .cards-card-image picture {
+  display: block;
+  height: 100%;
+}
+
+.cards.overlay > ul > li .cards-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  aspect-ratio: auto;
+  opacity: 0.7;
+}
+
+.cards.overlay > ul > li .cards-card-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 300px;
+  padding: 32px;
+  margin: 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 60%) 0%, transparent 60%);
+}
+
+.cards.overlay > ul > li .cards-card-body h2 {
+  color: #fff;
+  font-size: var(--heading-font-size-xl);
+  font-weight: 300;
+  font-style: italic;
+  margin: 0;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 40%);
+}
+
+.cards.overlay > ul > li .cards-card-body h2 a:any-link {
+  color: #fff;
+  text-decoration: none;
+}
+
+.cards.overlay > ul > li .cards-card-body h2 a:hover {
+  text-decoration: underline;
+}
+
+@media (width <= 600px) {
+  .cards.overlay > ul {
+    grid-template-columns: 1fr;
+  }
+
+  .cards.overlay > ul > li {
+    min-height: 220px;
+  }
+
+  .cards.overlay > ul > li .cards-card-body {
+    min-height: 220px;
+    padding: 24px 16px;
+  }
+}
