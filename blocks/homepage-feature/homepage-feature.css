@@ -163,7 +163,7 @@
   grid-column: 1 / -1;
   grid-row: 2;
   display: grid;
-  grid-template-columns: 1fr 2fr 2fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 2fr);
   gap: 0;
 }
 
@@ -286,7 +286,7 @@
   }
 
   .homepage-feature .hp-bottom-cards {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .homepage-feature .hp-card:not(.hp-card-stat, .hp-card-featured) {
