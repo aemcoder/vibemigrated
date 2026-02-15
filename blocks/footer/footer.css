@@ -152,20 +152,15 @@ footer .footer > div > div:nth-child(3) li a {
   height: 48px;
   border: 1px solid #666;
   border-radius: 50%;
-  font-size: 0;
+  font-size: 11px;
+  color: #fff;
+  text-align: center;
   transition: border-color 0.2s;
 }
 
 footer .footer > div > div:nth-child(3) li a::before {
   font-size: 14px;
   color: #fff;
-}
-
-/* Social icon labels (first letter approach) */
-footer .footer > div > div:nth-child(3) li a {
-  font-size: 11px;
-  color: #fff;
-  text-align: center;
 }
 
 footer .footer > div > div:nth-child(3) li a:hover {
@@ -217,7 +212,7 @@ footer .footer > div > div:last-child p {
 }
 
 /* Responsive: mobile */
-@media (max-width: 899px) {
+@media (width <= 899px) {
   footer .footer > div > div:nth-child(3) ul {
     flex-wrap: wrap;
   }

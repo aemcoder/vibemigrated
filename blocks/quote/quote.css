@@ -127,7 +127,7 @@
 }
 
 /* Mobile layout */
-@media (max-width: 899px) {
+@media (width <= 899px) {
   .quote > div {
     flex-direction: column;
     min-height: auto;

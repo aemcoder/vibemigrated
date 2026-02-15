@@ -21,7 +21,9 @@
 }
 
 /* ======================== */
+
 /* Banner Hero (with h1)    */
+
 /* ======================== */
 .hero.hero-banner {
   position: relative;
@@ -95,7 +97,9 @@
 }
 
 /* ======================== */
+
 /* Section Hero (h2 panels)  */
+
 /* ======================== */
 .hero.hero-section {
   position: relative;
@@ -146,14 +150,14 @@
   color: #fff;
   margin: 0;
   line-height: 1.15;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  text-shadow: 0 1px 4px rgb(0 0 0 / 40%);
 }
 
 .hero.hero-section .hero-section-content p {
   margin: 4px 0;
   font-size: var(--body-font-size-s);
   color: #fff;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  text-shadow: 0 1px 3px rgb(0 0 0 / 40%);
   line-height: 1.5;
 }
 
@@ -173,7 +177,7 @@
   background: var(--link-hover-color) !important;
 }
 
-@media (max-width: 899px) {
+@media (width <= 899px) {
   .hero.hero-section {
     min-height: 250px;
   }
@@ -189,7 +193,9 @@
 }
 
 /* ======================== */
+
 /* Trending Story Hero      */
+
 /* ======================== */
 .hero.hero-trending-layout {
   display: flex;
@@ -230,7 +236,7 @@
 .hero .hero-featured p {
   margin: 0;
   padding: 4px 16px;
-  background: rgba(255, 255, 255, 0.95);
+  background: rgb(255 255 255 / 95%);
 }
 
 .hero .hero-featured p:first-child {
@@ -377,7 +383,7 @@
 }
 
 /* Mobile layout */
-@media (max-width: 899px) {
+@media (width <= 899px) {
   .hero.hero-trending-layout {
     flex-direction: column;
     min-height: auto;

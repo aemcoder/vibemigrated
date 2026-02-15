@@ -177,7 +177,7 @@
   color: var(--az-graphite);
 }
 
-@media (max-width: 600px) {
+@media (width <= 600px) {
   .cards.strategy > ul {
     grid-template-columns: 1fr;
   }

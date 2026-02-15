@@ -129,7 +129,7 @@
   z-index: 1;
   padding: 24px;
   color: #fff;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.2));
+  background: linear-gradient(to bottom, rgb(0 0 0 / 45%), rgb(0 0 0 / 20%));
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -210,58 +210,58 @@
 }
 
 /* ── Image overlay cards (cell therapy, discovery centre) ── */
-.homepage-feature .hp-card:not(.hp-card-stat):not(.hp-card-featured) {
+.homepage-feature .hp-card:not(.hp-card-stat, .hp-card-featured) {
   position: relative;
   min-height: 220px;
   display: flex;
   flex-direction: column;
 }
 
-.homepage-feature .hp-card:not(.hp-card-stat):not(.hp-card-featured) .hp-card-image {
+.homepage-feature .hp-card:not(.hp-card-stat, .hp-card-featured) .hp-card-image {
   position: absolute;
   inset: 0;
   z-index: 0;
 }
 
-.homepage-feature .hp-card:not(.hp-card-stat):not(.hp-card-featured) .hp-card-image picture {
+.homepage-feature .hp-card:not(.hp-card-stat, .hp-card-featured) .hp-card-image picture {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-.homepage-feature .hp-card:not(.hp-card-stat):not(.hp-card-featured) .hp-card-image img {
+.homepage-feature .hp-card:not(.hp-card-stat, .hp-card-featured) .hp-card-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.homepage-feature .hp-card:not(.hp-card-stat):not(.hp-card-featured) .hp-card-body {
+.homepage-feature .hp-card:not(.hp-card-stat, .hp-card-featured) .hp-card-body {
   position: relative;
   z-index: 1;
   margin-top: auto;
   padding: 16px 20px;
   color: #fff;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent);
+  background: linear-gradient(to top, rgb(0 0 0 / 65%), transparent);
 }
 
-.homepage-feature .hp-card:not(.hp-card-stat):not(.hp-card-featured) .hp-card-body p {
+.homepage-feature .hp-card:not(.hp-card-stat, .hp-card-featured) .hp-card-body p {
   color: #fff;
   margin: 4px 0;
   font-size: var(--body-font-size-s);
 }
 
-.homepage-feature .hp-card:not(.hp-card-stat):not(.hp-card-featured) .hp-card-body a {
+.homepage-feature .hp-card:not(.hp-card-stat, .hp-card-featured) .hp-card-body a {
   color: #fff;
   text-decoration: none;
   font-weight: 600;
 }
 
-.homepage-feature .hp-card:not(.hp-card-stat):not(.hp-card-featured) .hp-card-body a:hover {
+.homepage-feature .hp-card:not(.hp-card-stat, .hp-card-featured) .hp-card-body a:hover {
   text-decoration: underline;
 }
 
 /* ── Mobile layout ── */
-@media (max-width: 899px) {
+@media (width <= 899px) {
   .homepage-feature {
     display: flex;
     flex-direction: column;
@@ -289,7 +289,7 @@
     grid-template-columns: 1fr;
   }
 
-  .homepage-feature .hp-card:not(.hp-card-stat):not(.hp-card-featured) {
+  .homepage-feature .hp-card:not(.hp-card-stat, .hp-card-featured) {
     min-height: 200px;
   }
 }

@@ -93,7 +93,7 @@
 }
 
 .dark .people-card details {
-  border-top-color: rgba(255, 255, 255, 0.15);
+  border-top-color: rgb(255 255 255 / 15%);
 }
 
 .dark .people-card details summary {
@@ -108,7 +108,7 @@
   color: #ddd;
 }
 
-@media (max-width: 600px) {
+@media (width <= 600px) {
   .people.people-grid {
     grid-template-columns: 1fr;
   }

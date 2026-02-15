@@ -34,8 +34,7 @@
 
 /* Icons variant — small centered circular icons with text labels */
 .columns.icons > div {
-  flex-direction: row;
-  flex-wrap: wrap;
+  flex-flow: row wrap;
   justify-content: center;
   gap: 32px;
 }
@@ -99,8 +98,7 @@
 /* Stats variant — mulberry-colored stat numbers in a row */
 .columns.stats > div {
   display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
+  flex-flow: row wrap;
   gap: 0;
   border-top: 3px solid var(--az-mulberry);
 }
@@ -132,7 +130,7 @@
 }
 
 /* Stats: stack vertically on mobile with bottom borders instead of right */
-@media (max-width: 599px) {
+@media (width <= 599px) {
   .columns.stats > div > div {
     border-right: none;
     border-bottom: 1px solid var(--az-border);
@@ -177,7 +175,7 @@
   z-index: 1;
   margin: 0;
   padding: 8px 24px;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgb(0 0 0 / 50%);
   color: #fff;
 }
 

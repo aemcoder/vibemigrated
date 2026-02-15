@@ -30,11 +30,11 @@
   --az-dark: #1b1b1b;
   --az-border-light: #ebefee;
   --az-border: #d8dfde;
-  --overlay-white: rgba(255, 255, 255, 0.95);
+  --overlay-white: rgb(255 255 255 / 95%);
 
   /* fonts */
-  --body-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --heading-font-family: "Roboto Slab", lexia, Times, "Times New Roman", serif;
+  --body-font-family: "Helvetica Neue", helvetica, arial, sans-serif;
+  --heading-font-family: "Roboto Slab", lexia, times, "Times New Roman", serif;
 
   /* body sizes */
   --body-font-size-m: 16px;
@@ -61,7 +61,7 @@
 }
 
 /* Mobile: scale down headings for narrow viewports */
-@media (max-width: 599px) {
+@media (width <= 599px) {
   :root {
     --heading-font-size-xxl: 30px;
     --heading-font-size-xl: 24px;
@@ -305,7 +305,7 @@ main .section.mulberry a.button:any-link {
 }
 
 main .section.mulberry a.button:hover {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgb(255 255 255 / 15%);
 }
 
 /* Full-width sections (no max-width constraint) */
