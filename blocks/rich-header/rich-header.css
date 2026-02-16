@@ -1,0 +1,163 @@
+/* Rich Header Block - Migrated from AstraZeneca */
+/* Design tokens extracted from source */
+
+/* Override section wrapper constraints for full-width display */
+main > .section > .rich-header-wrapper {
+  max-width: unset;
+  padding: 0;
+  width: 100%;
+}
+
+.rich-header-wrapper {
+  max-width: unset;
+  padding: 0;
+  width: 100%;
+}
+
+.rich-header {
+  --rich-header-height: 410px;
+  --rich-header-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --rich-header-heading-size: 42px;
+  --rich-header-heading-weight: 300;
+  --rich-header-heading-line-height: 48px;
+  --rich-header-text-color: #fff;
+  --rich-header-strapline-size: 16px;
+  --rich-header-button-padding: 15px 45px 15px 15px;
+  --rich-header-button-radius: 2px;
+  --rich-header-content-max-width: 1200px;
+  --rich-header-content-padding: 0 24px;
+
+  position: relative;
+  min-height: var(--rich-header-height);
+  font-family: var(--rich-header-font-family);
+  color: var(--rich-header-text-color);
+  overflow: hidden;
+}
+
+.rich-header-container {
+  position: relative;
+  min-height: var(--rich-header-height);
+  display: flex;
+  align-items: center;
+}
+
+/* Background Image */
+.rich-header-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.rich-header-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.rich-header-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+
+/* Content Wrapper */
+.rich-header-content {
+  position: relative;
+  z-index: 1;
+  max-width: var(--rich-header-content-max-width);
+  padding: var(--rich-header-content-padding);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--rich-header-height);
+}
+
+/* Heading */
+.rich-header-title {
+  font-size: var(--rich-header-heading-size);
+  font-weight: var(--rich-header-heading-weight);
+  line-height: var(--rich-header-heading-line-height);
+  font-style: italic;
+  color: var(--rich-header-text-color);
+  margin: 0 0 10px;
+  max-width: 500px;
+}
+
+/* Strapline */
+.rich-header-strapline {
+  font-size: var(--rich-header-strapline-size);
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--rich-header-text-color);
+  margin-bottom: 20px;
+}
+
+/* CTA Button */
+.rich-header-cta {
+  margin-top: 10px;
+}
+
+.rich-header-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: var(--rich-header-button-padding);
+  border: 2px solid var(--rich-header-text-color);
+  border-radius: var(--rich-header-button-radius);
+  color: var(--rich-header-text-color) !important;
+  text-decoration: none !important;
+  font-size: 14px;
+  font-weight: 400;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  position: relative;
+  background-color: transparent;
+}
+
+.rich-header-button::after {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  margin-top: -4px;
+}
+
+.rich-header-button:hover {
+  background-color: var(--rich-header-text-color);
+  color: #333 !important;
+}
+
+/* Responsive adjustments */
+@media (width >= 900px) {
+  .rich-header {
+    --rich-header-content-padding: 0 32px;
+  }
+
+  .rich-header-content {
+    padding-left: 60px;
+  }
+}
+
+@media (width >= 1200px) {
+  .rich-header-content {
+    padding-left: 80px;
+  }
+}
+
+@media (width < 768px) {
+  .rich-header {
+    --rich-header-height: 300px;
+    --rich-header-heading-size: 32px;
+    --rich-header-heading-line-height: 38px;
+  }
+
+  .rich-header-title {
+    max-width: 100%;
+  }
+}

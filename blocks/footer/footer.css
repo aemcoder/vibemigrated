@@ -1,20 +1,181 @@
+/* Footer Block - AstraZeneca Style */
+/* Design tokens extracted from source */
 footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
+  --footer-bg: #830051;
+  --footer-text: #fff;
+  --footer-link-color: #fff;
+  --footer-link-hover: rgba(255, 255, 255, 0.8);
+  --footer-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --footer-heading-size: 23px;
+  --footer-heading-weight: 400;
+  --footer-heading-line-height: 30px;
+  --footer-body-size: 14px;
+  --footer-body-line-height: 20px;
+  --footer-small-size: 10px;
+  --footer-small-line-height: 13px;
+  --footer-max-width: 1280px;
+  --footer-padding: 40px 24px;
+  --footer-border-color: rgba(255, 255, 255, 0.2);
+
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  font-family: var(--footer-font-family);
+  font-size: var(--footer-body-size);
+  line-height: var(--footer-body-line-height);
 }
 
+footer .footer {
+  visibility: visible;
+}
+
+/* Main footer wrapper */
 footer .footer > div {
-  margin: auto;
-  max-width: 1200px;
-  padding: 40px 24px 24px;
+  margin: 0 auto;
+  max-width: var(--footer-max-width);
+  padding: var(--footer-padding);
 }
 
-footer .footer p {
+/* Footer content wrapper (from fragment) */
+footer .footer-content,
+footer .default-content-wrapper > div {
+  max-width: var(--footer-max-width);
+  margin: 0 auto;
+}
+
+/* Top row - 3 column grid */
+footer .footer-top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--footer-border-color);
+}
+
+@media (min-width: 900px) {
+  footer .footer-top {
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 48px;
+  }
+}
+
+/* Bottom row - 3 column grid */
+footer .footer-bottom {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  padding-top: 24px;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  footer .footer-bottom {
+    grid-template-columns: auto 1fr auto;
+    gap: 32px;
+  }
+}
+
+/* Typography */
+footer h3 {
+  font-size: var(--footer-heading-size);
+  font-weight: var(--footer-heading-weight);
+  line-height: var(--footer-heading-line-height);
+  margin: 0 0 12px;
+  color: var(--footer-text);
+  font-family: var(--footer-font-family);
+}
+
+footer p {
+  margin: 6px 0;
+  font-size: var(--footer-small-size);
+  line-height: var(--footer-small-line-height);
+}
+
+/* Links */
+footer a:any-link {
+  color: var(--footer-link-color);
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: var(--footer-link-hover);
+  text-decoration: underline;
+}
+
+/* Lists */
+footer ul {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+footer li {
+  margin: 0 0 6px;
+}
+
+footer li a {
+  font-size: var(--footer-body-size);
+  line-height: var(--footer-body-line-height);
+}
+
+/* Horizontal rule / separator */
+footer hr {
+  border: none;
+  border-top: 1px solid var(--footer-border-color);
+  margin: 12px 0;
+}
+
+/* Logo */
+footer picture img {
+  height: 36px;
+  width: auto;
+}
+
+/* Social links */
+footer a[href*="linkedin"],
+footer a[href*="instagram"],
+footer a[href*="facebook"],
+footer a[href*="twitter"],
+footer a[href*="youtube"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  margin-right: 6px;
+  text-decoration: none;
+  font-size: 11px;
+}
+
+footer a[href*="linkedin"]:hover,
+footer a[href*="instagram"]:hover,
+footer a[href*="facebook"]:hover,
+footer a[href*="twitter"]:hover,
+footer a[href*="youtube"]:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  text-decoration: none;
+}
+
+/* Bottom row text alignment */
+footer .footer-bottom p {
   margin: 0;
 }
 
-@media (width >= 900px) {
-  footer .footer > div {
-    padding: 40px 32px 24px;
+@media (min-width: 900px) {
+  footer .footer-bottom > div:last-child {
+    text-align: right;
   }
+}
+
+/* Section styling override */
+footer .section {
+  padding: 0;
+  margin: 0;
+}
+
+footer .section > div {
+  max-width: var(--footer-max-width);
+  margin: 0 auto;
+  padding: 0 24px;
 }

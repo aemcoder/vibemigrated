@@ -1,0 +1,512 @@
+/* Homepage Grid Layout Block
+ * Migrated from AstraZeneca homepage grid
+ * Design tokens extracted from source
+ */
+
+/* Design Tokens */
+.homepage-grid-layout {
+  /* Colors */
+  --grid-bg: transparent;
+  --grid-text: rgb(0, 0, 0);
+  --grid-text-light: rgb(60, 66, 66);
+  --grid-text-white: rgb(255, 255, 255);
+  --grid-navy: #0d2240;
+  --grid-black: #1a1a1a;
+  --grid-graphite: #3c4242;
+  --grid-gold: #d4a84b;
+
+  /* Typography */
+  --grid-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --grid-font-size-base: 16px;
+  --grid-font-size-lg: 18px;
+  --grid-font-size-xl: 23px;
+  --grid-font-size-stat: 80px;
+  --grid-line-height-base: 20px;
+  --grid-line-height-lg: 26px;
+  --grid-line-height-xl: 30px;
+
+  /* Spacing */
+  --grid-padding: 30px 20px 0;
+  --grid-gap: 0;
+  --grid-item-padding: 25px;
+
+  /* Layout */
+  --grid-max-width: 1280px;
+  --grid-border-radius: 2px;
+}
+
+/* Main Container - CSS Grid */
+.homepage-grid-layout {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: 290px 290px 60px 400px;
+  gap: var(--grid-gap);
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--grid-padding);
+  font-family: var(--grid-font-family);
+  font-size: var(--grid-font-size-base);
+  line-height: var(--grid-line-height-base);
+  color: var(--grid-text);
+  box-sizing: border-box;
+}
+
+/* Base row styles */
+.homepage-grid-layout > div {
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ========================================
+   Quote Panel - Large featured section (spans 2 columns, 2 rows)
+   ======================================== */
+.homepage-grid-layout > div:nth-child(1) {
+  grid-column: 1 / 3;
+  grid-row: 1 / 3;
+}
+
+.homepage-grid-layout-quote {
+  height: 100%;
+  background-color: var(--grid-navy);
+  background-size: cover;
+  background-position: right center;
+  color: var(--grid-text-white);
+  padding: 40px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.homepage-grid-layout-quote .quote-bg {
+  display: none;
+}
+
+.homepage-grid-layout-quote .quote-content {
+  position: relative;
+  z-index: 1;
+  max-width: 90%;
+}
+
+.homepage-grid-layout-quote blockquote {
+  margin: 0;
+  padding: 0;
+  border-left: none;
+}
+
+.homepage-grid-layout-quote .quote-mark {
+  display: block;
+  font-size: 48px;
+  line-height: 1;
+  color: var(--grid-gold);
+  margin-bottom: 15px;
+  font-family: Georgia, serif;
+}
+
+.homepage-grid-layout-quote blockquote p {
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--grid-text-white);
+  margin: 0 0 25px;
+  font-weight: 300;
+}
+
+.homepage-grid-layout-quote cite {
+  font-style: normal;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--grid-text-white);
+  opacity: 0.9;
+  display: block;
+  margin-top: 0;
+}
+
+.homepage-grid-layout-quote .button.primary {
+  display: inline-block;
+  background-color: var(--grid-gold);
+  color: #000;
+  padding: 15px 45px 15px 20px;
+  font-size: 14px;
+  text-decoration: none;
+  border-radius: var(--grid-border-radius);
+  margin-top: 30px;
+  position: relative;
+}
+
+.homepage-grid-layout-quote .button.primary::after {
+  content: '\203A';
+  position: absolute;
+  right: 20px;
+  font-size: 20px;
+}
+
+/* ========================================
+   Text Action Block - Latest presentations
+   ======================================== */
+.homepage-grid-layout > div:nth-child(2) {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.homepage-grid-layout-text-action {
+  height: 100%;
+  background-color: var(--grid-black);
+  color: var(--grid-text-white);
+  padding: var(--grid-item-padding);
+  display: flex;
+  flex-direction: column;
+}
+
+.homepage-grid-layout-text-action .action-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.homepage-grid-layout-text-action h3 {
+  font-size: var(--grid-font-size-xl);
+  font-weight: 400;
+  line-height: var(--grid-line-height-xl);
+  color: var(--grid-text-white);
+  margin: 0 0 15px;
+}
+
+.homepage-grid-layout-text-action p {
+  font-size: var(--grid-font-size-lg);
+  line-height: var(--grid-line-height-lg);
+  color: var(--grid-text-white);
+  opacity: 0.85;
+  margin: 0 0 auto;
+}
+
+.homepage-grid-layout-text-action .button.secondary {
+  display: inline-block;
+  background-color: transparent;
+  color: var(--grid-text-white);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 12px 40px 12px 15px;
+  font-size: 13px;
+  text-decoration: none;
+  border-radius: var(--grid-border-radius);
+  margin-top: 20px;
+  position: relative;
+  align-self: flex-start;
+}
+
+.homepage-grid-layout-text-action .button.secondary::after {
+  content: '\203A';
+  position: absolute;
+  right: 15px;
+  font-size: 18px;
+}
+
+/* ========================================
+   Stat Block - Pipeline stats
+   ======================================== */
+.homepage-grid-layout > div:nth-child(3) {
+  grid-column: 4;
+  grid-row: 1;
+}
+
+.homepage-grid-layout-stat {
+  height: 100%;
+  background-color: var(--grid-navy);
+  color: var(--grid-text-white);
+  padding: var(--grid-item-padding);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.homepage-grid-layout-stat .stat-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.homepage-grid-layout-stat p {
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--grid-text-white);
+  margin: 0;
+}
+
+.homepage-grid-layout-stat .stat-number {
+  font-size: var(--grid-font-size-stat);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--grid-text-white);
+  display: block;
+  margin: 8px 0;
+}
+
+.homepage-grid-layout-stat .button.secondary {
+  display: inline-block;
+  background-color: transparent;
+  color: var(--grid-text-white);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 10px 35px 10px 12px;
+  font-size: 13px;
+  text-decoration: none;
+  border-radius: var(--grid-border-radius);
+  margin-top: 20px;
+  position: relative;
+}
+
+.homepage-grid-layout-stat .button.secondary::after {
+  content: '\203A';
+  position: absolute;
+  right: 12px;
+  font-size: 16px;
+}
+
+/* ========================================
+   Content Items - Image cards
+   ======================================== */
+.homepage-grid-layout > div:nth-child(4) {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.homepage-grid-layout > div:nth-child(5) {
+  grid-column: 4;
+  grid-row: 2;
+}
+
+.homepage-grid-layout-content-item {
+  height: 100%;
+  background-color: #2a2a2a;
+  display: flex;
+  flex-direction: column;
+}
+
+.homepage-grid-layout-content-item .item-image {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.homepage-grid-layout-content-item .item-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.homepage-grid-layout-content-item .item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.homepage-grid-layout-content-item .item-image h4,
+.homepage-grid-layout-content-item .item-image h3 {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+  color: var(--grid-text-white);
+  padding: 50px 15px 15px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.homepage-grid-layout-content-item .item-image h4 a,
+.homepage-grid-layout-content-item .item-image h3 a {
+  color: var(--grid-text-white);
+  text-decoration: none;
+}
+
+.homepage-grid-layout-content-item .item-cta-wrapper {
+  background-color: var(--grid-graphite);
+  padding: 0;
+}
+
+.homepage-grid-layout-content-item .item-cta-wrapper a {
+  display: block;
+  background-color: var(--grid-graphite);
+  color: var(--grid-text-white);
+  padding: 15px 40px 15px 15px;
+  font-size: 13px;
+  text-decoration: none;
+  position: relative;
+}
+
+.homepage-grid-layout-content-item .item-cta-wrapper a::after {
+  content: '\203A';
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+}
+
+/* ========================================
+   Divider
+   ======================================== */
+.homepage-grid-layout > div:nth-child(6) {
+  grid-column: 1 / -1;
+  grid-row: 3;
+}
+
+.homepage-grid-layout-divider {
+  height: 1px;
+  background-color: #ccc;
+  margin: 30px 0;
+  min-height: auto !important;
+}
+
+.homepage-grid-layout-divider hr {
+  display: none;
+}
+
+/* ========================================
+   Image Panel - Sustainability banner
+   ======================================== */
+.homepage-grid-layout > div:nth-child(7) {
+  grid-column: 1 / 3;
+  grid-row: 4;
+}
+
+.homepage-grid-layout-image-panel {
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.homepage-grid-layout-image-panel .panel-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.homepage-grid-layout-image-panel .panel-image picture,
+.homepage-grid-layout-image-panel .panel-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.homepage-grid-layout-image-panel .panel-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 30px 25px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
+  z-index: 1;
+}
+
+.homepage-grid-layout-image-panel .panel-title {
+  color: var(--grid-text-white);
+  font-size: 24px;
+  font-weight: 400;
+  margin: 0;
+}
+
+.homepage-grid-layout-image-panel .panel-title span {
+  background: var(--grid-graphite);
+  padding: 8px 12px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* ========================================
+   Last Content Item - Media Centre
+   ======================================== */
+.homepage-grid-layout > div:nth-child(8) {
+  grid-column: 3 / 5;
+  grid-row: 4;
+}
+
+.homepage-grid-layout > div:nth-child(8).homepage-grid-layout-content-item {
+  height: 100%;
+}
+
+.homepage-grid-layout > div:nth-child(8) .item-image {
+  height: 100%;
+}
+
+/* ========================================
+   Responsive
+   ======================================== */
+@media (max-width: 1024px) {
+  .homepage-grid-layout {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .homepage-grid-layout > div:nth-child(1) {
+    grid-column: 1 / 3;
+    grid-row: 1;
+  }
+
+  .homepage-grid-layout > div:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .homepage-grid-layout > div:nth-child(3) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .homepage-grid-layout > div:nth-child(4) {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .homepage-grid-layout > div:nth-child(5) {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .homepage-grid-layout > div:nth-child(6) {
+    grid-column: 1 / -1;
+    grid-row: 4;
+  }
+
+  .homepage-grid-layout > div:nth-child(7) {
+    grid-column: 1 / 3;
+    grid-row: 5;
+  }
+
+  .homepage-grid-layout > div:nth-child(8) {
+    grid-column: 1 / 3;
+    grid-row: 6;
+  }
+}
+
+@media (max-width: 768px) {
+  .homepage-grid-layout {
+    grid-template-columns: 1fr;
+    padding: 20px 15px;
+  }
+
+  .homepage-grid-layout > div {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+  }
+
+  .homepage-grid-layout-quote {
+    min-height: 400px;
+    padding: 30px 20px;
+  }
+
+  .homepage-grid-layout-stat .stat-number {
+    font-size: 56px;
+  }
+
+  .homepage-grid-layout-text-action,
+  .homepage-grid-layout-stat,
+  .homepage-grid-layout-content-item {
+    min-height: 200px;
+  }
+}
