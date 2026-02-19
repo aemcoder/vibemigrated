@@ -1,0 +1,291 @@
+/* Industry Selector Block */
+.industry-selector {
+  /* Design tokens from source */
+  --is-bg: #0C2D2E;
+  --is-text: #ffffff;
+  --is-text-muted: #c0c8c8;
+  --is-border: rgba(255, 255, 255, 0.6);
+  --is-font-family: var(--body-font-family, 'Gotham', Arial, Helvetica, sans-serif);
+  --is-eyebrow-size: 13px;
+  --is-title-size: 42px;
+  --is-body-size: 15px;
+  --is-label-size: 14px;
+  --is-dropdown-size: 16px;
+  --is-padding: 48px 48px 56px;
+  --is-cta-radius: 20px;
+}
+
+/* Override section constraints for full-width */
+main > div:has(.industry-selector) {
+  margin: 0;
+}
+
+main .section:has(.industry-selector) {
+  margin: 0;
+}
+
+main .section:has(.industry-selector) > div {
+  max-width: 100%;
+  padding: 0;
+}
+
+/* Block container */
+.industry-selector.block {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Layout: side-by-side image + content */
+.industry-selector .industry-selector-layout {
+  display: flex;
+  flex-direction: row;
+  min-height: 749px;
+  width: 100%;
+}
+
+/* Left: Image section */
+.industry-selector .industry-selector-image {
+  flex: 0 0 50%;
+  max-width: 50%;
+  overflow: hidden;
+  position: relative;
+}
+
+.industry-selector .industry-selector-image picture {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.industry-selector .industry-selector-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+}
+
+/* Right: Content section */
+.industry-selector .industry-selector-content {
+  flex: 0 0 50%;
+  max-width: 50%;
+  background-color: var(--is-bg);
+  color: var(--is-text);
+  padding: var(--is-padding);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+/* Eyebrow */
+.industry-selector .industry-selector-eyebrow {
+  font-family: var(--is-font-family);
+  font-size: var(--is-eyebrow-size);
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  color: var(--is-text-muted);
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+/* Dropdown */
+.industry-selector .industry-selector-dropdown {
+  position: relative;
+  margin-bottom: 32px;
+  max-width: 360px;
+}
+
+.industry-selector .dropdown-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px 16px;
+  background: transparent;
+  border: 1px solid var(--is-border);
+  color: var(--is-text);
+  font-family: var(--is-font-family);
+  font-size: var(--is-dropdown-size);
+  font-weight: 400;
+  cursor: pointer;
+  box-sizing: border-box;
+  border-radius: 0;
+  margin: 0;
+  text-align: left;
+  line-height: 1.5;
+}
+
+.industry-selector .dropdown-header:hover,
+.industry-selector .dropdown-header:focus {
+  background: transparent;
+  color: var(--is-text);
+  border-color: var(--is-text);
+}
+
+.industry-selector .dropdown-arrow {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 7px solid var(--is-text);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+  margin-left: 12px;
+}
+
+.industry-selector .industry-selector-dropdown.open .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+.industry-selector .dropdown-list {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #0e3536;
+  border: 1px solid var(--is-border);
+  border-top: none;
+  z-index: 10;
+  max-height: 300px;
+  overflow-y: auto;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.industry-selector .industry-selector-dropdown.open .dropdown-list {
+  display: block;
+}
+
+.industry-selector .dropdown-option {
+  padding: 10px 16px;
+  font-family: var(--is-font-family);
+  font-size: var(--is-dropdown-size);
+  color: var(--is-text);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  line-height: 1.4;
+}
+
+.industry-selector .dropdown-option:hover,
+.industry-selector .dropdown-option.selected {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Content Panels */
+.industry-selector .industry-selector-panels {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.industry-selector .industry-selector-panel {
+  color: var(--is-text);
+}
+
+/* Case study header (first p with strong) */
+.industry-selector .industry-selector-panel > p:first-child {
+  font-family: var(--is-font-family);
+  font-size: var(--is-label-size);
+  font-weight: 700;
+  color: var(--is-text);
+  margin: 0 0 2px;
+  font-style: normal;
+  line-height: 1.4;
+}
+
+/* Company name (second p) */
+.industry-selector .industry-selector-panel > p:nth-child(2) {
+  font-family: var(--is-font-family);
+  font-size: var(--is-label-size);
+  font-weight: 400;
+  color: var(--is-text-muted);
+  margin: 0 0 12px;
+  font-style: normal;
+  line-height: 1.4;
+}
+
+/* Case study title (h3) */
+.industry-selector .industry-selector-panel h3 {
+  font-family: var(--is-font-family);
+  font-size: var(--is-title-size);
+  font-weight: 700;
+  color: var(--is-text);
+  margin: 0 0 16px;
+  line-height: 1.15;
+  font-style: normal;
+}
+
+/* Case study description (4th child p - the long text) */
+.industry-selector .industry-selector-panel > p:nth-child(4) {
+  font-family: var(--is-font-family);
+  font-size: var(--is-body-size);
+  font-weight: 400;
+  color: var(--is-text-muted);
+  line-height: 1.6;
+  margin: 0 0 24px;
+  font-style: normal;
+  column-count: 2;
+  column-gap: 24px;
+}
+
+/* CTA wrapper paragraph */
+.industry-selector .industry-selector-panel > p:last-child {
+  margin: 0;
+}
+
+/* CTA Link */
+.industry-selector .industry-selector-panel a {
+  display: inline-block;
+  padding: 12px 28px;
+  border: 1px solid var(--is-text);
+  border-radius: var(--is-cta-radius);
+  color: var(--is-text) !important;
+  font-family: var(--is-font-family);
+  font-size: var(--is-body-size);
+  font-weight: 500;
+  text-decoration: none !important;
+  transition: background-color 0.2s ease;
+  background: transparent;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.industry-selector .industry-selector-panel a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--is-text) !important;
+  text-decoration: none !important;
+}
+
+/* Override all global heading, paragraph, and link styles within block */
+.industry-selector h1,
+.industry-selector h2,
+.industry-selector h3,
+.industry-selector h4,
+.industry-selector h5,
+.industry-selector h6 {
+  font-family: var(--is-font-family);
+  font-style: normal;
+  font-weight: 700;
+  color: var(--is-text);
+  margin: 0 0 16px;
+}
+
+.industry-selector p {
+  margin: 0 0 8px;
+  color: var(--is-text-muted);
+  font-size: var(--is-body-size);
+  font-family: var(--is-font-family);
+}
+
+.industry-selector a:any-link {
+  color: var(--is-text);
+}
+
+.industry-selector div {
+  font-style: normal;
+}

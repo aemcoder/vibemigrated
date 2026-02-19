@@ -1,0 +1,69 @@
+/* Partner Logos - Infinite scroll logo ticker */
+
+/* Full-width teal background on section */
+main .section > .partner-logos-wrapper {
+  max-width: 100%;
+  padding: 0;
+  background-color: #2e8484;
+}
+
+/* Block container */
+.partner-logos {
+  display: flex;
+  overflow: hidden;
+  padding: 64px 0 127px;
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Scrolling track */
+.partner-logos .partner-logos-track {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  flex-shrink: 0;
+  padding: 0 32px;
+  animation: partner-logos-scroll 40s linear infinite;
+}
+
+/* Individual logo item */
+.partner-logos .partner-logos-item {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Logo images - override global main img styles */
+.partner-logos .partner-logos-item img {
+  height: 50px;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  display: block;
+}
+
+/* Infinite scroll keyframes */
+@keyframes partner-logos-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(-100% - 64px));
+  }
+}
+
+/* Pause animation on hover for accessibility */
+.partner-logos:hover .partner-logos-track {
+  animation-play-state: paused;
+}
+
+/* Prefers reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .partner-logos .partner-logos-track {
+    animation: none;
+  }
+}

@@ -1,0 +1,185 @@
+/* Footer Top Block — Lumen footer links section */
+.footer-top {
+  --footer-bg: #1a3c3c;
+  --footer-text: #fff;
+  --footer-link: #fff;
+  --footer-font: 'Gotham', Arial, Helvetica, sans-serif;
+  --footer-font-size: 16px;
+  --footer-line-height: 24px;
+  --footer-link-gap: 12px;
+  --footer-padding-top: 50px;
+  --footer-padding-bottom: 50px;
+  --footer-padding-inline: 80px;
+  --footer-search-width: 200px;
+
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  font-family: var(--footer-font);
+  font-size: var(--footer-font-size);
+  line-height: var(--footer-line-height);
+  padding: var(--footer-padding-top) var(--footer-padding-inline) var(--footer-padding-bottom);
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* Override global heading styles */
+.footer-top h1,
+.footer-top h2,
+.footer-top h3,
+.footer-top h4,
+.footer-top h5,
+.footer-top h6 {
+  color: var(--footer-text);
+  font-family: var(--footer-font);
+  font-style: normal;
+  font-weight: 500;
+  margin: 0;
+  font-size: var(--footer-font-size);
+  line-height: var(--footer-line-height);
+}
+
+/* Override global paragraph styles */
+.footer-top p {
+  color: var(--footer-text);
+  margin: 0;
+  font-family: var(--footer-font);
+  font-size: var(--footer-font-size);
+  line-height: var(--footer-line-height);
+}
+
+/* Override EDS button decoration on links */
+.footer-top .button-container {
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.footer-top a.button:any-link {
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  color: var(--footer-link);
+  text-decoration: underline;
+  font-family: var(--footer-font);
+  font-size: var(--footer-font-size);
+  font-weight: 500;
+  line-height: var(--footer-line-height);
+  display: inline;
+  white-space: normal;
+}
+
+.footer-top a.button:hover {
+  background: none;
+  border: none;
+  color: var(--footer-link);
+  text-decoration: underline;
+}
+
+/* Override global link styles */
+.footer-top a:any-link {
+  color: var(--footer-link);
+  text-decoration: underline;
+  font-family: var(--footer-font);
+  font-size: var(--footer-font-size);
+  font-weight: 500;
+}
+
+.footer-top a:hover {
+  color: var(--footer-link);
+  text-decoration: underline;
+}
+
+/* Search row — positioned top right */
+.footer-top .footer-top-search {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 24px;
+}
+
+.footer-top .footer-top-search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.footer-top .footer-top-search-input {
+  background: transparent;
+  border: 1px solid rgba(255 255 255 / 50%);
+  border-radius: 0;
+  color: var(--footer-text);
+  font-family: var(--footer-font);
+  font-size: var(--footer-font-size);
+  line-height: var(--footer-line-height);
+  padding: 12px 40px 12px 16px;
+  width: var(--footer-search-width);
+  outline: none;
+  box-sizing: border-box;
+}
+
+.footer-top .footer-top-search-input::placeholder {
+  color: rgba(255 255 255 / 70%);
+}
+
+.footer-top .footer-top-search-submit {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* Links row — 4-column grid */
+.footer-top .footer-top-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 24px;
+  padding: 0;
+}
+
+.footer-top .footer-top-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--footer-link-gap);
+}
+
+.footer-top .footer-top-column p {
+  margin: 0;
+  padding: 0;
+}
+
+.footer-top .footer-top-column strong {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Disclaimer row */
+.footer-top .footer-top-disclaimer {
+  margin-top: 40px;
+  padding-top: 0;
+}
+
+.footer-top .footer-top-disclaimer p {
+  font-weight: 700;
+}
+
+.footer-top .footer-top-disclaimer a:any-link {
+  color: #7ecfc0;
+  font-weight: 700;
+}
+
+.footer-top .footer-top-disclaimer a:hover {
+  color: #7ecfc0;
+  text-decoration: underline;
+}
+
+/* Full-width wrapper override for EDS default-content-wrapper */
+.footer-top-wrapper {
+  max-width: none;
+  padding: 0;
+}

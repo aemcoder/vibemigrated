@@ -1,0 +1,55 @@
+/* Live Sports Image Block
+ * A full-width image teaser display block
+ * Source: Lumen.com homepage teaser component
+ */
+
+/* Override the EDS section container to allow full-bleed */
+main > .section > div:has(> .live-sports-image-wrapper) {
+  max-width: none;
+  padding: 0;
+  margin: 0;
+}
+
+main > .section:has(.live-sports-image-wrapper) {
+  margin: 0;
+}
+
+.live-sports-image {
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  line-height: 0;
+  font-size: 0;
+}
+
+.live-sports-image > div {
+  padding: 0;
+  margin: 0;
+}
+
+.live-sports-image > div > div {
+  padding: 0;
+  margin: 0;
+  line-height: 0;
+  font-size: 0;
+}
+
+.live-sports-image picture {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+}
+
+.live-sports-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  margin: 0;
+  padding: 0;
+}

@@ -1,0 +1,87 @@
+/* Networking Image Block
+ * Source: Lumen homepage teaser image component
+ * Container: 1280x764, image at 646x764 with object-fit: cover
+ * Image positioned absolutely within the container (source: position: absolute)
+ * Source image: 4320x5113 displayed at ~50% container width
+ */
+
+/* Design tokens from source */
+.networking-image {
+  --ni-container-height: 764px;
+  --ni-image-width: 645.906px;
+  --ni-bg-color: rgba(0, 0, 0, 0);
+  --ni-text-color: #333;
+}
+
+/* Override global section constraints for full-bleed */
+main .section > .networking-image-wrapper {
+  max-width: 100%;
+  padding: 0;
+}
+
+/* Block container - matches source: 1280x764 */
+.networking-image {
+  position: relative;
+  width: 100%;
+  height: var(--ni-container-height);
+  overflow: hidden;
+  background-color: var(--ni-bg-color);
+  padding: 0;
+  margin: 0;
+}
+
+/* Image container - positioned absolute like source, right-aligned */
+.networking-image .networking-image__container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--ni-image-width);
+  height: 100%;
+}
+
+/* Picture element fills image container */
+.networking-image .networking-image__container picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Image: object-fit cover matching source computed styles */
+.networking-image .networking-image__container picture img,
+.networking-image .networking-image__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  max-width: none;
+  border-radius: 0;
+}
+
+/* Override EDS global img styles */
+main .networking-image img {
+  max-width: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Override global div margins for this block's section */
+main > .section:has(.networking-image-wrapper) {
+  margin: 0;
+  padding: 0;
+}
+
+main > .section:has(.networking-image-wrapper) > div {
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 899px) {
+  .networking-image {
+    --ni-container-height: 480px;
+    --ni-image-width: 100%;
+  }
+}

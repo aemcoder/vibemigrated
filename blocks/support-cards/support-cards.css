@@ -1,0 +1,173 @@
+/* Support Cards Block
+ * Migrated from: https://www.lumen.com/en-us/home.html (.teaser-with-cards)
+ */
+
+/* ---- Design Tokens ---- */
+.support-cards {
+  --sc-bg: #f4f4f4;
+  --sc-card-bg: #ffffff;
+  --sc-heading-color: #0f3133;
+  --sc-text-color: #414448;
+  --sc-link-color: #000000;
+  --sc-heading-size-intro: 48px;
+  --sc-heading-size-card: 18px;
+  --sc-body-size: 16px;
+  --sc-intro-desc-size: 18px;
+  --sc-card-radius: 16px;
+  --sc-gap: 24px;
+  --sc-font-family: var(--body-font-family, 'Gotham-book', Arial, Helvetica, sans-serif);
+}
+
+/* ---- Full-bleed wrapper background ---- */
+.support-cards-wrapper {
+  background-color: var(--sc-bg);
+  padding: 0;
+  margin: 0;
+}
+
+/* ---- Block container ---- */
+.support-cards {
+  background-color: var(--sc-bg);
+  font-family: var(--sc-font-family);
+  font-size: var(--sc-body-size);
+  padding: 100px 40px 64px;
+  max-width: 1200px;
+  margin: 0 auto;
+  color: var(--sc-text-color);
+}
+
+/* ---- Intro Section ---- */
+.support-cards .support-cards-intro {
+  display: flex;
+  justify-content: flex-end;
+  padding-bottom: 60px;
+}
+
+.support-cards .support-cards-intro > div {
+  max-width: 55%;
+}
+
+.support-cards .support-cards-intro h2 {
+  font-size: var(--sc-heading-size-intro);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--sc-heading-color);
+  margin: 0 0 24px;
+  font-family: var(--sc-font-family);
+  font-style: normal;
+}
+
+.support-cards .support-cards-intro p {
+  font-size: var(--sc-intro-desc-size);
+  line-height: 1.5;
+  color: var(--sc-text-color);
+  margin: 0;
+}
+
+/* ---- Cards Grid ---- */
+.support-cards .support-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sc-gap);
+}
+
+/* ---- Individual Card ---- */
+.support-cards .support-cards-card {
+  background: var(--sc-card-bg);
+  border-radius: var(--sc-card-radius);
+  padding: 100px 24px 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+.support-cards .support-cards-card > div {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Card Typography ---- */
+.support-cards .support-cards-card h2 {
+  font-size: var(--sc-heading-size-card);
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--sc-heading-color);
+  margin: 0 0 8px;
+  font-family: var(--sc-font-family);
+  font-style: normal;
+}
+
+.support-cards .support-cards-card p {
+  font-size: var(--sc-body-size);
+  line-height: 1.5;
+  color: var(--sc-text-color);
+  margin: 0 0 8px;
+}
+
+/* ---- Card Links (override global button styles) ---- */
+.support-cards .support-cards-card a.button:any-link {
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  color: var(--sc-link-color);
+  font-size: var(--sc-body-size);
+  font-weight: 700;
+  text-decoration: none;
+  text-align: left;
+  white-space: normal;
+  display: inline;
+}
+
+.support-cards .support-cards-card a.button:hover,
+.support-cards .support-cards-card a.button:focus {
+  background: none;
+  color: var(--sc-link-color);
+  text-decoration: underline;
+}
+
+.support-cards .support-cards-card a:any-link {
+  color: var(--sc-link-color);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.support-cards .support-cards-card a:hover {
+  color: var(--sc-link-color);
+  text-decoration: underline;
+}
+
+/* ---- Global style overrides for links in intro ---- */
+.support-cards a:any-link {
+  color: var(--sc-link-color);
+  text-decoration: none;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 900px) {
+  .support-cards .support-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .support-cards .support-cards-intro > div {
+    max-width: 100%;
+  }
+
+  .support-cards .support-cards-intro {
+    justify-content: flex-start;
+  }
+
+  .support-cards .support-cards-intro h2 {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 600px) {
+  .support-cards .support-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .support-cards {
+    padding: 48px 20px 40px;
+  }
+}

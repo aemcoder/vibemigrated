@@ -1,0 +1,117 @@
+/* Live Sports Cards — Lumen service cards */
+.live-sports-cards {
+  --lsc-heading-color: rgb(15, 49, 51);
+  --lsc-text-color: rgb(65, 68, 72);
+  --lsc-link-color: rgb(17, 18, 19);
+  --lsc-arrow-border: #c8461a;
+  --lsc-heading-size: 20px;
+  --lsc-heading-weight: 700;
+  --lsc-heading-lh: 30px;
+  --lsc-body-size: 18px;
+  --lsc-body-lh: 27px;
+  --lsc-gap: 20px;
+  --lsc-img-radius: 20px;
+  --lsc-arrow-size: 40px;
+}
+
+/* Grid layout */
+.live-sports-cards > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--lsc-gap);
+}
+
+/* Card */
+.live-sports-cards > ul > li {
+  background: transparent;
+  border: none;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Card image */
+.live-sports-cards .live-sports-cards-card-image {
+  line-height: 0;
+}
+
+.live-sports-cards > ul > li img {
+  width: 100%;
+  aspect-ratio: 285 / 373;
+  object-fit: cover;
+  border-radius: var(--lsc-img-radius);
+}
+
+/* Card body */
+.live-sports-cards .live-sports-cards-card-body {
+  padding: 14px 0 0;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+/* Heading overrides (global h2 is 18px / 600 / 1.25) */
+.live-sports-cards h2 {
+  font-size: var(--lsc-heading-size);
+  font-weight: var(--lsc-heading-weight);
+  line-height: var(--lsc-heading-lh);
+  color: var(--lsc-heading-color);
+  margin: 0 0 16px;
+  font-family: var(--body-font-family);
+  font-style: normal;
+}
+
+/* Paragraph overrides (global p margin/color differ) */
+.live-sports-cards p {
+  font-size: var(--lsc-body-size);
+  line-height: var(--lsc-body-lh);
+  color: var(--lsc-text-color);
+  margin: 0 0 24px;
+}
+
+/* Arrow link — circular icon button */
+.live-sports-cards .live-sports-cards-card-body p:last-child {
+  margin-top: auto;
+  margin-bottom: 0;
+}
+
+.live-sports-cards .live-sports-cards-card-body p:last-child a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--lsc-arrow-size);
+  height: var(--lsc-arrow-size);
+  border: 2px solid var(--lsc-arrow-border);
+  border-radius: 50%;
+  color: var(--lsc-link-color);
+  text-decoration: none;
+  font-size: 0;
+  background: transparent;
+  transition: background-color 0.2s;
+}
+
+.live-sports-cards .live-sports-cards-card-body p:last-child a::after {
+  content: "\2192";
+  font-size: 18px;
+  color: var(--lsc-link-color);
+}
+
+.live-sports-cards .live-sports-cards-card-body p:last-child a:hover {
+  background-color: rgba(200, 70, 26, 0.08);
+  text-decoration: none;
+}
+
+/* Responsive: stack on narrow viewports */
+@media (max-width: 899px) {
+  .live-sports-cards > ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 599px) {
+  .live-sports-cards > ul {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,176 @@
+/* Top Block — News Release Alert Banner */
+.top-block {
+  --top-block-header-bg: #1b3a3a;
+  --top-block-header-text: #ffffff;
+  --top-block-content-bg: #ffffff;
+  --top-block-text: #333333;
+  --top-block-heading-text: #000000;
+  --top-block-link: #007981;
+  --top-block-font: Gotham, Arial, Helvetica, sans-serif;
+  --top-block-heading-size: 24px;
+  --top-block-body-size: 16px;
+
+  font-family: var(--top-block-font);
+  font-size: var(--top-block-body-size);
+  line-height: 24px;
+  color: var(--top-block-text);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Override section wrapper constraints */
+main .section > .top-block-wrapper {
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+main .section:has(.top-block) {
+  margin: 0;
+  padding: 0;
+}
+
+/* Accordion item */
+.top-block .top-block-item {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header bar */
+.top-block .top-block-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--top-block-header-bg);
+  color: var(--top-block-header-text);
+  padding: 16px 24px;
+  cursor: pointer;
+  position: relative;
+  user-select: none;
+}
+
+.top-block .top-block-header p {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 32px;
+  color: var(--top-block-header-text);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.top-block .top-block-header img {
+  width: 30px;
+  height: 30px;
+  filter: brightness(0) invert(1);
+}
+
+/* Chevron icon */
+.top-block .top-block-chevron {
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.top-block .top-block-chevron::after {
+  content: '';
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid #fff;
+  border-right: 2px solid #fff;
+  transform: rotate(-45deg);
+  transition: transform 0.3s ease;
+}
+
+.top-block .top-block-item:not(.top-block-item--expanded) .top-block-chevron::after {
+  transform: rotate(135deg);
+}
+
+/* Content panel */
+.top-block .top-block-content {
+  background-color: var(--top-block-content-bg);
+  padding: 24px 24px 32px 66px;
+  max-height: 500px;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+  border-bottom: 1px solid #d0d0d0;
+}
+
+.top-block .top-block-item:not(.top-block-item--expanded) .top-block-content {
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+/* Content typography */
+.top-block .top-block-content p {
+  margin: 0 0 4px;
+  font-size: var(--top-block-body-size);
+  line-height: 24px;
+  color: var(--top-block-text);
+  font-family: var(--top-block-font);
+}
+
+.top-block .top-block-content p strong {
+  font-size: var(--top-block-heading-size);
+  font-weight: 700;
+  line-height: 32px;
+  color: var(--top-block-heading-text);
+}
+
+/* Read More link */
+.top-block .top-block-content a:any-link {
+  color: var(--top-block-link);
+  text-decoration: none;
+  font-size: var(--top-block-body-size);
+  font-weight: 500;
+  line-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 4px 0;
+  margin: 4px 0 0;
+  white-space: nowrap;
+}
+
+.top-block .top-block-content a:any-link::after {
+  content: '\2009\2014\2014\2192';
+  letter-spacing: -2px;
+  margin-left: 2px;
+}
+
+.top-block .top-block-content a:hover {
+  text-decoration: underline;
+  color: var(--top-block-link);
+  background-color: transparent;
+}
+
+/* Override global heading styles inside block */
+.top-block h1,
+.top-block h2,
+.top-block h3,
+.top-block h4,
+.top-block h5,
+.top-block h6 {
+  margin: 0;
+  font-weight: 700;
+  font-family: var(--top-block-font);
+}
+
+/* Override global button styles */
+.top-block button {
+  all: unset;
+  cursor: pointer;
+}

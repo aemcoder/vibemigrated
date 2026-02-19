@@ -1,0 +1,92 @@
+/* Footer Bottom Block */
+.footer-bottom {
+  --footer-bg: #2e7276;
+  --footer-text: #ffffff;
+  --footer-font-family: 'Gotham', Arial, Helvetica, sans-serif;
+  --footer-font-size: 12px;
+  --footer-line-height: 24px;
+  --footer-padding-top: 40px;
+  --footer-padding-bottom: 90px;
+  --footer-link-gap: 0.5em;
+
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  font-family: var(--footer-font-family);
+  font-size: var(--footer-font-size);
+  line-height: var(--footer-line-height);
+  padding: var(--footer-padding-top) 120px var(--footer-padding-bottom);
+  text-align: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Links row */
+.footer-bottom .footer-bottom-links {
+  padding: 10px 0 0;
+}
+
+.footer-bottom .footer-bottom-links p {
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  line-height: 28px;
+}
+
+/* Link styles - override global link colors */
+.footer-bottom a:any-link {
+  color: var(--footer-text);
+  text-decoration: none;
+  font-size: var(--footer-font-size);
+  line-height: var(--footer-line-height);
+  font-family: var(--footer-font-family);
+  font-weight: 400;
+}
+
+.footer-bottom a:hover {
+  color: var(--footer-text);
+  text-decoration: underline;
+}
+
+/* Copyright row */
+.footer-bottom .footer-bottom-copyright {
+  padding: 15px 0 0;
+}
+
+.footer-bottom .footer-bottom-copyright p {
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  font-size: var(--footer-font-size);
+  line-height: 20px;
+  color: var(--footer-text);
+  font-family: var(--footer-font-family);
+  font-weight: 400;
+}
+
+/* Override global heading and paragraph margins */
+.footer-bottom p {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.footer-bottom h1,
+.footer-bottom h2,
+.footer-bottom h3,
+.footer-bottom h4,
+.footer-bottom h5,
+.footer-bottom h6 {
+  margin-top: 0;
+  margin-bottom: 0;
+  font-style: normal;
+  font-family: var(--footer-font-family);
+}
+
+/* Remove default EDS block padding/container */
+.footer-bottom > div {
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.footer-bottom > div > div {
+  padding: 0;
+}

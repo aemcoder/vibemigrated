@@ -1,0 +1,131 @@
+/* Hero Banner Block */
+.hero-banner {
+  --hero-heading-color: #0F3133;
+  --hero-body-color: #414448;
+  --hero-card-bg: #ffffff;
+  --hero-heading-size: 72px;
+  --hero-body-size: 18px;
+  --hero-heading-weight: 700;
+  --hero-heading-line-height: 1.1;
+  --hero-body-line-height: 1.5;
+  --hero-font-family: 'Gotham-book', Arial, Helvetica, sans-serif;
+  --hero-card-radius: 30px;
+
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* Remove default EDS block wrapper padding - make full bleed */
+.hero-banner-wrapper {
+  padding: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+
+.hero-banner-wrapper .hero-banner {
+  max-width: 100%;
+}
+
+/* Section containing the hero should also be full-bleed */
+.hero-banner-wrapper.hero-banner-container,
+main .section:has(.hero-banner-wrapper) {
+  padding: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+
+/* Image container - full bleed */
+.hero-banner .hero-banner-image {
+  width: 100%;
+  position: relative;
+  line-height: 0;
+}
+
+.hero-banner .hero-banner-image picture {
+  display: block;
+  width: 100%;
+}
+
+.hero-banner .hero-banner-image picture img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* Text content overlay - positioned bottom-right */
+.hero-banner .hero-banner-content {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 52%;
+  background: var(--hero-card-bg);
+  padding: 40px 48px 40px 56px;
+  border-top-left-radius: var(--hero-card-radius);
+  box-sizing: border-box;
+  z-index: 1;
+}
+
+/* Heading styles */
+.hero-banner .hero-banner-content h1 {
+  font-family: var(--hero-font-family);
+  font-size: var(--hero-heading-size);
+  font-weight: var(--hero-heading-weight);
+  line-height: var(--hero-heading-line-height);
+  color: var(--hero-heading-color);
+  margin: 0 0 16px;
+  padding: 0;
+  font-style: normal;
+  letter-spacing: normal;
+}
+
+/* Description paragraph */
+.hero-banner .hero-banner-content p {
+  font-family: var(--hero-font-family);
+  font-size: var(--hero-body-size);
+  font-weight: 400;
+  line-height: var(--hero-body-line-height);
+  color: var(--hero-body-color);
+  margin: 0;
+  padding: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .hero-banner .hero-banner-content {
+    width: 55%;
+  }
+
+  .hero-banner .hero-banner-content h1 {
+    font-size: 64px;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-banner .hero-banner-content {
+    width: 60%;
+    padding: 32px 32px 32px 40px;
+  }
+
+  .hero-banner .hero-banner-content h1 {
+    font-size: 48px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-banner .hero-banner-content {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    border-top-left-radius: 0;
+    padding: 24px;
+  }
+
+  .hero-banner .hero-banner-content h1 {
+    font-size: 36px;
+  }
+}

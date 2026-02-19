@@ -1,0 +1,158 @@
+/* Networking Cards Block - Lumen homepage industry cards */
+
+/* Padding on the block element itself (captured by diff selector) */
+.networking-cards {
+  padding: 72px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Wrapper overrides to avoid global section constraints */
+.networking-cards-wrapper {
+  padding: 0 !important;
+  max-width: 1280px !important;
+  margin: 0 auto !important;
+  box-sizing: border-box;
+}
+
+main > div.networking-cards-wrapper,
+main > .section > div.networking-cards-wrapper {
+  padding: 0 !important;
+  max-width: 1280px !important;
+  margin: 0 auto !important;
+}
+
+.networking-cards ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px 20px;
+}
+
+.networking-cards ul li {
+  flex: 0 0 calc(50% - 10px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Reset global heading styles inside block */
+.networking-cards h1,
+.networking-cards h2,
+.networking-cards h3,
+.networking-cards h4,
+.networking-cards h5,
+.networking-cards h6 {
+  font-family: var(--heading-font-family, 'Gotham', Arial, Helvetica, sans-serif);
+  font-style: normal;
+  color: #0f3133;
+  margin: 0 0 16px;
+  line-height: 1.25;
+}
+
+/* Reset global paragraph styles inside block */
+.networking-cards p {
+  margin: 0 0 16px;
+  color: #414448;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.networking-cards p:last-child {
+  margin-bottom: 0;
+}
+
+/* Intro card (first card) — large heading + subtitle */
+.networking-cards .networking-cards-intro {
+  justify-content: flex-start;
+}
+
+.networking-cards .networking-cards-intro h2 {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 60px;
+  margin-bottom: 20px;
+  color: #0f3133;
+}
+
+.networking-cards .networking-cards-intro p {
+  font-size: 18px;
+  line-height: 27px;
+  color: #414448;
+}
+
+/* Industry cards — smaller heading + description + arrow link */
+.networking-cards ul li:not(.networking-cards-intro) h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #0f3133;
+}
+
+.networking-cards ul li:not(.networking-cards-intro) .networking-cards-card-body > p {
+  font-size: 18px;
+  line-height: 27px;
+  color: #414448;
+}
+
+/* Arrow link as circular outlined button — override EDS a.button styles */
+.networking-cards a.button:any-link,
+.networking-cards a.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border: 1.5px solid #0f3133;
+  border-radius: 50%;
+  color: #0f3133;
+  background-color: transparent;
+  text-decoration: none;
+  font-size: 0;
+  line-height: 0;
+  padding: 0;
+  margin: 8px 0 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+}
+
+.networking-cards a.button::after {
+  content: '→';
+  font-size: 20px;
+  line-height: 1;
+  color: inherit;
+}
+
+.networking-cards a.button:hover,
+.networking-cards a.button:focus {
+  background-color: #0f3133;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 899px) {
+  .networking-cards-wrapper {
+    padding: 40px 20px;
+  }
+
+  .networking-cards ul {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .networking-cards ul li {
+    flex: 1 1 100%;
+  }
+
+  .networking-cards .networking-cards-intro h2 {
+    font-size: 36px;
+    line-height: 44px;
+  }
+}
