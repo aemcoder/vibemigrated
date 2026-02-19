@@ -1,0 +1,98 @@
+/* Video and Image Grid Block */
+.video-and-image-grid {
+  --grid-bg: linear-gradient(135deg, #dbeafe 0%, #f3e8ff 50%, #fce7f3 100%);
+  --card-bg: #ffffff;
+  --card-radius: 12px;
+  --card-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  --grid-gap: 20px;
+  --grid-padding: 20px;
+  --iframe-radius: 8px;
+  --image-radius: 8px;
+
+  background: var(--grid-bg);
+  padding: var(--grid-padding);
+  border-radius: 16px;
+  box-sizing: border-box;
+}
+
+/* Row container */
+.video-and-image-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--grid-gap);
+}
+
+/* Each column/card */
+.video-and-image-grid > div > div {
+  background: var(--card-bg);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Video column */
+.video-and-image-grid .video-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 16px;
+}
+
+.video-and-image-grid .video-wrapper {
+  width: 55%;
+  position: relative;
+  padding-top: 31%; /* 16:9 at 55% width */
+}
+
+.video-and-image-grid .video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: var(--iframe-radius);
+}
+
+/* Image column */
+.video-and-image-grid .image-col {
+  padding: 10px;
+  display: flex;
+}
+
+.video-and-image-grid .image-col p {
+  margin: 0;
+  width: 100%;
+}
+
+.video-and-image-grid .image-col picture {
+  display: block;
+  width: 100%;
+}
+
+.video-and-image-grid .image-col img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--image-radius);
+}
+
+/* Desktop layout */
+@media (width >= 900px) {
+  .video-and-image-grid > div {
+    flex-direction: row;
+    align-items: stretch;
+    height: 470px;
+  }
+
+  .video-and-image-grid > div > div {
+    flex: 1;
+  }
+
+  .video-and-image-grid .image-col picture,
+  .video-and-image-grid .image-col p {
+    height: 100%;
+  }
+}
