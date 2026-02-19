@@ -1,34 +1,25 @@
 export default function decorate(block) {
-  // Get all direct children (rows) - flat EDS structure
   const rows = [...block.children];
-
-  let eyebrowText = 'Industries we serve';
-  let picture = null;
   const tabsData = [];
+  let imageHTML = '';
 
-  // Process each row: detect intro (has picture) vs tab rows
   rows.forEach((row) => {
+    const cols = [...row.children];
+    // Check if this is an image-only row (single cell with img/picture)
+    const img = row.querySelector('img');
     const pic = row.querySelector('picture');
-    if (pic && !picture) {
-      // This is the intro row
-      picture = pic;
-      // Find eyebrow text - first cell without picture
-      [...row.children].forEach((cell) => {
-        if (!cell.querySelector('picture') && cell.textContent.trim()) {
-          eyebrowText = cell.textContent.trim();
-        }
-      });
-    } else if (!pic) {
-      // This is a tab row: col[0] = label, col[1] = content
-      const cols = [...row.children];
-      if (cols.length >= 2) {
-        const label = cols[0].textContent.trim();
-        if (label) {
-          tabsData.push({
-            label,
-            content: cols[1].innerHTML,
-          });
-        }
+    if ((img || pic) && cols.length === 1 && !imageHTML) {
+      imageHTML = cols[0].innerHTML;
+      return;
+    }
+    // Otherwise treat as a tab row: col[0] = label, col[1] = content
+    if (cols.length >= 2) {
+      const label = cols[0].textContent.trim();
+      if (label) {
+        tabsData.push({
+          label,
+          content: cols[1].innerHTML,
+        });
       }
     }
   });
@@ -41,10 +32,11 @@ export default function decorate(block) {
   wrapper.className = 'industry-selector-layout';
 
   // Left: Image section
-  const imageSection = document.createElement('div');
-  imageSection.className = 'industry-selector-image';
-  if (picture) {
-    imageSection.appendChild(picture);
+  if (imageHTML) {
+    const imageSection = document.createElement('div');
+    imageSection.className = 'industry-selector-image';
+    imageSection.innerHTML = imageHTML;
+    wrapper.appendChild(imageSection);
   }
 
   // Right: Content section
@@ -54,7 +46,7 @@ export default function decorate(block) {
   // Eyebrow
   const eyebrow = document.createElement('div');
   eyebrow.className = 'industry-selector-eyebrow';
-  eyebrow.textContent = eyebrowText;
+  eyebrow.textContent = 'Industries we serve';
 
   // Dropdown
   const dropdown = document.createElement('div');
@@ -141,6 +133,6 @@ export default function decorate(block) {
 
   // Assemble
   contentSection.append(eyebrow, dropdown, panels);
-  wrapper.append(imageSection, contentSection);
+  wrapper.appendChild(contentSection);
   block.appendChild(wrapper);
 }

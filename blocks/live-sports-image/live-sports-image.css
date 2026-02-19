@@ -3,15 +3,32 @@
  * Source: Lumen.com homepage teaser component
  */
 
-/* Override the EDS section container to allow full-bleed */
+/* Override EDS section container constraints for full-bleed layout */
+main .live-sports-image-wrapper.live-sports-image-wrapper {
+  max-width: 100vw;
+  padding: 0;
+  margin: 0;
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+}
+
+main > .section:has(.live-sports-image-wrapper) {
+  margin: 0;
+  padding: 0;
+}
+
 main > .section > div:has(> .live-sports-image-wrapper) {
   max-width: none;
   padding: 0;
   margin: 0;
 }
 
-main > .section:has(.live-sports-image-wrapper) {
+main > div:has(.live-sports-image-wrapper) {
   margin: 0;
+  padding: 0;
 }
 
 .live-sports-image {
@@ -23,6 +40,7 @@ main > .section:has(.live-sports-image-wrapper) {
   max-width: none;
   line-height: 0;
   font-size: 0;
+  min-height: 853px;
 }
 
 .live-sports-image > div {
@@ -33,6 +51,13 @@ main > .section:has(.live-sports-image-wrapper) {
 .live-sports-image > div > div {
   padding: 0;
   margin: 0;
+  line-height: 0;
+  font-size: 0;
+}
+
+.live-sports-image p {
+  margin: 0;
+  padding: 0;
   line-height: 0;
   font-size: 0;
 }

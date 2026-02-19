@@ -1,12 +1,13 @@
 /* Tabs Block — Lumen-style numbered tabs */
 
-/* Break out of section container to match 1280px source width */
-main .section .tabs-wrapper {
+/* Override section wrapper to match source 1280px width */
+main .section > .tabs-wrapper {
   max-width: 1280px;
   padding: 0;
 }
 
 .tabs {
+  /* Design tokens from source */
   --tabs-heading-color: rgb(15, 49, 51);
   --tabs-text-color: rgb(65, 68, 72);
   --tabs-cta-color: rgb(17, 18, 19);
@@ -22,7 +23,7 @@ main .section .tabs-wrapper {
   width: 100%;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 10px 24px 0;
+  padding: 0 24px;
   box-sizing: border-box;
   font-family: var(--body-font-family);
 }
@@ -31,12 +32,13 @@ main .section .tabs-wrapper {
 .tabs .tabs-list {
   display: flex;
   align-items: flex-end;
-  gap: 28px;
-  margin-bottom: 16px;
+  gap: 24px;
+  margin-bottom: 8px;
   padding: 0;
   border: none;
 }
 
+/* Override global button styles for tab buttons */
 .tabs .tabs-tab {
   all: unset;
   cursor: pointer;
@@ -46,7 +48,7 @@ main .section .tabs-wrapper {
   padding: 0 0 8px;
   border: none;
   border-bottom: 3px solid transparent;
-  background: none;
+  background: none !important;
   font-family: var(--body-font-family);
   transition: border-color 0.2s ease;
   box-sizing: border-box;
@@ -56,12 +58,18 @@ main .section .tabs-wrapper {
   color: var(--tabs-text-color);
 }
 
+.tabs .tabs-tab:hover,
+.tabs .tabs-tab:focus {
+  background: none !important;
+  background-color: transparent !important;
+}
+
 .tabs .tabs-tab[aria-selected="true"] {
   border-bottom-color: var(--tabs-accent);
 }
 
 .tabs .tabs-tab-number {
-  font-size: var(--tabs-tab-inactive-size);
+  font-size: 32px;
   font-weight: 400;
   line-height: 1.2;
   color: rgb(51, 51, 51);
@@ -81,9 +89,11 @@ main .section .tabs-wrapper {
 
 .tabs .tabs-panel {
   display: grid;
-  grid-template-columns: 50% 50%;
+  grid-template-columns: 1fr 1fr;
   gap: 0;
   align-items: start;
+  min-height: 440px;
+  overflow: visible;
 }
 
 .tabs .tabs-panel[hidden] {
@@ -100,49 +110,54 @@ main .section .tabs-wrapper {
   padding-top: 8px;
 }
 
+/* Override global h2 styles */
 .tabs .tabs-panel-text h2 {
-  font-size: var(--tabs-heading-size);
-  font-weight: 700;
+  font-size: var(--tabs-heading-size) !important;
+  font-weight: 700 !important;
   color: var(--tabs-heading-color);
   line-height: 1.25;
-  margin: 0 0 24px;
+  margin: 0 0 24px !important;
   font-family: var(--body-font-family);
   font-style: normal;
 }
 
+/* Override global p styles */
 .tabs .tabs-panel-text p {
   font-size: var(--tabs-body-size);
   font-weight: 400;
   color: var(--tabs-text-color);
   line-height: 1.5;
-  margin: 0 0 28px;
+  margin: 0 0 28px !important;
 }
 
-/* CTA Button */
-.tabs .tabs-panel-text a {
+/* CTA Link — override global a.button and a:any-link */
+.tabs .tabs-panel-text a,
+.tabs .tabs-panel-text a.tabs-cta,
+.tabs .tabs-panel-text a:any-link {
   display: inline-block;
-  padding: var(--tabs-cta-padding);
-  border: 2px solid var(--tabs-cta-color);
-  border-radius: var(--tabs-cta-radius);
-  color: var(--tabs-cta-color);
-  background: transparent;
+  padding: var(--tabs-cta-padding) !important;
+  border: 2px solid var(--tabs-cta-color) !important;
+  border-radius: var(--tabs-cta-radius) !important;
+  color: var(--tabs-cta-color) !important;
+  background: transparent !important;
+  background-color: transparent !important;
   font-size: 16px;
   font-weight: 500;
   line-height: 1.25;
-  text-decoration: none;
+  text-decoration: none !important;
   text-align: center;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
   white-space: nowrap;
   width: fit-content;
   box-sizing: border-box;
-  margin: 0;
+  margin: 0 !important;
 }
 
 .tabs .tabs-panel-text a:hover {
-  background-color: var(--tabs-cta-color);
-  color: #fff;
-  text-decoration: none;
+  background-color: var(--tabs-cta-color) !important;
+  color: #fff !important;
+  text-decoration: none !important;
 }
 
 /* ---- Panel Image ---- */
@@ -150,17 +165,20 @@ main .section .tabs-wrapper {
   display: flex;
   justify-content: flex-end;
   align-items: flex-start;
+  overflow: visible;
+  position: relative;
 }
 
 .tabs .tabs-panel-image picture {
   display: block;
+  max-width: 480px;
   width: 100%;
-  max-width: 500px;
 }
 
 .tabs .tabs-panel-image img {
   display: block;
   width: 100%;
+  max-width: 480px;
   height: auto;
   object-fit: cover;
 }
@@ -182,7 +200,7 @@ main .section .tabs-wrapper {
   }
 
   .tabs .tabs-panel-text h2 {
-    font-size: 32px;
+    font-size: 32px !important;
   }
 
   .tabs .tabs-tab-number {

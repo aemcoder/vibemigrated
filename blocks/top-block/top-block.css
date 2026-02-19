@@ -1,6 +1,6 @@
 /* Top Block — News Release Alert Banner */
 .top-block {
-  --top-block-header-bg: #1b3a3a;
+  --top-block-header-bg: #1a3c34;
   --top-block-header-text: #ffffff;
   --top-block-content-bg: #ffffff;
   --top-block-text: #333333;
@@ -51,7 +51,7 @@ main .section:has(.top-block) {
 
 .top-block .top-block-header p {
   margin: 0;
-  font-size: 18px;
+  font-size: 24px;
   font-weight: 700;
   line-height: 32px;
   color: var(--top-block-header-text);
@@ -146,9 +146,10 @@ main .section:has(.top-block) {
 }
 
 .top-block .top-block-content a:any-link::after {
-  content: '\2009\2014\2014\2192';
-  letter-spacing: -2px;
+  content: ' \2009\2014\2192';
+  font-size: 16px;
   margin-left: 2px;
+  letter-spacing: -1px;
 }
 
 .top-block .top-block-content a:hover {

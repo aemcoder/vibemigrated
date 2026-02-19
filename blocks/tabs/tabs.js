@@ -35,23 +35,42 @@ export default function decorate(block) {
     panel.setAttribute('aria-labelledby', `tab-${i}`);
     if (i !== 0) panel.setAttribute('hidden', '');
 
-    // Separate image from text content
     if (content) {
-      const picture = content.querySelector('picture');
+      // Find image (could be <picture> from EDS decoration or raw <img>)
+      const picture = content.querySelector('picture') || content.querySelector('img');
+
       const textWrapper = document.createElement('div');
       textWrapper.className = 'tabs-panel-text';
 
       const imageWrapper = document.createElement('div');
       imageWrapper.className = 'tabs-panel-image';
 
-      // Move picture to image wrapper
+      // Move picture/img to image wrapper
       if (picture) {
         imageWrapper.append(picture);
       }
 
-      // Move remaining content to text wrapper
+      // Move remaining content to text wrapper — skip empty <p> wrappers and button containers
       [...content.children].forEach((child) => {
+        // Skip empty picture wrappers left behind
+        if (child.tagName === 'P' && child.children.length === 0 && !child.textContent.trim()) return;
         textWrapper.append(child);
+      });
+
+      // Unwrap links from .button-container if EDS wrapped them
+      textWrapper.querySelectorAll('.button-container').forEach((bc) => {
+        const link = bc.querySelector('a');
+        if (link) {
+          link.classList.remove('button', 'primary', 'secondary');
+          link.classList.add('tabs-cta');
+          bc.replaceWith(link);
+        }
+      });
+
+      // Also handle standalone a.button links
+      textWrapper.querySelectorAll('a.button').forEach((link) => {
+        link.classList.remove('button', 'primary', 'secondary');
+        link.classList.add('tabs-cta');
       });
 
       panel.append(textWrapper);
@@ -67,20 +86,17 @@ export default function decorate(block) {
     const clickedTab = e.target.closest('.tabs-tab');
     if (!clickedTab) return;
 
-    // Deactivate all tabs
-    tablist.querySelectorAll('.tabs-tab').forEach((tab) => {
-      tab.setAttribute('aria-selected', 'false');
-      tab.setAttribute('tabindex', '-1');
+    tablist.querySelectorAll('.tabs-tab').forEach((t) => {
+      t.setAttribute('aria-selected', 'false');
+      t.setAttribute('tabindex', '-1');
     });
 
-    // Activate clicked tab
     clickedTab.setAttribute('aria-selected', 'true');
     clickedTab.setAttribute('tabindex', '0');
 
-    // Show corresponding panel
     const panelId = clickedTab.getAttribute('aria-controls');
-    panelsContainer.querySelectorAll('.tabs-panel').forEach((panel) => {
-      panel.hidden = panel.id !== panelId;
+    panelsContainer.querySelectorAll('.tabs-panel').forEach((p) => {
+      p.hidden = p.id !== panelId;
     });
   });
 

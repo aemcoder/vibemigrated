@@ -1,20 +1,17 @@
 /* Footer Bottom Block */
 .footer-bottom {
-  --footer-bg: #2e7276;
+  --footer-bg: #2a7d7d;
   --footer-text: #ffffff;
   --footer-font-family: 'Gotham', Arial, Helvetica, sans-serif;
   --footer-font-size: 12px;
-  --footer-line-height: 24px;
-  --footer-padding-top: 40px;
-  --footer-padding-bottom: 90px;
-  --footer-link-gap: 0.5em;
+  --footer-line-height: 16px;
 
   background-color: var(--footer-bg);
   color: var(--footer-text);
   font-family: var(--footer-font-family);
   font-size: var(--footer-font-size);
   line-height: var(--footer-line-height);
-  padding: var(--footer-padding-top) 120px var(--footer-padding-bottom);
+  padding: 20px 0 0;
   text-align: center;
   width: 100%;
   box-sizing: border-box;
@@ -22,71 +19,100 @@
 
 /* Links row */
 .footer-bottom .footer-bottom-links {
-  padding: 10px 0 0;
+  display: block;
+  text-align: center;
+  padding: 10px 60px 0;
 }
 
-.footer-bottom .footer-bottom-links p {
+.footer-bottom .footer-bottom-links > div {
+  text-align: center;
+}
+
+.footer-bottom .footer-bottom-links > div p {
   margin: 0;
   padding: 0;
-  text-align: center;
-  line-height: 28px;
+  line-height: 22px;
 }
 
-/* Link styles - override global link colors */
+.footer-bottom .footer-bottom-links > div .button-container {
+  display: inline;
+}
+
+.footer-bottom .footer-bottom-links > div .button-container a {
+  all: unset;
+  color: var(--footer-text);
+  font-family: var(--footer-font-family);
+  font-size: var(--footer-font-size);
+  line-height: var(--footer-line-height);
+  font-weight: 400;
+  cursor: pointer;
+}
+
+/* Links styling */
 .footer-bottom a:any-link {
   color: var(--footer-text);
   text-decoration: none;
+  font-family: var(--footer-font-family);
   font-size: var(--footer-font-size);
   line-height: var(--footer-line-height);
-  font-family: var(--footer-font-family);
   font-weight: 400;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  display: inline;
+  white-space: nowrap;
 }
 
 .footer-bottom a:hover {
   color: var(--footer-text);
   text-decoration: underline;
+  background: none;
 }
 
 /* Copyright row */
 .footer-bottom .footer-bottom-copyright {
-  padding: 15px 0 0;
+  padding: 20px 60px 40px;
+  text-align: center;
+}
+
+.footer-bottom .footer-bottom-copyright > div {
+  text-align: center;
 }
 
 .footer-bottom .footer-bottom-copyright p {
   margin: 0;
   padding: 0;
-  text-align: center;
-  font-size: var(--footer-font-size);
-  line-height: 20px;
   color: var(--footer-text);
   font-family: var(--footer-font-family);
+  font-size: var(--footer-font-size);
+  line-height: var(--footer-line-height);
   font-weight: 400;
+  text-align: center;
 }
 
-/* Override global heading and paragraph margins */
-.footer-bottom p {
-  margin-top: 0;
-  margin-bottom: 0;
-}
-
+/* Override global styles */
 .footer-bottom h1,
 .footer-bottom h2,
 .footer-bottom h3,
 .footer-bottom h4,
 .footer-bottom h5,
 .footer-bottom h6 {
-  margin-top: 0;
-  margin-bottom: 0;
+  margin: 0;
+  padding: 0;
+  font-weight: 400;
   font-style: normal;
   font-family: var(--footer-font-family);
+  font-size: var(--footer-font-size);
+  color: var(--footer-text);
 }
 
-/* Remove default EDS block padding/container */
-.footer-bottom > div {
-  max-width: 100%;
-  margin: 0 auto;
-}
-
-.footer-bottom > div > div {
+.footer-bottom p,
+.footer-bottom dl,
+.footer-bottom ol,
+.footer-bottom ul {
+  margin: 0;
   padding: 0;
+  color: var(--footer-text);
 }

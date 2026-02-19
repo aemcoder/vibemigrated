@@ -1,14 +1,14 @@
 /* Networking Image Block
  * Source: Lumen homepage teaser image component
  * Container: 1280x764, image at 646x764 with object-fit: cover
- * Image positioned absolutely within the container (source: position: absolute)
- * Source image: 4320x5113 displayed at ~50% container width
+ * Source image: 4320x5113 displayed at ~50% container width on the left
+ * Text content overlays the right half (not part of this image block)
  */
 
 /* Design tokens from source */
 .networking-image {
   --ni-container-height: 764px;
-  --ni-image-width: 645.906px;
+  --ni-image-width: 50.46%;
   --ni-bg-color: rgba(0, 0, 0, 0);
   --ni-text-color: #333;
 }
@@ -23,14 +23,27 @@ main .section > .networking-image-wrapper {
 .networking-image {
   position: relative;
   width: 100%;
+  max-width: 1280px;
   height: var(--ni-container-height);
   overflow: hidden;
   background-color: var(--ni-bg-color);
   padding: 0;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Remove default EDS row/column padding */
+.networking-image > div {
+  padding: 0;
   margin: 0;
 }
 
-/* Image container - positioned absolute like source, right-aligned */
+.networking-image > div > div {
+  padding: 0;
+  margin: 0;
+}
+
+/* Image container - positioned absolute like source, left-aligned, ~50% width */
 .networking-image .networking-image__container {
   position: absolute;
   top: 0;
@@ -53,7 +66,7 @@ main .section > .networking-image-wrapper {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center center;
+  object-position: top center;
   max-width: none;
   border-radius: 0;
 }

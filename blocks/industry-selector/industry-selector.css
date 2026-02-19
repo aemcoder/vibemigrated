@@ -7,15 +7,17 @@
   --is-border: rgba(255, 255, 255, 0.6);
   --is-font-family: var(--body-font-family, 'Gotham', Arial, Helvetica, sans-serif);
   --is-eyebrow-size: 13px;
-  --is-title-size: 42px;
+  --is-title-size: 38px;
   --is-body-size: 15px;
   --is-label-size: 14px;
   --is-dropdown-size: 16px;
   --is-padding: 48px 48px 56px;
-  --is-cta-radius: 20px;
+  --is-cta-bg: #F26B50;
+  --is-cta-bg-hover: #e05a40;
+  --is-cta-radius: 24px;
 }
 
-/* Override section constraints for full-width */
+/* Override section constraints for full-width dark background */
 main > div:has(.industry-selector) {
   margin: 0;
 }
@@ -42,6 +44,7 @@ main .section:has(.industry-selector) > div {
   flex-direction: row;
   min-height: 749px;
   width: 100%;
+  background-color: var(--is-bg);
 }
 
 /* Left: Image section */
@@ -54,8 +57,8 @@ main .section:has(.industry-selector) > div {
 
 .industry-selector .industry-selector-image picture {
   display: block;
-  height: 100%;
   width: 100%;
+  height: 100%;
 }
 
 .industry-selector .industry-selector-image img {
@@ -71,7 +74,7 @@ main .section:has(.industry-selector) > div {
   max-width: 50%;
   background-color: var(--is-bg);
   color: var(--is-text);
-  padding: var(--is-padding);
+  padding: 60px 48px 56px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -93,7 +96,7 @@ main .section:has(.industry-selector) > div {
 .industry-selector .industry-selector-dropdown {
   position: relative;
   margin-bottom: 32px;
-  max-width: 360px;
+  max-width: 400px;
 }
 
 .industry-selector .dropdown-header {
@@ -187,7 +190,7 @@ main .section:has(.industry-selector) > div {
   color: var(--is-text);
 }
 
-/* Case study header (first p with strong) */
+/* Case study label (first p with strong) */
 .industry-selector .industry-selector-panel > p:first-child {
   font-family: var(--is-font-family);
   font-size: var(--is-label-size);
@@ -238,11 +241,12 @@ main .section:has(.industry-selector) > div {
   margin: 0;
 }
 
-/* CTA Link */
+/* CTA Link - coral/salmon pill button */
 .industry-selector .industry-selector-panel a {
   display: inline-block;
   padding: 12px 28px;
-  border: 1px solid var(--is-text);
+  background-color: var(--is-cta-bg);
+  border: none;
   border-radius: var(--is-cta-radius);
   color: var(--is-text) !important;
   font-family: var(--is-font-family);
@@ -250,13 +254,13 @@ main .section:has(.industry-selector) > div {
   font-weight: 500;
   text-decoration: none !important;
   transition: background-color 0.2s ease;
-  background: transparent;
   margin: 0;
   line-height: 1.25;
+  cursor: pointer;
 }
 
 .industry-selector .industry-selector-panel a:hover {
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: var(--is-cta-bg-hover);
   color: var(--is-text) !important;
   text-decoration: none !important;
 }
@@ -288,4 +292,20 @@ main .section:has(.industry-selector) > div {
 
 .industry-selector div {
   font-style: normal;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .industry-selector .industry-selector-content {
+    padding: 32px 24px;
+    max-width: 100%;
+  }
+
+  .industry-selector .industry-selector-panel > p:nth-child(4) {
+    column-count: 1;
+  }
+
+  .industry-selector .industry-selector-panel h3 {
+    font-size: 28px;
+  }
 }

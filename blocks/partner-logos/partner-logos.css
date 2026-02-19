@@ -1,16 +1,16 @@
 /* Partner Logos - Infinite scroll logo ticker */
 
-/* Full-width teal background on section */
+/* Full-width teal background on section wrapper */
 main .section > .partner-logos-wrapper {
   max-width: 100%;
   padding: 0;
-  background-color: #2e8484;
 }
 
 /* Block container */
 .partner-logos {
   display: flex;
   overflow: hidden;
+  background-color: #2b7a78;
   padding: 64px 0 127px;
   position: relative;
   width: 100%;
@@ -22,10 +22,10 @@ main .section > .partner-logos-wrapper {
 .partner-logos .partner-logos-track {
   display: flex;
   align-items: center;
-  gap: 64px;
+  gap: 80px;
   flex-shrink: 0;
-  padding: 0 32px;
-  animation: partner-logos-scroll 40s linear infinite;
+  padding-right: 80px;
+  animation: partner-logos-scroll 35s linear infinite;
 }
 
 /* Individual logo item */
@@ -38,11 +38,12 @@ main .section > .partner-logos-wrapper {
 
 /* Logo images - override global main img styles */
 .partner-logos .partner-logos-item img {
-  height: 50px;
+  height: 40px;
   width: auto;
   max-width: none;
   object-fit: contain;
   display: block;
+  filter: brightness(0) invert(1);
 }
 
 /* Infinite scroll keyframes */
@@ -52,7 +53,7 @@ main .section > .partner-logos-wrapper {
   }
 
   to {
-    transform: translateX(calc(-100% - 64px));
+    transform: translateX(-100%);
   }
 }
 
@@ -65,5 +66,21 @@ main .section > .partner-logos-wrapper {
 @media (prefers-reduced-motion: reduce) {
   .partner-logos .partner-logos-track {
     animation: none;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 899px) {
+  .partner-logos {
+    padding: 40px 0;
+  }
+
+  .partner-logos .partner-logos-track {
+    gap: 48px;
+    padding-right: 48px;
+  }
+
+  .partner-logos .partner-logos-item img {
+    height: 28px;
   }
 }

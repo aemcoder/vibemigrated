@@ -5,12 +5,12 @@
    ========================================================================== */
 .header.block {
   /* Layout */
-  --header-section-padding: 0.5rem 2rem;
+  --header-section-padding: 0 2rem;
   --header-background: #fff;
-  --header-max-width: 1400px;
+  --header-max-width: 1280px;
 
   /* Navigation */
-  --header-nav-gap: 2rem;
+  --header-nav-gap: 0;
   --header-nav-font-size: 16px;
   --header-nav-font-weight: 700;
 
@@ -20,7 +20,7 @@
   --header-dropdown-padding: 1.5rem;
 
   /* Mega panels */
-  --header-mega-max-width: 1200px;
+  --header-mega-max-width: 1280px;
 
   /* Mobile */
   --header-mobile-breakpoint: 1024px;
@@ -62,27 +62,31 @@ header:has(.header.block) {
    Brand Section
    ========================================================================== */
 .header.block .header-brand .header-section-content {
-  display: flex !important;
-  justify-content: space-between !important;
-  align-items: center !important;
-  padding: 1rem 2rem !important;
-}
-
-.header.block .header-brand p {
-  margin: 0 !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
 }
 
 .header.block .header-brand img {
-  max-height: 22px !important;
-  width: auto !important;
+  max-height: 22px;
+  width: auto;
 }
 
-.header.block .header-brand a,
-.header.block .header-brand a:any-link {
-  text-decoration: none !important;
-  color: #000 !important;
+.header.block .header-brand p {
+  margin: 0;
+}
+
+.header.block .header-brand p:last-of-type a,
+.header.block .header-brand p:last-of-type a:any-link {
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 700;
+  color: #000;
+  text-decoration: none;
+}
+
+.header.block .header-brand p:last-of-type a:hover {
+  text-decoration: underline;
 }
 
 /* ==========================================================================
@@ -122,19 +126,27 @@ header:has(.header.block) {
 /* ==========================================================================
    Main Nav Section
    ========================================================================== */
+.header.block .header-section.header-main-nav {
+  background: #f2f2f2;
+  border-top: 1px solid #e0e0e0;
+  padding: 0;
+}
+
 .header.block .header-main-nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: #f5f5f5;
-  border-top: 1px solid #e0e0e0;
 }
 
 .header.block .header-main-nav .header-section-content {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 2rem;
+  gap: 0;
+  max-width: var(--header-max-width);
+  margin: 0 auto;
+  padding: 0 2rem;
+  width: 100%;
 }
 
 /* ==========================================================================
@@ -191,6 +203,19 @@ header:has(.header.block) {
   list-style: none;
   margin: 0;
   padding: 0;
+  width: 100%;
+}
+
+/* Push Support and Contact Us to right side */
+.header.block .header-nav-item:nth-last-child(2) {
+  margin-left: auto;
+}
+
+.header.block .header-nav-item:last-child a,
+.header.block .header-nav-item:last-child a:any-link,
+.header.block .header-nav-item:nth-last-child(2) a,
+.header.block .header-nav-item:nth-last-child(2) a:any-link {
+  font-weight: 400;
 }
 
 .header.block .header-nav-item {
@@ -203,11 +228,12 @@ header:has(.header.block) {
 .header.block .header-nav-item > p > a,
 .header.block .header-nav-item > p > a:any-link {
   display: block;
-  padding: 0.75rem 0;
+  padding: 14px 20px;
   font-size: var(--header-nav-font-size);
   font-weight: var(--header-nav-font-weight);
   text-decoration: none;
-  color: inherit;
+  color: #000;
+  white-space: nowrap;
 }
 
 .header.block .header-nav-item > a:hover,
@@ -331,11 +357,29 @@ header:has(.header.block) {
 .header.block .header-dropdown--mega h4,
 .header.block .header-dropdown--mega h5,
 .header.block .header-dropdown--mega h6 {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.75rem;
+  font-size: 14px;
+  font-weight: 700;
+  color: #000;
+  text-transform: none;
+  letter-spacing: 0;
 }
 
 .header.block .header-dropdown--mega p {
-  margin: 0 0 1rem;
+  margin: 0 0 0.5rem;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.header.block .header-dropdown--mega p a,
+.header.block .header-dropdown--mega p a:any-link {
+  color: #000;
+  text-decoration: none;
+  font-weight: 400;
+}
+
+.header.block .header-dropdown--mega p a:hover {
+  text-decoration: underline;
 }
 
 /* ==========================================================================
@@ -410,7 +454,7 @@ header:has(.header.block) {
   }
 
   .header.block .header-nav-list {
-    justify-content: center;
+    justify-content: flex-start;
   }
 
   .header.block .header-menu-toggle {

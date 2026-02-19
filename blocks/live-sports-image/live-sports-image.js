@@ -12,18 +12,4 @@ export default function decorate(block) {
       parent.replaceWith(picture);
     }
   }
-
-  // Remove any empty/text-only elements that aren't the image
-  const firstRow = block.querySelector(':scope > div');
-  if (firstRow) {
-    const firstCol = firstRow.querySelector(':scope > div');
-    if (firstCol) {
-      // Keep only the picture element, remove headings/paragraphs
-      [...firstCol.children].forEach((child) => {
-        if (child.tagName !== 'PICTURE' && !child.querySelector('picture')) {
-          child.remove();
-        }
-      });
-    }
-  }
 }

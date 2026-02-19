@@ -9,16 +9,20 @@
   --sc-heading-color: #0f3133;
   --sc-text-color: #414448;
   --sc-link-color: #000000;
-  --sc-heading-size-intro: 48px;
-  --sc-heading-size-card: 18px;
+  --sc-heading-size: 48px;
+  --sc-heading-weight: 700;
+  --sc-heading-lh: 60px;
+  --sc-card-heading-size: 18px;
   --sc-body-size: 16px;
-  --sc-intro-desc-size: 18px;
+  --sc-body-lh: 24px;
+  --sc-desc-size: 18px;
+  --sc-desc-lh: 27px;
+  --sc-card-gap: 24px;
   --sc-card-radius: 16px;
-  --sc-gap: 24px;
-  --sc-font-family: var(--body-font-family, 'Gotham-book', Arial, Helvetica, sans-serif);
+  --sc-icon-size: 80px;
 }
 
-/* ---- Full-bleed wrapper background ---- */
+/* ---- Full-bleed background ---- */
 .support-cards-wrapper {
   background-color: var(--sc-bg);
   padding: 0;
@@ -28,38 +32,53 @@
 /* ---- Block container ---- */
 .support-cards {
   background-color: var(--sc-bg);
-  font-family: var(--sc-font-family);
+  font-family: var(--body-font-family);
   font-size: var(--sc-body-size);
   padding: 100px 40px 64px;
-  max-width: 1200px;
+  max-width: 1280px;
   margin: 0 auto;
   color: var(--sc-text-color);
 }
 
-/* ---- Intro Section ---- */
-.support-cards .support-cards-intro {
-  display: flex;
-  justify-content: flex-end;
-  padding-bottom: 60px;
+/* ---- Hero / Intro Row ---- */
+.support-cards .support-cards-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+  margin-bottom: 48px;
+  min-height: 380px;
 }
 
-.support-cards .support-cards-intro > div {
-  max-width: 55%;
+.support-cards .support-cards-hero-text {
+  order: 2;
+  padding-top: 24px;
 }
 
-.support-cards .support-cards-intro h2 {
-  font-size: var(--sc-heading-size-intro);
-  font-weight: 700;
-  line-height: 1.2;
+.support-cards .support-cards-hero-image {
+  order: 1;
+}
+
+.support-cards .support-cards-hero-image img {
+  width: 100%;
+  max-height: 380px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Heading override — global h2 is 18px; source component uses 48px */
+.support-cards .support-cards-hero h2 {
+  font-size: var(--sc-heading-size);
+  font-weight: var(--sc-heading-weight);
+  line-height: var(--sc-heading-lh);
   color: var(--sc-heading-color);
-  margin: 0 0 24px;
-  font-family: var(--sc-font-family);
+  margin: 0 0 16px;
   font-style: normal;
 }
 
-.support-cards .support-cards-intro p {
-  font-size: var(--sc-intro-desc-size);
-  line-height: 1.5;
+.support-cards .support-cards-hero p {
+  font-size: var(--sc-desc-size);
+  line-height: var(--sc-desc-lh);
   color: var(--sc-text-color);
   margin: 0;
 }
@@ -68,43 +87,50 @@
 .support-cards .support-cards-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: var(--sc-gap);
+  gap: var(--sc-card-gap);
 }
 
 /* ---- Individual Card ---- */
 .support-cards .support-cards-card {
   background: var(--sc-card-bg);
   border-radius: var(--sc-card-radius);
-  padding: 100px 24px 32px;
+  padding: 32px 24px;
   display: flex;
   flex-direction: column;
 }
 
-.support-cards .support-cards-card > div {
-  display: flex;
-  flex-direction: column;
+/* Card icon */
+.support-cards .support-cards-card-icon {
+  margin-bottom: 12px;
 }
 
-/* ---- Card Typography ---- */
-.support-cards .support-cards-card h2 {
-  font-size: var(--sc-heading-size-card);
+.support-cards .support-cards-card-icon picture,
+.support-cards .support-cards-card-icon img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Card body */
+.support-cards .support-cards-card-body h3 {
+  font-size: var(--sc-card-heading-size);
   font-weight: 700;
-  line-height: 1.5;
   color: var(--sc-heading-color);
   margin: 0 0 8px;
-  font-family: var(--sc-font-family);
+  line-height: 1.4;
   font-style: normal;
 }
 
-.support-cards .support-cards-card p {
+.support-cards .support-cards-card-body p {
   font-size: var(--sc-body-size);
-  line-height: 1.5;
+  line-height: var(--sc-body-lh);
   color: var(--sc-text-color);
-  margin: 0 0 8px;
+  margin: 0 0 4px;
 }
 
-/* ---- Card Links (override global button styles) ---- */
-.support-cards .support-cards-card a.button:any-link {
+/* Card links — override global link colors */
+.support-cards .support-cards-card-body a.button:any-link {
   background: none;
   border: none;
   border-radius: 0;
@@ -119,55 +145,55 @@
   display: inline;
 }
 
-.support-cards .support-cards-card a.button:hover,
-.support-cards .support-cards-card a.button:focus {
+.support-cards .support-cards-card-body a.button:hover,
+.support-cards .support-cards-card-body a.button:focus {
   background: none;
   color: var(--sc-link-color);
   text-decoration: underline;
 }
 
-.support-cards .support-cards-card a:any-link {
+.support-cards .support-cards-card-body a:any-link {
   color: var(--sc-link-color);
   font-weight: 700;
   text-decoration: none;
 }
 
-.support-cards .support-cards-card a:hover {
+.support-cards .support-cards-card-body a:hover {
   color: var(--sc-link-color);
   text-decoration: underline;
 }
 
-/* ---- Global style overrides for links in intro ---- */
-.support-cards a:any-link {
-  color: var(--sc-link-color);
-  text-decoration: none;
-}
-
 /* ---- Responsive ---- */
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .support-cards .support-cards-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-
-  .support-cards .support-cards-intro > div {
-    max-width: 100%;
-  }
-
-  .support-cards .support-cards-intro {
-    justify-content: flex-start;
-  }
-
-  .support-cards .support-cards-intro h2 {
-    font-size: 36px;
-  }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
+  .support-cards .support-cards-hero {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .support-cards .support-cards-hero-text {
+    order: 1;
+  }
+
+  .support-cards .support-cards-hero-image {
+    order: 2;
+  }
+
   .support-cards .support-cards-grid {
     grid-template-columns: 1fr;
   }
 
   .support-cards {
-    padding: 48px 20px 40px;
+    padding: 40px 20px;
+  }
+
+  .support-cards .support-cards-hero h2 {
+    font-size: 32px;
+    line-height: 40px;
   }
 }

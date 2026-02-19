@@ -1,3 +1,8 @@
+/**
+ * Hero Banner block decoration.
+ * Restructures content into full-bleed image with overlaid text card.
+ * @param {Element} block - The hero-banner block element
+ */
 export default function decorate(block) {
   // Get the first (only) row
   const row = block.querySelector(':scope > div');

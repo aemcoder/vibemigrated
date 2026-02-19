@@ -1,158 +1,163 @@
-/* Networking Cards Block - Lumen homepage industry cards */
+/* Networking Cards Block — Lumen "Next-gen networking for the AI era" */
 
-/* Padding on the block element itself (captured by diff selector) */
+/* ── Design Tokens ── */
 .networking-cards {
-  padding: 72px 40px;
-  max-width: 1200px;
+  --nc-bg: transparent;
+  --nc-heading-color: #0f3133;
+  --nc-text-color: #414448;
+  --nc-font-family: var(--body-font-family, 'Gotham-book', Arial, Helvetica, sans-serif);
+  --nc-featured-heading-size: 48px;
+  --nc-featured-heading-weight: 700;
+  --nc-featured-heading-lh: 60px;
+  --nc-card-heading-size: 20px;
+  --nc-card-heading-weight: 700;
+  --nc-card-heading-lh: 28px;
+  --nc-body-size: 18px;
+  --nc-body-lh: 27px;
+  --nc-padding: 72px 40px;
+  --nc-gap-col: 20px;
+  --nc-gap-row: 60px;
+  --nc-cta-size: 48px;
+  --nc-cta-border-color: #c25738;
+  --nc-cta-arrow-color: #c25738;
+}
+
+/* ── Container Reset ── */
+.networking-cards {
+  background: var(--nc-bg);
+  padding: var(--nc-padding);
+  font-family: var(--nc-font-family);
+  font-size: 16px;
+  line-height: 24px;
+  color: rgb(51, 51, 51);
+  max-width: 1280px;
   margin: 0 auto;
   box-sizing: border-box;
 }
 
-/* Wrapper overrides to avoid global section constraints */
-.networking-cards-wrapper {
-  padding: 0 !important;
-  max-width: 1280px !important;
-  margin: 0 auto !important;
-  box-sizing: border-box;
-}
-
-main > div.networking-cards-wrapper,
-main > .section > div.networking-cards-wrapper {
-  padding: 0 !important;
-  max-width: 1280px !important;
-  margin: 0 auto !important;
-}
-
-.networking-cards ul {
+/* ── Grid Layout ── */
+.networking-cards > ul {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 40px 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--nc-gap-row) var(--nc-gap-col);
 }
 
-.networking-cards ul li {
-  flex: 0 0 calc(50% - 10px);
-  box-sizing: border-box;
+/* ── Card Base ── */
+.networking-cards > ul > li {
   display: flex;
   flex-direction: column;
-}
-
-/* Reset global heading styles inside block */
-.networking-cards h1,
-.networking-cards h2,
-.networking-cards h3,
-.networking-cards h4,
-.networking-cards h5,
-.networking-cards h6 {
-  font-family: var(--heading-font-family, 'Gotham', Arial, Helvetica, sans-serif);
-  font-style: normal;
-  color: #0f3133;
-  margin: 0 0 16px;
-  line-height: 1.25;
-}
-
-/* Reset global paragraph styles inside block */
-.networking-cards p {
-  margin: 0 0 16px;
-  color: #414448;
-  font-size: 18px;
-  line-height: 1.5;
-}
-
-.networking-cards p:last-child {
-  margin-bottom: 0;
-}
-
-/* Intro card (first card) — large heading + subtitle */
-.networking-cards .networking-cards-intro {
   justify-content: flex-start;
+  background: transparent;
+  border: none;
+  padding: 0;
+  min-height: 280px;
 }
 
-.networking-cards .networking-cards-intro h2 {
-  font-size: 48px;
-  font-weight: 700;
-  line-height: 60px;
-  margin-bottom: 20px;
-  color: #0f3133;
+/* ── Card Body ── */
+.networking-cards .networking-cards-card-body {
+  margin: 0;
+  padding: 0;
 }
 
-.networking-cards .networking-cards-intro p {
-  font-size: 18px;
-  line-height: 27px;
-  color: #414448;
+/* ── Featured Card (first card) ── */
+.networking-cards > ul > li.networking-cards-featured {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
-/* Industry cards — smaller heading + description + arrow link */
-.networking-cards ul li:not(.networking-cards-intro) h2 {
-  font-size: 22px;
-  font-weight: 700;
-  margin-bottom: 12px;
-  color: #0f3133;
+.networking-cards > ul > li.networking-cards-featured h2 {
+  font-size: var(--nc-featured-heading-size);
+  font-weight: var(--nc-featured-heading-weight);
+  line-height: var(--nc-featured-heading-lh);
+  color: var(--nc-heading-color);
+  margin: 24px 0 16px 0;
+  font-family: var(--nc-font-family);
+  font-style: normal;
+  letter-spacing: normal;
 }
 
-.networking-cards ul li:not(.networking-cards-intro) .networking-cards-card-body > p {
-  font-size: 18px;
-  line-height: 27px;
-  color: #414448;
+.networking-cards > ul > li.networking-cards-featured p {
+  font-size: var(--nc-body-size);
+  line-height: var(--nc-body-lh);
+  color: var(--nc-text-color);
+  margin: 0;
+  font-family: var(--nc-font-family);
 }
 
-/* Arrow link as circular outlined button — override EDS a.button styles */
-.networking-cards a.button:any-link,
-.networking-cards a.button {
+/* ── Standard Card Headings ── */
+.networking-cards > ul > li:not(.networking-cards-featured) h2 {
+  font-size: var(--nc-card-heading-size);
+  font-weight: var(--nc-card-heading-weight);
+  line-height: var(--nc-card-heading-lh);
+  color: var(--nc-heading-color);
+  margin: 0 0 12px 0;
+  font-family: var(--nc-font-family);
+  font-style: normal;
+}
+
+/* ── Standard Card Paragraphs ── */
+.networking-cards > ul > li:not(.networking-cards-featured) p {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--nc-text-color);
+  margin: 0 0 20px 0;
+  font-family: var(--nc-font-family);
+}
+
+/* ── Arrow CTA Link ── */
+.networking-cards a.networking-cards-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  min-width: 48px;
-  border: 1.5px solid #0f3133;
+  width: var(--nc-cta-size);
+  height: var(--nc-cta-size);
+  border: 1.5px solid var(--nc-cta-border-color);
   border-radius: 50%;
-  color: #0f3133;
-  background-color: transparent;
+  background: transparent;
+  color: var(--nc-cta-arrow-color);
   text-decoration: none;
-  font-size: 0;
-  line-height: 0;
   padding: 0;
-  margin: 8px 0 0;
+  margin: 0;
   transition: background-color 0.2s ease, color 0.2s ease;
-  white-space: normal;
-  overflow: visible;
-  text-overflow: unset;
-}
-
-.networking-cards a.button::after {
-  content: '→';
-  font-size: 20px;
+  box-sizing: border-box;
+  font-size: 0;
   line-height: 1;
-  color: inherit;
 }
 
-.networking-cards a.button:hover,
-.networking-cards a.button:focus {
-  background-color: #0f3133;
+.networking-cards a.networking-cards-cta:hover,
+.networking-cards a.networking-cards-cta:focus {
+  background: var(--nc-cta-border-color);
   color: #fff;
   text-decoration: none;
 }
 
-/* Responsive: stack on mobile */
-@media (max-width: 899px) {
-  .networking-cards-wrapper {
-    padding: 40px 20px;
-  }
+.networking-cards a.networking-cards-cta:hover .networking-cards-arrow,
+.networking-cards a.networking-cards-cta:focus .networking-cards-arrow {
+  color: #fff;
+}
 
-  .networking-cards ul {
-    flex-direction: column;
-    gap: 32px;
-  }
+/* ── Arrow Icon ── */
+.networking-cards .networking-cards-arrow {
+  font-size: 20px;
+  line-height: 1;
+  color: var(--nc-cta-arrow-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
-  .networking-cards ul li {
-    flex: 1 1 100%;
-  }
+/* ── Hide Image Containers ── */
+.networking-cards .networking-cards-card-image {
+  display: none;
+}
 
-  .networking-cards .networking-cards-intro h2 {
-    font-size: 36px;
-    line-height: 44px;
-  }
+/* ── Section Wrapper Override ── */
+main .section > .networking-cards-wrapper {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0;
 }

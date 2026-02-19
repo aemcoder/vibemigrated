@@ -1,9 +1,13 @@
 export default function decorate(block) {
   const rows = [...block.children];
-  if (rows.length >= 1) {
+
+  // First row: links row
+  if (rows[0]) {
     rows[0].classList.add('footer-bottom-links');
   }
-  if (rows.length >= 2) {
+
+  // Second row: copyright row
+  if (rows[1]) {
     rows[1].classList.add('footer-bottom-copyright');
   }
 }

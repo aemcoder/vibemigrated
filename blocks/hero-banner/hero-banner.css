@@ -1,15 +1,17 @@
-/* Hero Banner Block */
+/* Hero Banner Block
+ * Full-width hero image with overlaid content card at bottom-right.
+ * Design tokens extracted from https://www.lumen.com/en-us/home.html #herobanner-9b4a79e62f
+ */
+
 .hero-banner {
-  --hero-heading-color: #0F3133;
+  --hero-heading-color: #0f3133;
   --hero-body-color: #414448;
-  --hero-card-bg: #ffffff;
-  --hero-heading-size: 72px;
-  --hero-body-size: 18px;
+  --hero-card-bg: #fff;
   --hero-heading-weight: 700;
   --hero-heading-line-height: 1.1;
-  --hero-body-line-height: 1.5;
-  --hero-font-family: 'Gotham-book', Arial, Helvetica, sans-serif;
-  --hero-card-radius: 30px;
+  --hero-body-size: 16px;
+  --hero-body-line-height: 27px;
+  --hero-card-radius: 24px;
 
   position: relative;
   width: 100%;
@@ -19,26 +21,32 @@
   padding: 0;
 }
 
-/* Remove default EDS block wrapper padding - make full bleed */
+/* Full-bleed: remove section/wrapper padding */
 .hero-banner-wrapper {
-  padding: 0 !important;
-  max-width: 100% !important;
-  margin: 0 !important;
-}
-
-.hero-banner-wrapper .hero-banner {
+  padding: 0;
   max-width: 100%;
+  margin: 0;
 }
 
-/* Section containing the hero should also be full-bleed */
-.hero-banner-wrapper.hero-banner-container,
+main .section > div:has(.hero-banner-wrapper) {
+  max-width: none;
+  padding: 0;
+}
+
+main > div:has(.hero-banner) {
+  margin: 0;
+}
+
 main .section:has(.hero-banner-wrapper) {
-  padding: 0 !important;
-  max-width: 100% !important;
-  margin: 0 !important;
+  margin: 0;
+  padding: 0;
 }
 
-/* Image container - full bleed */
+main .section:first-of-type:has(.hero-banner-wrapper) {
+  margin-top: 0;
+}
+
+/* Image container - full bleed, sets aspect ratio */
 .hero-banner .hero-banner-image {
   width: 100%;
   position: relative;
@@ -57,35 +65,37 @@ main .section:has(.hero-banner-wrapper) {
   object-fit: cover;
 }
 
-/* Text content overlay - positioned bottom-right */
+/* Text content overlay - positioned at bottom-right */
 .hero-banner .hero-banner-content {
   position: absolute;
   bottom: 0;
   right: 0;
-  width: 52%;
+  width: 54%;
   background: var(--hero-card-bg);
-  padding: 40px 48px 40px 56px;
-  border-top-left-radius: var(--hero-card-radius);
+  padding: 36px 40px 32px 48px;
+  border-top-left-radius: 12px;
   box-sizing: border-box;
   z-index: 1;
+  text-align: left;
 }
 
-/* Heading styles */
+/* Heading: large dark teal text */
 .hero-banner .hero-banner-content h1 {
-  font-family: var(--hero-font-family);
-  font-size: var(--hero-heading-size);
+  font-family: var(--heading-font-family, "Gotham", Arial, Helvetica);
+  font-size: 76px;
   font-weight: var(--hero-heading-weight);
-  line-height: var(--hero-heading-line-height);
+  line-height: 1.08;
   color: var(--hero-heading-color);
-  margin: 0 0 16px;
+  margin: 0 0 10px;
   padding: 0;
   font-style: normal;
-  letter-spacing: normal;
+  letter-spacing: -0.02em;
+  text-align: left;
 }
 
 /* Description paragraph */
 .hero-banner .hero-banner-content p {
-  font-family: var(--hero-font-family);
+  font-family: var(--body-font-family, "Gotham", Arial, Helvetica);
   font-size: var(--hero-body-size);
   font-weight: 400;
   line-height: var(--hero-body-line-height);
@@ -94,7 +104,7 @@ main .section:has(.hero-banner-wrapper) {
   padding: 0;
 }
 
-/* Responsive adjustments */
+/* Responsive: tablet */
 @media (max-width: 1200px) {
   .hero-banner .hero-banner-content {
     width: 55%;
@@ -105,10 +115,11 @@ main .section:has(.hero-banner-wrapper) {
   }
 }
 
+/* Responsive: small tablet */
 @media (max-width: 900px) {
   .hero-banner .hero-banner-content {
     width: 60%;
-    padding: 32px 32px 32px 40px;
+    padding: 32px 32px 28px 40px;
   }
 
   .hero-banner .hero-banner-content h1 {
@@ -116,11 +127,11 @@ main .section:has(.hero-banner-wrapper) {
   }
 }
 
+/* Responsive: mobile */
 @media (max-width: 600px) {
   .hero-banner .hero-banner-content {
     position: relative;
     width: 100%;
-    max-width: 100%;
     border-top-left-radius: 0;
     padding: 24px;
   }
