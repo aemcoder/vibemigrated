@@ -1,0 +1,48 @@
+/* Image Grid Block */
+.image-grid {
+  --grid-gap: 20px;
+  --grid-img-radius: 8px;
+  --grid-max-width: 1152px;
+  --grid-v-padding: 18px;
+
+  max-width: var(--grid-max-width);
+  margin: 0 auto;
+  padding: var(--grid-v-padding) 0;
+  background-color: transparent;
+  box-sizing: border-box;
+}
+
+/* Row layout */
+.image-grid .image-grid-row {
+  display: flex;
+  gap: var(--grid-gap);
+  align-items: center;
+}
+
+/* Individual grid items */
+.image-grid .image-grid-item {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Image styling */
+.image-grid .image-grid-item picture {
+  display: block;
+  line-height: 0;
+}
+
+.image-grid .image-grid-item img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--grid-img-radius);
+  object-fit: cover;
+  aspect-ratio: 16 / 9;
+  display: block;
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 600px) {
+  .image-grid .image-grid-row {
+    flex-direction: column;
+  }
+}

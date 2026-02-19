@@ -1,0 +1,110 @@
+/* Hero Media Grid Block
+ * Two-column media layout: video (left, ~1/3) + image (right, ~2/3)
+ * with rounded corners and vertical centering.
+ */
+
+.hero-media-grid {
+  --hmg-gap: 24px;
+  --hmg-border-radius: 8px;
+  --hmg-video-flex: 1;
+  --hmg-image-flex: 2.13;
+  max-width: 1152px;
+  margin: 0 auto;
+}
+
+/* Row layout */
+.hero-media-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hmg-gap);
+}
+
+/* Column base */
+.hero-media-grid > div > div {
+  order: 1;
+}
+
+/* Image column first on mobile */
+.hero-media-grid > div > .hero-media-grid-img-col {
+  order: 0;
+}
+
+/* Responsive video wrapper (16:9 aspect ratio) */
+.hero-media-grid .hero-media-grid-video-wrapper {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 */
+  border-radius: var(--hmg-border-radius);
+  overflow: hidden;
+}
+
+.hero-media-grid .hero-media-grid-video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: var(--hmg-border-radius);
+}
+
+/* Fallback for unwrapped iframes */
+.hero-media-grid iframe {
+  max-width: 100%;
+  border: 0;
+  border-radius: var(--hmg-border-radius);
+}
+
+/* Image styling — override global main img { width: auto } */
+.hero-media-grid img {
+  width: 100% !important;
+  height: auto;
+  display: block;
+  border-radius: var(--hmg-border-radius);
+  object-fit: cover;
+  aspect-ratio: 16 / 9;
+}
+
+.hero-media-grid .hero-media-grid-img-col img {
+  display: block;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.hero-media-grid picture {
+  display: block;
+  line-height: 0;
+}
+
+/* Desktop layout */
+@media (width >= 900px) {
+  .hero-media-grid > div {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--hmg-gap);
+  }
+
+  .hero-media-grid > div > div {
+    order: unset;
+  }
+
+  /* Video column ~1/3 */
+  .hero-media-grid > div > div:first-child {
+    flex: var(--hmg-video-flex);
+    min-width: 0;
+  }
+
+  /* Image column ~2/3 */
+  .hero-media-grid > div > div:last-child {
+    flex: var(--hmg-image-flex);
+    min-width: 0;
+    max-width: 768px;
+  }
+
+  .hero-media-grid .hero-media-grid-img-col img {
+    width: 100% !important;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+}
