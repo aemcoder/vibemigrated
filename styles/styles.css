@@ -30,7 +30,7 @@
   --nav-height: 64px;
 }
 /* fallback fonts */@font-face {
-  font-family:"Unknown Fallback";font-style:normal;font-weight:400;src:local("Arial");ascent-override:73.5%;descent-override:23.0%;line-gap-override:6.0%;size-adjust:104.6%;
+  font-family:"NeueMachinaInktrap Fallback";font-style:normal;font-weight:400;src:local("Arial");ascent-override:73.5%;descent-override:23.0%;line-gap-override:6.0%;size-adjust:104.6%;
 }
 
 @media (width>=900px) {
