@@ -1,0 +1,125 @@
+/* Footer Columns Block — Frame.io footer navigation */
+
+/* Design tokens extracted from source */
+.footer-columns {
+  --footer-bg: #0d0f1a;
+  --footer-text: #fcfcfc;
+  --footer-text-secondary: rgba(233, 233, 255, 0.7);
+  --footer-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --footer-heading-size: 11px;
+  --footer-link-size: 15px;
+  --footer-link-line-height: 1.5;
+  --footer-col-gap: 24px;
+  --footer-padding-top: 0px;
+  --footer-padding-bottom: 144px;
+  --footer-padding-inline: 0px;
+  --footer-logo-width: 40px;
+}
+
+/* Block container */
+.footer-columns {
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  font-family: var(--footer-font-family);
+  font-size: 10px;
+  padding: var(--footer-padding-top) var(--footer-padding-inline) var(--footer-padding-bottom);
+  box-sizing: border-box;
+}
+
+/* Row — grid layout: logo (narrow) + 5 nav columns */
+.footer-columns > div {
+  display: grid;
+  grid-template-columns: 80px repeat(5, 1fr);
+  gap: var(--footer-col-gap);
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Logo column */
+.footer-columns > div > div:first-child {
+  display: flex;
+  align-items: flex-start;
+  padding-top: 4px;
+}
+
+.footer-columns > div > div:first-child img {
+  width: var(--footer-logo-width);
+  height: auto;
+  display: block;
+}
+
+/* Nav columns */
+.footer-columns > div > div:not(:first-child) {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Override global heading styles */
+.footer-columns h3 {
+  font-family: var(--footer-font-family) !important;
+  font-style: normal !important;
+  font-size: var(--footer-heading-size);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--footer-text-secondary);
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+/* Link list */
+.footer-columns ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-columns li {
+  margin: 0;
+  padding: 0;
+}
+
+/* Links */
+.footer-columns a {
+  color: var(--footer-text);
+  text-decoration: none;
+  font-size: var(--footer-link-size);
+  font-weight: 400;
+  line-height: var(--footer-link-line-height);
+  display: block;
+  padding: 4px 0;
+  transition: opacity 0.2s ease;
+}
+
+.footer-columns a:hover {
+  opacity: 0.8;
+  color: var(--footer-text);
+  text-decoration: none;
+}
+
+/* Override global link color */
+.footer-columns a:any-link {
+  color: var(--footer-text);
+}
+
+/* Override global paragraph styles */
+.footer-columns p {
+  color: var(--footer-text-secondary);
+  margin: 0;
+  font-size: var(--footer-heading-size);
+  font-weight: 400;
+  font-family: var(--footer-font-family) !important;
+  font-style: normal !important;
+}
+
+/* Images in the block (logo) */
+.footer-columns picture {
+  display: block;
+}
+
+.footer-columns picture img {
+  width: var(--footer-logo-width);
+  height: auto;
+}

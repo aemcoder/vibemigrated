@@ -1,0 +1,129 @@
+/* Calout CTA Block - Dark callout with eyebrow, heading, and ghost CTA button */
+
+/* Design tokens from source */
+.calout-cta {
+  --calout-bg: #0d0f1a;
+  --calout-text: #fcfcfc;
+  --calout-text-secondary: rgba(234, 234, 255, 0.5);
+  --calout-eyebrow-color: rgba(234, 234, 255, 0.5);
+  --calout-heading-size: 48px;
+  --calout-heading-weight: 600;
+  --calout-heading-line-height: 1.02;
+  --calout-button-border-color: rgba(234, 234, 255, 0.35);
+  --calout-button-text: #fcfcfc;
+  --calout-button-radius: 100px;
+  --calout-padding-top: 124px;
+  --calout-padding-bottom: 24px;
+
+  background-color: var(--calout-bg);
+  color: var(--calout-text);
+  padding: var(--calout-padding-top) 0 var(--calout-padding-bottom);
+  font-family: var(--body-font-family, sans-serif);
+  font-size: 16px;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Override EDS section wrapper margins */
+.calout-cta.block {
+  margin: 0;
+}
+
+/* Content container */
+.calout-cta > div {
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.calout-cta > div > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  max-width: 700px;
+}
+
+/* Eyebrow label */
+.calout-cta p.eyebrow,
+.calout-cta p.calout-cta-eyebrow {
+  font-family: var(--body-font-family, sans-serif);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--calout-eyebrow-color);
+  margin: 0 0 12px;
+  line-height: 1.4;
+}
+
+/* Heading - override global heading styles */
+.calout-cta h2 {
+  font-family: var(--body-font-family, sans-serif);
+  font-size: var(--calout-heading-size);
+  font-weight: var(--calout-heading-weight);
+  font-style: normal;
+  line-height: var(--calout-heading-line-height);
+  color: var(--calout-text-secondary);
+  margin: 0 0 0;
+  padding: 0;
+}
+
+/* Emphasized text within heading */
+.calout-cta h2 em {
+  font-style: italic;
+  color: var(--calout-text);
+}
+
+/* Button wrapper paragraph */
+.calout-cta p.button-wrapper {
+  margin: 24px 0 0;
+}
+
+/* Ghost-style CTA button - override EDS default button styles */
+.calout-cta a.button:any-link,
+.calout-cta a.calout-cta-button:any-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: transparent;
+  color: var(--calout-button-text);
+  border: 1px solid var(--calout-button-border-color);
+  border-radius: var(--calout-button-radius);
+  padding: 12px 24px;
+  font-family: var(--body-font-family, sans-serif);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.calout-cta a.button:hover,
+.calout-cta a.calout-cta-button:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(234, 234, 255, 0.6);
+  color: var(--calout-button-text);
+  text-decoration: none;
+}
+
+/* Responsive adjustments */
+@media (width >= 900px) {
+  .calout-cta > div {
+    padding: 0 32px;
+  }
+}
+
+@media (width < 600px) {
+  .calout-cta {
+    --calout-heading-size: 32px;
+    --calout-padding-top: 80px;
+  }
+}

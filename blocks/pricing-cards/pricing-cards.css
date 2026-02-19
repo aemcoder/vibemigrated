@@ -1,0 +1,236 @@
+/* Pricing Cards Block — migrated from frame.io */
+
+/* ===== Design Tokens ===== */
+.pricing-cards {
+  --pricing-bg: #0d0d1a;
+  --pricing-card-bg: #161625;
+  --pricing-card-highlight-bg: #1c1c30;
+  --pricing-text: #fcfcfc;
+  --pricing-text-muted: rgba(252, 252, 252, 0.7);
+  --pricing-eyebrow-color: rgba(252, 252, 252, 0.65);
+  --pricing-divider: rgba(252, 252, 252, 0.15);
+  --pricing-btn-bg: #ffffff;
+  --pricing-btn-text: #000000;
+  --pricing-card-gap: 24px;
+  --pricing-card-padding: 32px 28px;
+  --pricing-card-radius: 16px;
+  --pricing-btn-radius: 100px;
+}
+
+/* ===== Container ===== */
+.pricing-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--pricing-card-gap);
+  padding: 24px 0 80px;
+  max-width: 1280px;
+  margin: 0 auto;
+  background: var(--pricing-bg);
+  color: var(--pricing-text);
+}
+
+/* ===== Card ===== */
+.pricing-cards .pricing-card {
+  background: var(--pricing-card-bg);
+  border-radius: var(--pricing-card-radius);
+  color: var(--pricing-text);
+  display: flex;
+  flex-direction: column;
+}
+
+.pricing-cards .pricing-card > div {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.pricing-cards .pricing-card-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--pricing-card-padding);
+}
+
+/* Highlighted card (3rd card — "Most Popular") */
+.pricing-cards .pricing-card:nth-child(3) {
+  background: var(--pricing-card-highlight-bg);
+  box-shadow: 0 0 0 1px rgba(252, 252, 252, 0.1);
+}
+
+/* ===== Card Header (Eyebrow + Plan Name) ===== */
+.pricing-cards .pricing-card-header {
+  margin-bottom: 4px;
+}
+
+.pricing-cards h3 {
+  font-family: var(--body-font-family);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--pricing-eyebrow-color);
+  margin: 0 0 8px;
+  line-height: 1.4;
+  font-style: normal;
+}
+
+.pricing-cards h2 {
+  font-family: var(--heading-font-family);
+  font-size: 40px;
+  font-weight: 600;
+  color: var(--pricing-text);
+  margin: 0 0 4px;
+  line-height: 1.1;
+  font-style: normal;
+}
+
+/* ===== Price Section ===== */
+.pricing-cards .pricing-card-intro {
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--pricing-divider);
+}
+
+.pricing-cards .pricing-card-price p {
+  font-family: var(--body-font-family);
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--pricing-text);
+}
+
+.pricing-cards .pricing-card-price strong {
+  font-family: var(--heading-font-family);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.pricing-cards .pricing-card-price span {
+  font-size: 11px;
+  color: var(--pricing-text-muted);
+  display: inline-block;
+  vertical-align: top;
+  line-height: 1.35;
+  margin-left: 4px;
+  max-width: 80px;
+}
+
+/* ===== Description ===== */
+.pricing-cards .pricing-card-description p {
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-xs);
+  line-height: 1.5;
+  color: var(--pricing-text-muted);
+  margin: 12px 0 0;
+}
+
+/* ===== Features Section ===== */
+.pricing-cards .pricing-card-details {
+  flex: 1;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--pricing-divider);
+  margin-bottom: 20px;
+}
+
+.pricing-cards h4 {
+  font-family: var(--body-font-family);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--pricing-text);
+  margin: 0 0 16px;
+  line-height: 1.4;
+  font-style: normal;
+}
+
+.pricing-cards ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pricing-cards li {
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-xs);
+  line-height: 1.45;
+  color: var(--pricing-text-muted);
+  padding: 4px 0;
+  border: none;
+}
+
+/* ===== CTA Button ===== */
+.pricing-cards .pricing-card-cta {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.pricing-cards .pricing-card-cta p {
+  margin: 0;
+}
+
+.pricing-cards .pricing-card-cta a.button,
+.pricing-cards .pricing-card-cta button.button {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background-color: var(--pricing-btn-bg);
+  color: var(--pricing-btn-text);
+  border: 1px solid var(--pricing-btn-bg);
+  border-radius: var(--pricing-btn-radius);
+  padding: 12px 24px;
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  box-sizing: border-box;
+}
+
+.pricing-cards .pricing-card-cta a.button:hover,
+.pricing-cards .pricing-card-cta button.button:hover {
+  opacity: 0.85;
+  color: var(--pricing-btn-text);
+  text-decoration: none;
+  background-color: var(--pricing-btn-bg);
+  border-color: var(--pricing-btn-bg);
+}
+
+/* ===== Global Style Overrides ===== */
+.pricing-cards a:any-link {
+  color: var(--pricing-btn-text);
+  text-decoration: none;
+}
+
+.pricing-cards a:hover {
+  color: var(--pricing-btn-text);
+  text-decoration: none;
+}
+
+/* ===== Section-level dark background ===== */
+.pricing-cards-wrapper {
+  background-color: var(--pricing-bg, #0d0d1a);
+  padding: 0 24px;
+}
+
+.section.pricing-cards-container {
+  background-color: var(--pricing-bg, #0d0d1a);
+  margin: 0;
+  padding: 0 24px;
+}
+
+/* ===== Responsive: Stack on smaller screens ===== */
+@media (max-width: 1099px) {
+  .pricing-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 599px) {
+  .pricing-cards {
+    grid-template-columns: 1fr;
+  }
+}

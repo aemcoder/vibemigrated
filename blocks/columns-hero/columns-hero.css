@@ -1,0 +1,231 @@
+/* Columns Hero Block
+ * Migrated from: https://frame.io/
+ * Source selector: .HeroSideBySide_heroSideBySide__EHJlc
+ */
+
+/* ---- Design Tokens ---- */
+.columns-hero {
+  --hero-bg: #0d0d1f;
+  --hero-text-primary: #fcfcfc;
+  --hero-text-secondary: #deedef;
+  --hero-heading-size: 80px;
+  --hero-heading-line-height: 1.04;
+  --hero-heading-weight: 600;
+  --hero-body-size: 18px;
+  --hero-body-line-height: 1.45;
+  --hero-btn-radius: 100px;
+  --hero-btn-padding: 12px 24px;
+  --hero-content-max-width: 1280px;
+  --hero-vertical-padding: 240px 0 62px;
+}
+
+/* ---- Section & Wrapper Dark Background ---- */
+.columns-hero-wrapper {
+  background: #0d0d1f;
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+main .section > .columns-hero-wrapper {
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+
+main .section:has(.columns-hero) {
+  background: #0d0d1f;
+  margin: 0;
+  padding: 0;
+}
+
+main .section:has(.columns-hero) > div {
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+/* ---- Block Container ---- */
+.columns-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: var(--hero-content-max-width);
+  margin: 0 auto;
+  padding: var(--hero-vertical-padding);
+  background: #0d0d1f;
+  color: var(--hero-text-primary);
+  overflow: hidden;
+}
+
+/* ---- Row Layout ---- */
+.columns-hero > div {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 32px;
+  width: 100%;
+  padding: 0 32px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 899px) {
+  .columns-hero > div {
+    flex-direction: column;
+    gap: 40px;
+    padding: 0 24px;
+  }
+}
+
+/* ---- Text Column ---- */
+.columns-hero .columns-hero-text {
+  flex: 0 1 42%;
+  min-width: 0;
+  padding-left: 8px;
+}
+
+/* ---- Image Column ---- */
+.columns-hero .columns-hero-image {
+  flex: 1 1 58%;
+  min-width: 0;
+  position: relative;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+}
+
+.columns-hero .columns-hero-image picture {
+  display: block;
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow:
+    0 4px 40px rgba(80, 80, 180, 0.2),
+    0 0 100px rgba(80, 60, 180, 0.12);
+}
+
+.columns-hero .columns-hero-image picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
+/* ---- Typography: Heading ---- */
+.columns-hero h1 {
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-xxl, var(--hero-heading-size));
+  font-weight: var(--hero-heading-weight);
+  line-height: var(--hero-heading-line-height);
+  color: var(--hero-text-primary);
+  margin: 0 0 12px;
+  letter-spacing: -0.02em;
+}
+
+/* ---- Typography: Body ---- */
+.columns-hero p {
+  font-size: var(--hero-body-size);
+  line-height: var(--hero-body-line-height);
+  color: var(--hero-text-secondary);
+  margin: 0;
+}
+
+/* ---- Button Group ---- */
+.columns-hero .columns-hero-button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+  align-items: center;
+}
+
+.columns-hero p.button-container {
+  margin: 0;
+  color: var(--hero-text-primary);
+}
+
+/* ---- Primary Button (Start Free Trial) ---- */
+.columns-hero a.button.primary {
+  background-color: #fff;
+  border-color: #fff;
+  color: #000;
+  border-radius: var(--hero-btn-radius);
+  padding: var(--hero-btn-padding);
+  font-weight: 500;
+  font-size: 16px;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.columns-hero a.button.primary:hover,
+.columns-hero a.button.primary:focus-visible {
+  background-color: #e8e8e8;
+  border-color: #e8e8e8;
+  color: #000;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+/* ---- Secondary Button (Take a Product Tour) ---- */
+.columns-hero a.button.secondary,
+.columns-hero a.button:not(.primary):not(.accent) {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  border-radius: var(--hero-btn-radius);
+  padding: var(--hero-btn-padding);
+  font-weight: 500;
+  font-size: 16px;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.columns-hero a.button.secondary:hover,
+.columns-hero a.button.secondary:focus-visible,
+.columns-hero a.button:not(.primary):not(.accent):hover,
+.columns-hero a.button:not(.primary):not(.accent):focus-visible {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #fff;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+/* ---- Link Override (inside dark hero) ---- */
+.columns-hero a:any-link {
+  color: inherit;
+}
+
+.columns-hero a:hover {
+  text-decoration: none;
+}
+
+/* ---- Mobile Adjustments ---- */
+@media (max-width: 899px) {
+  .columns-hero {
+    --hero-vertical-padding: 100px 0 40px;
+  }
+
+  .columns-hero h1 {
+    font-size: 40px;
+    line-height: 1.1;
+  }
+
+  .columns-hero > div {
+    text-align: center;
+  }
+
+  .columns-hero .columns-hero-button-group {
+    justify-content: center;
+  }
+
+  .columns-hero .columns-hero-text {
+    order: 1;
+  }
+
+  .columns-hero .columns-hero-image {
+    order: 2;
+  }
+}

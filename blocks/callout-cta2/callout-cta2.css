@@ -1,0 +1,130 @@
+/* Callout CTA2 — dark-themed text lockup with ghost CTA button */
+.callout-cta2 {
+  /* Design tokens from source */
+  --callout-bg: #0d0d1a;
+  --callout-text: rgb(252, 252, 252);
+  --callout-text-muted: rgba(234, 234, 255, 0.5);
+  --callout-heading-size: 48px;
+  --callout-heading-weight: 600;
+  --callout-heading-line-height: 1.02;
+  --callout-eyebrow-size: 14px;
+  --callout-padding-top: 60px;
+  --callout-padding-bottom: 24px;
+  --callout-btn-border-radius: 100px;
+  --callout-btn-padding: 12px 28px;
+  --callout-btn-font-size: 16px;
+
+  background-color: var(--callout-bg);
+  color: var(--callout-text);
+  padding: var(--callout-padding-top) 0 var(--callout-padding-bottom);
+  font-family: var(--body-font-family, sans-serif);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* Override section container styling */
+.callout-cta2-wrapper {
+  margin: 0 !important;
+}
+
+.callout-cta2 > div {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.callout-cta2 > div > div {
+  max-width: 680px;
+}
+
+/* Eyebrow label */
+.callout-cta2 .eyebrow {
+  color: var(--callout-text-muted);
+  font-size: var(--callout-eyebrow-size);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin: 0 0 8px;
+  font-family: var(--body-font-family, sans-serif);
+  font-style: normal;
+}
+
+/* Heading overrides (fight global styles) */
+.callout-cta2 h1,
+.callout-cta2 h2,
+.callout-cta2 h3,
+.callout-cta2 h4,
+.callout-cta2 h5,
+.callout-cta2 h6 {
+  font-family: var(--body-font-family, sans-serif);
+  font-style: normal;
+  font-weight: var(--callout-heading-weight);
+  line-height: var(--callout-heading-line-height);
+  margin-top: 0;
+  margin-bottom: 0;
+  color: var(--callout-text-muted);
+}
+
+.callout-cta2 h2 {
+  font-size: var(--callout-heading-size);
+}
+
+.callout-cta2 h2 em {
+  font-style: italic;
+}
+
+/* Button wrapper */
+.callout-cta2 .button-wrapper {
+  margin: 28px 0 0;
+}
+
+/* Ghost button style */
+.callout-cta2 a.button.ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: transparent;
+  color: var(--callout-text);
+  border: 1px solid rgba(252, 252, 252, 0.3);
+  border-radius: var(--callout-btn-border-radius);
+  padding: var(--callout-btn-padding);
+  font-size: var(--callout-btn-font-size);
+  font-weight: 500;
+  font-family: var(--body-font-family, sans-serif);
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  cursor: pointer;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.callout-cta2 a.button.ghost:hover,
+.callout-cta2 a.button.ghost:focus-visible {
+  border-color: rgba(252, 252, 252, 0.6);
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--callout-text);
+  text-decoration: none;
+}
+
+/* Arrow icon inside button */
+.callout-cta2 .button-arrow {
+  font-size: 1.1em;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.callout-cta2 a.button.ghost:hover .button-arrow {
+  transform: translateX(3px);
+}
+
+/* Override global link color inside block */
+.callout-cta2 a:any-link {
+  color: var(--callout-text);
+  text-decoration: none;
+}
+
+/* Override global paragraph margins */
+.callout-cta2 p {
+  margin-top: 0;
+  margin-bottom: 0;
+}

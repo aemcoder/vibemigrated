@@ -1,0 +1,160 @@
+/* Video Transition Block
+ * A product UI showcase with decorative shadow/glow effects
+ * Migrated from frame.io HeroTransitionV4
+ */
+
+/* Block-level token overrides */
+.video-transition {
+  --vt-bg: #1a1d2e;
+  --vt-shadow-color: rgba(59, 99, 251, 0.15);
+  --vt-glow-color: rgba(59, 99, 251, 0.08);
+  --vt-border-radius: 12px;
+  --vt-media-max-width: 1066px;
+  --vt-padding-block: 24px;
+
+  position: relative;
+  display: block;
+  text-align: center;
+  background-color: var(--vt-bg);
+  color: rgb(252, 252, 252);
+  padding: var(--vt-padding-block) 0;
+  font-size: 10px;
+  line-height: 10px;
+  width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Override global section styles when inside video-transition */
+.section > div:has(.video-transition) {
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+/* Override global paragraph/heading margins */
+.video-transition p,
+.video-transition h1,
+.video-transition h2,
+.video-transition h3 {
+  margin: 0;
+  padding: 0;
+}
+
+/* Media container */
+.video-transition .video-transition-media {
+  position: relative;
+  display: block;
+  width: var(--vt-media-max-width);
+  max-width: var(--vt-media-max-width);
+  margin: 0 auto;
+  z-index: 2;
+}
+
+.video-transition .video-transition-inner {
+  position: relative;
+  width: 100%;
+}
+
+/* Glass wrapper for the main image */
+.video-transition .video-transition-glass {
+  position: relative;
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.video-transition .video-transition-glass picture {
+  display: block;
+  line-height: 0;
+}
+
+.video-transition .video-transition-glass picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: fill;
+  border-radius: 0;
+}
+
+/* Shadow/glow wrapper */
+.video-transition .video-transition-shadow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Shadow decoration parts (if shadow images are provided) */
+.video-transition .video-transition-shadow-bottom {
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  width: 100%;
+  max-width: var(--vt-media-max-width);
+  justify-content: center;
+  opacity: 0.7;
+}
+
+.video-transition .video-transition-shadow-right {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0.7;
+}
+
+.video-transition .video-transition-shadow-part {
+  overflow: hidden;
+}
+
+.video-transition .video-transition-shadow-part picture {
+  display: block;
+  line-height: 0;
+}
+
+.video-transition .video-transition-shadow-part img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Decorative pseudo-element glow effects (fallback when no shadow images) */
+.video-transition .video-transition-media::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -10%;
+  right: -10%;
+  bottom: -20%;
+  background: none;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Responsive adjustments */
+@media (width >= 900px) {
+  .video-transition {
+    --vt-padding-block: 24px;
+  }
+}
+
+@media (width < 900px) {
+  .video-transition {
+    --vt-media-max-width: 95%;
+    --vt-padding-block: 16px;
+  }
+
+  .video-transition .video-transition-glass {
+    box-shadow:
+      0 0 30px 10px var(--vt-shadow-color),
+      0 0 60px 20px var(--vt-glow-color),
+      0 15px 30px -8px rgba(0, 0, 0, 0.5);
+  }
+}

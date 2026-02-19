@@ -1,0 +1,218 @@
+/* Callout CTA Background Block
+ * Dark section with decorative background image, heading, CTA, and optional sub-card
+ * Source: frame.io hero/callout section
+ */
+
+/* Block-level variables (design tokens from source) */
+.callout-cta-background {
+  --block-bg: #000;
+  --block-text: #fcfcfc;
+  --block-text-muted: rgba(252, 252, 252, 0.7);
+  --block-label-color: rgba(252, 252, 252, 0.6);
+  --block-accent: #3b63fb;
+  --block-subcard-bg: #0d0d14;
+  --block-subcard-radius: 16px;
+  --block-heading-size: var(--heading-font-size-xxl, 80px);
+  --block-body-size: var(--body-font-size-m, 18px);
+  --block-label-size: 12px;
+  --block-padding-y: 80px;
+  --block-padding-x: 48px;
+  --block-content-max-width: 600px;
+
+  position: relative;
+  background-color: var(--block-bg);
+  color: var(--block-text);
+  overflow: hidden;
+  min-height: 824px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 0;
+}
+
+/* Reset global section margins/padding */
+main > .section > div:has(.callout-cta-background) {
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+main > .section:has(.callout-cta-background) {
+  margin: 0;
+  padding: 0;
+}
+
+/* Background image row */
+.callout-cta-background .callout-cta-background-bg {
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 75%;
+  height: 140%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.callout-cta-background .callout-cta-background-bg > div {
+  width: 100%;
+  height: 100%;
+}
+
+.callout-cta-background .callout-cta-background-bg picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.callout-cta-background .callout-cta-background-bg picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* Content row (heading + CTA) */
+.callout-cta-background .callout-cta-background-content {
+  position: relative;
+  z-index: 1;
+  padding: 16px var(--block-padding-x) 20px;
+  flex: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.callout-cta-background .callout-cta-background-content > div {
+  max-width: var(--block-content-max-width);
+}
+
+/* Override global heading styles */
+.callout-cta-background h1,
+.callout-cta-background h2,
+.callout-cta-background h3,
+.callout-cta-background h4,
+.callout-cta-background h5,
+.callout-cta-background h6 {
+  font-family: var(--heading-font-family);
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.1;
+  color: var(--block-text);
+  margin-top: 0;
+  margin-bottom: 0.5em;
+}
+
+.callout-cta-background h1 {
+  font-size: 48px;
+  letter-spacing: -0.02em;
+}
+
+/* Paragraphs */
+.callout-cta-background p {
+  color: var(--block-text);
+  font-size: var(--block-body-size);
+  line-height: 1.5;
+  margin-top: 0;
+  margin-bottom: 0.5em;
+}
+
+/* CTA button styling - secondary/outline on dark bg */
+.callout-cta-background a.button:any-link {
+  border: 1.5px solid var(--block-text);
+  background-color: transparent;
+  color: var(--block-text);
+  font-weight: 500;
+  font-size: 16px;
+  padding: 12px 28px;
+  border-radius: 50px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.callout-cta-background a.button:hover {
+  background-color: var(--block-text);
+  color: var(--block-bg);
+  text-decoration: none;
+}
+
+/* Button wrapper spacing */
+.callout-cta-background .button-wrapper {
+  margin-top: 24px;
+  margin-bottom: 0;
+}
+
+/* Sub-card row (FILE MANAGEMENT label + description) */
+.callout-cta-background .callout-cta-background-subcard {
+  position: relative;
+  z-index: 1;
+  margin: auto 12px 12px;
+}
+
+.callout-cta-background .callout-cta-background-subcard > div {
+  background-color: var(--block-subcard-bg);
+  border-radius: var(--block-subcard-radius);
+  padding: 32px 40px;
+}
+
+/* Label text (small uppercase) */
+.callout-cta-background .callout-cta-background-subcard h6 {
+  font-size: var(--block-label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--block-label-color);
+  margin-top: 0;
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+
+/* Sub-card heading */
+.callout-cta-background .callout-cta-background-subcard h2 {
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--block-text-muted);
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Override global link styles */
+.callout-cta-background a:any-link:not(.button) {
+  color: var(--block-text);
+  text-decoration: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 899px) {
+  .callout-cta-background {
+    min-height: 500px;
+  }
+
+  .callout-cta-background h1 {
+    font-size: var(--heading-font-size-xxl, 44px);
+  }
+
+  .callout-cta-background .callout-cta-background-bg {
+    right: -30%;
+    width: 100%;
+  }
+
+  .callout-cta-background .callout-cta-background-content {
+    padding: 48px 24px;
+  }
+
+  .callout-cta-background .callout-cta-background-subcard {
+    margin: 0 24px 24px;
+  }
+
+  .callout-cta-background .callout-cta-background-subcard > div {
+    padding: 24px 32px;
+  }
+
+  .callout-cta-background .callout-cta-background-subcard h2 {
+    font-size: 28px;
+  }
+}
