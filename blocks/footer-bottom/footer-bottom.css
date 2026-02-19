@@ -1,48 +1,50 @@
-/* Footer Bottom Block
- * Migrated from https://www.astrazeneca.com/
- * Selector: #footer > div > div.block-wrapper.footer__bottom-region
- */
-
-/* ── Design Tokens ──────────────────────────────────────────────── */
+/* Footer Bottom Block */
 .footer-bottom {
-  --fb-bg:               #1a1a1a;
-  --fb-text:             #ffffff;
-  --fb-link-color:       #d2d2d2;
-  --fb-link-hover:       #ffffff;
-  --fb-font-family:      "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --fb-font-size:        16px;
-  --fb-copyright-size:   10px;
-  --fb-line-height:      20px;
-  --fb-copyright-lh:     13px;
-  --fb-padding:          30px 20px 20px;
-  --fb-gap:              24px;
-}
+  --footer-bg: #000;
+  --footer-text: #fff;
+  --footer-link-color: #d2d2d2;
+  --footer-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --footer-link-size: 14px;
+  --footer-copyright-size: 10px;
+  --footer-padding: 30px 0 0;
 
-/* ── Block Container ────────────────────────────────────────────── */
-.footer-bottom {
-  background-color: var(--fb-bg);
-  color: var(--fb-text);
-  font-family: var(--fb-font-family);
-  font-size: var(--fb-font-size);
-  line-height: var(--fb-line-height);
-  padding: var(--fb-padding);
-  width: 100%;
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  font-family: var(--footer-font-family);
+  font-size: 16px;
+  line-height: 20px;
+  padding: var(--footer-padding);
   box-sizing: border-box;
+  width: 100%;
+  min-height: 83px;
 }
 
-/* Inner row: flex row, logo left | nav center | copyright right */
+/* Remove section wrapper constraints */
+.footer-bottom-container,
+.footer-bottom-wrapper {
+  max-width: unset !important;
+  padding: 0 !important;
+}
+
+/* Also override default-content-wrapper if block is inside one */
+.section > .footer-bottom-wrapper {
+  max-width: unset !important;
+  padding: 0 !important;
+}
+
+/* Row layout: 3 columns side by side */
 .footer-bottom > div {
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  gap: var(--fb-gap);
-  flex-wrap: wrap;
-  max-width: 1200px;
+  max-width: 1240px;
   margin: 0 auto;
+  gap: 20px;
+  padding: 0 20px;
 }
 
-/* ── Logo Column ────────────────────────────────────────────────── */
+/* Logo column */
 .footer-bottom .footer-bottom-logo {
   flex: 0 0 auto;
   display: flex;
@@ -50,20 +52,13 @@
 }
 
 .footer-bottom .footer-bottom-logo img {
+  height: 27px;
+  width: auto;
   display: block;
-  width: 108px;
-  height: auto;
 }
 
-/* ── Navigation / Utility Links Column ─────────────────────────── */
-.footer-bottom .footer-bottom-nav {
-  flex: 1 1 auto;
-  display: flex;
-  justify-content: center;
-}
-
-/* Visually hidden heading (kept for screen-reader semantics) */
-.footer-bottom .visually-hidden {
+/* Visually hidden heading for accessibility */
+.footer-bottom .sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -75,91 +70,89 @@
   border: 0;
 }
 
-/* Override global heading styles */
-.footer-bottom h4 {
-  font-family: var(--fb-font-family) !important;
-  font-style: normal !important;
-  font-weight: 700;
-  font-size: var(--fb-font-size);
-  line-height: var(--fb-line-height);
-  margin: 0;
-  color: var(--fb-text);
-}
-
-/* Nav wrapper */
-.footer-bottom nav {
+/* Links column */
+.footer-bottom .footer-bottom-links {
+  flex: 1 1 auto;
   display: flex;
   align-items: center;
+  justify-content: center;
 }
 
-/* Horizontal link list */
-.footer-bottom ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.footer-bottom .footer-bottom-links ul {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 8px 24px;
   align-items: center;
-  gap: 0;
+  justify-content: center;
 }
 
-.footer-bottom ul li {
+.footer-bottom .footer-bottom-links li {
   margin: 0;
   padding: 0;
 }
 
-/* Pipe separators between links */
-.footer-bottom ul li + li::before {
-  content: "|";
-  color: var(--fb-link-color);
-  padding: 0 8px;
+/* Override global heading styles */
+.footer-bottom h4 {
+  font-family: var(--footer-font-family);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 20px;
+  margin: 0;
+  color: var(--footer-text);
 }
 
-/* Override global link color */
-.footer-bottom a,
-.footer-bottom a:visited {
-  color: var(--fb-link-color);
+/* Override global paragraph styles */
+.footer-bottom p {
+  margin: 0;
+  padding: 0;
+}
+
+/* Override global link styles */
+.footer-bottom a:any-link {
+  color: var(--footer-link-color);
   text-decoration: none;
-  font-family: var(--fb-font-family);
-  font-size: var(--fb-font-size);
-  line-height: var(--fb-line-height);
+  font-size: var(--footer-link-size);
+  line-height: 20px;
+  font-family: var(--footer-font-family);
 }
 
-.footer-bottom a:hover,
-.footer-bottom a:focus {
-  color: var(--fb-link-hover);
-  text-decoration: underline;
+.footer-bottom a:hover {
+  color: var(--footer-link-color);
+  text-decoration: none;
 }
 
-/* ── Copyright Column ───────────────────────────────────────────── */
+/* Copyright column */
 .footer-bottom .footer-bottom-copyright {
   flex: 0 0 auto;
   text-align: right;
-}
-
-.footer-bottom .footer-bottom-copyright p {
-  font-size: var(--fb-copyright-size);
-  line-height: var(--fb-copyright-lh);
-  color: var(--fb-text);
-  margin: 0;
   white-space: nowrap;
 }
 
-/* ── Responsive ─────────────────────────────────────────────────── */
+.footer-bottom .footer-bottom-copyright p {
+  font-size: var(--footer-copyright-size);
+  line-height: 13px;
+  color: var(--footer-text);
+  margin: 0;
+}
+
+/* Responsive: stack on mobile */
 @media (max-width: 768px) {
   .footer-bottom > div {
     flex-direction: column;
-    align-items: center;
     text-align: center;
     gap: 16px;
   }
 
-  .footer-bottom .footer-bottom-nav {
+  .footer-bottom .footer-bottom-links {
     justify-content: center;
   }
 
-  .footer-bottom ul {
+  .footer-bottom .footer-bottom-links ul {
     justify-content: center;
   }
 

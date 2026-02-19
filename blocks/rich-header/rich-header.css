@@ -1,16 +1,15 @@
 /* Rich Header Block — AstraZeneca hero banner */
 
 /* Remove default section constraints */
-.rich-header-container .rich-header-wrapper {
-  max-width: unset;
-  padding: 0;
-}
-
 .rich-header-container {
+  max-width: unset !important;
+  padding: 0 !important;
   margin: 0 !important;
 }
 
-.rich-header-container .rich-header-wrapper > div {
+.rich-header-container .rich-header-wrapper {
+  max-width: unset;
+  padding: 0;
   margin: 0;
 }
 
@@ -23,31 +22,20 @@
   display: block;
 }
 
-/* Remove EDS default flex row layout on inner divs */
-.rich-header > div {
-  display: block;
-  height: 100%;
-}
-
-.rich-header > div > div {
-  display: block;
-  height: 100%;
-}
-
 /* Background image layer */
-.rich-header .rich-header-bg {
+.rich-header > .rich-header-bg {
   position: absolute;
   inset: 0;
   z-index: 0;
 }
 
-.rich-header .rich-header-bg picture {
+.rich-header > .rich-header-bg picture {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-.rich-header .rich-header-bg img {
+.rich-header > .rich-header-bg picture img {
   display: block;
   width: 100%;
   height: 100%;
@@ -55,8 +43,9 @@
 }
 
 /* Content overlay */
-.rich-header .rich-header-content {
-  position: relative;
+.rich-header > .rich-header-content {
+  position: absolute;
+  inset: 0;
   z-index: 1;
   max-width: 1280px;
   width: 100%;
@@ -64,14 +53,19 @@
   padding: 0 24px;
   padding-top: 100px;
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
 }
 
 /* Typography — override global serif heading styles */
-.rich-header h1 {
+.rich-header h1,
+.rich-header h2,
+.rich-header h3 {
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif !important;
   font-size: 42px !important;
   font-weight: 300 !important;
-  font-style: normal !important;
+  font-style: italic !important;
   line-height: 48px !important;
   color: #fff !important;
   margin: 0 0 10px !important;
@@ -88,31 +82,40 @@
 }
 
 /* CTA ghost/inverse button — override global button styles */
-.rich-header a.button:any-link {
+.rich-header .button-container {
+  margin: 0;
+  padding: 0;
+}
+
+.rich-header a.button:any-link,
+.rich-header .button-container a:any-link {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background-color: transparent;
-  color: #fff;
-  border: 2px solid #fff;
-  border-radius: 2px;
-  padding: 12px 40px 12px 15px;
+  background-color: transparent !important;
+  color: #fff !important;
+  border: 1px solid #fff !important;
+  border-radius: 2px !important;
+  padding: 12px 45px 12px 15px !important;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 14px;
   font-weight: 400;
   line-height: 1.25;
-  text-decoration: none;
+  text-decoration: none !important;
   text-align: left;
   white-space: nowrap;
   position: relative;
   transition: background-color 0.2s ease;
+  margin: 0;
 }
 
 .rich-header a.button:hover,
-.rich-header a.button:focus {
-  background-color: rgba(255 255 255 / 15%);
-  color: #fff;
-  text-decoration: none;
+.rich-header a.button:focus,
+.rich-header .button-container a:hover,
+.rich-header .button-container a:focus {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+  color: #fff !important;
+  text-decoration: none !important;
 }
 
 /* Arrow icon inside button */
@@ -127,20 +130,25 @@
   transform: translateY(-50%) rotate(45deg);
 }
 
-/* Responsive adjustments */
-@media (width >= 900px) {
-  .rich-header .rich-header-content {
-    padding: 100px 32px 0;
-  }
+/* Override any global link colors */
+.rich-header a:any-link {
+  color: #fff !important;
 }
 
-@media (width < 600px) {
+/* Responsive adjustments */
+@media (max-width: 768px) {
   .rich-header {
     height: 300px;
   }
 
-  .rich-header h1 {
-    font-size: 28px;
-    line-height: 34px;
+  .rich-header h1,
+  .rich-header h2,
+  .rich-header h3 {
+    font-size: 28px !important;
+    line-height: 34px !important;
+  }
+
+  .rich-header > .rich-header-content {
+    padding: 30px 16px;
   }
 }

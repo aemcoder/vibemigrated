@@ -1,45 +1,48 @@
 export default function decorate(block) {
-  // Get the first (only) row and cell
+  // Get the first (only) row
   const row = block.querySelector(':scope > div');
-  const cell = row?.querySelector(':scope > div');
+  if (!row) return;
+
+  const cell = row.querySelector(':scope > div');
   if (!cell) return;
 
-  // Find the picture element (background image)
+  // Find the picture element
   const picture = cell.querySelector('picture');
 
+  // Create background container with the picture
+  const bgContainer = document.createElement('div');
+  bgContainer.classList.add('rich-header-bg');
+
   if (picture) {
-    // Move picture out of its paragraph wrapper if it's in one
+    // Remove picture from its parent (may be wrapped in a <p>)
     const picParent = picture.parentElement;
-    if (picParent.tagName === 'P') {
+    picture.remove();
+    if (picParent && picParent.tagName === 'P' && picParent.childNodes.length === 0) {
       picParent.remove();
     }
-
-    // Create background image container
-    const bgContainer = document.createElement('div');
-    bgContainer.classList.add('rich-header-bg');
-    bgContainer.append(picture);
-    block.prepend(bgContainer);
+    bgContainer.appendChild(picture);
   }
 
-  // Wrap remaining content in an overlay container
-  const content = document.createElement('div');
-  content.classList.add('rich-header-content');
+  // Create content overlay with remaining content
+  const contentWrapper = document.createElement('div');
+  contentWrapper.classList.add('rich-header-content');
 
-  // Move all remaining children from the cell to the overlay
+  // Move all remaining children from cell to content wrapper
   while (cell.firstChild) {
-    content.append(cell.firstChild);
+    contentWrapper.appendChild(cell.firstChild);
   }
 
-  // Add arrow icon to the CTA button
-  const ctaLink = content.querySelector('a');
+  // Add arrow to CTA button
+  const ctaLink = contentWrapper.querySelector('.button-container a, a.button');
   if (ctaLink) {
     const arrow = document.createElement('span');
     arrow.classList.add('rich-header-arrow');
     arrow.setAttribute('aria-hidden', 'true');
-    ctaLink.append(arrow);
+    ctaLink.appendChild(arrow);
   }
 
-  // Replace cell contents with the overlay
-  cell.innerHTML = '';
-  cell.append(content);
+  // Clear the block and rebuild
+  block.textContent = '';
+  block.appendChild(bgContainer);
+  block.appendChild(contentWrapper);
 }

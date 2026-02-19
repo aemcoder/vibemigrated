@@ -1,8 +1,9 @@
 export default function decorate(block) {
   // Strip EDS auto-decorated button classes from all links
   block.querySelectorAll('.button-container').forEach((el) => {
-    el.classList.remove('button-container');
-    el.replaceWith(...el.childNodes);
+    const parent = el.parentElement;
+    while (el.firstChild) parent.insertBefore(el.firstChild, el);
+    el.remove();
   });
   block.querySelectorAll('a.button').forEach((a) => {
     a.classList.remove('button', 'primary', 'secondary');

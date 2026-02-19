@@ -1,27 +1,22 @@
 export default function decorate(block) {
-  // The block has one row with 3 columns: logo | nav links | copyright
+  // The block has a single row with 3 columns: logo, links, copyright
   const row = block.querySelector(':scope > div');
   if (!row) return;
 
-  const cols = [...row.querySelectorAll(':scope > div')];
+  const columns = row.querySelectorAll(':scope > div');
 
-  // Label each column for targeted styling
-  if (cols[0]) cols[0].classList.add('footer-bottom-logo');
-  if (cols[1]) cols[1].classList.add('footer-bottom-nav');
-  if (cols[2]) cols[2].classList.add('footer-bottom-copyright');
-
-  // Visually hide the h4 "Utility links" heading (present for accessibility only)
-  const heading = block.querySelector('h4');
-  if (heading) {
-    heading.classList.add('visually-hidden');
+  if (columns.length >= 1) {
+    columns[0].classList.add('footer-bottom-logo');
   }
-
-  // Wrap the nav ul in a <nav> landmark for accessibility
-  const ul = block.querySelector('ul');
-  if (ul) {
-    const nav = document.createElement('nav');
-    nav.setAttribute('aria-label', 'Footer utility links');
-    ul.parentNode.insertBefore(nav, ul);
-    nav.appendChild(ul);
+  if (columns.length >= 2) {
+    columns[1].classList.add('footer-bottom-links');
+    // Hide the heading visually (it's a screen-reader label)
+    const heading = columns[1].querySelector('h4');
+    if (heading) {
+      heading.classList.add('sr-only');
+    }
+  }
+  if (columns.length >= 3) {
+    columns[2].classList.add('footer-bottom-copyright');
   }
 }
