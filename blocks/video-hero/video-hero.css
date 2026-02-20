@@ -1,0 +1,179 @@
+/* Video Hero Block */
+.video-hero {
+  --video-hero-text-color: #3c4242;
+  --video-hero-heading-size: 23px;
+  --video-hero-heading-weight: 400;
+  --video-hero-heading-line-height: 30px;
+  --video-hero-body-size: 14px;
+  --video-hero-body-line-height: 20px;
+  --video-hero-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --video-hero-btn-border-color: #3c4242;
+  --video-hero-btn-radius: 2px;
+  --video-hero-caption-size: 14px;
+
+  display: flex;
+  flex-direction: column;
+  padding: 30px 0 40px;
+  margin: 0 auto;
+  max-width: 1280px;
+  font-family: var(--video-hero-font-family);
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--video-hero-text-color);
+}
+
+/* Extend section wrapper to full width */
+.video-hero-wrapper {
+  max-width: 1280px !important;
+  padding-bottom: 0;
+}
+
+.video-hero-wrapper .video-hero {
+  max-width: 100%;
+}
+
+/* Row layout - two columns */
+.video-hero > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  align-items: flex-start;
+}
+
+/* Left column: text content */
+.video-hero .video-hero-text {
+  flex: 1 1 50%;
+  min-width: 300px;
+  padding-right: 40px;
+  padding-top: 20px;
+  box-sizing: border-box;
+}
+
+/* Right column: media */
+.video-hero .video-hero-media {
+  flex: 1 1 47%;
+  min-width: 300px;
+  box-sizing: border-box;
+  padding-top: 0;
+}
+
+/* Heading overrides - override global serif/italic/bold styles */
+.video-hero h2 {
+  font-family: var(--video-hero-font-family) !important;
+  font-size: var(--video-hero-heading-size);
+  font-weight: var(--video-hero-heading-weight) !important;
+  font-style: normal !important;
+  line-height: var(--video-hero-heading-line-height);
+  color: var(--video-hero-text-color);
+  margin: 10px 0;
+  letter-spacing: normal;
+}
+
+/* Paragraph overrides */
+.video-hero p {
+  font-family: var(--video-hero-font-family);
+  font-size: var(--video-hero-body-size);
+  font-weight: 400;
+  line-height: var(--video-hero-body-line-height);
+  color: var(--video-hero-text-color);
+  margin: 10px 0;
+}
+
+/* CTA Button - override EDS global button styles */
+.video-hero a.button:any-link,
+.video-hero .video-hero-cta {
+  display: inline-block !important;
+  padding: 15px 45px 15px 15px !important;
+  border: 1px solid var(--video-hero-btn-border-color) !important;
+  border-radius: var(--video-hero-btn-radius) !important;
+  color: var(--video-hero-text-color) !important;
+  background: transparent !important;
+  font-family: var(--video-hero-font-family) !important;
+  font-size: var(--video-hero-body-size) !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  text-decoration: none !important;
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.video-hero a.button:any-link::after,
+.video-hero .video-hero-cta::after {
+  content: "›";
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  font-style: normal;
+  line-height: 1;
+}
+
+.video-hero a.button:any-link:hover,
+.video-hero .video-hero-cta:hover {
+  background-color: rgba(60, 66, 66, 0.05) !important;
+}
+
+/* Override global link color */
+.video-hero a:any-link {
+  color: var(--video-hero-text-color);
+}
+
+/* Caption above media */
+.video-hero .video-hero-caption {
+  font-size: var(--video-hero-caption-size);
+  font-weight: 700;
+  font-style: italic;
+  line-height: var(--video-hero-body-line-height);
+  margin: 0 0 8px;
+  color: var(--video-hero-text-color);
+}
+
+.video-hero .video-hero-caption em,
+.video-hero .video-hero-caption strong {
+  color: var(--video-hero-text-color);
+}
+
+/* Media image */
+.video-hero .video-hero-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 0;
+}
+
+.video-hero .video-hero-media picture {
+  display: block;
+  width: 100%;
+  position: relative;
+}
+
+/* Bottom divider */
+.video-hero-wrapper::after {
+  content: "";
+  display: block;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  border-bottom: 2px solid #830051;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .video-hero > div {
+    flex-direction: column;
+  }
+
+  .video-hero .video-hero-text {
+    padding-right: 0;
+    padding-bottom: 20px;
+  }
+
+  .video-hero .video-hero-text,
+  .video-hero .video-hero-media {
+    flex: 1 1 100%;
+  }
+}

@@ -1,20 +1,22 @@
-import { getMetadata } from '../../scripts/aem.js';
-import { loadFragment } from '../fragment/fragment.js';
+export default function decorate(block) {
+  const rows = [...block.children];
 
-/**
- * loads and decorates the footer
- * @param {Element} block The footer block element
- */
-export default async function decorate(block) {
-  // load footer as fragment
-  const footerMeta = getMetadata('footer');
-  const footerPath = footerMeta ? new URL(footerMeta, window.location).pathname : '/footer';
-  const fragment = await loadFragment(footerPath);
+  // First row = top region (4 columns: websites, resources, quick links, social)
+  if (rows[0]) {
+    rows[0].classList.add('footer-top-region');
+    const topCols = [...rows[0].children];
+    if (topCols[0]) topCols[0].classList.add('footer-websites');
+    if (topCols[1]) topCols[1].classList.add('footer-resources');
+    if (topCols[2]) topCols[2].classList.add('footer-quicklinks');
+    if (topCols[3]) topCols[3].classList.add('footer-social');
+  }
 
-  // decorate footer DOM
-  block.textContent = '';
-  const footer = document.createElement('div');
-  while (fragment.firstElementChild) footer.append(fragment.firstElementChild);
-
-  block.append(footer);
+  // Second row = bottom region (3 columns: logo, utility links, copyright)
+  if (rows[1]) {
+    rows[1].classList.add('footer-bottom-region');
+    const bottomCols = [...rows[1].children];
+    if (bottomCols[0]) bottomCols[0].classList.add('footer-logo');
+    if (bottomCols[1]) bottomCols[1].classList.add('footer-utility-links');
+    if (bottomCols[2]) bottomCols[2].classList.add('footer-copyright');
+  }
 }
