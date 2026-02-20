@@ -1,0 +1,33 @@
+/* Content Block 2 - Two-column image gallery */
+.content-block-2 {
+  --cb2-border-radius: 8px;
+  --cb2-cell-padding: 42px 36px;
+
+  display: flex;
+  flex-direction: column;
+  max-width: 1200px;
+  margin: 24px auto;
+  padding: 0;
+}
+
+.content-block-2 > div {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0;
+  align-items: stretch;
+}
+
+.content-block-2 > div > div {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: var(--cb2-cell-padding);
+}
+
+.content-block-2 img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--cb2-border-radius);
+  object-fit: cover;
+  aspect-ratio: 560 / 315;
+}
