@@ -1,0 +1,273 @@
+/* Trending Story Block */
+.trending-story {
+  --ts-text-color: #3c4242;
+  --ts-heading-size: 28px;
+  --ts-heading-weight: 400;
+  --ts-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ts-title-size: 23px;
+  --ts-title-line-height: 30px;
+  --ts-category-color: #830051;
+  --ts-cta-bg: #830051;
+  --ts-cta-text: #fff;
+
+  display: flex;
+  gap: 50px;
+  padding: 0;
+  max-width: 1280px;
+  margin: 0 auto;
+  font-family: var(--ts-font-family);
+  color: var(--ts-text-color);
+}
+
+/* Override EDS button decoration for category links (secondary buttons from <em><a>) */
+.trending-story .button-container {
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.trending-story .trending-story-category .button-container {
+  margin: 0;
+  padding: 0;
+}
+
+.trending-story .trending-story-category a.button.secondary,
+.trending-story .trending-story-category a.button {
+  display: inline;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 400;
+  font-family: var(--ts-font-family);
+  color: var(--ts-category-color) !important;
+  font-style: normal;
+  white-space: normal;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.trending-story .trending-story-category a.button.secondary:hover,
+.trending-story .trending-story-category a.button:hover {
+  background: none;
+  border: none;
+  text-decoration: underline;
+  color: var(--ts-category-color) !important;
+}
+
+/* Override global heading styles */
+.trending-story h2 {
+  font-family: var(--ts-font-family) !important;
+  font-style: normal !important;
+  font-weight: var(--ts-heading-weight) !important;
+  font-size: var(--ts-heading-size) !important;
+  color: var(--ts-text-color);
+  margin: 0 0 15px 0;
+  line-height: 1.2;
+}
+
+/* Override global link colors */
+.trending-story a {
+  color: var(--ts-text-color);
+  text-decoration: none;
+}
+
+.trending-story a:hover {
+  text-decoration: underline;
+}
+
+/* Override EDS button decoration on title links (<p><a>text</a></p> gets auto-decorated) */
+.trending-story-feature-text .button-container,
+.trending-story-article-text .button-container {
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.trending-story-feature-text a.button,
+.trending-story-feature-text a.button.primary,
+.trending-story-article-text a.button,
+.trending-story-article-text a.button.primary {
+  display: inline;
+  background: none !important;
+  border: none !important;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  white-space: normal;
+  font-size: inherit;
+  font-weight: inherit;
+  font-family: inherit;
+  line-height: inherit;
+  color: var(--ts-text-color) !important;
+  text-decoration: none;
+}
+
+.trending-story-feature-text a.button:hover,
+.trending-story-feature-text a.button.primary:hover,
+.trending-story-article-text a.button:hover,
+.trending-story-article-text a.button.primary:hover {
+  background: none !important;
+  border: none !important;
+  text-decoration: underline;
+  color: var(--ts-text-color) !important;
+}
+
+/* === Left Column: Featured Story === */
+.trending-story-feature {
+  flex: 1 1 48%;
+  max-width: 48%;
+  min-width: 0;
+}
+
+.trending-story-feature-image {
+  margin-bottom: 15px;
+}
+
+.trending-story-feature-image picture {
+  display: block;
+}
+
+.trending-story-feature-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.trending-story-feature-text p {
+  font-family: var(--ts-font-family);
+  font-size: var(--ts-title-size);
+  line-height: var(--ts-title-line-height);
+  margin: 15px 0 5px 0;
+  color: var(--ts-text-color);
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.trending-story-feature-text p a {
+  color: var(--ts-text-color);
+}
+
+/* Category links (wrapped in <em>) */
+.trending-story-feature-text .trending-story-category,
+.trending-story-feature-text .trending-story-category em,
+.trending-story-feature-text .trending-story-category a {
+  font-size: 14px;
+  font-style: normal;
+  color: var(--ts-category-color);
+  line-height: 1.4;
+}
+
+.trending-story-feature-text .trending-story-category a {
+  color: var(--ts-category-color);
+}
+
+/* === Right Column: Sidebar === */
+.trending-story-sidebar {
+  flex: 1 1 48%;
+  max-width: 48%;
+  min-width: 0;
+}
+
+.trending-story-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Individual trending article card */
+.trending-story-article {
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+}
+
+.trending-story-article-image {
+  flex: 0 0 42%;
+}
+
+.trending-story-article-image picture {
+  display: block;
+}
+
+.trending-story-article-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.trending-story-article-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.trending-story-article-text p {
+  font-family: var(--ts-font-family);
+  font-size: 16px;
+  line-height: 22px;
+  margin: 0 0 4px 0;
+  color: var(--ts-text-color);
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.trending-story-article-text p a {
+  color: var(--ts-text-color);
+}
+
+/* Category links in articles */
+.trending-story-article-text .trending-story-category,
+.trending-story-article-text .trending-story-category em,
+.trending-story-article-text .trending-story-category a {
+  font-size: 14px;
+  font-style: normal;
+  color: var(--ts-category-color);
+  line-height: 1.4;
+}
+
+.trending-story-article-text .trending-story-category a {
+  color: var(--ts-category-color);
+}
+
+/* === CTA Button === */
+.trending-story-cta {
+  margin-top: 20px;
+}
+
+/* Override EDS default button styles */
+.trending-story-cta .button-container {
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.trending-story-cta a.button {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--ts-cta-bg);
+  color: var(--ts-cta-text) !important;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-family: var(--ts-font-family);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.trending-story-cta a.button::after {
+  content: '›';
+  margin-left: 10px;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.trending-story-cta a.button:hover {
+  background-color: #6a0042;
+  text-decoration: none;
+}

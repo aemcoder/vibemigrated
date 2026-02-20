@@ -1,0 +1,475 @@
+/* Content Grid Block — AstraZeneca Homepage Grid Layout */
+
+/* Design Tokens */
+.content-grid {
+  --grid-bg: #ffffff;
+  --grid-text-dark: #3c4242;
+  --grid-text-light: #ffffff;
+  --grid-accent: #3b63fb;
+  --grid-navy: #002f6c;
+  --grid-dark-overlay: rgba(0, 0, 0, 0.45);
+  --grid-heading-family: var(--heading-font-family, "lexia", "Times New Roman", serif);
+  --grid-body-family: var(--body-font-family, Arial, Helvetica, sans-serif);
+  --grid-gap: 4px;
+}
+
+/* Grid container */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-rows: 460px 380px 320px;
+  grid-template-areas:
+    "quote quote quote presentations"
+    "pipeline cell-therapy cell-therapy discovery"
+    "sustainability sustainability media media";
+  gap: var(--grid-gap);
+  max-width: 1280px;
+  margin: 0 auto;
+  background-color: transparent;
+}
+
+/* Grid item base */
+.content-grid .content-grid-item {
+  position: relative;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+}
+
+.content-grid .content-grid-item--has-bg {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Grid area assignments */
+.content-grid .content-grid-item--quote {
+  grid-area: quote;
+  background-position: left top;
+}
+
+.content-grid .content-grid-item--presentations {
+  grid-area: presentations;
+}
+
+.content-grid .content-grid-item--pipeline {
+  grid-area: pipeline;
+  background-color: var(--grid-navy);
+}
+
+.content-grid .content-grid-item--cell-therapy {
+  grid-area: cell-therapy;
+}
+
+.content-grid .content-grid-item--discovery {
+  grid-area: discovery;
+}
+
+.content-grid .content-grid-item--sustainability {
+  grid-area: sustainability;
+}
+
+.content-grid .content-grid-item--media {
+  grid-area: media;
+}
+
+/* Body text positioning */
+.content-grid .content-grid-item-body {
+  position: relative;
+  z-index: 2;
+  padding: 20px 24px;
+}
+
+/* --- Quote Item (c0) --- */
+.content-grid .content-grid-item--quote {
+  display: flex;
+  align-items: flex-start;
+}
+
+.content-grid .content-grid-item--quote .content-grid-item-body {
+  margin-left: 42%;
+  padding: 24px 28px 24px 20px;
+  background: rgba(255, 255, 255, 0.93);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.content-grid .content-grid-item--quote .content-grid-item-body::before {
+  content: '\201C\201C';
+  display: block;
+  font-size: 36px;
+  line-height: 1;
+  color: #c8910a;
+  font-family: var(--grid-heading-family);
+  margin-bottom: 8px;
+}
+
+.content-grid .content-grid-item--quote p {
+  font-family: var(--grid-heading-family);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--grid-text-dark);
+  margin: 0 0 8px;
+  font-style: italic;
+}
+
+.content-grid .content-grid-item--quote em {
+  font-size: 12px;
+  font-style: normal;
+  color: #666;
+  display: block;
+  font-family: var(--grid-body-family);
+  line-height: 1.4;
+  margin-top: 8px;
+}
+
+.content-grid .content-grid-item--quote p:last-child {
+  margin-top: 14px;
+  font-style: normal;
+}
+
+.content-grid .content-grid-item--quote .button-wrapper {
+  margin-top: 14px;
+}
+
+.content-grid .content-grid-item--quote a:any-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  border: 1px solid var(--grid-text-dark);
+  color: var(--grid-text-dark);
+  font-family: var(--grid-body-family);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  font-style: normal;
+  background: transparent;
+  border-radius: 0;
+  white-space: nowrap;
+}
+
+.content-grid .content-grid-item--quote a:any-link::after {
+  content: '›';
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 300;
+}
+
+/* --- Presentations Item (c1) --- */
+.content-grid .content-grid-item--presentations {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.content-grid .content-grid-item--presentations::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+
+.content-grid .content-grid-item--presentations .content-grid-item-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 20px 24px;
+}
+
+.content-grid .content-grid-item--presentations h3 {
+  font-family: var(--grid-heading-family);
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--grid-text-light);
+  margin: 0 0 auto;
+}
+
+.content-grid .content-grid-item--presentations p {
+  font-family: var(--grid-body-family);
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0 0 8px;
+}
+
+.content-grid .content-grid-item--presentations a:any-link {
+  color: var(--grid-text-light);
+  font-size: 14px;
+  text-decoration: underline;
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+/* --- Pipeline Stats Item (c2) --- */
+.content-grid .content-grid-item--pipeline .content-grid-item-body,
+.content-grid .content-grid-item--pipeline .content-grid-item-image + .content-grid-item-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.content-grid .content-grid-item--pipeline .content-grid-item-image {
+  display: none;
+}
+
+.content-grid .content-grid-item--pipeline p {
+  font-family: var(--grid-body-family);
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--grid-text-light);
+  margin: 0;
+}
+
+.content-grid .content-grid-item--pipeline h2 {
+  font-family: var(--grid-heading-family);
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--grid-text-light);
+  margin: 4px 0;
+}
+
+.content-grid .content-grid-item--pipeline a:any-link {
+  color: var(--grid-text-light);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.content-grid .content-grid-item--pipeline a:any-link::after {
+  content: '⊙';
+  font-size: 16px;
+}
+
+/* --- Cell Therapy Item (c3) --- */
+.content-grid .content-grid-item--cell-therapy {
+  display: flex;
+  flex-direction: column;
+}
+
+.content-grid .content-grid-item--cell-therapy .content-grid-item-body {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.92);
+  z-index: 2;
+}
+
+.content-grid .content-grid-item--cell-therapy p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--grid-text-dark);
+}
+
+.content-grid .content-grid-item--cell-therapy a:any-link {
+  color: var(--grid-text-dark);
+  text-decoration: none;
+  font-size: 14px;
+  font-family: var(--grid-body-family);
+  padding: 0;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.content-grid .content-grid-item--cell-therapy a:any-link::after {
+  content: '○';
+  font-size: 14px;
+}
+
+/* --- Discovery Centre Item (c4) --- */
+.content-grid .content-grid-item--discovery {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.content-grid .content-grid-item--discovery::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 47, 108, 0.65) 0%, rgba(0, 47, 108, 0.3) 100%);
+  z-index: 1;
+}
+
+.content-grid .content-grid-item--discovery .content-grid-item-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.content-grid .content-grid-item--discovery h3 {
+  font-family: var(--grid-heading-family);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--grid-text-light);
+  margin: 0 0 auto;
+}
+
+.content-grid .content-grid-item--discovery p {
+  margin: 12px 0 0;
+}
+
+.content-grid .content-grid-item--discovery a:any-link {
+  color: var(--grid-text-light);
+  font-size: 14px;
+  text-decoration: none;
+  padding: 0;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.content-grid .content-grid-item--discovery a:any-link::after {
+  content: '›';
+  font-size: 18px;
+}
+
+/* --- Sustainability Item (c5) --- */
+.content-grid .content-grid-item--sustainability {
+  display: flex;
+  align-items: flex-end;
+}
+
+.content-grid .content-grid-item--sustainability::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, transparent 60%);
+  z-index: 1;
+}
+
+.content-grid .content-grid-item--sustainability .content-grid-item-body {
+  padding: 24px;
+  width: 100%;
+}
+
+.content-grid .content-grid-item--sustainability h2 {
+  font-family: var(--grid-heading-family);
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--grid-text-light);
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.content-grid .content-grid-item--sustainability h2::after {
+  content: '›';
+  font-size: 24px;
+}
+
+/* --- Media Centre Item (c6) --- */
+.content-grid .content-grid-item--media {
+  display: flex;
+  align-items: flex-end;
+}
+
+.content-grid .content-grid-item--media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, transparent 60%);
+  z-index: 1;
+}
+
+.content-grid .content-grid-item--media .content-grid-item-body {
+  padding: 24px;
+  width: 100%;
+}
+
+.content-grid .content-grid-item--media p {
+  margin: 0;
+}
+
+.content-grid .content-grid-item--media a:any-link {
+  font-family: var(--grid-heading-family);
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--grid-text-light);
+  text-decoration: underline;
+  padding: 0;
+  border: none;
+}
+
+/* Responsive */
+@media (max-width: 899px) {
+  .content-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "quote quote"
+      "presentations pipeline"
+      "cell-therapy cell-therapy"
+      "discovery media"
+      "sustainability sustainability";
+  }
+
+  .content-grid .content-grid-item {
+    min-height: 220px;
+  }
+
+  .content-grid .content-grid-item--quote .content-grid-item-body {
+    margin-left: 40%;
+  }
+}
+
+/* Override global heading styles */
+.content-grid h2,
+.content-grid h3 {
+  margin-top: 0;
+  scroll-margin: unset;
+}
+
+/* Override global paragraph styles */
+.content-grid p {
+  margin-top: 0;
+}
+
+/* Override section container constraints */
+main > .section > .content-grid-wrapper {
+  max-width: 1280px;
+  padding: 0;
+}
+
+/* Override global link/button styles */
+.content-grid a.button:any-link {
+  border-radius: 0;
+  padding: 0;
+  font-weight: inherit;
+  white-space: normal;
+  display: inline;
+  border: none;
+  background: none;
+}
+
+.content-grid p.button-wrapper {
+  margin: 0;
+}
