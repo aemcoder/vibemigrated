@@ -1,37 +1,186 @@
-.hero-container .hero-wrapper {
-  max-width: unset;
+/* Hero block – Frame.io style */
+
+/* Reset section wrapper for full-bleed hero */
+main .section:has(.hero) {
+  margin: 0;
   padding: 0;
 }
 
+main .section:has(.hero) > div {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hero-wrapper {
+  padding: 0;
+  margin: 0;
+  max-width: none;
+}
+
 .hero {
+  --hero-bg: #0c0c1e;
+  --hero-text-primary: #fcfcfc;
+  --hero-text-secondary: #dedfee;
+  --hero-heading-size: 80px;
+  --hero-heading-line-height: 1.04;
+  --hero-body-size: 18px;
+  --hero-body-line-height: 1.45;
+  --hero-padding-top: 240px;
+  --hero-padding-bottom: 62px;
+  --hero-btn-radius: 100px;
+
+  background: var(--hero-bg);
+  color: var(--hero-text-primary);
+  padding: var(--hero-padding-top) 0 var(--hero-padding-bottom);
+  overflow: hidden;
   position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
-}
-
-.hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
-}
-
-.hero picture {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  object-fit: cover;
-  box-sizing: border-box;
-}
-
-.hero img {
-  object-fit: cover;
   width: 100%;
-  height: 100%;
 }
 
-@media (width >= 900px) {
+/* Row layout – side by side via CSS grid */
+.hero .hero-row {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  gap: 24px;
+  max-width: none;
+  margin: 0;
+  padding: 0 0 0 60px;
+  align-items: center;
+}
+
+/* Text column – left */
+.hero .hero-text {
+  padding-top: 0;
+  max-width: 520px;
+}
+
+/* Headings */
+.hero h1 {
+  font-family: var(--heading-font-family);
+  font-size: var(--hero-heading-size);
+  font-weight: 600;
+  line-height: var(--hero-heading-line-height);
+  color: var(--hero-text-primary);
+  margin: 0 0 12px;
+  letter-spacing: -0.02em;
+  font-style: normal;
+}
+
+/* Body text */
+.hero p {
+  font-family: var(--body-font-family);
+  font-size: var(--hero-body-size);
+  line-height: var(--hero-body-line-height);
+  color: var(--hero-text-secondary);
+  margin: 0 0 32px;
+  max-width: 440px;
+}
+
+/* Button wrappers – force inline layout */
+.hero .hero-text p.button-wrapper {
+  display: inline-flex;
+  margin: 0 12px 0 0;
+  vertical-align: middle;
+}
+
+/* Primary button – solid white */
+.hero a.button.primary {
+  background-color: #fcfcfc;
+  border-color: #fcfcfc;
+  color: #000;
+  font-size: var(--hero-body-size);
+  font-weight: 500;
+  padding: 12px 24px;
+  border-radius: var(--hero-btn-radius);
+  text-decoration: none;
+  line-height: 1.45;
+  transition: opacity 0.2s ease;
+}
+
+.hero a.button.primary:hover {
+  opacity: 0.9;
+  background-color: #fcfcfc;
+  border-color: #fcfcfc;
+  color: #000;
+  text-decoration: none;
+}
+
+/* Secondary button – glass/outline */
+.hero a.button.secondary {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--hero-text-primary);
+  font-size: var(--hero-body-size);
+  font-weight: 500;
+  padding: 12px 24px;
+  border-radius: var(--hero-btn-radius);
+  text-decoration: none;
+  line-height: 1.45;
+  backdrop-filter: blur(8px);
+  transition: background-color 0.2s ease;
+}
+
+.hero a.button.secondary:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: var(--hero-text-primary);
+  text-decoration: none;
+}
+
+/* Media column – right, overflow edge */
+.hero .hero-media {
+  position: relative;
+  min-width: 0;
+  overflow: visible;
+}
+
+.hero .hero-glass {
+  border-radius: 12px 0 0 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-right: none;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.hero .hero-media picture {
+  display: block;
+  line-height: 0;
+}
+
+.hero .hero-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* Reset global link styles within hero */
+.hero a:any-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hero a:hover {
+  text-decoration: none;
+}
+
+/* Responsive */
+@media (max-width: 899px) {
   .hero {
-    padding: 40px 32px;
+    --hero-heading-size: 40px;
+    --hero-padding-top: 120px;
+    --hero-padding-bottom: 40px;
+  }
+
+  .hero .hero-row {
+    grid-template-columns: 1fr;
+    padding: 0 24px;
+    gap: 32px;
+  }
+
+  .hero .hero-text {
+    max-width: 100%;
   }
 }

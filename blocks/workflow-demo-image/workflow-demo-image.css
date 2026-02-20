@@ -1,0 +1,135 @@
+/* Workflow Demo Image Block
+ * A hero-style block displaying a large centered interface screenshot
+ * with decorative ambient shadow/glow effects
+ */
+
+/* Block-level design tokens */
+.workflow-demo-image {
+  --wdi-bg: #0c0e16;
+  --wdi-glow-color: rgba(90, 80, 200, 0.08);
+  --wdi-glow-color-secondary: rgba(60, 60, 180, 0.05);
+  --wdi-padding-block: 24px;
+  --wdi-image-width: 83.3%;
+  --wdi-image-max-width: 1066px;
+  --wdi-border-radius: 0px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--wdi-bg);
+  padding: var(--wdi-padding-block) 0;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Override global section container constraints */
+main > .section > div:has(.workflow-demo-image) {
+  max-width: 100%;
+  padding: 0;
+}
+
+/* Override global section margin */
+main > .section:has(.workflow-demo-image) {
+  margin: 0;
+}
+
+/* Media wrapper */
+.workflow-demo-image .workflow-demo-image-media {
+  position: relative;
+  width: var(--wdi-image-width);
+  max-width: var(--wdi-image-max-width);
+  margin: 0 auto;
+  z-index: 1;
+}
+
+/* Glass wrapper with glow effects */
+.workflow-demo-image .workflow-demo-image-glass {
+  position: relative;
+  border-radius: var(--wdi-border-radius);
+  overflow: hidden;
+}
+
+/* Ambient glow behind the image - very subtle */
+.workflow-demo-image .workflow-demo-image-glass::before {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  background:
+    radial-gradient(ellipse at 30% 100%, var(--wdi-glow-color) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 100%, var(--wdi-glow-color) 0%, transparent 60%),
+    radial-gradient(ellipse at 100% 50%, var(--wdi-glow-color-secondary) 0%, transparent 50%);
+  z-index: -1;
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+/* Bottom shadow glow - subtle */
+.workflow-demo-image .workflow-demo-image-media::after {
+  content: '';
+  position: absolute;
+  bottom: -30px;
+  left: 10%;
+  right: 10%;
+  height: 60px;
+  background: radial-gradient(ellipse at center, var(--wdi-glow-color) 0%, transparent 70%);
+  filter: blur(15px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Right-side shadow glow - subtle */
+.workflow-demo-image .workflow-demo-image-media::before {
+  content: '';
+  position: absolute;
+  top: 10%;
+  right: -30px;
+  bottom: 10%;
+  width: 60px;
+  background: radial-gradient(ellipse at center, var(--wdi-glow-color-secondary) 0%, transparent 70%);
+  filter: blur(15px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Image styling */
+.workflow-demo-image picture {
+  display: block;
+  line-height: 0;
+}
+
+.workflow-demo-image picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--wdi-border-radius);
+  object-fit: cover;
+}
+
+/* Override global heading styles within this block */
+.workflow-demo-image h1,
+.workflow-demo-image h2,
+.workflow-demo-image h3,
+.workflow-demo-image h4,
+.workflow-demo-image h5,
+.workflow-demo-image h6 {
+  font-family: var(--body-font-family, sans-serif);
+  font-style: normal;
+  font-weight: 600;
+  color: #fcfcfc;
+  margin: 0;
+}
+
+/* Override global paragraph styles */
+.workflow-demo-image p {
+  margin: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 899px) {
+  .workflow-demo-image {
+    --wdi-image-width: 92%;
+    --wdi-padding-block: 16px;
+  }
+}

@@ -1,0 +1,122 @@
+/* Logo Carousel Block – migrated from frame.io */
+
+/* ---- Design Tokens ---- */
+.logo-carousel {
+  --logo-carousel-bg: #1a1a2e;
+  --logo-carousel-padding-y: 62px;
+  --logo-carousel-gap: 24px;
+  --logo-carousel-img-w: 98px;
+  --logo-carousel-img-h: 39px;
+}
+
+/* ---- Container ---- */
+.logo-carousel-wrapper {
+  background: var(--logo-carousel-bg);
+  overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+/* Override global section spacing */
+main .section .logo-carousel-wrapper {
+  max-width: 100%;
+  padding: 0;
+}
+
+.logo-carousel {
+  background: var(--logo-carousel-bg);
+  padding: var(--logo-carousel-padding-y) 0;
+  overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+/* ---- Scrolling container ---- */
+.logo-carousel .logo-carousel-scroll {
+  display: flex;
+  width: max-content;
+  animation: logo-scroll 30s linear infinite;
+  animation-delay: 2s;
+  animation-fill-mode: backwards;
+}
+
+/* ---- Track (one set of logos) ---- */
+.logo-carousel .logo-carousel-track {
+  display: flex;
+  align-items: center;
+  gap: var(--logo-carousel-gap);
+  padding: 0 calc(var(--logo-carousel-gap) / 2);
+  flex-shrink: 0;
+}
+
+/* ---- Individual logo item ---- */
+.logo-carousel .logo-carousel-item {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- Logo images ---- */
+.logo-carousel .logo-carousel-item picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-carousel .logo-carousel-item img {
+  width: var(--logo-carousel-img-w);
+  height: var(--logo-carousel-img-h);
+  object-fit: contain;
+  max-width: none;
+}
+
+/* ---- Infinite scroll animation ---- */
+@keyframes logo-scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* ---- Pause on hover for accessibility ---- */
+.logo-carousel:hover .logo-carousel-scroll {
+  animation-play-state: paused;
+}
+
+/* ---- Override global styles ---- */
+.logo-carousel a:any-link {
+  color: rgb(252 252 252);
+}
+
+.logo-carousel h1,
+.logo-carousel h2,
+.logo-carousel h3,
+.logo-carousel h4,
+.logo-carousel h5,
+.logo-carousel h6 {
+  font-family: var(--body-font-family, sans-serif);
+  font-style: normal;
+  font-weight: 400;
+  margin: 0;
+}
+
+.logo-carousel p {
+  margin: 0;
+}
+
+/* ---- Responsive ---- */
+@media (width < 900px) {
+  .logo-carousel {
+    --logo-carousel-padding-y: 40px;
+    --logo-carousel-gap: 16px;
+    --logo-carousel-img-w: 72px;
+    --logo-carousel-img-h: 28px;
+  }
+}

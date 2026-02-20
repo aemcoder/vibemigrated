@@ -1,0 +1,122 @@
+/* Repository Showcase — dark quote/statistic block with blue gradient glow */
+
+.repository-showcase-wrapper {
+  /* Full-width dark background */
+  background: #050510;
+  overflow: hidden;
+}
+
+.repository-showcase {
+  --rs-text: #fcfcfc;
+  --rs-text-muted: rgba(252, 252, 252, 0.6);
+  --rs-heading-size: 48px;
+  --rs-heading-weight: 600;
+  --rs-heading-line-height: 1.02;
+  --rs-body-size: 15px;
+  --rs-body-line-height: 1.45;
+  --rs-gap: 24px;
+  --rs-padding-top: 120px;
+  --rs-padding-bottom: 144px;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: start;
+  gap: var(--rs-gap);
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 0 144px 80px;
+  color: var(--rs-text);
+  min-height: 825px;
+  box-sizing: border-box;
+}
+
+/* Blue gradient glow on the right */
+.repository-showcase::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(ellipse 70% 80% at 75% 50%, rgba(20, 50, 120, 0.55) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 60% at 85% 40%, rgba(30, 80, 160, 0.3) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Subtle arc/sweep highlight */
+.repository-showcase::after {
+  content: '';
+  position: absolute;
+  top: 10%;
+  right: -10%;
+  width: 80%;
+  height: 80%;
+  border: 1px solid rgba(80, 130, 200, 0.08);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Quote row */
+.repository-showcase .repository-showcase-quote {
+  position: relative;
+  z-index: 1;
+}
+
+.repository-showcase h2 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: var(--rs-heading-size);
+  font-weight: var(--rs-heading-weight);
+  line-height: var(--rs-heading-line-height);
+  letter-spacing: normal;
+  color: var(--rs-text);
+  margin: 0;
+  padding: 0;
+  font-style: normal;
+  max-width: 550px;
+}
+
+/* Attribution row */
+.repository-showcase .repository-showcase-attribution {
+  position: relative;
+  z-index: 1;
+}
+
+.repository-showcase p {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: var(--rs-body-size);
+  font-weight: 400;
+  line-height: var(--rs-body-line-height);
+  color: var(--rs-text-muted);
+  margin: 0;
+  padding: 0;
+}
+
+.repository-showcase em {
+  font-style: italic;
+}
+
+/* Em-dash before attribution */
+.repository-showcase .repository-showcase-attribution em::before {
+  content: '\2014\00a0';
+  font-style: normal;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .repository-showcase {
+    --rs-heading-size: 32px;
+    --rs-padding-top: 80px;
+    --rs-padding-bottom: 100px;
+    min-height: 400px;
+  }
+
+  .repository-showcase h2 {
+    max-width: 100%;
+  }
+}

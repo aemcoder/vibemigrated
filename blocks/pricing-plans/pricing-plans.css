@@ -1,0 +1,255 @@
+/* Pricing Plans Block - Frame.io style */
+.pricing-plans {
+  --pricing-bg: #000000;
+  --pricing-card-bg: #141418;
+  --pricing-text: #fcfcfc;
+  --pricing-text-secondary: #9195ae;
+  --pricing-accent: #3b63fb;
+  --pricing-border: #2a2a2e;
+  --pricing-btn-bg: #ffffff;
+  --pricing-btn-text: #000000;
+  --pricing-card-radius: 8px;
+  --pricing-btn-radius: 100px;
+  --pricing-card-padding: 28px 24px 24px;
+  --pricing-gap: 16px;
+  --pricing-eyebrow-size: 12px;
+  --pricing-heading-size: 30px;
+  --pricing-price-size: 44px;
+  --pricing-body-size: 16px;
+  --pricing-small-size: 14px;
+  --pricing-bullet-size: 14px;
+
+  background-color: var(--pricing-bg);
+  color: var(--pricing-text);
+  padding: 24px 0 80px;
+  font-family: var(--body-font-family, sans-serif);
+  font-size: 16px;
+  line-height: 1.6;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Override EDS section constraints */
+.pricing-plans-wrapper {
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+
+.section:has(.pricing-plans) > div {
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+
+.section:has(.pricing-plans) {
+  margin: 0 !important;
+  background-color: #000000;
+}
+
+/* Cards grid wrapper */
+.pricing-plans .pricing-cards-wrapper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+/* Each card row */
+.pricing-plans .pricing-card-row {
+  display: flex;
+}
+
+/* Individual card */
+.pricing-plans .pricing-card {
+  background-color: var(--pricing-card-bg);
+  border-radius: var(--pricing-card-radius);
+  padding: var(--pricing-card-padding);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-sizing: border-box;
+  flex: 1;
+  min-height: 0;
+  border: 1px solid transparent;
+}
+
+/* Highlighted card (Team / Most Popular) */
+.pricing-plans .pricing-card-highlighted {
+  border: 1px solid var(--pricing-accent);
+}
+
+/* === Typography Overrides === */
+/* Override global heading styles */
+.pricing-plans h2 {
+  font-family: var(--body-font-family, sans-serif) !important;
+  font-style: normal !important;
+  font-size: var(--pricing-heading-size) !important;
+  font-weight: 600 !important;
+  margin: 0 0 4px 0 !important;
+  line-height: 1.15 !important;
+  color: var(--pricing-text);
+}
+
+/* Override global paragraph styles */
+.pricing-plans p {
+  margin-top: 0;
+  margin-bottom: 0;
+  font-size: var(--pricing-body-size);
+  color: var(--pricing-text);
+  line-height: 1.5;
+}
+
+/* Override global list styles */
+.pricing-plans ul {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.pricing-plans li {
+  font-size: var(--pricing-bullet-size);
+  color: var(--pricing-text);
+  line-height: 1.6;
+  padding: 3px 0;
+}
+
+/* === Eyebrow === */
+.pricing-plans .pricing-eyebrow,
+.pricing-plans .card-eyebrow {
+  font-size: var(--pricing-eyebrow-size);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--pricing-accent);
+  margin: 0 0 8px 0;
+  line-height: 1.4;
+}
+
+/* === Price === */
+.pricing-plans .pricing-price,
+.pricing-plans .card-price {
+  font-size: var(--pricing-price-size);
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 4px 0 0 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--pricing-text);
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--pricing-border);
+}
+
+.pricing-plans .pricing-price-context,
+.pricing-plans .card-price-context {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--pricing-text-secondary);
+}
+
+/* === Description === */
+.pricing-plans .pricing-description,
+.pricing-plans .card-description {
+  font-size: var(--pricing-body-size);
+  color: var(--pricing-text);
+  line-height: 1.5;
+  margin: 20px 0 0 0 !important;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--pricing-border);
+  flex: 0 0 auto;
+}
+
+/* === Details Title === */
+.pricing-plans .pricing-details-title,
+.pricing-plans .card-details-title {
+  font-size: var(--pricing-eyebrow-size);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--pricing-text);
+  margin: 20px 0 12px 0;
+  line-height: 1.4;
+}
+
+/* === Bullet List === */
+.pricing-plans .pricing-bullets,
+.pricing-plans .card-bullets {
+  flex: 1 1 auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pricing-plans .pricing-bullets li,
+.pricing-plans .card-bullets li {
+  font-size: var(--pricing-bullet-size);
+  line-height: 1.7;
+  padding: 3px 0;
+  color: var(--pricing-text);
+}
+
+/* === CTA Button Row === */
+.pricing-plans .pricing-cta-row,
+.pricing-plans p.button-wrapper {
+  margin-top: auto !important;
+  padding-top: 24px;
+}
+
+/* Override global link and button styles */
+.pricing-plans a:any-link {
+  color: var(--pricing-btn-text);
+  text-decoration: none;
+}
+
+.pricing-plans a.button:any-link,
+.pricing-plans button.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background-color: var(--pricing-btn-bg);
+  color: var(--pricing-btn-text);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--pricing-btn-radius);
+  padding: 12px 24px;
+  font-size: var(--pricing-body-size);
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+  box-sizing: border-box;
+  line-height: 1.25;
+}
+
+.pricing-plans a.button:any-link:hover,
+.pricing-plans button.button:hover {
+  opacity: 0.85;
+  text-decoration: none;
+  background-color: var(--pricing-btn-bg);
+  color: var(--pricing-btn-text);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* === Responsive === */
+@media (max-width: 1200px) {
+  .pricing-plans .pricing-cards-wrapper {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .pricing-plans .pricing-cards-wrapper {
+    grid-template-columns: 1fr;
+    padding: 0 16px;
+  }
+
+  .pricing-plans {
+    padding: 32px 0 48px;
+  }
+}

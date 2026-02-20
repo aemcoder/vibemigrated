@@ -1,0 +1,104 @@
+/* Feature Cards Block
+ * 4-column grid of icon + heading + description cards
+ * Dark background with light text, matching frame.io design
+ */
+
+/* Section-level dark background */
+.feature-cards-wrapper {
+  background: linear-gradient(180deg, #0d0d1a 0%, #070714 100%);
+  padding: 0;
+  margin: 0;
+}
+
+/* Override section container styles */
+.feature-cards-wrapper .feature-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 48px 228px;
+  box-sizing: border-box;
+  color: rgb(252, 252, 252);
+}
+
+/* Individual card */
+.feature-cards > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Card content column */
+.feature-cards .feature-card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Icon wrapper */
+.feature-cards .feature-card-icon {
+  width: 20px;
+  height: 20px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.feature-cards .feature-card-icon img {
+  width: 20px;
+  height: 19px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Override global img max-width */
+.feature-cards img {
+  width: 20px;
+  height: 19px;
+  object-fit: contain;
+}
+
+/* Headings - override global h2 styles */
+.feature-cards h2 {
+  font-family: var(--body-font-family, sans-serif);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: rgb(252, 252, 252);
+  margin: 0;
+  padding: 0;
+  letter-spacing: 0;
+  font-style: normal;
+}
+
+/* Description text - override global p styles */
+.feature-cards p {
+  font-family: var(--body-font-family, sans-serif);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: rgba(234, 234, 255, 0.5);
+  margin: 4px 0 0;
+  padding: 0;
+  font-style: normal;
+}
+
+/* Responsive: stack to 2 columns on tablets */
+@media (max-width: 899px) {
+  .feature-cards-wrapper .feature-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    padding: 0 24px;
+  }
+}
+
+/* Responsive: single column on mobile */
+@media (max-width: 599px) {
+  .feature-cards-wrapper .feature-cards {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 0 16px;
+  }
+}

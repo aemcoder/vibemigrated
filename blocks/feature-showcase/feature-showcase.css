@@ -1,0 +1,118 @@
+/* Feature Showcase Block — Frame.io style */
+.feature-showcase-wrapper {
+  margin: 0;
+  padding: 0;
+}
+
+.feature-showcase-wrapper .feature-showcase-container {
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+.feature-showcase {
+  --fs-bg: #0d0d1a;
+  --fs-text: #fcfcfc;
+  --fs-heading-size: 48px;
+  --fs-heading-weight: 600;
+  --fs-heading-line-height: 1.02;
+  --fs-btn-border-radius: 100px;
+  --fs-btn-padding: 10px 24px;
+  --fs-content-padding-bottom: 60px;
+  --fs-min-height: 824px;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  min-height: var(--fs-min-height);
+  background-color: var(--fs-bg);
+  color: var(--fs-text);
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+}
+
+/* Background image — positioned right, shifted up */
+.feature-showcase .feature-showcase-background {
+  position: absolute;
+  top: -10%;
+  right: -5%;
+  width: 62%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.feature-showcase .feature-showcase-background picture {
+  display: block;
+  width: 100%;
+}
+
+.feature-showcase .feature-showcase-background img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Content overlay — positioned at bottom-left */
+.feature-showcase .feature-showcase-content {
+  position: relative;
+  z-index: 1;
+  padding: 0 0 var(--fs-content-padding-bottom) 80px;
+  max-width: 500px;
+}
+
+/* Heading */
+.feature-showcase h1,
+.feature-showcase h2,
+.feature-showcase h3,
+.feature-showcase h4,
+.feature-showcase h5,
+.feature-showcase h6 {
+  font-family: var(--heading-font-family, sans-serif);
+  font-style: normal;
+  font-weight: var(--fs-heading-weight);
+  font-size: var(--fs-heading-size);
+  line-height: var(--fs-heading-line-height);
+  color: var(--fs-text);
+  margin: 0;
+  padding: 0;
+}
+
+/* CTA Button — ghost style */
+.feature-showcase .feature-showcase-cta {
+  margin: 24px 0 0;
+}
+
+.feature-showcase .feature-showcase-cta a,
+.feature-showcase .feature-showcase-cta a:any-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--fs-text);
+  background: transparent;
+  border: 1px solid var(--fs-text);
+  border-radius: var(--fs-btn-border-radius);
+  padding: var(--fs-btn-padding);
+  font-family: var(--body-font-family, sans-serif);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.feature-showcase .feature-showcase-cta a:hover {
+  background-color: rgba(252, 252, 252, 0.1);
+  color: var(--fs-text);
+  text-decoration: none;
+}
+
+/* Reset section wrapper spacing for this block */
+main .section > .feature-showcase-wrapper {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+}
