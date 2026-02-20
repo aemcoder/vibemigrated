@@ -24,7 +24,7 @@
   --heading-font-size-xxl: 44px;
   --heading-font-size-xl: 30px;
   --heading-font-size-l: 12px;
-  --heading-font-size-m: 22px;
+  --heading-font-size-m: 10px;
   --heading-font-size-s: 10px;
   --heading-font-size-xs: 15px;
   --nav-height: 64px;
@@ -41,7 +41,7 @@
     --heading-font-size-xxl: 80px;
     --heading-font-size-xl: 48px;
     --heading-font-size-l: 12px;
-    --heading-font-size-m: 22px;
+    --heading-font-size-m: 10px;
     --heading-font-size-s: 10px;
     --heading-font-size-xs: 15px;
   }
