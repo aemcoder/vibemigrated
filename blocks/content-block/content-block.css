@@ -1,0 +1,327 @@
+/* Content Block — AstraZeneca homepage mosaic grid */
+
+/* === Design Tokens === */
+.content-block {
+  --cb-navy: #1b1464;
+  --cb-dark: #2d2a5e;
+  --cb-text-white: #ffffff;
+  --cb-text-dark: #3c4242;
+  --cb-quote-gold: #d4890a;
+  --cb-bg-light: #eae6de;
+  --cb-font-heading: "lexia", "Times New Roman", serif;
+  --cb-font-body: Arial, Helvetica, sans-serif;
+  --cb-gap: 10px;
+  --cb-card-radius: 0;
+}
+
+/* === Grid Container === */
+.content-block {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: 460px 345px 345px;
+  gap: var(--cb-gap);
+  max-width: 1280px;
+  margin: 0 auto;
+  font-family: var(--cb-font-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* === Card Base === */
+.content-block .content-card {
+  position: relative;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  border-radius: var(--cb-card-radius);
+  display: flex;
+  flex-direction: column;
+}
+
+.content-block .content-card .card-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* === Grid Placement === */
+.content-block .card-1 { grid-column: 1 / 9; grid-row: 1; }
+.content-block .card-2 { grid-column: 9 / 13; grid-row: 1; }
+.content-block .card-3 { grid-column: 1 / 4; grid-row: 2; }
+.content-block .card-4 { grid-column: 4 / 10; grid-row: 2; }
+.content-block .card-5 { grid-column: 10 / 13; grid-row: 2; }
+.content-block .card-6 { grid-column: 1 / 9; grid-row: 3; }
+.content-block .card-7 { grid-column: 9 / 13; grid-row: 3; }
+
+/* === Card 1: CEO Quote === */
+.content-block .card-1.card-quote {
+  background-position: left center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.content-block .card-1 .card-body {
+  margin-left: 50%;
+  padding: 40px 30px 30px;
+  justify-content: center;
+  background-color: rgba(234, 230, 222, 0.88);
+}
+
+.content-block .card-1 .card-body::before {
+  content: "\201C\201C";
+  display: block;
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--cb-quote-gold);
+  line-height: 1;
+  margin-bottom: 10px;
+  font-family: Georgia, serif;
+  letter-spacing: -4px;
+}
+
+.content-block .card-1 .card-body p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--cb-text-dark);
+  margin: 0 0 12px;
+  font-style: italic;
+  font-family: var(--cb-font-heading);
+}
+
+.content-block .card-1 .card-body cite {
+  display: block;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--cb-text-dark);
+  font-style: normal;
+  margin-bottom: 20px;
+}
+
+.content-block .card-1 .card-body a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border: 2px solid var(--cb-text-dark);
+  color: var(--cb-text-dark);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 400;
+  font-family: var(--cb-font-body);
+  background: transparent;
+  border-radius: 2px;
+  width: fit-content;
+}
+
+.content-block .card-1 .card-body a::after {
+  content: "\203A";
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* === Card 2: Latest Presentations === */
+.content-block .card-2.card-overlay-center {
+  justify-content: flex-start;
+}
+
+.content-block .card-2::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 60%, rgba(0,0,0,0.6) 100%);
+  z-index: 1;
+}
+
+.content-block .card-2 .card-body {
+  padding: 25px 20px;
+  justify-content: space-between;
+}
+
+.content-block .card-2 .card-body h3 {
+  font-family: var(--cb-font-heading);
+  font-size: 23px;
+  font-weight: 400;
+  color: var(--cb-text-white);
+  margin: 0 0 8px;
+  font-style: normal;
+}
+
+.content-block .card-2 .card-body p {
+  font-size: 16px;
+  color: var(--cb-text-white);
+  margin: 0 0 8px;
+  line-height: 1.4;
+}
+
+.content-block .card-2 .card-body a {
+  color: var(--cb-text-white);
+  text-decoration: underline;
+  font-size: 14px;
+  font-weight: 400;
+  border: none;
+  background: none;
+  padding: 0;
+  display: inline;
+}
+
+/* === Card 3: Stats === */
+.content-block .card-3.card-stats {
+  background-color: var(--cb-navy);
+  background-image: none !important;
+}
+
+.content-block .card-3 .card-body {
+  padding: 25px 20px;
+  justify-content: center;
+}
+
+.content-block .card-3 .card-body p {
+  font-family: var(--cb-font-body);
+  font-size: 16px;
+  color: var(--cb-text-white);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.content-block .card-3 .card-body h2 {
+  font-family: var(--cb-font-heading);
+  font-size: 68px;
+  font-weight: 400;
+  color: var(--cb-text-white);
+  margin: 2px 0;
+  line-height: 1;
+  font-style: normal;
+}
+
+.content-block .card-3 .card-body a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--cb-text-white);
+  text-decoration: underline;
+  font-size: 14px;
+  font-weight: 700;
+  background: none;
+  border: none;
+  padding: 0;
+  margin-top: 8px;
+}
+
+.content-block .card-3 .card-body a::after {
+  content: "\24D8";
+  font-size: 14px;
+}
+
+/* === Cards 4, 5, 7: Image overlay bottom === */
+.content-block .card-overlay-bottom::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.65) 100%);
+  z-index: 1;
+}
+
+.content-block .card-overlay-bottom .card-body {
+  padding: 15px 20px;
+  justify-content: flex-end;
+  margin-top: auto;
+}
+
+.content-block .card-overlay-bottom .card-body p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--cb-text-white);
+  margin: 0;
+}
+
+.content-block .card-overlay-bottom .card-body a {
+  color: var(--cb-text-white);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 400;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+.content-block .card-overlay-bottom .card-body a::after {
+  content: " \25CB";
+  font-size: 12px;
+}
+
+/* Card 5 specific — overlay text on image */
+.content-block .card-5 .card-body p:first-child {
+  font-family: var(--cb-font-heading);
+  font-size: 16px;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.content-block .card-5 .card-body p:first-child a,
+.content-block .card-5 .card-body p:first-child {
+  color: var(--cb-text-white);
+}
+
+/* === Card 6: Sustainability overlay left === */
+.content-block .card-6.card-overlay-left::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0,0,0,0.5) 0%, transparent 70%);
+  z-index: 1;
+}
+
+.content-block .card-6 .card-body {
+  padding: 30px 25px;
+  justify-content: flex-end;
+}
+
+.content-block .card-6 .card-body h2 {
+  font-family: var(--cb-font-heading);
+  font-size: 23px;
+  font-weight: 400;
+  color: var(--cb-text-white);
+  margin: 0;
+  font-style: normal;
+  line-height: 1.3;
+}
+
+.content-block .card-6 .card-body h2::after {
+  content: " \203A";
+  font-size: 23px;
+}
+
+/* === Card 7: Media Centre === */
+.content-block .card-7 .card-body a {
+  font-family: var(--cb-font-heading);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+/* === Global style overrides === */
+.content-block h2,
+.content-block h3 {
+  font-family: var(--cb-font-heading) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  margin-top: 0 !important;
+}
+
+.content-block a:any-link {
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: break-word;
+}
+
+.content-block a.button,
+.content-block button.button {
+  all: unset;
+  cursor: pointer;
+}
+
+.content-block p {
+  margin-top: 0;
+  margin-bottom: 0;
+}

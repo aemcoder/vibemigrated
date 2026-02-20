@@ -1,0 +1,179 @@
+/* Hero Section Block — migrated from astrazeneca.com */
+
+/* Break out of EDS container to achieve full-width */
+.hero-section-wrapper {
+  max-width: unset !important;
+  padding: 0 !important;
+}
+
+.hero-section-container {
+  max-width: unset !important;
+  padding: 0 !important;
+}
+
+.hero-section {
+  --hero-bg-color: #c8c8c8;
+  --hero-text-color: #fff;
+  --hero-heading-size: 42px;
+  --hero-heading-weight: 300;
+  --hero-heading-line-height: 48px;
+  --hero-body-size: 16px;
+  --hero-body-line-height: 20px;
+  --hero-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --hero-btn-padding: 15px 45px 15px 15px;
+  --hero-btn-border-radius: 2px;
+  --hero-height: 410px;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--hero-height);
+  background-color: var(--hero-bg-color);
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+  color: var(--hero-text-color);
+  font-family: var(--hero-font-family);
+  font-size: var(--hero-body-size);
+  line-height: var(--hero-body-line-height);
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+
+/* Gradient overlay for text readability */
+.hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgb(200, 200, 200) 0%,
+    rgba(200, 200, 200, 0.95) 15%,
+    rgba(200, 200, 200, 0.7) 30%,
+    rgba(190, 190, 190, 0.35) 45%,
+    rgba(180, 180, 180, 0) 60%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Content wrapper */
+.hero-section .hero-section-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 48px 40px;
+  box-sizing: border-box;
+}
+
+/* Heading override — global sets serif italic, source uses light sans-serif */
+.hero-section h1,
+.hero-section h2,
+.hero-section h3 {
+  font-family: var(--hero-font-family) !important;
+  font-style: italic !important;
+  font-weight: var(--hero-heading-weight) !important;
+  font-size: var(--hero-heading-size);
+  line-height: var(--hero-heading-line-height);
+  color: var(--hero-text-color);
+  margin: 0 0 10px;
+  max-width: 500px;
+}
+
+/* Strapline / subtitle */
+.hero-section .hero-section-content p {
+  font-family: var(--hero-font-family);
+  font-size: var(--hero-body-size);
+  font-weight: 400;
+  line-height: var(--hero-body-line-height);
+  color: var(--hero-text-color);
+  margin: 0 0 16px;
+}
+
+/* CTA button — white bordered style with arrow */
+.hero-section a.hero-section-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: var(--hero-btn-padding);
+  border: 2px solid var(--hero-text-color);
+  border-radius: var(--hero-btn-border-radius);
+  color: var(--hero-text-color) !important;
+  background: transparent;
+  font-family: var(--hero-font-family);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.hero-section a.hero-section-cta:hover {
+  background: var(--hero-text-color);
+  color: #333 !important;
+  text-decoration: none !important;
+}
+
+/* Arrow icon inside CTA */
+.hero-section .hero-section-arrow {
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+/* Override any global link styles */
+.hero-section a:any-link {
+  color: var(--hero-text-color);
+  text-decoration: none;
+}
+
+/* Remove default EDS button styles if applied */
+.hero-section .button-container {
+  margin: 0;
+  padding: 0;
+}
+
+.hero-section a.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: var(--hero-btn-padding);
+  border: 2px solid var(--hero-text-color);
+  border-radius: var(--hero-btn-border-radius);
+  color: var(--hero-text-color) !important;
+  background: transparent !important;
+  font-family: var(--hero-font-family);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  text-decoration: none !important;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.hero-section a.button:hover {
+  background: var(--hero-text-color) !important;
+  color: #333 !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-section {
+    min-height: 300px;
+    background-position: center;
+  }
+
+  .hero-section .hero-section-content {
+    padding: 30px 20px;
+  }
+
+  .hero-section h1 {
+    font-size: 28px;
+    line-height: 34px;
+  }
+}

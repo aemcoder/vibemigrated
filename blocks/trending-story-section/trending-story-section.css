@@ -1,0 +1,192 @@
+/* Trending Story Section — AstraZeneca homepage trending/featured articles */
+.trending-story-section {
+  --ts-text: #3c4242;
+  --ts-accent: #830051;
+  --ts-heading-size: 28px;
+  --ts-body-size: 16px;
+  --ts-heading-weight: 400;
+  --ts-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  display: grid;
+  grid-template-columns: 47% 1fr;
+  gap: 64px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0;
+  color: var(--ts-text);
+  font-family: var(--ts-font-family);
+}
+
+/* Override global heading styles */
+.trending-story-section h2 {
+  font-family: var(--ts-font-family) !important;
+  font-style: normal !important;
+  font-weight: var(--ts-heading-weight) !important;
+  font-size: var(--ts-heading-size);
+  line-height: 1.3;
+  color: var(--ts-text);
+  margin: 0 0 15px;
+}
+
+.trending-story-section p {
+  margin: 0 0 5px;
+  font-size: var(--ts-body-size);
+  line-height: 1.875;
+}
+
+.trending-story-section a:any-link {
+  color: var(--ts-text);
+  text-decoration: none;
+}
+
+.trending-story-section a:hover {
+  color: #282e2e;
+  text-decoration: underline;
+}
+
+/* Category/tag labels in mulberry */
+.trending-story-section .trending-story-section-category,
+.trending-story-section p.category {
+  color: var(--ts-accent);
+  font-size: 14px;
+  line-height: 1.4;
+  margin-top: 8px;
+}
+
+/* ============================================
+   LEFT COLUMN — Featured/Trending Story
+   ============================================ */
+.trending-story-section-featured {
+  display: flex;
+  flex-direction: column;
+}
+
+.trending-story-section-featured > div:first-child {
+  margin-bottom: 0;
+}
+
+.trending-story-section-featured > div:first-child h2 {
+  margin-bottom: 12px;
+}
+
+.trending-story-section-featured > div:first-child picture {
+  display: block;
+  line-height: 0;
+}
+
+.trending-story-section-featured img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 900 / 500;
+  object-fit: cover;
+}
+
+.trending-story-section-featured > div:last-child {
+  margin-top: 16px;
+}
+
+.trending-story-section-featured > div:last-child p:first-of-type {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.trending-story-section-featured > div:last-child p:first-of-type a {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--ts-text);
+}
+
+/* ============================================
+   RIGHT COLUMN — Sidebar with featured articles
+   ============================================ */
+.trending-story-section-sidebar {
+  display: flex;
+  flex-direction: column;
+}
+
+.trending-story-section-sidebar > .trending-story-section-sidebar-title {
+  margin-bottom: 16px !important;
+}
+
+/* Article list container */
+.trending-story-section-articles {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Individual article card — horizontal layout */
+.trending-story-section-article {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.trending-story-section-article > div:first-child {
+  overflow: hidden;
+  line-height: 0;
+}
+
+.trending-story-section-article > div:first-child picture {
+  display: block;
+  line-height: 0;
+}
+
+.trending-story-section-article img {
+  width: 170px;
+  height: auto;
+  display: block;
+  aspect-ratio: 265 / 150;
+  object-fit: cover;
+}
+
+.trending-story-section-article > div:last-child p:first-of-type {
+  margin-top: 0;
+  margin-bottom: 4px;
+}
+
+.trending-story-section-article > div:last-child p:first-of-type a {
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+/* ============================================
+   CTA BUTTON
+   ============================================ */
+.trending-story-section-cta {
+  margin-top: 24px;
+}
+
+.trending-story-section-cta p {
+  margin: 0;
+}
+
+/* Override EDS button auto-decoration */
+.trending-story-section-cta .button-wrapper {
+  margin: 0;
+  padding: 0;
+}
+
+.trending-story-section-cta a.button:any-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ts-accent) !important;
+  color: #fff !important;
+  padding: 14px 28px;
+  border: none !important;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none !important;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.trending-story-section-cta a.button:hover {
+  background: #6a0042 !important;
+  color: #fff !important;
+  text-decoration: none !important;
+}

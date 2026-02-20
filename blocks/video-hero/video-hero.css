@@ -1,0 +1,172 @@
+/* Video Hero Block — design tokens from AstraZeneca source */
+.video-hero {
+  --video-hero-text-color: #3c4242;
+  --video-hero-bg: transparent;
+  --video-hero-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --video-hero-heading-size: 23px;
+  --video-hero-heading-weight: 400;
+  --video-hero-heading-line-height: 30px;
+  --video-hero-body-size: 16px;
+  --video-hero-body-line-height: 20px;
+  --video-hero-caption-size: 14px;
+  --video-hero-btn-radius: 2px;
+  --video-hero-btn-padding: 15px 45px 15px 15px;
+
+  background: var(--video-hero-bg);
+  color: var(--video-hero-text-color);
+  font-family: var(--video-hero-font-family);
+  font-size: var(--video-hero-body-size);
+  line-height: var(--video-hero-body-line-height);
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 40px 0 50px;
+  box-sizing: border-box;
+  border-bottom: 3px solid #830051;
+}
+
+/* Row: two-column flex layout */
+.video-hero .video-hero-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+/* Left column: text + CTA */
+.video-hero .video-hero-text {
+  flex: 1 1 48%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 15px 20px 10px 0;
+}
+
+/* Right column: media */
+.video-hero .video-hero-media {
+  flex: 1 1 52%;
+}
+
+/* Heading override — source uses sans-serif, normal weight */
+.video-hero h2 {
+  font-family: var(--video-hero-font-family);
+  font-size: var(--video-hero-heading-size);
+  font-weight: var(--video-hero-heading-weight);
+  line-height: var(--video-hero-heading-line-height);
+  color: var(--video-hero-text-color);
+  font-style: normal;
+  margin: 0 0 20px;
+  letter-spacing: normal;
+}
+
+/* Paragraph styles */
+.video-hero p {
+  font-family: var(--video-hero-font-family);
+  font-size: var(--video-hero-body-size);
+  line-height: var(--video-hero-body-line-height);
+  color: var(--video-hero-text-color);
+  margin: 10px 0;
+}
+
+/* Caption above video */
+.video-hero .video-hero-caption {
+  font-size: var(--video-hero-caption-size);
+  font-weight: 700;
+  font-style: italic;
+  line-height: var(--video-hero-body-line-height);
+  margin: 0 0 6px;
+  color: var(--video-hero-text-color);
+}
+
+/* Right column: media */
+.video-hero .video-hero-media {
+  padding-top: 0;
+}
+
+/* CTA button — outlined style with arrow */
+.video-hero .video-hero-cta {
+  display: inline-block;
+  border: 1px solid var(--video-hero-text-color);
+  border-radius: var(--video-hero-btn-radius);
+  padding: var(--video-hero-btn-padding);
+  color: var(--video-hero-text-color);
+  font-family: var(--video-hero-font-family);
+  font-size: var(--video-hero-caption-size);
+  font-weight: 400;
+  text-decoration: none;
+  line-height: var(--video-hero-body-line-height);
+  background: transparent;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.video-hero .video-hero-cta::after {
+  content: "›";
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.video-hero .video-hero-cta:hover {
+  background: rgba(60, 66, 66, 0.06);
+}
+
+/* Override any global link styling */
+.video-hero a {
+  color: var(--video-hero-text-color);
+  text-decoration: none;
+}
+
+/* Image wrapper with play overlay */
+.video-hero .video-hero-img-wrapper {
+  position: relative;
+  display: block;
+  width: 100%;
+  line-height: 0;
+}
+
+.video-hero .video-hero-img-wrapper picture {
+  display: block;
+  width: 100%;
+}
+
+.video-hero .video-hero-img-wrapper img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+/* Play button overlay */
+.video-hero .video-hero-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.video-hero .video-hero-play svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 768px) {
+  .video-hero .video-hero-row {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .video-hero .video-hero-text,
+  .video-hero .video-hero-media {
+    flex: 1 1 100%;
+  }
+}
