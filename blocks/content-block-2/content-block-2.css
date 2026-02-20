@@ -1,0 +1,42 @@
+/* Content Block 2 - Two-column image gallery */
+.content-block-2 {
+  --block-bg: #fce4ec;
+  --block-img-radius: 8px;
+  --block-max-width: 1200px;
+
+  display: flex;
+  justify-content: center;
+  padding: 0;
+  margin: 0 auto;
+  max-width: var(--block-max-width);
+  box-sizing: border-box;
+  background-color: var(--block-bg);
+}
+
+.content-block-2 .content-block-2-row {
+  display: flex;
+  gap: 0;
+  width: 100%;
+  align-items: center;
+}
+
+.content-block-2 .content-block-2-col {
+  flex: 1 1 50%;
+  min-width: 0;
+  padding: 24px 32px;
+  box-sizing: border-box;
+}
+
+.content-block-2 .content-block-2-col picture {
+  display: block;
+  width: 100%;
+}
+
+.content-block-2 .content-block-2-col picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--block-img-radius);
+}

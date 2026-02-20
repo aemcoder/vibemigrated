@@ -1,0 +1,117 @@
+/* Content Block 1 - Two-column media layout (video + image) */
+
+/* Subtle gradient background behind the section containing this block */
+main .section:has(.content-block-1) {
+  background: linear-gradient(135deg, #e8e0f0 0%, #f0e8f4 25%, #f8f4fa 50%, #f4eaf8 75%, #ece0f0 100%);
+  padding: 24px 0;
+  margin: 0;
+}
+
+.content-block-1 {
+  --cb1-gap: 16px;
+  --cb1-radius: 8px;
+  --cb1-bg: #ffffff;
+  --cb1-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--cb1-gap);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* Row */
+.content-block-1 > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cb1-gap);
+}
+
+@media (min-width: 900px) {
+  .content-block-1 > div {
+    flex-direction: row;
+    align-items: start;
+  }
+}
+
+/* Columns (cards) */
+.content-block-1 > div > div {
+  min-width: 0;
+  background: var(--cb1-bg);
+  border-radius: var(--cb1-radius);
+  box-shadow: var(--cb1-shadow);
+  overflow: hidden;
+}
+
+/* Left column (video) - narrower, shorter card */
+@media (min-width: 900px) {
+  .content-block-1 > div > div:first-child {
+    flex: 0 0 30%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Right column (image) - wider, taller card */
+  .content-block-1 > div > div:last-child {
+    flex: 1 1 0;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* Video wrapper - responsive iframe */
+.content-block-1 .content-block-1-video-wrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%; /* 16:9 aspect */
+  overflow: hidden;
+}
+
+.content-block-1 .content-block-1-video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Image wrapper - fill entire card */
+.content-block-1 .content-block-1-image-wrapper {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.content-block-1 .content-block-1-image-wrapper picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.content-block-1 .content-block-1-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Override global heading styles within this block */
+.content-block-1 h1,
+.content-block-1 h2,
+.content-block-1 h3,
+.content-block-1 h4,
+.content-block-1 h5,
+.content-block-1 h6 {
+  font-family: var(--body-font-family, sans-serif);
+  font-style: normal;
+  font-weight: 400;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Override global paragraph margins */
+.content-block-1 p {
+  margin-top: 0;
+  margin-bottom: 0;
+}
