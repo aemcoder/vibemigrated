@@ -1,0 +1,121 @@
+/* Review Image Block — Frame.io "pothole" hero section */
+.review-image {
+  --review-bg: #0d0d19;
+  --review-text: #fcfcfc;
+  --review-heading-size: 48px;
+  --review-heading-weight: 600;
+  --review-heading-lh: 1.02;
+  --review-body-size: 15px;
+  --review-body-lh: 1.45;
+  --review-min-height: 700px;
+  --review-font: "Times New Roman", Times, serif;
+
+  position: relative;
+  height: var(--review-min-height);
+  max-height: var(--review-min-height);
+  background-color: var(--review-bg);
+  color: var(--review-text);
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* Single row — grid wrapper */
+.review-image > div {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  height: var(--review-min-height);
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  position: relative;
+  gap: 24px;
+}
+
+/* ---- Media column (right-aligned background) ---- */
+.review-image .review-image-media {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 58.33%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.review-image .review-image-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, var(--review-bg) 0%, transparent 40%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.review-image .review-image-media p {
+  margin: 0;
+  height: 100%;
+}
+
+.review-image .review-image-media picture {
+  display: block;
+  height: 100%;
+}
+
+.review-image .review-image-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* ---- Text content column (bottom-left) ---- */
+.review-image .review-image-content {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 24px 48px 80px;
+  z-index: 1;
+  position: relative;
+  height: var(--review-min-height);
+  box-sizing: border-box;
+}
+
+/* Override global heading styles */
+.review-image h1,
+.review-image h2,
+.review-image h3 {
+  font-family: var(--review-font);
+  font-size: var(--review-heading-size);
+  font-weight: var(--review-heading-weight);
+  line-height: var(--review-heading-lh);
+  color: var(--review-text);
+  margin: 0;
+  padding: 0;
+  font-style: normal;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* Override global paragraph styles */
+.review-image p {
+  font-family: var(--review-font);
+  font-size: var(--review-body-size);
+  line-height: var(--review-body-lh);
+  color: var(--review-text);
+  margin: 24px 0 0;
+  padding: 0;
+}
+
+.review-image em {
+  font-style: italic;
+}
+
+/* Attribution line with dash prefix */
+.review-image .review-image-content > p {
+  margin-top: 24px;
+}
+

@@ -1,0 +1,205 @@
+/* Customers Section — dark mosaic with central device */
+.customers-section-wrapper,
+.customers-section.block {
+  --cs-bg: #0d0d12;
+  --cs-text: #fcfcfc;
+  --cs-eyebrow: #7b8aff;
+  --cs-heading-size: 48px;
+  --cs-eyebrow-size: 12px;
+  --cs-card-radius: 16px;
+  --cs-gap: 16px;
+  --cs-padding-top: 62px;
+  --cs-padding-bottom: 0;
+}
+
+/* Section-level dark background */
+main .section .customers-section-wrapper {
+  max-width: 100%;
+  padding: 0;
+}
+
+main .section:has(.customers-section) {
+  background: var(--cs-bg);
+  margin: 0;
+  padding: 0;
+}
+
+main .section:has(.customers-section) > div {
+  max-width: 100%;
+  padding: 0;
+}
+
+.customers-section.block {
+  background: var(--cs-bg);
+  color: var(--cs-text);
+  padding: var(--cs-padding-top) 0 var(--cs-padding-bottom);
+  text-align: center;
+  overflow: hidden;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Title area */
+.customers-section .customers-section-title {
+  margin-bottom: 32px;
+}
+
+.customers-section .customers-section-title > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Eyebrow */
+.customers-section .customers-section-title p:first-child {
+  color: var(--cs-eyebrow);
+  font-size: var(--cs-eyebrow-size);
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+  line-height: 1;
+}
+
+/* Heading */
+.customers-section .customers-section-title h2 {
+  font-family: var(--heading-font-family);
+  font-style: normal;
+  font-weight: 600;
+  font-size: var(--cs-heading-size);
+  line-height: 1.02;
+  color: var(--cs-text);
+  margin: 0 auto 20px;
+  max-width: 700px;
+}
+
+/* CTA button */
+.customers-section .customers-section-title p.button-wrapper {
+  margin: 0;
+}
+
+.customers-section .customers-section-title a.button:any-link {
+  background: transparent;
+  color: var(--cs-text);
+  border: 1px solid rgba(252, 252, 252, 0.3);
+  border-radius: 100px;
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: border-color 0.2s ease;
+}
+
+.customers-section .customers-section-title a.button:hover {
+  border-color: var(--cs-text);
+  text-decoration: none;
+  color: var(--cs-text);
+}
+
+/* Mosaic grid */
+.customers-section-mosaic {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr 1fr 1fr;
+  gap: var(--cs-gap);
+  align-items: start;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0;
+  min-height: 620px;
+}
+
+/* Card columns — staggered vertical offsets like the source */
+.customers-section-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-gap);
+}
+
+/* Outer columns offset down, inner columns less offset */
+.customers-section-column:nth-child(1) {
+  margin-top: 60px;
+}
+
+.customers-section-column:nth-child(2) {
+  margin-top: 20px;
+}
+
+/* Right side (after device) */
+.customers-section-column:nth-child(4) {
+  margin-top: 20px;
+}
+
+.customers-section-column:nth-child(5) {
+  margin-top: 60px;
+}
+
+/* Individual cards */
+.customers-section-card {
+  border-radius: var(--cs-card-radius);
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+}
+
+.customers-section-card picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.customers-section-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Device (phone) center column */
+.customers-section-device {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 0;
+}
+
+.customers-section-device picture {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  margin: 0 auto;
+}
+
+.customers-section-device img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 24px;
+}
+
+/* Responsive */
+@media (max-width: 899px) {
+  .customers-section.block {
+    --cs-heading-size: 32px;
+    padding: 40px 0 0;
+  }
+
+  .customers-section-mosaic {
+    grid-template-columns: 1fr 1fr 1.4fr 1fr 1fr;
+    gap: 8px;
+    min-height: 400px;
+  }
+
+  .customers-section-device picture {
+    max-width: 160px;
+  }
+
+  .customers-section-column:nth-child(1),
+  .customers-section-column:nth-child(5) {
+    margin-top: 40px;
+  }
+
+  .customers-section-column:nth-child(2),
+  .customers-section-column:nth-child(4) {
+    margin-top: 12px;
+  }
+}

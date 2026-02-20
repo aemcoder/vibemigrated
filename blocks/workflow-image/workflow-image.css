@@ -1,0 +1,153 @@
+/* Workflow Image Block - Frame.io interface showcase */
+
+/* Override section constraints for full-width dark background */
+main .section > .workflow-image-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
+.workflow-image {
+  --wi-bg: #0b0b1a;
+  --wi-padding-v: 24px;
+  --wi-media-width: 83.3%;
+  --wi-shadow-color: rgba(59, 99, 251, 0.08);
+  --wi-glow-color: rgba(90, 130, 255, 0.12);
+  --wi-border-glow: rgba(120, 160, 255, 0.15);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--wi-bg);
+  padding: var(--wi-padding-v) 0;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 662px;
+  box-sizing: border-box;
+}
+
+/* Override global heading/text styles within this block */
+.workflow-image h1,
+.workflow-image h2,
+.workflow-image h3,
+.workflow-image h4,
+.workflow-image h5,
+.workflow-image h6 {
+  font-family: var(--body-font-family, sans-serif);
+  font-style: normal;
+  color: #fcfcfc;
+}
+
+.workflow-image p {
+  margin: 0;
+}
+
+/* Media wrapper with shadow effects */
+.workflow-image .workflow-image-media {
+  position: relative;
+  width: var(--wi-media-width);
+  max-width: 1066px;
+  margin: 0 auto;
+  z-index: 1;
+}
+
+/* Decorative shadow/glow behind the image */
+.workflow-image .workflow-image-media::before {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(
+    ellipse at center,
+    var(--wi-glow-color) 0%,
+    transparent 70%
+  );
+  z-index: -1;
+  border-radius: 12px;
+  filter: blur(30px);
+}
+
+/* Bottom shadow - simulates the decorative shadow images */
+.workflow-image .workflow-image-media::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: -30px;
+  right: -30px;
+  height: 220px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(11, 11, 26, 0.15) 20%,
+    rgba(11, 11, 26, 0.45) 45%,
+    rgba(11, 11, 26, 0.8) 70%,
+    rgba(11, 11, 26, 1) 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Right-side shadow */
+.workflow-image .workflow-image-glass {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow:
+    0 8px 40px rgba(0, 0, 0, 0.5),
+    0 2px 12px rgba(0, 0, 0, 0.3),
+    12px 0 40px rgba(0, 0, 0, 0.3),
+    0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* Glass wrapper subtle border glow */
+.workflow-image .workflow-image-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--wi-border-glow);
+  border-radius: 4px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Right-side shadow overlay */
+.workflow-image .workflow-image-glass::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -10px;
+  bottom: 0;
+  width: 200px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(11, 11, 26, 0.2) 30%,
+    rgba(11, 11, 26, 0.55) 60%,
+    rgba(11, 11, 26, 0.85) 85%,
+    rgba(11, 11, 26, 1) 100%
+  );
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Image styling */
+.workflow-image .workflow-image-glass picture {
+  display: block;
+  line-height: 0;
+}
+
+.workflow-image .workflow-image-glass img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: fill;
+  border-radius: 4px;
+  transform: scale(1.03);
+  transform-origin: center center;
+}
+
+/* Override global img constraints */
+main .workflow-image img {
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+}

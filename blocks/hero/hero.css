@@ -1,37 +1,188 @@
-.hero-container .hero-wrapper {
+/* Hero Block — Frame.io side-by-side hero */
+
+/* ── Design tokens ── */
+.hero {
+  --hero-bg: #0d0d1a;
+  --hero-text: #fcfcfc;
+  --hero-text-secondary: #dedfe6;
+  --hero-padding-top: 240px;
+  --hero-padding-bottom: 62px;
+  --hero-heading-size: 80px;
+  --hero-heading-weight: 600;
+  --hero-heading-lh: 1.04;
+  --hero-body-size: 18px;
+  --hero-body-lh: 1.45;
+  --hero-btn-radius: 100px;
+  --hero-gap: 48px;
+}
+
+/* ── Container ── */
+.hero {
+  background: var(--hero-bg);
+  background: linear-gradient(135deg, #0d0d1a 0%, #1a1430 40%, #0d0d1a 100%);
+  color: var(--hero-text);
+  padding: var(--hero-padding-top) 0 var(--hero-padding-bottom);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Purple glow effect */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  right: -10%;
+  width: 70%;
+  height: 120%;
+  background: radial-gradient(ellipse at center, rgba(100, 60, 180, 0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ── Section override: remove default constraints ── */
+.hero-wrapper .hero {
+  max-width: unset;
+}
+
+/* Override section wrapper margins/padding */
+main .section .hero-wrapper {
   max-width: unset;
   padding: 0;
 }
 
-.hero {
+/* ── Row layout ── */
+.hero > div {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 32px;
+  max-width: none;
+  margin: 0;
+  padding: 0 0 0 32px;
   position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
+  z-index: 1;
+}
+
+/* ── Text column ── */
+.hero .hero-content {
+  flex: 0 0 36%;
+  max-width: 440px;
 }
 
 .hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
+  font-size: var(--hero-heading-size);
+  font-weight: var(--hero-heading-weight);
+  line-height: var(--hero-heading-lh);
+  color: var(--hero-text);
+  margin: 0 0 12px;
+  font-family: var(--heading-font-family);
 }
 
-.hero picture {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  object-fit: cover;
-  box-sizing: border-box;
+.hero p {
+  font-size: var(--hero-body-size);
+  line-height: var(--hero-body-lh);
+  color: var(--hero-text-secondary);
+  margin: 0 0 8px;
 }
 
-.hero img {
-  object-fit: cover;
-  width: 100%;
-  height: 100%;
+/* ── Button group ── */
+.hero .hero-button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
 }
 
-@media (width >= 900px) {
+.hero .hero-button-group .button-wrapper {
+  margin: 0;
+}
+
+/* Primary button — white solid */
+.hero a.button.primary {
+  background-color: #fff;
+  color: #000;
+  border-color: #fff;
+  border-radius: var(--hero-btn-radius);
+  padding: 12px 24px;
+  font-weight: 500;
+  font-size: 16px;
+  text-decoration: none;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.hero a.button.primary:hover {
+  background-color: #e0e0e0;
+  border-color: #e0e0e0;
+  color: #000;
+  text-decoration: none;
+}
+
+/* Secondary button — glass/transparent */
+.hero a.button.secondary {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.2);
+  border-radius: var(--hero-btn-radius);
+  padding: 12px 24px;
+  font-weight: 500;
+  font-size: 16px;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.hero a.button.secondary:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* ── Media column ── */
+.hero .hero-media {
+  flex: 1 1 64%;
+  position: relative;
+  overflow: visible;
+  margin-right: -60px;
+}
+
+.hero .hero-glass {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow:
+    0 4px 30px rgba(0, 0, 0, 0.4),
+    0 0 60px rgba(100, 60, 180, 0.08);
+}
+
+.hero .hero-media img {
+  width: 115%;
+  max-width: none;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 899px) {
   .hero {
-    padding: 40px 32px;
+    --hero-heading-size: 40px;
+    --hero-padding-top: 100px;
+    --hero-padding-bottom: 40px;
+  }
+
+  .hero > div {
+    flex-direction: column;
+    padding: 0 24px;
+  }
+
+  .hero .hero-content {
+    flex: unset;
+    max-width: 100%;
+  }
+
+  .hero .hero-media {
+    flex: unset;
+    width: 100%;
   }
 }

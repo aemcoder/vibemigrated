@@ -1,0 +1,254 @@
+/* Review Features Block - Side-by-side layout with dark theme */
+.review-features {
+  --rf-bg: #000000;
+  --rf-text: #fcfcfc;
+  --rf-text-muted: rgba(234, 234, 255, 0.5);
+  --rf-border: rgba(252, 252, 252, 0.1);
+  --rf-heading-size: 48px;
+  --rf-feature-title-size: 15px;
+  --rf-body-size: 15px;
+  --rf-eyebrow-size: 12px;
+  --rf-padding-v: 120px;
+  --rf-padding-h: 24px;
+  --rf-gap: 100px;
+  --rf-media-radius: 16px;
+
+  background-color: var(--rf-bg);
+  color: var(--rf-text);
+  padding: var(--rf-padding-v) var(--rf-padding-h);
+  font-family: var(--body-font-family, sans-serif);
+  font-size: var(--rf-body-size);
+  line-height: 1.6;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Decorative top-right glow */
+.review-features::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  right: -100px;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(ellipse at center, rgba(60, 80, 180, 0.15) 0%, rgba(40, 60, 140, 0.08) 40%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Full-width section override */
+.review-features-wrapper,
+.review-features-container {
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+
+main .section > div:has(.review-features) {
+  max-width: 100%;
+  padding: 0;
+}
+
+/* Row layout */
+.review-features .review-features-row {
+  display: grid;
+  grid-template-columns: 35% 1fr;
+  gap: var(--rf-gap);
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto var(--rf-gap);
+  padding: 0 32px;
+  position: relative;
+  z-index: 1;
+}
+
+.review-features .review-features-row:last-child {
+  margin-bottom: 0;
+}
+
+/* Text-left: text col first, image col second */
+.review-features .review-features-row.text-left .review-features-text {
+  order: 1;
+}
+
+.review-features .review-features-row.text-left .review-features-media {
+  order: 2;
+}
+
+/* Text-right: image col first, text col second */
+.review-features .review-features-row.text-right .review-features-media {
+  order: 1;
+}
+
+.review-features .review-features-row.text-right .review-features-text {
+  order: 2;
+}
+
+/* Text column */
+.review-features .review-features-text {
+  padding: 24px 0;
+}
+
+/* Eyebrow */
+.review-features .review-features-text .eyebrow {
+  font-size: var(--rf-eyebrow-size);
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--rf-text-muted);
+  margin: 0 0 8px;
+}
+
+.review-features .review-features-text .eyebrow em {
+  font-style: normal;
+}
+
+/* Main heading */
+.review-features h2 {
+  font-size: var(--rf-heading-size);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--rf-text);
+  margin: 0 0 32px;
+  font-family: var(--heading-font-family, sans-serif);
+  font-style: normal;
+}
+
+/* Feature items */
+.review-features .feature-item {
+  margin-bottom: 16px;
+}
+
+.review-features h3 {
+  font-size: var(--rf-feature-title-size);
+  font-weight: 600;
+  color: var(--rf-text);
+  margin: 0 0 4px;
+  line-height: 1.4;
+  font-family: var(--body-font-family, sans-serif);
+  font-style: normal;
+}
+
+.review-features .feature-item p,
+.review-features .review-features-text p:not(.eyebrow):not(.button-wrapper) {
+  font-size: var(--rf-body-size);
+  font-weight: 400;
+  color: var(--rf-text-muted);
+  line-height: 1.6;
+  margin: 0 0 4px;
+}
+
+/* CTA Button - ghost style */
+.review-features p.button-wrapper {
+  margin-top: 24px;
+}
+
+.review-features a.button:any-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 2px solid var(--rf-border);
+  border-radius: 100px;
+  color: var(--rf-text);
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+  line-height: 1.25;
+}
+
+.review-features a.button:hover {
+  border-color: var(--rf-text);
+  text-decoration: none;
+  color: var(--rf-text);
+}
+
+/* Media column - overlapping images */
+.review-features .review-features-media {
+  position: relative;
+  min-height: 550px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.review-features .review-features-media picture {
+  display: block;
+}
+
+.review-features .review-features-media picture img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Background image */
+.review-features .review-features-media .media-background {
+  position: relative;
+  width: 60%;
+  border-radius: var(--rf-media-radius);
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.review-features .review-features-media .media-background img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* background img inherits border-radius from parent */
+
+/* Foreground image */
+.review-features .review-features-media .media-foreground {
+  position: absolute;
+  width: 50%;
+  top: 5%;
+  border-radius: var(--rf-media-radius);
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  z-index: 2;
+}
+
+/* Position foreground based on text direction */
+.review-features .review-features-row.text-left .media-foreground {
+  right: 0;
+}
+
+.review-features .review-features-row.text-right .media-foreground {
+  left: -10%;
+}
+
+.review-features .review-features-media .media-foreground img {
+  border-radius: var(--rf-media-radius);
+}
+
+/* Responsive */
+@media (width < 900px) {
+  .review-features {
+    --rf-heading-size: 36px;
+    --rf-padding-v: 48px;
+    --rf-padding-h: 16px;
+  }
+
+  .review-features .review-features-row {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 0 16px;
+    margin-bottom: 48px;
+  }
+
+  .review-features .review-features-row.text-left .review-features-text,
+  .review-features .review-features-row.text-right .review-features-text {
+    order: 1;
+  }
+
+  .review-features .review-features-row.text-left .review-features-media,
+  .review-features .review-features-row.text-right .review-features-media {
+    order: 2;
+  }
+
+  .review-features .review-features-media {
+    min-height: 250px;
+  }
+}

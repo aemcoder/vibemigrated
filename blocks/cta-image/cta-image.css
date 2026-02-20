@@ -1,0 +1,100 @@
+/* CTA Image Block - Full-width image/video poster section */
+
+/* Override EDS section constraints for full-bleed layout */
+main > div:has(.cta-image-wrapper) {
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+main > .section:has(.cta-image-wrapper) {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+main > .section > div:has(.cta-image-wrapper) {
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.cta-image-wrapper {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+}
+
+.cta-image {
+  --cta-bg: #000;
+  --cta-text: #fcfcfc;
+  --cta-aspect-ratio: 2 / 1;
+
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--cta-aspect-ratio);
+  background-color: var(--cta-bg);
+  color: var(--cta-text);
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* Image fills the entire container */
+.cta-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.cta-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  max-width: none;
+}
+
+/* Clickable CTA link wrapper */
+.cta-image .cta-image-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.cta-image .cta-image-link:hover {
+  text-decoration: none;
+}
+
+/* Hide default block div wrappers for clean layout */
+.cta-image > div {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+.cta-image > div > div {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+/* Override global link colors */
+.cta-image a:any-link {
+  color: var(--cta-text);
+  text-decoration: none;
+}
+
+/* Override global paragraph margins */
+.cta-image p {
+  margin: 0;
+  padding: 0;
+}

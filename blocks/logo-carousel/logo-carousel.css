@@ -1,0 +1,99 @@
+/* Logo Carousel Block - migrated from frame.io */
+.logo-carousel-wrapper {
+  /* Override section container constraints */
+  padding: 0 !important;
+  max-width: 100% !important;
+}
+
+.logo-carousel-wrapper .logo-carousel-container {
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+
+.logo-carousel {
+  --logo-carousel-bg: linear-gradient(135deg, #1a1635 0%, #1e1b3a 25%, #252240 50%, #1d1a35 75%, #181530 100%);
+  --logo-carousel-padding: 72px 0;
+  --logo-carousel-gap: 24px;
+  --logo-carousel-logo-width: 98px;
+  --logo-carousel-logo-height: 39px;
+  --logo-carousel-logo-opacity: 0.6;
+
+  background: var(--logo-carousel-bg);
+  padding: var(--logo-carousel-padding);
+  overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Override global main > div margin */
+.logo-carousel-wrapper {
+  margin: 0 !important;
+}
+
+.logo-carousel-track {
+  display: flex;
+  align-items: center;
+  gap: var(--logo-carousel-gap);
+  width: max-content;
+  animation: logo-carousel-scroll 40s linear infinite;
+}
+
+.logo-carousel-item {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-carousel-item img {
+  width: var(--logo-carousel-logo-width);
+  height: var(--logo-carousel-logo-height);
+  object-fit: contain;
+  opacity: var(--logo-carousel-logo-opacity);
+  max-width: none;
+}
+
+/* Override global heading styles */
+.logo-carousel h1,
+.logo-carousel h2,
+.logo-carousel h3,
+.logo-carousel h4,
+.logo-carousel h5,
+.logo-carousel h6 {
+  font-family: var(--body-font-family, sans-serif);
+  font-style: normal;
+  font-weight: 400;
+  margin: 0;
+}
+
+/* Override global paragraph styles */
+.logo-carousel p {
+  margin: 0;
+}
+
+/* Infinite scroll animation */
+@keyframes logo-carousel-scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(calc(-33.333% - var(--logo-carousel-gap) / 3));
+  }
+}
+
+/* Pause animation on hover for accessibility */
+.logo-carousel:hover .logo-carousel-track {
+  animation-play-state: paused;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .logo-carousel-track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+  }
+}

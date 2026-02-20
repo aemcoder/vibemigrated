@@ -1,0 +1,116 @@
+/* Feature Cards Block — dark-themed icon cards from frame.io */
+.feature-cards {
+  --fc-bg: #0d0d1a;
+  --fc-text: rgb(252, 252, 252);
+  --fc-text-secondary: rgba(234, 234, 255, 0.5);
+  --fc-icon-color: #8952FD;
+  --fc-icon-size: 20px;
+  --fc-heading-size: 15px;
+  --fc-heading-weight: 500;
+  --fc-heading-line-height: 1.3;
+  --fc-body-size: 15px;
+  --fc-body-line-height: 1.45;
+  --fc-padding-top: 32px;
+  --fc-padding-bottom: 228px;
+
+  background: linear-gradient(180deg, #111128 0%, #0a0a14 100%);
+  color: var(--fc-text);
+  padding: var(--fc-padding-top) 0 var(--fc-padding-bottom);
+}
+
+/* Override section wrapper margins */
+main > div:has(.feature-cards) {
+  margin: 0;
+  padding: 0;
+}
+
+main > .section:has(.feature-cards) {
+  margin: 0;
+  padding: 0;
+}
+
+main > .section > div:has(.feature-cards) {
+  max-width: 100%;
+  padding: 0;
+}
+
+.feature-cards-wrapper {
+  margin: 0;
+  padding: 0;
+}
+
+.feature-cards > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 64px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.feature-cards > ul > li {
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  border: none;
+}
+
+.feature-cards .feature-cards-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Icon styling */
+.feature-cards .feature-cards-icon {
+  margin-bottom: 12px;
+  width: var(--fc-icon-size);
+  height: var(--fc-icon-size);
+  line-height: 0;
+}
+
+.feature-cards .feature-cards-icon img {
+  width: var(--fc-icon-size);
+  height: var(--fc-icon-size);
+  display: block;
+}
+
+/* Heading overrides */
+.feature-cards h6 {
+  font-family: var(--heading-font-family);
+  font-size: var(--fc-heading-size);
+  font-weight: var(--fc-heading-weight);
+  line-height: var(--fc-heading-line-height);
+  color: var(--fc-text);
+  margin: 0;
+  padding: 0;
+  font-style: normal;
+}
+
+/* Body text overrides */
+.feature-cards p {
+  font-size: var(--fc-body-size);
+  line-height: var(--fc-body-line-height);
+  color: var(--fc-text-secondary);
+  margin: 4px 0 0;
+  padding: 0;
+  font-style: normal;
+}
+
+/* Responsive: stack on smaller screens */
+@media (max-width: 899px) {
+  .feature-cards > ul {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0 24px;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 599px) {
+  .feature-cards > ul {
+    grid-template-columns: 1fr;
+    padding: 0 16px;
+  }
+}
