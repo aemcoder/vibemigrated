@@ -1,0 +1,41 @@
+/* Content Block 2 — two-column image layout */
+.content-block-2 {
+  --block-gap: 16px;
+  --block-img-radius: 8px;
+
+  display: flex;
+  background: transparent;
+  padding: 28px 8px;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.content-block-2 > div {
+  display: flex;
+  gap: var(--block-gap);
+  width: 100%;
+}
+
+.content-block-2 > div > div {
+  flex: 1 1 50%;
+  min-width: 0;
+}
+
+.content-block-2 .content-block-2-img-col {
+  display: flex;
+  align-items: stretch;
+}
+
+.content-block-2 picture {
+  display: block;
+  width: 100%;
+}
+
+.content-block-2 img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 560 / 315;
+  border-radius: var(--block-img-radius);
+  object-fit: cover;
+}
