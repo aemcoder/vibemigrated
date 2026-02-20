@@ -1,0 +1,51 @@
+/* Content Block 2 — Two-column image grid */
+.content-block-2-wrapper {
+  max-width: 1200px;
+  margin: 24px auto;
+  padding: 0 8px;
+}
+
+.content-block-2 {
+  display: block;
+  font-size: 0;
+  line-height: 0;
+}
+
+.content-block-2 .content-block-2-row {
+  display: flex;
+  gap: 0;
+  justify-content: center;
+  align-items: center;
+  padding: 18px 0;
+}
+
+.content-block-2 .content-block-2-col {
+  flex: 0 0 auto;
+  width: 528px;
+  max-width: 528px;
+  padding: 0 36px;
+  box-sizing: content-box;
+}
+
+.content-block-2 .content-block-2-col p,
+.content-block-2 .content-block-2-col div {
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+  font-size: 0;
+}
+
+.content-block-2 .content-block-2-col picture {
+  display: block;
+  width: 100%;
+  line-height: 0;
+  font-size: 0;
+}
+
+.content-block-2 .content-block-2-col img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  object-fit: cover;
+}

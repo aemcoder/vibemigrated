@@ -1,0 +1,104 @@
+/* Content Block 1 - Two-column media layout */
+:root {
+  --content-block-1-bg: linear-gradient(135deg, #e8eaf6 0%, #f3e5f5 50%, #fce4ec 100%);
+  --content-block-1-card-bg: #ffffff;
+  --content-block-1-card-radius: 16px;
+  --content-block-1-img-radius: 8px;
+  --content-block-1-padding: 32px 24px;
+  --content-block-1-gap: 20px;
+}
+
+.content-block-1-wrapper {
+  background: var(--content-block-1-bg);
+  padding: var(--content-block-1-padding);
+}
+
+.content-block-1 {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Row layout */
+.content-block-1 > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--content-block-1-gap);
+  align-items: stretch;
+}
+
+/* Column cards */
+.content-block-1 > div > div {
+  background: var(--content-block-1-card-bg);
+  border-radius: var(--content-block-1-card-radius);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Video column */
+.content-block-1 .content-block-1-video-col {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 16px;
+}
+
+.content-block-1 .content-block-1-video-col p {
+  margin: 0;
+  line-height: 0;
+  width: 100%;
+}
+
+.content-block-1 iframe {
+  border-radius: var(--content-block-1-img-radius);
+  width: 100%;
+  height: auto;
+  aspect-ratio: 560 / 315;
+  border: none;
+}
+
+/* Image column */
+.content-block-1 .content-block-1-img-col {
+  padding: 0;
+  display: flex;
+  align-items: stretch;
+}
+
+.content-block-1 .content-block-1-img-col picture {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.content-block-1 img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Heading overrides for global styles */
+.content-block-1 h1,
+.content-block-1 h2,
+.content-block-1 h3,
+.content-block-1 h4,
+.content-block-1 h5,
+.content-block-1 h6 {
+  font-family: Poppins, "Segoe UI", system-ui, sans-serif;
+  font-style: normal;
+  font-weight: 600;
+}
+
+@media (width >= 900px) {
+  .content-block-1 > div {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .content-block-1 .content-block-1-video-col {
+    flex: 0 0 31%;
+  }
+
+  .content-block-1 .content-block-1-img-col {
+    flex: 1;
+  }
+}
