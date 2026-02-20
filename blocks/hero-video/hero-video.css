@@ -1,0 +1,201 @@
+/* Hero Video Block - AstraZeneca style */
+.hero-video {
+  --hero-text-color: #3c4242;
+  --hero-bg: transparent;
+  --hero-heading-size: 23px;
+  --hero-heading-weight: 400;
+  --hero-heading-line-height: 30px;
+  --hero-body-size: 14px;
+  --hero-body-line-height: 20px;
+  --hero-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --hero-btn-padding: 15px 45px 15px 15px;
+  --hero-btn-radius: 2px;
+  --hero-spacing: 10px;
+
+  background: var(--hero-bg);
+  color: var(--hero-text-color);
+  font-family: var(--hero-font-family);
+  font-size: 16px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 0 30px;
+  line-height: var(--hero-body-line-height);
+}
+
+/* Two-column grid layout */
+.hero-video > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+/* Left column: text content */
+.hero-video .hero-video-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 0;
+}
+
+/* Heading overrides - fight global serif/italic styles */
+.hero-video h2 {
+  font-family: var(--hero-font-family) !important;
+  font-size: var(--hero-heading-size) !important;
+  font-weight: var(--hero-heading-weight) !important;
+  line-height: var(--hero-heading-line-height) !important;
+  font-style: normal !important;
+  color: var(--hero-text-color);
+  margin: var(--hero-spacing) 0;
+}
+
+/* Paragraph overrides */
+.hero-video p {
+  font-family: var(--hero-font-family);
+  font-size: var(--hero-body-size);
+  line-height: var(--hero-body-line-height);
+  color: var(--hero-text-color);
+  margin: var(--hero-spacing) 0;
+}
+
+/* CTA button - outlined style with arrow */
+.hero-video .button-container {
+  margin: 0;
+  padding: 0;
+}
+
+.hero-video .button-container a.button {
+  display: inline-block;
+  font-family: var(--hero-font-family) !important;
+  font-size: var(--hero-body-size) !important;
+  font-weight: 400 !important;
+  color: var(--hero-text-color) !important;
+  background: transparent !important;
+  border: 1px solid var(--hero-text-color) !important;
+  border-radius: var(--hero-btn-radius) !important;
+  padding: 15px 45px 15px 15px !important;
+  text-decoration: none !important;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  font-style: italic;
+  line-height: 1 !important;
+  white-space: nowrap;
+  margin: 10px 0;
+}
+
+.hero-video .button-container a.button::after {
+  content: "\203A";
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-style: normal;
+  font-size: 18px;
+}
+
+.hero-video .button-container a.button:hover {
+  background: var(--hero-text-color) !important;
+  color: #fff !important;
+}
+
+/* Fallback for non-EDS decorated links */
+.hero-video .hero-video-cta {
+  display: inline-block;
+  font-family: var(--hero-font-family);
+  font-size: var(--hero-body-size);
+  font-weight: 400;
+  color: var(--hero-text-color);
+  background: transparent;
+  border: 1px solid var(--hero-text-color);
+  border-radius: var(--hero-btn-radius);
+  padding: var(--hero-btn-padding);
+  text-decoration: none;
+  position: relative;
+  cursor: pointer;
+  font-style: italic;
+  line-height: 1;
+}
+
+.hero-video .hero-video-cta::after {
+  content: "\203A";
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-style: normal;
+  font-size: 18px;
+}
+
+.hero-video .hero-video-cta:hover {
+  background: var(--hero-text-color);
+  color: #fff;
+}
+
+/* Right column: video media */
+.hero-video .hero-video-media {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Bold italic text above video */
+.hero-video .hero-video-media > p:first-child {
+  font-weight: 700;
+  font-style: italic;
+  font-size: var(--hero-body-size);
+  line-height: var(--hero-body-line-height);
+  margin-bottom: 8px;
+}
+
+.hero-video .hero-video-media p b i,
+.hero-video .hero-video-media p b i span {
+  font-size: var(--hero-body-size);
+  line-height: var(--hero-body-line-height);
+}
+
+/* Image styling */
+.hero-video .hero-video-media picture {
+  display: block;
+  width: 100%;
+}
+
+.hero-video .hero-video-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Play button overlay */
+.hero-video .hero-video-play-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.hero-video .hero-video-play-overlay::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 55%;
+  transform: translate(-50%, -50%);
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 12px 0 12px 20px;
+  border-color: transparent transparent transparent #fff;
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 768px) {
+  .hero-video > div {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}

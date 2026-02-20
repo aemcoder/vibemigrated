@@ -1,0 +1,392 @@
+/* Content Grid Block - AstraZeneca Homepage Grid */
+:root {
+  --content-grid-gap: 4px;
+  --content-grid-navy: #830051;
+  --content-grid-dark: #2d2d3c;
+  --content-grid-text: #3c4242;
+  --content-grid-white: #ffffff;
+  --content-grid-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --content-grid-quote-gold: #d4a843;
+}
+
+/* Block wrapper - override global section constraints */
+.content-grid-wrapper {
+  max-width: 1280px !important;
+  padding: 0 !important;
+  margin: 0 auto !important;
+}
+
+/* Override the section margin for this block */
+main > .section:has(.content-grid-wrapper) {
+  margin: 0;
+}
+
+/* Grid layout */
+.content-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto auto auto;
+  gap: var(--content-grid-gap);
+  max-width: 1280px;
+  margin: 0 auto;
+  font-family: var(--content-grid-font);
+  font-size: 16px;
+  line-height: 20px;
+}
+
+/* Base item styles */
+.content-grid .content-grid-item {
+  position: relative;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+}
+
+.content-grid .content-grid-item.has-bg-image {
+  background-color: #333;
+}
+
+.content-grid .content-grid-item-image {
+  display: none; /* images converted to backgrounds */
+}
+
+.content-grid .content-grid-item-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Typography overrides (prevent global styles) */
+.content-grid h2,
+.content-grid h3 {
+  font-family: var(--content-grid-font) !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  margin: 0 0 8px !important;
+  color: var(--content-grid-white);
+}
+
+.content-grid h2 {
+  font-size: 30px;
+  line-height: 36px;
+}
+
+.content-grid h3 {
+  font-size: 23px;
+  line-height: 30px;
+}
+
+.content-grid p {
+  font-family: var(--content-grid-font);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--content-grid-white);
+  margin: 0 0 8px;
+}
+
+.content-grid blockquote {
+  margin: 0 0 16px;
+  padding: 0;
+  border: none;
+}
+
+.content-grid blockquote::before {
+  content: "\201C\201C";
+  display: block;
+  font-size: 40px;
+  line-height: 1;
+  color: var(--content-grid-quote-gold);
+  margin-bottom: 8px;
+  font-family: Georgia, serif;
+}
+
+.content-grid blockquote p {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--content-grid-text);
+}
+
+.content-grid blockquote cite {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--content-grid-text);
+  font-style: normal;
+  margin-top: 12px;
+}
+
+/* Link / Button styles */
+.content-grid a:any-link {
+  color: var(--content-grid-white);
+  text-decoration: none;
+  font-family: var(--content-grid-font);
+  font-size: 14px;
+}
+
+.content-grid .button-container {
+  margin: 0;
+}
+
+.content-grid .button {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 40px 12px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 2px;
+  color: var(--content-grid-white);
+  font-size: 14px;
+  line-height: 20px;
+  background: transparent;
+  position: relative;
+  transition: background 0.2s;
+  text-decoration: none;
+}
+
+.content-grid .button::after {
+  content: "›";
+  position: absolute;
+  right: 16px;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.content-grid .button:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ===================== */
+/* Grid Item Placement   */
+/* ===================== */
+
+/* Row 1: CEO Quote (7/12) | Latest Presentations (5/12) */
+.content-grid .content-grid-item-0 {
+  grid-column: 1 / 8;
+  grid-row: 1;
+  background-position: left center;
+  min-height: 460px;
+}
+
+.content-grid .content-grid-item-1 {
+  grid-column: 8 / 13;
+  grid-row: 1;
+  min-height: 460px;
+}
+
+/* Row 2: Stats (3/12) | Cell Therapy (5/12) | Science Centres (4/12) */
+.content-grid .content-grid-item-2 {
+  grid-column: 1 / 4;
+  grid-row: 2;
+  min-height: 370px;
+}
+
+.content-grid .content-grid-item-3 {
+  grid-column: 4 / 9;
+  grid-row: 2;
+  min-height: 370px;
+}
+
+.content-grid .content-grid-item-4 {
+  grid-column: 9 / 13;
+  grid-row: 2;
+  min-height: 370px;
+}
+
+/* Row 3: Sustainability (7/12) | Media Centre (5/12) */
+.content-grid .content-grid-item-5 {
+  grid-column: 1 / 8;
+  grid-row: 3;
+  min-height: 330px;
+}
+
+.content-grid .content-grid-item-6 {
+  grid-column: 8 / 13;
+  grid-row: 3;
+  min-height: 330px;
+}
+
+/* =========================== */
+/* Per-Item Specific Styles    */
+/* =========================== */
+
+/* Item 0: CEO Quote Panel */
+.content-grid .content-grid-item-0 {
+  background-color: #f0ede8;
+}
+
+.content-grid .content-grid-item-0 .content-grid-item-body {
+  justify-content: center;
+  padding: 32px 36px;
+  margin-left: 40%;
+  background: linear-gradient(to right, rgba(240, 237, 232, 0.0) 0%, rgba(240, 237, 232, 0.92) 8%, #f0ede8 20%);
+}
+
+.content-grid .content-grid-item-0 blockquote p,
+.content-grid .content-grid-item-0 blockquote cite {
+  color: var(--content-grid-text);
+}
+
+.content-grid .content-grid-item-0 .button {
+  color: var(--content-grid-text);
+  border-color: var(--content-grid-text);
+  background: var(--content-grid-white);
+}
+
+.content-grid .content-grid-item-0 .button::after {
+  color: var(--content-grid-text);
+}
+
+.content-grid .content-grid-item-0 .button:hover {
+  background: #e8e5e0;
+}
+
+/* Item 1: Latest Presentations */
+.content-grid .content-grid-item-1 {
+  background-color: #1a0a2e;
+}
+
+.content-grid .content-grid-item-1 .content-grid-item-body {
+  justify-content: flex-start;
+  padding: 24px 20px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, transparent 60%, rgba(0, 0, 0, 0.6) 100%);
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.content-grid .content-grid-item-1 h3 {
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 700 !important;
+}
+
+.content-grid .content-grid-item-1 p {
+  font-size: 15px;
+  opacity: 0.9;
+}
+
+.content-grid .content-grid-item-1 .button-container {
+  margin-top: auto;
+}
+
+.content-grid .content-grid-item-1 .button {
+  border: none;
+  padding: 8px 30px 8px 0;
+  font-size: 14px;
+  background: transparent;
+}
+
+.content-grid .content-grid-item-1 .button::after {
+  content: "›";
+  right: 8px;
+}
+
+/* Item 2: Pipeline Stats (Navy BG, no image) */
+.content-grid .content-grid-item-2 {
+  background-color: #1e2d4a;
+  background-image: none !important;
+}
+
+.content-grid .content-grid-item-2 .content-grid-item-body {
+  justify-content: center;
+  padding: 24px;
+}
+
+.content-grid .content-grid-item-2 p {
+  color: var(--content-grid-white);
+  font-size: 18px;
+  line-height: 24px;
+  margin: 0;
+}
+
+.content-grid .content-grid-item-2 h2 {
+  font-size: 72px !important;
+  line-height: 80px;
+  font-weight: 700 !important;
+  color: var(--content-grid-white);
+  margin: 4px 0 !important;
+}
+
+.content-grid .content-grid-item-2 .button {
+  margin-top: 12px;
+  padding: 8px 36px 8px 12px;
+  font-size: 13px;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Item 3: Cell Therapy */
+.content-grid .content-grid-item-3 {
+  background-color: #1a1a2e;
+}
+
+.content-grid .content-grid-item-3 .content-grid-item-body {
+  justify-content: flex-end;
+  padding: 16px 20px;
+}
+
+.content-grid .content-grid-item-3 a:any-link {
+  font-size: 15px;
+  color: var(--content-grid-white);
+}
+
+/* Item 4: Science Centres */
+.content-grid .content-grid-item-4 {
+  background-color: #1a2a3e;
+}
+
+.content-grid .content-grid-item-4 .content-grid-item-body {
+  justify-content: space-between;
+  padding: 20px;
+}
+
+.content-grid .content-grid-item-4 h3 {
+  font-size: 20px;
+  line-height: 26px;
+}
+
+/* Item 5: Sustainability */
+.content-grid .content-grid-item-5 {
+  background-color: #2d2d3c;
+  min-height: 260px;
+}
+
+.content-grid .content-grid-item-5 .content-grid-item-body {
+  justify-content: flex-end;
+  padding: 24px;
+}
+
+.content-grid .content-grid-item-5 h2 {
+  font-size: 28px;
+  line-height: 34px;
+}
+
+/* Item 6: Media Centre */
+.content-grid .content-grid-item-6 {
+  background-color: #3d2d1e;
+}
+
+.content-grid .content-grid-item-6 .content-grid-item-body {
+  justify-content: flex-end;
+  padding: 20px;
+}
+
+.content-grid .content-grid-item-6 h3 {
+  font-size: 20px;
+  line-height: 26px;
+}
+
+/* Add gradient overlays for text readability on image items */
+.content-grid .content-grid-item-3 .content-grid-item-body,
+.content-grid .content-grid-item-5 .content-grid-item-body,
+.content-grid .content-grid-item-6 .content-grid-item-body {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, transparent 60%);
+}
+
+.content-grid .content-grid-item-4 .content-grid-item-body {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.2) 40%, rgba(0, 0, 0, 0.4) 100%);
+}

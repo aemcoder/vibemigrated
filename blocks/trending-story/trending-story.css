@@ -1,0 +1,209 @@
+/* Trending Story Block */
+.trending-story {
+  /* Design tokens from source */
+  --ts-text-color: rgb(60, 66, 66);
+  --ts-accent-color: #830051;
+  --ts-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ts-heading-size: 28px;
+  --ts-heading-weight: 400;
+  --ts-heading-line-height: 36.52px;
+  --ts-body-size: 23px;
+  --ts-body-line-height: 30px;
+  --ts-small-size: 16px;
+  --ts-gap: 40px;
+
+  font-family: var(--ts-font-family);
+  color: var(--ts-text-color);
+  padding: 0;
+  max-width: 1280px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Override global section constraints to match source 1280px */
+main > .section > div:has(.trending-story) {
+  max-width: 1280px;
+  padding: 0 16px;
+}
+
+/* Override global heading styles */
+.trending-story h2,
+.trending-story h3,
+.trending-story h4 {
+  font-family: var(--ts-font-family) !important;
+  font-style: normal !important;
+  font-weight: var(--ts-heading-weight) !important;
+  color: var(--ts-text-color);
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Override global link styles */
+.trending-story a:any-link {
+  color: var(--ts-text-color);
+  text-decoration: none;
+}
+
+.trending-story a:hover {
+  color: var(--ts-text-color);
+  text-decoration: underline;
+}
+
+/* Two-column wrapper */
+.trending-story .trending-story-wrapper {
+  display: flex;
+  gap: var(--ts-gap);
+  align-items: flex-start;
+  padding: 10px 0;
+}
+
+/* Left column: featured story */
+.trending-story .trending-story-feature {
+  flex: 0 0 54%;
+  max-width: 54%;
+}
+
+/* Right column: featured articles */
+.trending-story .trending-story-articles {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Section titles */
+.trending-story .trending-story-section-title {
+  font-size: var(--ts-heading-size) !important;
+  line-height: var(--ts-heading-line-height) !important;
+  font-weight: var(--ts-heading-weight) !important;
+  margin-bottom: 18px;
+  margin-top: 0;
+}
+
+/* Featured story image */
+.trending-story .trending-story-feature-img {
+  margin-bottom: 12px;
+}
+
+.trending-story .trending-story-feature-img picture {
+  display: block;
+}
+
+.trending-story .trending-story-feature-img img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 900 / 500;
+  object-fit: cover;
+}
+
+/* Featured story text */
+.trending-story .trending-story-feature-text h3 {
+  font-size: var(--ts-body-size);
+  line-height: var(--ts-body-line-height);
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+
+.trending-story .trending-story-feature-text p {
+  margin-top: 8px;
+  margin-bottom: 0;
+}
+
+/* Category/tag links in mulberry */
+.trending-story .trending-story-feature-text p:last-child a,
+.trending-story .trending-story-article-text p:last-child a {
+  color: var(--ts-accent-color) !important;
+  font-size: var(--ts-small-size);
+  line-height: 1.4;
+  font-style: italic;
+}
+
+/* Articles list */
+.trending-story .trending-story-articles-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Individual article card */
+.trending-story .trending-story-article {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+/* Article image */
+.trending-story .trending-story-article-img {
+  flex: 0 0 170px;
+}
+
+.trending-story .trending-story-article-img picture {
+  display: block;
+}
+
+.trending-story .trending-story-article-img img {
+  width: 170px;
+  height: auto;
+  display: block;
+  aspect-ratio: 900 / 500;
+  object-fit: cover;
+}
+
+/* Article text */
+.trending-story .trending-story-article-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.trending-story .trending-story-article-text h3 {
+  font-size: 18px;
+  line-height: 1.35;
+  margin: 0 0 4px;
+}
+
+.trending-story .trending-story-article-text p {
+  margin: 4px 0 0;
+  font-size: var(--ts-small-size);
+  line-height: 1.4;
+}
+
+/* CTA Button */
+.trending-story .trending-story-cta {
+  margin-top: 24px;
+}
+
+.trending-story .trending-story-cta a.button:any-link {
+  background-color: var(--ts-accent-color) !important;
+  border-color: var(--ts-accent-color) !important;
+  color: #fff !important;
+  border-radius: 0;
+  padding: 12px 24px;
+  font-size: var(--ts-small-size);
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.trending-story .trending-story-cta a.button:any-link::after {
+  content: "›";
+  font-size: 1.4em;
+  line-height: 1;
+}
+
+.trending-story .trending-story-cta a.button:hover {
+  opacity: 0.9;
+}
+
+/* Responsive */
+@media (max-width: 899px) {
+  .trending-story .trending-story-wrapper {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .trending-story .trending-story-feature {
+    flex: 1;
+    max-width: 100%;
+  }
+}

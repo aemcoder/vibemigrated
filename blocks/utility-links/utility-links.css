@@ -1,0 +1,130 @@
+/* Utility Links Block — footer utility navigation bar */
+
+/* Wrapper: full-width dark background — override EDS 1200px max-width */
+.utility-links-wrapper {
+  background-color: #3b3b3b;
+  width: 100%;
+  max-width: 100% !important;
+  overflow: hidden;
+  padding: 0;
+}
+
+/* Block container: centered content with horizontal layout */
+.utility-links {
+  --ul-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ul-link-color: #d2d2d2;
+  --ul-copyright-color: #fff;
+  --ul-body-size: 16px;
+  --ul-copyright-size: 10px;
+  --ul-padding: 30px 20px 27px;
+
+  display: flex;
+  align-items: center;
+  padding: var(--ul-padding);
+  font-family: var(--ul-font-family);
+  font-size: var(--ul-body-size);
+  line-height: 20px;
+  color: #000;
+  max-width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Row: flex horizontal layout */
+.utility-links > div {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+/* Column 1: Logo */
+.utility-links .utility-links-logo {
+  flex-shrink: 0;
+}
+
+.utility-links .utility-links-logo img {
+  height: 27px;
+  width: 108px;
+  display: block;
+}
+
+/* Column 2: Navigation links */
+.utility-links .utility-links-nav {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Screen-reader-only heading */
+.utility-links .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Override global heading styles */
+.utility-links h4 {
+  font-family: var(--ul-font-family);
+  font-style: normal;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Links list: horizontal, no bullets */
+.utility-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+.utility-links li {
+  margin: 0;
+  padding: 0;
+}
+
+/* Override global link color */
+.utility-links a {
+  color: var(--ul-link-color);
+  text-decoration: none;
+  font-size: var(--ul-body-size);
+  line-height: 20px;
+  font-weight: 400;
+  font-family: var(--ul-font-family);
+}
+
+.utility-links a:hover {
+  text-decoration: underline;
+  color: var(--ul-link-color);
+}
+
+/* Column 3: Copyright */
+.utility-links .utility-links-copyright {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.utility-links .utility-links-copyright p {
+  color: var(--ul-copyright-color);
+  font-size: var(--ul-copyright-size);
+  line-height: 13px;
+  margin: 0;
+  white-space: nowrap;
+  font-family: var(--ul-font-family);
+}
+
+/* Override global paragraph margins */
+.utility-links p {
+  margin: 0;
+}
