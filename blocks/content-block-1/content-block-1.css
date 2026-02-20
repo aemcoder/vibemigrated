@@ -1,0 +1,101 @@
+/* Content Block 1 - Two-column media layout */
+.content-block-1 {
+  --cb1-gap: 16px;
+  --cb1-radius: 8px;
+  --cb1-card-bg: #ffffff;
+  --cb1-card-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+  --cb1-min-height: 440px;
+  background: linear-gradient(135deg, rgba(200, 210, 255, 0.15) 0%, rgba(230, 200, 255, 0.15) 100%);
+  padding: 20px 0;
+}
+
+/* Row container */
+.content-block-1 > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cb1-gap);
+}
+
+/* Column cells */
+.content-block-1 > div > div {
+  border-radius: var(--cb1-radius);
+  overflow: hidden;
+  background: var(--cb1-card-bg);
+  box-shadow: var(--cb1-card-shadow);
+}
+
+/* Video embed column */
+.content-block-1 .content-block-1-video-col {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+}
+
+.content-block-1 .content-block-1-video-col p {
+  margin: 0;
+}
+
+.content-block-1 .video-embed {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+  height: 0;
+  overflow: hidden;
+  border-radius: var(--cb1-radius);
+}
+
+.content-block-1 .video-embed iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: var(--cb1-radius);
+}
+
+/* Image column */
+.content-block-1 .content-block-1-img-col {
+  display: flex;
+  align-items: stretch;
+  min-height: 300px;
+}
+
+.content-block-1 .content-block-1-img-col picture {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.content-block-1 .content-block-1-img-col img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Desktop layout */
+@media (width >= 900px) {
+  .content-block-1 > div {
+    flex-direction: row;
+    align-items: stretch;
+    gap: var(--cb1-gap);
+    min-height: var(--cb1-min-height);
+  }
+
+  /* Video column takes ~1/3 */
+  .content-block-1 > div > div:first-child {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Image column takes ~2/3 */
+  .content-block-1 > div > div:last-child {
+    flex: 2;
+    min-width: 0;
+  }
+
+  .content-block-1 .content-block-1-img-col {
+    min-height: var(--cb1-min-height);
+  }
+}

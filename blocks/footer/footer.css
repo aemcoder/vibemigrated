@@ -1,12 +1,24 @@
 footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
+  --footer-text-color: #777;
+  --footer-font-size: 15.2px;
+  --footer-line-height: 24.32px;
+  --footer-padding: 24px;
+  --footer-margin-top: 32px;
+
+  font-size: var(--footer-font-size);
+  color: var(--footer-text-color);
+  padding: var(--footer-padding);
+  margin: var(--footer-margin-top) 8px 0;
+  max-width: 1200px;
+  text-align: center;
+  line-height: var(--footer-line-height);
+  box-sizing: border-box;
 }
 
 footer .footer > div {
-  margin: auto;
+  margin: 0 auto;
   max-width: 1200px;
-  padding: 40px 24px 24px;
+  font-weight: 400;
 }
 
 footer .footer p {
@@ -15,6 +27,6 @@ footer .footer p {
 
 @media (width >= 900px) {
   footer .footer > div {
-    padding: 40px 32px 24px;
+    padding: var(--footer-padding);
   }
 }
