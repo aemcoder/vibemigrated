@@ -1,0 +1,120 @@
+/* Content Section Block
+ * Two-column media layout: YouTube video + image
+ * Design tokens extracted from source component
+ */
+
+:root {
+  --content-section-bg: linear-gradient(135deg, #dce3f9 0%, #f2e0f7 100%);
+  --content-section-card-bg: #ffffff;
+  --content-section-card-radius: 12px;
+  --content-section-card-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+  --content-section-img-radius: 8px;
+  --content-section-gap: 16px;
+  --content-section-max-width: 1200px;
+}
+
+/* Override EDS section wrapper to minimize outer spacing */
+.content-section-wrapper {
+  padding: 0 !important;
+  margin: 0 !important;
+  max-width: 100% !important;
+}
+
+/* Gradient background on the block itself */
+.content-section {
+  background: var(--content-section-bg);
+  max-width: var(--content-section-max-width);
+  margin: 24px auto;
+  padding: 24px 8px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgb(51, 51, 51);
+  box-sizing: border-box;
+}
+
+/* Row layout */
+.content-section > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--content-section-gap);
+}
+
+/* Each column/card */
+.content-section > div > div {
+  background: var(--content-section-card-bg);
+  border-radius: var(--content-section-card-radius);
+  overflow: hidden;
+  box-shadow: var(--content-section-card-shadow);
+}
+
+/* Video column - internal padding for card feel */
+.content-section > div > div:first-child {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Image column - no padding, image fills card edge-to-edge */
+.content-section > div > div:last-child {
+  padding: 0;
+}
+
+/* Video wrapper - responsive 16:9 */
+.content-section .content-section-video-wrapper {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: var(--content-section-img-radius);
+}
+
+.content-section .content-section-video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: var(--content-section-img-radius);
+}
+
+/* Image column styling */
+.content-section .content-section-img-col {
+  padding: 0;
+}
+
+.content-section picture {
+  display: block;
+  line-height: 0;
+  height: 100%;
+}
+
+.content-section img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Desktop layout: side-by-side */
+@media (width >= 900px) {
+  .content-section > div {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .content-section > div > div {
+    flex: 1;
+  }
+
+  /* Left column (video): ~30% of width */
+  .content-section > div > div:first-child {
+    flex: 0 0 30%;
+  }
+
+  /* Right column (image): fills remaining ~68% */
+  .content-section > div > div:last-child {
+    flex: 0 0 calc(70% - var(--content-section-gap));
+  }
+}
