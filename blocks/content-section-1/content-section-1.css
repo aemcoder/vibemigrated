@@ -1,0 +1,112 @@
+/* Content Section 1 - Two-column media layout */
+.content-section-1 {
+  --cs1-text-color: rgb(51, 51, 51);
+  --cs1-border-radius: 8px;
+  --cs1-font-family: Poppins, "Segoe UI", system-ui, sans-serif;
+  --cs1-max-width: 1200px;
+  --cs1-gap: 16px;
+  --cs1-margin: 24px 8px;
+
+  color: var(--cs1-text-color);
+  font-family: var(--cs1-font-family);
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: var(--cs1-max-width);
+  margin: var(--cs1-margin);
+  padding: 0;
+  background: linear-gradient(135deg, rgba(200, 220, 255, 0.15) 0%, rgba(230, 200, 255, 0.15) 100%);
+  border-radius: 12px;
+  height: 490px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Override global heading styles */
+.content-section-1 h1,
+.content-section-1 h2,
+.content-section-1 h3,
+.content-section-1 h4,
+.content-section-1 h5,
+.content-section-1 h6 {
+  font-family: var(--cs1-font-family);
+  font-style: normal;
+}
+
+/* Row layout - two columns: ~30% video, ~65% image */
+.content-section-1 .content-section-1-row {
+  display: flex;
+  gap: var(--cs1-gap);
+  align-items: stretch;
+  padding: 12px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* Column base styles */
+.content-section-1 .content-section-1-col {
+  min-width: 0;
+  border-radius: var(--cs1-border-radius);
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Video column: ~28% */
+.content-section-1 .content-section-1-col.content-section-1-video {
+  flex: 0 0 28%;
+}
+
+/* Image column: fills remaining space */
+.content-section-1 .content-section-1-col.content-section-1-image {
+  flex: 1;
+}
+
+/* Video column internal layout */
+.content-section-1 .content-section-1-video p {
+  margin: 0;
+}
+
+/* Responsive iframe wrapper - fits at top of card */
+.content-section-1 .content-section-1-iframe-wrapper {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+  height: 0;
+  overflow: hidden;
+}
+
+.content-section-1 .content-section-1-iframe-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Image column */
+.content-section-1 .content-section-1-image {
+  display: flex;
+  align-items: stretch;
+}
+
+.content-section-1 .content-section-1-image picture {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.content-section-1 .content-section-1-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--cs1-border-radius);
+  display: block;
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 768px) {
+  .content-section-1 .content-section-1-row {
+    flex-direction: column;
+  }
+}

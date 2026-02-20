@@ -1,20 +1,46 @@
+/* Footer Block - Migrated from source */
 footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
+  --footer-text-color: #777;
+  --footer-font-size: 15.2px;
+  --footer-padding: 24px;
+  --footer-margin-top: 32px;
+  --footer-bg: linear-gradient(to right, #f0e6f0, #f5f0e8);
+
+  background: var(--footer-bg);
+  margin-top: var(--footer-margin-top);
+  padding: var(--footer-padding);
+  color: var(--footer-text-color);
+  font-family: var(--body-font-family);
+  font-size: var(--footer-font-size);
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: center;
+}
+
+footer .footer-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 8px;
+}
+
+footer .footer {
+  visibility: visible;
+  color: var(--footer-text-color);
+  font-family: var(--body-font-family);
+  font-size: var(--footer-font-size);
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: center;
+  padding: 0;
 }
 
 footer .footer > div {
-  margin: auto;
+  margin: 0 auto;
   max-width: 1200px;
-  padding: 40px 24px 24px;
+  padding: 0;
 }
 
 footer .footer p {
   margin: 0;
-}
-
-@media (width >= 900px) {
-  footer .footer > div {
-    padding: 40px 32px 24px;
-  }
+  padding: 0;
 }
