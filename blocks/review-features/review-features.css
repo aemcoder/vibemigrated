@@ -1,0 +1,244 @@
+/* Review Features Block - Frame.io Review & Approval Section */
+
+/* === Design Tokens === */
+.review-features {
+  --rf-bg: #0a0a14;
+  --rf-text-primary: #fcfcfc;
+  --rf-text-secondary: rgba(234, 234, 255, 0.5);
+  --rf-text-eyebrow: #fcfcfc;
+  --rf-cta-color: #fcfcfc;
+  --rf-cta-border: rgba(234, 234, 255, 0.3);
+  --rf-cta-hover-bg: rgba(234, 234, 255, 0.1);
+  --rf-heading-size: 48px;
+  --rf-heading-weight: 600;
+  --rf-heading-line-height: 1.02;
+  --rf-body-size: 15px;
+  --rf-body-line-height: 1.45;
+  --rf-tout-heading-size: 16px;
+  --rf-tout-heading-weight: 600;
+  --rf-section-padding: 100px 0;
+  --rf-row-gap: 100px;
+  --rf-col-gap: 48px;
+  --rf-media-radius: 12px;
+  --rf-cta-radius: 100px;
+  --rf-max-width: 1280px;
+}
+
+/* === Block Container === */
+.review-features {
+  background-color: var(--rf-bg);
+  color: var(--rf-text-primary);
+  padding: var(--rf-section-padding);
+  display: flex;
+  flex-direction: column;
+  gap: var(--rf-row-gap);
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* === Global Style Overrides === */
+.review-features h2,
+.review-features h3,
+.review-features h4,
+.review-features h5,
+.review-features h6 {
+  font-family: var(--body-font-family, sans-serif);
+  font-style: normal;
+  color: var(--rf-text-primary);
+  scroll-margin-top: 0;
+}
+
+.review-features p {
+  color: var(--rf-text-secondary);
+  margin: 0;
+}
+
+.review-features a,
+.review-features a:hover,
+.review-features a:visited {
+  color: var(--rf-cta-color);
+  text-decoration: none;
+}
+
+/* === Row Layout (Side-by-Side) === */
+.review-features .review-features-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--rf-col-gap);
+  align-items: center;
+  max-width: var(--rf-max-width);
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+/* No row-reversed needed - DOM order matches visual layout */
+
+/* === Text Column === */
+.review-features .review-features-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 20px 0;
+  position: relative;
+  z-index: 2;
+}
+
+/* === Eyebrow === */
+.review-features .review-features-eyebrow {
+  color: var(--rf-text-eyebrow);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 12px;
+  opacity: 0.7;
+}
+
+/* === Main Heading === */
+.review-features h2 {
+  font-size: var(--rf-heading-size);
+  font-weight: var(--rf-heading-weight);
+  line-height: var(--rf-heading-line-height);
+  margin: 0 0 32px;
+  letter-spacing: -0.02em;
+}
+
+/* === Tout Cards (Feature items) === */
+.review-features .review-features-tout {
+  margin-bottom: 20px;
+}
+
+.review-features .review-features-tout h3 {
+  font-size: var(--rf-tout-heading-size);
+  font-weight: var(--rf-tout-heading-weight);
+  line-height: 1.3;
+  margin: 0 0 4px;
+}
+
+.review-features .review-features-tout p {
+  font-size: var(--rf-body-size);
+  line-height: var(--rf-body-line-height);
+  color: var(--rf-text-secondary);
+  margin: 0;
+}
+
+/* === CTA Link (Ghost Button with Arrow) === */
+.review-features .review-features-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--rf-cta-color);
+  border: 1px solid var(--rf-cta-border);
+  border-radius: var(--rf-cta-radius);
+  padding: 10px 24px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  text-decoration: none;
+  margin-top: 12px;
+  width: fit-content;
+}
+
+.review-features .review-features-cta:hover {
+  background-color: var(--rf-cta-hover-bg);
+  border-color: rgba(234, 234, 255, 0.5);
+}
+
+/* === Media Column === */
+.review-features .review-features-media {
+  position: relative;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.review-features .review-features-media picture {
+  display: block;
+  width: 100%;
+}
+
+.review-features .review-features-media picture img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--rf-media-radius);
+  object-fit: cover;
+}
+
+/* === Layered Media (Background + Foreground) === */
+.review-features .review-features-media-layered {
+  position: relative;
+  min-height: 500px;
+}
+
+.review-features .review-features-media-layered .review-features-media-bg {
+  position: relative;
+  width: 70%;
+  border-radius: var(--rf-media-radius);
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.review-features .review-features-media-layered .review-features-media-bg img {
+  border-radius: var(--rf-media-radius);
+}
+
+.review-features .review-features-media-layered .review-features-media-fg {
+  position: absolute;
+  right: 0;
+  top: -10%;
+  width: 45%;
+  border-radius: var(--rf-media-radius);
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+
+.review-features .review-features-media-layered .review-features-media-fg img {
+  border-radius: var(--rf-media-radius);
+}
+
+/* Row 2: media is on the left, so foreground should shift left instead of right */
+.review-features .review-features-row:nth-child(2) .review-features-media-layered .review-features-media-bg {
+  margin-left: auto;
+  width: 75%;
+}
+
+.review-features .review-features-row:nth-child(2) .review-features-media-layered .review-features-media-fg {
+  left: 0;
+  right: auto;
+  bottom: 0;
+  top: auto;
+  width: 55%;
+}
+
+/* === Responsive === */
+@media (max-width: 900px) {
+  .review-features .review-features-row {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .review-features .review-features-row {
+    padding: 0 16px;
+  }
+
+  .review-features h2 {
+    font-size: 36px;
+  }
+
+  .review-features .review-features-media-layered {
+    min-height: 300px;
+  }
+
+  .review-features .review-features-media-layered .review-features-media-bg {
+    width: 80%;
+  }
+
+  .review-features .review-features-media-layered .review-features-media-fg {
+    width: 50%;
+  }
+}

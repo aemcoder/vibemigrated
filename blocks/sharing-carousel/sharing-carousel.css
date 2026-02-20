@@ -1,0 +1,240 @@
+/* Sharing Carousel Block - Frame.io style */
+.sharing-carousel {
+  --sc-bg: #1a1d2e;
+  --sc-card-bg: #1c1f2f;
+  --sc-card-border: rgba(255, 255, 255, 0.08);
+  --sc-text: #fcfcfc;
+  --sc-text-muted: rgba(234, 234, 255, 0.5);
+  --sc-arrow-bg: rgba(255, 255, 255, 0.06);
+  --sc-arrow-border: rgba(255, 255, 255, 0.1);
+  --sc-heading-size: 15px;
+  --sc-body-size: 15px;
+  --sc-heading-weight: 500;
+  --sc-line-height: 1.45;
+
+  color: var(--sc-text);
+  padding: 24px 0 62px;
+  max-width: 100%;
+  overflow: visible;
+  position: relative;
+}
+
+/* Main carousel card area */
+.sharing-carousel .sharing-carousel-card {
+  position: relative;
+  width: 75%;
+  max-width: 960px;
+  margin: 0 auto;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--sc-card-bg);
+  border: 1px solid var(--sc-card-border);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 25px 50px -12px rgba(0, 0, 0, 0.5),
+    0 0 80px -20px rgba(59, 99, 251, 0.15);
+}
+
+/* Glass wrapper effect */
+.sharing-carousel .sharing-carousel-glass {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+/* Slides viewport */
+.sharing-carousel .sharing-carousel-viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.sharing-carousel .sharing-carousel-slides {
+  display: flex;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.sharing-carousel .sharing-carousel-slide {
+  min-width: 100%;
+  flex-shrink: 0;
+}
+
+.sharing-carousel .sharing-carousel-slide picture {
+  display: block;
+  width: 100%;
+}
+
+.sharing-carousel .sharing-carousel-slide picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+/* Navigation arrows */
+.sharing-carousel .sharing-carousel-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: absolute;
+  top: 24px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 10;
+  padding: 0 4px;
+}
+
+.sharing-carousel .sharing-carousel-arrow {
+  pointer-events: auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--sc-arrow-border);
+  background: var(--sc-arrow-bg);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  position: relative;
+  top: -80px;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.sharing-carousel .sharing-carousel-arrow:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.sharing-carousel .sharing-carousel-arrow.disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.sharing-carousel .sharing-carousel-arrow.disabled:hover {
+  background: var(--sc-arrow-bg);
+}
+
+.sharing-carousel .sharing-carousel-arrow svg {
+  width: 44px;
+  height: 44px;
+}
+
+.sharing-carousel .sharing-carousel-prev {
+  margin-left: 8px;
+}
+
+.sharing-carousel .sharing-carousel-next {
+  margin-right: 8px;
+}
+
+/* Descriptions container - 3 column touts */
+.sharing-carousel .sharing-carousel-descriptions {
+  display: flex;
+  gap: 32px;
+  width: 75%;
+  max-width: 960px;
+  margin: 40px auto 0;
+  padding: 0;
+}
+
+.sharing-carousel .sharing-carousel-desc {
+  flex: 1;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--sc-text-muted);
+  transition: color 0.3s ease;
+}
+
+.sharing-carousel .sharing-carousel-desc.active {
+  color: var(--sc-text);
+}
+
+/* Typography overrides - prevent global styles from interfering */
+.sharing-carousel .sharing-carousel-desc h1,
+.sharing-carousel .sharing-carousel-desc h2,
+.sharing-carousel .sharing-carousel-desc h3,
+.sharing-carousel .sharing-carousel-desc h4,
+.sharing-carousel .sharing-carousel-desc h5,
+.sharing-carousel .sharing-carousel-desc h6 {
+  font-family: var(--body-font-family, sans-serif);
+  font-style: normal;
+  font-size: var(--sc-heading-size);
+  font-weight: var(--sc-heading-weight);
+  line-height: var(--sc-line-height);
+  margin: 0;
+  color: var(--sc-text);
+}
+
+.sharing-carousel .sharing-carousel-desc p {
+  font-family: var(--body-font-family, sans-serif);
+  font-style: normal;
+  font-size: var(--sc-body-size);
+  font-weight: 400;
+  line-height: var(--sc-line-height);
+  margin: 4px 0 0;
+  color: var(--sc-text-muted);
+}
+
+.sharing-carousel .sharing-carousel-desc.active h1,
+.sharing-carousel .sharing-carousel-desc.active h2,
+.sharing-carousel .sharing-carousel-desc.active h3,
+.sharing-carousel .sharing-carousel-desc.active h4,
+.sharing-carousel .sharing-carousel-desc.active h5,
+.sharing-carousel .sharing-carousel-desc.active h6 {
+  color: var(--sc-text);
+}
+
+.sharing-carousel .sharing-carousel-desc.active p {
+  color: var(--sc-text-muted);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1100px) {
+  .sharing-carousel .sharing-carousel-prev {
+    margin-left: 10px;
+  }
+
+  .sharing-carousel .sharing-carousel-next {
+    margin-right: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sharing-carousel .sharing-carousel-descriptions {
+    flex-direction: column;
+    gap: 24px;
+    padding: 0 20px;
+  }
+
+  .sharing-carousel .sharing-carousel-arrow {
+    width: 36px;
+    height: 36px;
+    top: 150px;
+  }
+
+  .sharing-carousel .sharing-carousel-arrow svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .sharing-carousel .sharing-carousel-prev {
+    margin-left: 8px;
+  }
+
+  .sharing-carousel .sharing-carousel-next {
+    margin-right: 8px;
+  }
+
+  .sharing-carousel .sharing-carousel-card {
+    border-radius: 12px;
+    margin: 0 16px;
+  }
+}

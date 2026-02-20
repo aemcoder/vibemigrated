@@ -1,0 +1,65 @@
+/* Final CTA Image Block
+ * Full-width cinematic image section from frame.io
+ * Source: 2000x1000 (2:1 aspect ratio), edge-to-edge, black background
+ */
+
+.final-cta-image {
+  --block-bg: #000000;
+  --block-aspect-ratio: 2 / 1;
+
+  background-color: var(--block-bg);
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Override section container constraints */
+main .section > .final-cta-image-wrapper {
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+/* Remove default section margins for full-bleed */
+main > .section:has(.final-cta-image-wrapper) {
+  margin: 0;
+  padding: 0;
+}
+
+main > .section > div:has(.final-cta-image) {
+  max-width: 100%;
+  padding: 0;
+}
+
+.final-cta-image > div {
+  width: 100%;
+}
+
+.final-cta-image > div > div {
+  width: 100%;
+  position: relative;
+}
+
+.final-cta-image picture {
+  display: block;
+  width: 100%;
+  line-height: 0;
+}
+
+.final-cta-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--block-aspect-ratio);
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Override global main img max-width */
+main .final-cta-image img {
+  max-width: 100%;
+  width: 100%;
+}

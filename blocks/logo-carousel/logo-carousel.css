@@ -1,0 +1,87 @@
+/* Logo Carousel — full-width dark logo wall */
+
+/* Break out of section constraints for full-bleed */
+.logo-carousel-container .logo-carousel-wrapper {
+  max-width: unset;
+  padding: 0;
+}
+
+.logo-carousel-container {
+  margin: 0;
+}
+
+.logo-carousel {
+  --logo-carousel-bg: linear-gradient(135deg, #0d0d2b 0%, #1a1a3e 40%, #2a1a3a 100%);
+  --logo-carousel-padding-y: 62px;
+  --logo-carousel-gap: 24px;
+  --logo-carousel-logo-height: 39px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--logo-carousel-bg);
+  padding: var(--logo-carousel-padding-y) 0;
+  overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.logo-carousel .logo-carousel-track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--logo-carousel-gap);
+  max-width: 1200px;
+  width: 100%;
+}
+
+.logo-carousel .logo-carousel-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logo-carousel .logo-carousel-item img {
+  height: var(--logo-carousel-logo-height);
+  width: auto;
+  max-width: 140px;
+  object-fit: contain;
+  opacity: 0.55;
+  filter: brightness(2) grayscale(0.2);
+  transition: opacity 0.3s ease;
+}
+
+.logo-carousel .logo-carousel-item img:hover {
+  opacity: 0.85;
+}
+
+/* Desktop: single row */
+@media (width >= 900px) {
+  .logo-carousel {
+    padding: var(--logo-carousel-padding-y) 0;
+  }
+
+  .logo-carousel .logo-carousel-track {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+
+  .logo-carousel .logo-carousel-item img {
+    height: var(--logo-carousel-logo-height);
+    max-width: 160px;
+  }
+}
+
+/* Small screens: wrap logos into rows */
+@media (width < 900px) {
+  .logo-carousel .logo-carousel-track {
+    gap: 32px 40px;
+    justify-content: center;
+  }
+
+  .logo-carousel .logo-carousel-item img {
+    height: 30px;
+  }
+}

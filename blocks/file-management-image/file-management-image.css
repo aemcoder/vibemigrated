@@ -1,0 +1,100 @@
+/* File Management Image - Bento Cards Grid */
+.file-management-image {
+  --fmi-bg: #0c0c1a;
+  --fmi-text: #fcfcfc;
+  --fmi-muted: rgba(234, 234, 255, 0.5);
+  --fmi-card-bg: #161630;
+  --fmi-gap: 24px;
+  --fmi-heading-size: 15px;
+  --fmi-body-size: 15px;
+  --fmi-heading-weight: 500;
+  --fmi-card-radius: 16px;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--fmi-gap);
+  padding: 24px 0 80px;
+  background: transparent;
+  color: var(--fmi-text);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Full-width dark background wrapper */
+.file-management-image-wrapper {
+  background: var(--fmi-bg, #0c0c1a);
+}
+
+.file-management-image .card {
+  display: flex;
+  flex-direction: column;
+  background: var(--fmi-card-bg);
+  border-radius: var(--fmi-card-radius);
+  overflow: hidden;
+  position: relative;
+  max-height: 420px;
+}
+
+.file-management-image .card-image {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.file-management-image .card-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.file-management-image .card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.file-management-image .card-body {
+  padding: 20px 16px 16px;
+  text-align: center;
+  flex: 0 0 auto;
+}
+
+/* Override global heading styles */
+.file-management-image h6,
+.file-management-image h5,
+.file-management-image h4,
+.file-management-image h3,
+.file-management-image h2,
+.file-management-image h1 {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-style: normal !important;
+  font-weight: var(--fmi-heading-weight) !important;
+  font-size: var(--fmi-heading-size) !important;
+  line-height: 1.3 !important;
+  color: var(--fmi-text) !important;
+  margin: 0 !important;
+  padding: 0;
+}
+
+/* Override global paragraph styles */
+.file-management-image p {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-style: normal !important;
+  font-weight: 400;
+  font-size: var(--fmi-body-size) !important;
+  line-height: 1.45 !important;
+  color: var(--fmi-muted) !important;
+  margin: 4px 0 0 !important;
+  padding: 0;
+}
+
+/* Responsive: stack on small screens */
+@media (max-width: 900px) {
+  .file-management-image {
+    grid-template-columns: 1fr;
+  }
+}

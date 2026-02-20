@@ -1,0 +1,138 @@
+/* Workflow Features Grid - Dark hero with background media */
+.workflow-features-grid {
+  /* Design tokens from source */
+  --wfg-bg: #000000;
+  --wfg-text: #fcfcfc;
+  --wfg-accent: #fcfcfc;
+  --wfg-border-alpha: rgba(252, 252, 252, 0.2);
+  --wfg-heading-size: 48px;
+  --wfg-heading-weight: 600;
+  --wfg-heading-line-height: 1.02;
+  --wfg-btn-radius: 100px;
+  --wfg-btn-padding: 12px 24px;
+  --wfg-min-height: 824px;
+  --wfg-content-padding-bottom: 144px;
+  --wfg-gap: 24px;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  min-height: var(--wfg-min-height);
+  background-color: var(--wfg-bg);
+  color: var(--wfg-text);
+  overflow: hidden;
+  border-radius: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* Row - overlay content on media */
+.workflow-features-grid > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr;
+  align-items: start;
+  position: relative;
+  min-height: var(--wfg-min-height);
+}
+
+/* Media column - background image spanning full block */
+.workflow-features-grid-media {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.workflow-features-grid-media picture,
+.workflow-features-grid-bg-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.workflow-features-grid-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+
+/* Content column */
+.workflow-features-grid-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 40px 0 0 56px;
+  gap: var(--wfg-gap);
+  max-width: 480px;
+}
+
+/* Heading overrides - fight global styles */
+.workflow-features-grid h2 {
+  font-size: var(--wfg-heading-size);
+  font-weight: var(--wfg-heading-weight);
+  line-height: var(--wfg-heading-line-height);
+  color: var(--wfg-text);
+  margin: 0;
+  font-family: var(--body-font-family, sans-serif);
+  font-style: normal;
+  letter-spacing: -0.02em;
+}
+
+/* CTA button - ghost/glass pill style */
+.workflow-features-grid p {
+  margin: 0;
+}
+
+.workflow-features-grid a,
+.workflow-features-grid-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: var(--wfg-btn-padding);
+  border: 1px solid var(--wfg-border-alpha);
+  border-radius: var(--wfg-btn-radius);
+  color: var(--wfg-text);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  background: transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+}
+
+.workflow-features-grid a:hover {
+  background: rgba(252, 252, 252, 0.1);
+  border-color: rgba(252, 252, 252, 0.4);
+  color: var(--wfg-text);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .workflow-features-grid {
+    --wfg-min-height: 560px;
+    --wfg-heading-size: 32px;
+    --wfg-content-padding-bottom: 64px;
+    margin: 0;
+  }
+
+  .workflow-features-grid > div {
+    grid-template-columns: 1fr;
+    min-height: var(--wfg-min-height);
+  }
+
+  .workflow-features-grid-media {
+    width: 100%;
+  }
+
+  .workflow-features-grid-content {
+    padding: 24px 24px 64px;
+  }
+}

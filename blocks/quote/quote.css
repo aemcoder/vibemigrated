@@ -1,0 +1,106 @@
+/* Quote block – "Repository Features" style from frame.io */
+
+/* Full-bleed wrapper overrides */
+.quote-wrapper {
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.quote {
+  /* Design tokens extracted from source */
+  --quote-bg-color: #000;
+  --quote-text-color: rgb(252, 252, 252);
+  --quote-heading-size: 48px;
+  --quote-body-size: 15px;
+  --quote-min-height: 824px;
+  --quote-padding-bottom: 144px;
+
+  position: relative;
+  min-height: var(--quote-min-height);
+  background-color: var(--quote-bg-color);
+  color: var(--quote-text-color);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  padding: 0;
+}
+
+/* Background image – right-aligned, vertically positioned */
+.quote .quote-bg {
+  position: absolute;
+  right: -5%;
+  top: 0;
+  width: 62%;
+  height: 120%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.quote .quote-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right top;
+  max-width: none;
+}
+
+/* Content overlay – left-aligned, vertically positioned */
+.quote .quote-content {
+  position: relative;
+  z-index: 1;
+  max-width: 620px;
+  padding: 220px 0 0 90px;
+  box-sizing: border-box;
+}
+
+/* Override global heading styles */
+.quote h2 {
+  font-size: var(--quote-heading-size);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: normal;
+  color: var(--quote-text-color);
+  margin: 0;
+  font-family: var(--heading-font-family);
+  font-style: normal;
+}
+
+/* Override global paragraph styles */
+.quote p {
+  font-size: var(--quote-body-size);
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--quote-text-color);
+  margin: 24px 0 0;
+  opacity: 0.6;
+}
+
+/* Attribution em dash styling */
+.quote em {
+  font-style: normal;
+}
+
+/* Override global link colors */
+.quote a:any-link {
+  color: var(--quote-text-color);
+}
+
+/* Responsive */
+@media (width < 900px) {
+  .quote {
+    --quote-heading-size: 32px;
+    --quote-min-height: 600px;
+    --quote-padding-bottom: 80px;
+  }
+
+  .quote .quote-content {
+    max-width: 70%;
+    padding: 40px 24px var(--quote-padding-bottom) 24px;
+  }
+
+  .quote .quote-bg {
+    width: 75%;
+    right: -10%;
+  }
+}

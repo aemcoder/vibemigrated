@@ -1,0 +1,234 @@
+/* Pricing Plans Block */
+.pricing-plans {
+  --pricing-bg: #101019;
+  --pricing-text: #fcfcfc;
+  --pricing-text-muted: rgba(252, 252, 252, 0.7);
+  --pricing-eyebrow-color: rgba(252, 252, 252, 0.55);
+  --pricing-card-bg: transparent;
+  --pricing-card-border: rgba(255, 255, 255, 0.1);
+  --pricing-button-bg: #ffffff;
+  --pricing-button-text: #000000;
+  --pricing-button-radius: 100px;
+  --pricing-card-gap: 24px;
+  --pricing-font-family: var(--body-font-family, sans-serif);
+}
+
+/* Section-level dark background */
+.pricing-plans-container {
+  background-color: var(--pricing-bg);
+}
+
+main .section:has(.pricing-plans) {
+  background-color: var(--pricing-bg);
+  margin: 0;
+  padding: 0;
+}
+
+main .section:has(.pricing-plans) > div {
+  max-width: 1380px;
+  padding: 0;
+}
+
+.pricing-plans {
+  background-color: var(--pricing-bg);
+  color: var(--pricing-text);
+  padding: 24px 0 80px;
+  font-family: var(--pricing-font-family);
+}
+
+/* Cards grid layout */
+.pricing-plans-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--pricing-card-gap);
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Individual card */
+.pricing-plan-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--pricing-card-bg);
+  padding: 0;
+  position: relative;
+  border-top: 1px solid var(--pricing-card-border);
+  padding-top: 24px;
+}
+
+/* Highlighted card (Team / Most popular) */
+.pricing-plan-card.pricing-plan-highlighted {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+/* Eyebrow text */
+.pricing-plans .pricing-plan-eyebrow,
+.pricing-plans p.pricing-eyebrow {
+  font-family: var(--pricing-font-family);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pricing-eyebrow-color);
+  margin: 0 0 8px;
+  line-height: 1.4;
+}
+
+/* Plan title (h2) */
+.pricing-plans h2 {
+  font-family: var(--pricing-font-family);
+  font-size: 36px;
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.15;
+  margin: 0 0 16px;
+  color: var(--pricing-text);
+}
+
+/* Price display */
+.pricing-plans .pricing-price,
+.pricing-plans .pricing-plan-price {
+  font-family: var(--pricing-font-family);
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--pricing-text);
+  margin: 0 0 4px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.pricing-plans .pricing-plan-price > span:first-child {
+  font-size: 44px;
+  font-weight: 600;
+}
+
+/* Price context (per member / per month) */
+.pricing-plans .pricing-context,
+.pricing-plans .pricing-plan-context {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--pricing-text-muted);
+  letter-spacing: 0.02em;
+}
+
+/* Description text */
+.pricing-plans .pricing-description,
+.pricing-plans .pricing-plan-description {
+  font-family: var(--pricing-font-family);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--pricing-text-muted);
+  margin: 6px 0 20px;
+}
+
+/* Features section title (h3) */
+.pricing-plans h3 {
+  font-family: var(--pricing-font-family);
+  font-size: 11px;
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pricing-text);
+  margin: 0 0 12px;
+  line-height: 1.4;
+}
+
+/* Feature list */
+.pricing-plans ul,
+.pricing-plans .pricing-plan-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+}
+
+.pricing-plans ul li {
+  font-family: var(--pricing-font-family);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--pricing-text);
+  padding: 5px 0;
+  border: none;
+  margin: 0;
+}
+
+/* CTA Button styling */
+.pricing-plans .pricing-plan-cta,
+.pricing-plans p.button-wrapper {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.pricing-plans a.button:any-link {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  background-color: var(--pricing-button-bg);
+  color: var(--pricing-button-text);
+  border: 1px solid var(--pricing-button-bg);
+  border-radius: var(--pricing-button-radius);
+  padding: 14px 24px;
+  font-family: var(--pricing-font-family);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.pricing-plans a.button:hover {
+  background-color: rgba(255, 255, 255, 0.9);
+  color: var(--pricing-button-text);
+  text-decoration: none;
+}
+
+/* Reset global overrides */
+.pricing-plans p {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.pricing-plans dl,
+.pricing-plans ol,
+.pricing-plans pre,
+.pricing-plans blockquote {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Responsive: 2 columns on tablet */
+@media (max-width: 1024px) {
+  .pricing-plans-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px 24px;
+  }
+}
+
+/* Responsive: 1 column on mobile */
+@media (max-width: 600px) {
+  .pricing-plans {
+    padding: 24px 16px 48px;
+  }
+
+  .pricing-plans-cards {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .pricing-plans h2 {
+    font-size: 28px;
+  }
+
+  .pricing-plans .pricing-price,
+  .pricing-plans .pricing-plan-price {
+    font-size: 36px;
+  }
+}

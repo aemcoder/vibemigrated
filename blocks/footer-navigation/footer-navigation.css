@@ -1,0 +1,157 @@
+/* Footer Navigation Block
+ * Migrated from: https://frame.io/
+ * Dark-background multi-column footer navigation with category groups
+ */
+
+/* ---- Design Tokens ---- */
+.footer-navigation {
+  --fn-bg: #0d0d1a;
+  --fn-text: #fcfcfc;
+  --fn-label-text: rgba(233, 233, 255, 0.7);
+  --fn-link-hover: #e9e9ff;
+  --fn-font-size: 14px;
+  --fn-label-size: 12px;
+  --fn-label-weight: 600;
+  --fn-line-height: 1.6;
+  --fn-column-gap: 24px;
+  --fn-padding: 48px 0 144px;
+  --fn-label-spacing: 16px;
+  --fn-link-spacing: 12px;
+}
+
+/* ---- Container ---- */
+.footer-navigation-wrapper {
+  background-color: var(--fn-bg);
+  padding: 0;
+}
+
+.footer-navigation {
+  background-color: var(--fn-bg);
+  color: var(--fn-text);
+  padding: var(--fn-padding);
+  max-width: 1280px;
+  margin: 0 auto;
+  font-size: var(--fn-font-size);
+  line-height: var(--fn-line-height);
+}
+
+/* ---- Columns Grid ---- */
+.footer-navigation .footer-navigation-columns {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--fn-column-gap);
+  padding-left: 18%;
+}
+
+/* ---- Column ---- */
+.footer-navigation .footer-navigation-column {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Category Labels ---- */
+.footer-navigation .footer-navigation-label {
+  font-size: var(--fn-label-size);
+  font-weight: var(--fn-label-weight);
+  color: var(--fn-label-text);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0 0 var(--fn-label-spacing) 0;
+  padding: 0;
+  font-family: var(--body-font-family, sans-serif);
+  font-style: normal;
+  line-height: var(--fn-line-height);
+}
+
+/* ---- Link Lists ---- */
+.footer-navigation .footer-navigation-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--fn-link-spacing);
+}
+
+.footer-navigation .footer-navigation-links li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---- Links ---- */
+.footer-navigation a:any-link {
+  color: var(--fn-text);
+  text-decoration: none;
+  font-size: var(--fn-font-size);
+  font-weight: 400;
+  line-height: var(--fn-line-height);
+  font-family: var(--body-font-family, sans-serif);
+  font-style: normal;
+  transition: color 0.2s ease;
+}
+
+.footer-navigation a:hover {
+  color: var(--fn-label-text);
+  text-decoration: none;
+}
+
+/* ---- Global Style Overrides ---- */
+.footer-navigation h1,
+.footer-navigation h2,
+.footer-navigation h3,
+.footer-navigation h4,
+.footer-navigation h5,
+.footer-navigation h6 {
+  font-family: var(--body-font-family, sans-serif) !important;
+  font-style: normal !important;
+  font-weight: var(--fn-label-weight);
+  color: var(--fn-label-text);
+  margin: 0 0 var(--fn-label-spacing) 0;
+  font-size: var(--fn-label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.footer-navigation p {
+  margin: 0 0 var(--fn-label-spacing) 0;
+  color: var(--fn-label-text);
+  font-size: var(--fn-label-size);
+  font-weight: var(--fn-label-weight);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: var(--fn-line-height);
+  font-family: var(--body-font-family, sans-serif);
+  font-style: normal;
+}
+
+.footer-navigation ul,
+.footer-navigation li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---- Outer Wrapper Background ---- */
+.footer-navigation-wrapper {
+  background-color: var(--fn-bg);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 900px) {
+  .footer-navigation .footer-navigation-columns {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px var(--fn-column-gap);
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-navigation .footer-navigation-columns {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px var(--fn-column-gap);
+  }
+
+  .footer-navigation {
+    padding: 40px 20px 64px;
+  }
+}
