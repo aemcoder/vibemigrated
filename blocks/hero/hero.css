@@ -8,9 +8,9 @@
   --hero-heading-size: 42px;
   --hero-heading-weight: 300;
   --hero-body-size: 16px;
-  --hero-line-height: 1.2;
+  --hero-heading-line-height: 48px;
   --hero-min-height: 410px;
-  --hero-content-max-width: 550px;
+  --hero-content-max-width: 500px;
   --hero-btn-radius: 2px;
   --hero-btn-padding: 15px 45px 15px 15px;
 }
@@ -30,7 +30,7 @@
   position: relative;
   min-height: var(--hero-min-height);
   background-size: cover;
-  background-position: center right;
+  background-position: center center;
   background-repeat: no-repeat;
   display: flex;
   align-items: center;
@@ -38,18 +38,16 @@
   width: 100%;
 }
 
-/* Semi-transparent overlay for text readability */
+/* Light overlay – the source image has gradient baked in, minimal overlay needed */
 .hero::before {
   content: '';
   position: absolute;
   inset: 0;
   background: linear-gradient(
     to right,
-    rgba(168, 170, 172, 0.92) 0%,
-    rgba(178, 180, 182, 0.82) 20%,
-    rgba(188, 190, 192, 0.6) 45%,
-    rgba(198, 200, 202, 0.3) 60%,
-    transparent 78%
+    rgba(196, 198, 200, 0.35) 0%,
+    rgba(200, 202, 204, 0.18) 25%,
+    transparent 50%
   );
   z-index: 1;
 }
@@ -61,7 +59,7 @@
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 40px 32px;
+  padding: 50px 40px;
 }
 
 /* Content column */
@@ -80,8 +78,8 @@
   font-style: italic !important;
   font-weight: var(--hero-heading-weight) !important;
   color: var(--hero-text-color) !important;
-  line-height: var(--hero-line-height);
-  margin: 0 0 10px;
+  line-height: var(--hero-heading-line-height);
+  margin: 28px 0 10px;
 }
 
 .hero h1 {

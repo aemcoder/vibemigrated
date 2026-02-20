@@ -1,34 +1,35 @@
 export default function decorate(block) {
-  const items = [...block.children];
-  const gridNames = ['quote', 'presentations', 'pipeline', 'cell-therapy', 'discovery', 'sustainability', 'media'];
+  const cellNames = ['quote', 'presentations', 'pipeline', 'cell-therapy', 'discovery', 'sustainability', 'media'];
+  const rows = [...block.children];
 
-  items.forEach((item, index) => {
-    item.classList.add('content-grid-item');
-    if (gridNames[index]) {
-      item.classList.add(`content-grid-item--${gridNames[index]}`);
+  rows.forEach((row, i) => {
+    const name = cellNames[i] || `item-${i}`;
+    row.classList.add('cell', `cell--${name}`);
+
+    // Get content wrapper (first child div)
+    const col = row.firstElementChild;
+    if (col) {
+      col.classList.add('cell-body');
     }
 
-    const columns = [...item.children];
-    if (columns[0]) {
-      columns[0].classList.add('content-grid-item-image');
-      const img = columns[0].querySelector('img');
-      if (img) {
-        // Use the image as a background for overlay items
-        const overlayItems = ['quote', 'presentations', 'cell-therapy', 'discovery', 'sustainability', 'media'];
-        if (overlayItems.includes(gridNames[index])) {
-          item.style.backgroundImage = `url(${img.src})`;
-          item.classList.add('content-grid-item--has-bg');
-          columns[0].remove();
-        }
+    // Move <picture> into a background wrapper
+    const picture = row.querySelector('picture');
+    if (picture) {
+      const bgDiv = document.createElement('div');
+      bgDiv.classList.add('cell-bg');
+      bgDiv.appendChild(picture);
+      row.prepend(bgDiv);
+    }
+
+    // Cell 0: add decorative quote marks before blockquote
+    if (i === 0) {
+      const bq = row.querySelector('blockquote');
+      if (bq) {
+        const icon = document.createElement('span');
+        icon.classList.add('quote-mark');
+        icon.setAttribute('aria-hidden', 'true');
+        bq.parentNode.insertBefore(icon, bq);
       }
-    }
-    if (columns[1]) {
-      columns[1].classList.add('content-grid-item-body');
-    }
-    // For items with no image column removed, re-tag the remaining child
-    const remaining = [...item.children];
-    if (remaining.length === 1 && !remaining[0].classList.contains('content-grid-item-body')) {
-      remaining[0].classList.add('content-grid-item-body');
     }
   });
 }

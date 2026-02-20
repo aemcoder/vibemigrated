@@ -5,12 +5,12 @@
    ========================================================================== */
 .header.block {
   /* Layout */
-  --header-section-padding: 0 1.5rem;
+  --header-section-padding: 0 1.25rem;
   --header-background: #fff;
-  --header-max-width: 1280px;
+  --header-max-width: 1200px;
 
   /* Navigation */
-  --header-nav-gap: 0;
+  --header-nav-gap: 1.5rem;
   --header-nav-font-size: 0.875rem;
   --header-nav-font-weight: 400;
 
@@ -30,34 +30,8 @@
   background: var(--header-background);
   position: relative;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.4;
-}
-
-/* Reset global overrides within header */
-.header.block .header.block p {
-  margin: 0 !important;
-}
-
-.header.block .header.block a,
-.header.block .header.block a:any-link {
-  color: inherit !important;
-  text-decoration: none !important;
-}
-
-.header.block .header.block a:hover {
-  text-decoration: underline !important;
-}
-
-.header.block .header.block ul {
-  margin: 0;
-  padding: 0;
-}
-
-/* Override global link color variable within header */
-.header.block {
-  --link-color: inherit;
-  --link-hover-color: inherit;
+  border-bottom: 2px solid;
+  border-image: linear-gradient(90deg, #830051, #d70032) 1;
 }
 
 /* ==========================================================================
@@ -79,7 +53,6 @@ header:has(.header.block) {
   padding: var(--header-section-padding);
   max-width: var(--header-max-width);
   margin: 0 auto;
-  min-height: 0;
 }
 
 .header.block .header-section-content {
@@ -89,41 +62,37 @@ header:has(.header.block) {
 /* ==========================================================================
    Brand Section
    ========================================================================== */
-.header.block .header.block .header-brand {
-  border-bottom: 3px solid;
-  border-image: linear-gradient(to right, #830051, #f0ab00) 1;
-  padding-top: 0.5rem;
-  padding-bottom: 0.375rem;
+.header.block .header-brand {
+  padding: 0.5rem 0;
 }
 
-.header.block .header.block .header-brand .header-section-content {
+.header.block .header-brand .header-section-content {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.header.block .header.block .header-brand img {
-  max-height: 40px;
+.header.block .header-brand img {
+  max-height: 32px;
   width: auto;
 }
 
-.header.block .header.block .header-brand p {
+.header.block .header-brand p {
   margin: 0;
-  line-height: 1.2;
 }
 
-.header.block .header.block .header-brand p:last-of-type {
+.header.block .header-brand p:last-of-type {
   font-size: 0.75rem;
-  color: #5c5c5c;
+  color: #333;
 }
 
-.header.block .header.block .header-brand p:last-of-type a,
-.header.block .header.block .header-brand p:last-of-type a:any-link {
-  color: #5c5c5c !important;
-  text-decoration: none !important;
+.header.block .header-brand p:last-of-type a,
+.header.block .header-brand p:last-of-type a:any-link {
+  color: #333;
+  text-decoration: none;
 }
 
-.header.block .header.block .header-brand p:last-of-type a:hover {
+.header.block .header-brand p:last-of-type a:hover {
   text-decoration: underline;
 }
 
@@ -139,22 +108,25 @@ header:has(.header.block) {
    Utility Section
    ========================================================================== */
 .header.block .header-utility {
-  font-size: 0.875rem;
+  font-size: 0.75rem;
+  color: #333;
+  padding: 0.25rem 0;
 }
 
 .header.block .header-utility ul {
   display: flex;
-  gap: 1.5rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
+  gap: 1.25rem;
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
   justify-content: flex-end;
+  align-items: center;
 }
 
 .header.block .header-utility a,
 .header.block .header-utility a:any-link {
   text-decoration: none;
-  color: inherit;
+  color: #333;
 }
 
 .header.block .header-utility a:hover {
@@ -168,6 +140,8 @@ header:has(.header.block) {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  background: #f8f8f8;
+  padding: 0 1.25rem;
 }
 
 .header.block .header-main-nav .header-section-content {
@@ -228,9 +202,9 @@ header:has(.header.block) {
 .header.block .header-nav-list {
   display: flex;
   gap: var(--header-nav-gap);
-  list-style: none;
-  margin: 0;
-  padding: 0;
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 .header.block .header-nav-item {
@@ -243,18 +217,17 @@ header:has(.header.block) {
 .header.block .header-nav-item > p > a,
 .header.block .header-nav-item > p > a:any-link {
   display: block;
-  padding: 0.625rem 1.1rem;
+  padding: 0.75rem 0;
   font-size: var(--header-nav-font-size);
   font-weight: var(--header-nav-font-weight);
-  text-decoration: none !important;
-  color: #3c3c3c !important;
-  white-space: nowrap;
+  text-decoration: none;
+  color: #2d2d2d !important;
+  letter-spacing: 0.02em;
 }
 
 .header.block .header-nav-item > a:hover,
 .header.block .header-nav-item > p > a:hover {
-  color: #830051 !important;
-  text-decoration: none !important;
+  text-decoration: underline;
 }
 
 /* Dropdown indicator for items with children */
@@ -263,12 +236,12 @@ header:has(.header.block) {
 .header.block .header-nav-item.has-dropdown > p > a::after {
   content: '';
   display: inline-block;
-  width: 8px;
-  height: 0;
-  margin-left: 0.4em;
-  border: none;
-  border-bottom: 2px solid #830051;
-  transform: none;
+  width: 0.4em;
+  height: 0.4em;
+  margin-left: 0.5em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
   vertical-align: middle;
 }
 
@@ -309,14 +282,12 @@ header:has(.header.block) {
   display: block;
   padding: 0.5rem 0;
   text-decoration: none;
-  color: #3c3c3c;
+  color: inherit;
   white-space: nowrap;
-  font-size: 0.8125rem;
 }
 
 .header.block .header-dropdown--simple a:hover {
-  text-decoration: none;
-  color: #830051;
+  text-decoration: underline;
 }
 
 /* ==========================================================================
@@ -454,7 +425,7 @@ header:has(.header.block) {
   }
 
   .header.block .header-nav-list {
-    justify-content: flex-start;
+    justify-content: center;
   }
 
   .header.block .header-menu-toggle {
