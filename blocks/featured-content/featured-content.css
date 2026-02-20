@@ -1,489 +1,376 @@
-/* Featured Content Block - AstraZeneca Homepage Grid */
+/* Featured Content Grid Block — AstraZeneca Homepage */
 
-/* Design tokens from source */
+/* ---- Design Tokens ---- */
 .featured-content {
-  --fc-font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --fc-text-white: #fff;
-  --fc-text-dark: #3c4242;
-  --fc-bg-navy: #0d1e42;
-  --fc-bg-dark-overlay: rgba(0, 0, 0, 0.35);
-  --fc-link-padding: 15px 45px 15px 15px;
-  --fc-border-radius: 2px;
-  --fc-heading-size: 23px;
-  --fc-heading-weight: 400;
-  --fc-body-size: 16px;
-  --fc-body-line-height: 20px;
+  --fc-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --fc-white: #fff;
+  --fc-dark: #3c4242;
+  --fc-navy: #1e225c;
+  --fc-gold: #c8910a;
   --fc-gap: 4px;
 }
 
-/* Expand parent section to allow full-width grid */
+/* ---- Expand parent section ---- */
 .featured-content-container {
   max-width: 1280px !important;
   padding: 0 !important;
 }
 
-/* Reset global styles */
+main > .section > .featured-content-wrapper {
+  max-width: 1280px !important;
+  padding: 0 !important;
+}
+
+/* ---- Global style resets ---- */
 .featured-content,
 .featured-content * {
   box-sizing: border-box;
 }
 
-.featured-content {
-  font-family: var(--fc-font-family);
-  font-size: var(--fc-body-size);
-  line-height: var(--fc-body-line-height);
-  width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0;
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  grid-template-rows: auto auto auto;
-  gap: var(--fc-gap);
-}
-
-/* Each card is a grid cell */
-.featured-content-card {
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-template-rows: 1fr;
-  min-height: 260px;
-}
-
-/* Row 1 layout: 2 cards (2/3 + 1/3) */
-.featured-content-card-1 {
-  grid-column: 1 / 2;
-  grid-row: 1 / 2;
-  min-height: 340px;
-}
-
-.featured-content-card-2 {
-  grid-column: 2 / 3;
-  grid-row: 1 / 2;
-  min-height: 340px;
-}
-
-/* Row 2 layout: 3 cards - need a sub-grid trick */
-/* Override the main 2-column grid for row 2 */
-.featured-content-card-3 {
-  grid-column: 1 / 3;
-  grid-row: 2 / 3;
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-template-rows: 1fr;
-  max-width: calc((100% - 4px) * 0.25);
-  min-height: 260px;
-}
-
-.featured-content-card-4 {
-  grid-column: 1 / 3;
-  grid-row: 2 / 3;
-  min-height: 260px;
-}
-
-.featured-content-card-5 {
-  grid-column: 1 / 3;
-  grid-row: 2 / 3;
-  min-height: 260px;
-}
-
-/* Row 3 layout: 2 cards (2/3 + 1/3) */
-.featured-content-card-6 {
-  grid-column: 1 / 2;
-  grid-row: 3 / 4;
-  min-height: 260px;
-}
-
-.featured-content-card-7 {
-  grid-column: 2 / 3;
-  grid-row: 3 / 4;
-  min-height: 260px;
-}
-
-/* Actually, let's use a proper 12-column grid for the complex layout */
-.featured-content {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  grid-template-rows: auto auto auto;
-  gap: var(--fc-gap);
-}
-
-/* Row 1 */
-.featured-content-card-1 {
-  grid-column: 1 / 9;
-  grid-row: 1;
-  min-height: 460px;
-}
-
-.featured-content-card-2 {
-  grid-column: 9 / 13;
-  grid-row: 1;
-  min-height: 460px;
-}
-
-/* Row 2 */
-.featured-content-card-3 {
-  grid-column: 1 / 4;
-  grid-row: 2;
-  min-height: 345px;
-  max-width: none;
-}
-
-.featured-content-card-4 {
-  grid-column: 4 / 10;
-  grid-row: 2;
-  min-height: 345px;
-}
-
-.featured-content-card-5 {
-  grid-column: 10 / 13;
-  grid-row: 2;
-  min-height: 345px;
-}
-
-/* Row 3 */
-.featured-content-card-6 {
-  grid-column: 1 / 9;
-  grid-row: 3;
-  min-height: 345px;
-}
-
-.featured-content-card-7 {
-  grid-column: 9 / 13;
-  grid-row: 3;
-  min-height: 345px;
-}
-
-/* Image layer - covers entire card */
-.featured-content-card-image {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  grid-column: 1;
-  grid-row: 1;
-}
-
-.featured-content-card-image picture,
-.featured-content-card-image img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-/* Dark overlay for readability on image cards */
-.featured-content-card::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: var(--fc-bg-dark-overlay);
-  z-index: 1;
-  pointer-events: none;
-}
-
-/* Body text layer - on top of image */
-.featured-content-card-body {
-  position: relative;
-  z-index: 2;
-  grid-column: 1;
-  grid-row: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 20px 24px;
-  color: var(--fc-text-white);
-}
-
-/* Typography overrides */
+.featured-content h1,
+.featured-content h2,
 .featured-content h3,
-.featured-content h2 {
-  font-family: var(--fc-font-family) !important;
+.featured-content h4,
+.featured-content h5,
+.featured-content h6 {
+  font-family: var(--fc-font) !important;
   font-style: normal !important;
-  font-weight: var(--fc-heading-weight) !important;
-  font-size: var(--fc-heading-size);
-  line-height: 30px;
-  color: var(--fc-text-white);
-  margin: 0 0 8px;
+  font-weight: 400 !important;
+  margin: 0 0 6px;
+  color: var(--fc-white);
+  line-height: 1.3;
 }
 
 .featured-content p {
-  font-family: var(--fc-font-family) !important;
-  font-size: var(--fc-body-size);
-  line-height: var(--fc-body-line-height);
-  color: var(--fc-text-white);
+  font-family: var(--fc-font) !important;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--fc-white);
   margin: 0 0 8px;
+}
+
+.featured-content a:any-link,
+.featured-content a.button:any-link {
+  all: unset;
+  cursor: pointer;
+  color: var(--fc-white) !important;
+  font-family: var(--fc-font) !important;
+  font-size: 14px;
+}
+
+.featured-content a:hover {
+  text-decoration: underline !important;
 }
 
 .featured-content .button-container {
   display: contents;
 }
 
-.featured-content a.button {
-  all: unset;
-  cursor: pointer;
-  color: var(--fc-text-white) !important;
-  font-family: var(--fc-font-family) !important;
-  font-size: 15px;
+.featured-content p.button-container {
+  margin: 0;
 }
 
-.featured-content em {
-  font-style: italic;
-  font-size: 14px;
-  opacity: 0.85;
+/* ---- 12-Column Grid ---- */
+.featured-content {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto auto auto;
+  gap: var(--fc-gap);
+  max-width: 1280px;
+  margin: 0 auto;
+  font-family: var(--fc-font);
 }
 
-/* CTA Links */
-.featured-content .featured-content-cta {
-  margin-top: auto;
-  margin-bottom: 0;
+/* ---- Common Item Styles ---- */
+.featured-content-item {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
 }
 
-.featured-content .featured-content-cta a,
-.featured-content a {
-  color: var(--fc-text-white) !important;
-  text-decoration: none;
-  font-family: var(--fc-font-family) !important;
-  font-size: 15px;
-  font-weight: 400;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: none !important;
-  border: none !important;
-  padding: 0 !important;
-  border-radius: 0 !important;
-  white-space: nowrap;
+.featured-content-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
 }
 
-.featured-content .featured-content-cta a:hover {
-  text-decoration: underline;
+.featured-content-image picture,
+.featured-content-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.featured-content .icon-arrow {
-  font-size: 20px;
-  line-height: 1;
-  margin-left: 4px;
+.featured-content-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+  color: var(--fc-white);
 }
 
-/* Card 1 - CEO Quote: special layout with text on right side */
-.featured-content-card-1 .featured-content-card-body {
+/* Default dark gradient overlay */
+.featured-content-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.1) 40%, transparent 65%);
+}
+
+/* ==========================
+   PANEL 1 — CEO Quote
+   ========================== */
+.featured-content-item-1 {
+  grid-column: 1 / 9;
+  grid-row: 1;
+  min-height: 460px;
+}
+
+.featured-content-item-1::after {
+  background: linear-gradient(to right, transparent 30%, rgba(255,255,255,0.85) 45%, rgba(255,255,255,0.93) 100%);
+}
+
+.featured-content-item-1 .featured-content-body {
   justify-content: center;
-  padding: 30px 30px 30px 50%;
+  padding: 32px 24px 32px 48%;
 }
 
-.featured-content-card-1::after {
-  background: linear-gradient(to right, transparent 30%, rgba(255, 255, 255, 0.88) 45%, rgba(255, 255, 255, 0.92) 100%);
-}
-
-.featured-content-card-1 .featured-content-card-body p {
-  color: var(--fc-text-dark);
-  font-size: 15px;
-  line-height: 22px;
-}
-
-.featured-content-card-1 .featured-content-card-body em {
-  color: var(--fc-text-dark);
-  font-size: 13px;
-}
-
-.featured-content-card-1 h3 {
-  display: none;
-}
-
-/* Quote decorative marks for card 1 */
-.featured-content-card-1 .featured-content-card-body::before {
+.featured-content-item-1 .featured-content-body::before {
   content: '\201C\201C';
   font-size: 40px;
   line-height: 1;
-  color: #c8910a;
+  color: var(--fc-gold);
   font-weight: 700;
-  margin-bottom: 4px;
   letter-spacing: -4px;
+  margin-bottom: 6px;
 }
 
-/* Card 1 CTA styled as button */
-.featured-content-card-1 .featured-content-cta a {
-  color: var(--fc-text-dark) !important;
-  background: transparent !important;
-  border: 2px solid var(--fc-text-dark) !important;
-  padding: 12px 40px 12px 15px !important;
-  border-radius: var(--fc-border-radius) !important;
-  font-size: 16px;
+.featured-content-item-1 .featured-content-body p {
+  color: var(--fc-dark);
+  font-size: 14.5px;
+  line-height: 1.5;
+  font-style: italic;
+}
+
+.featured-content-item-1 .featured-content-body p em {
+  font-style: normal;
+  font-size: 12px;
+  color: #666;
+  display: block;
+  margin-top: 4px;
+}
+
+/* CTA button in CEO panel */
+.featured-content-item-1 .featured-content-body p:last-child {
+  margin-top: 14px;
+}
+
+.featured-content-item-1 .featured-content-body p:last-child a,
+.featured-content-item-1 .featured-content-body p:last-child a.button {
+  color: var(--fc-dark) !important;
+  border: 2px solid var(--fc-dark) !important;
+  padding: 10px 40px 10px 14px !important;
+  font-size: 15px !important;
   font-weight: 500;
+  display: inline-block !important;
   position: relative;
+  white-space: nowrap;
 }
 
-.featured-content-card-1 .featured-content-cta .icon-arrow {
+.featured-content-item-1 .featured-content-body p:last-child a::after {
+  content: "›";
   position: absolute;
-  right: 15px;
+  right: 14px;
   top: 50%;
   transform: translateY(-50%);
   font-size: 22px;
 }
 
-/* Card 2 - Latest Presentations */
-.featured-content-card-2::after {
-  background: rgba(0, 0, 0, 0.25);
+/* ==========================
+   PANEL 2 — Latest Presentations
+   ========================== */
+.featured-content-item-2 {
+  grid-column: 9 / 13;
+  grid-row: 1;
+  min-height: 460px;
 }
 
-.featured-content-card-2 .featured-content-card-body {
+.featured-content-item-2::after {
+  background: rgba(0,0,0,0.2);
+}
+
+.featured-content-item-2 .featured-content-body {
   justify-content: space-between;
-  padding: 24px 20px;
+  padding: 20px;
 }
 
-.featured-content-card-2 h3 {
-  font-size: 26px;
+.featured-content-item-2 h3 {
+  font-size: 24px;
   font-weight: 700 !important;
-  margin-bottom: 6px;
 }
 
-.featured-content-card-2 .featured-content-cta {
-  margin-top: auto;
+.featured-content-item-2 p {
+  font-size: 14px;
 }
 
-/* Card 3 - Pipeline Stats (navy bg, no image) */
-.featured-content-card-3 {
-  background-color: var(--fc-bg-navy);
+/* ==========================
+   PANEL 3 — Pipeline Stats
+   ========================== */
+.featured-content-item-3 {
+  grid-column: 1 / 4;
+  grid-row: 2;
+  min-height: 360px;
+  background-color: var(--fc-navy);
 }
 
-.featured-content-card-3::after {
+.featured-content-item-3::after {
   display: none;
 }
 
-.featured-content-card-3 .featured-content-card-body {
+.featured-content-item-3 .featured-content-image {
+  display: none;
+}
+
+.featured-content-item-3 .featured-content-body {
   justify-content: center;
   padding: 24px 20px;
 }
 
-.featured-content-card-3 .featured-content-stat-number {
-  font-size: 80px;
-  font-weight: 700;
+.featured-content-item-3 p {
+  font-size: 17px;
+  line-height: 1.3;
+  margin-bottom: 0;
+}
+
+.featured-content-item-3 h2 {
+  font-size: 72px;
+  font-weight: 300 !important;
   line-height: 1;
-  display: block;
   margin: 4px 0;
-  color: var(--fc-text-white);
 }
 
-.featured-content-card-3 p {
-  font-size: 18px;
-  line-height: 24px;
+.featured-content-item-3 p:last-child {
+  margin-top: 14px;
 }
 
-/* Card 4 - Cell therapy */
-.featured-content-card-4::after {
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, transparent 50%);
+.featured-content-item-3 p:last-child a {
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: underline;
 }
 
-.featured-content-card-4 .featured-content-card-body {
+/* ==========================
+   PANEL 4 — Cell Therapy
+   ========================== */
+.featured-content-item-4 {
+  grid-column: 4 / 10;
+  grid-row: 2;
+  min-height: 360px;
+}
+
+.featured-content-item-4 .featured-content-body {
   justify-content: flex-end;
   padding: 16px 20px;
 }
 
-.featured-content-card-4 h3 {
-  display: none;
+.featured-content-item-4 p {
+  font-size: 14px;
+  margin: 0;
 }
 
-/* Card 5 - Science centres */
-.featured-content-card-5::after {
-  background: rgba(0, 0, 0, 0.35);
+/* ==========================
+   PANEL 5 — Discovery Centre
+   ========================== */
+.featured-content-item-5 {
+  grid-column: 10 / 13;
+  grid-row: 2;
+  min-height: 360px;
 }
 
-.featured-content-card-5 .featured-content-card-body {
-  justify-content: flex-start;
-  padding: 20px 16px;
+.featured-content-item-5::after {
+  background: rgba(0,0,0,0.35);
 }
 
-.featured-content-card-5 h3 {
-  display: none;
+.featured-content-item-5 .featured-content-body {
+  justify-content: space-between;
+  padding: 16px 14px;
 }
 
-.featured-content-card-5 p {
+.featured-content-item-5 h3 {
   font-size: 15px;
-  line-height: 20px;
+  line-height: 1.35;
 }
 
-/* Card 6 - Sustainability */
-.featured-content-card-6::after {
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, transparent 50%);
+.featured-content-item-5 p {
+  font-size: 13px;
 }
 
-.featured-content-card-6 .featured-content-card-body {
+/* ==========================
+   PANEL 6 — Sustainability
+   ========================== */
+.featured-content-item-6 {
+  grid-column: 1 / 9;
+  grid-row: 3;
+  min-height: 340px;
+}
+
+.featured-content-item-6 .featured-content-body {
   justify-content: flex-end;
-  padding: 24px 24px;
+  padding: 24px;
 }
 
-.featured-content-card-6 h3 {
-  font-size: 26px;
-  font-weight: 400 !important;
+.featured-content-item-6 h3 {
+  font-size: 22px;
 }
 
-.featured-content-card-6 h3 ~ p:not(.featured-content-cta) {
-  display: none;
+/* ==========================
+   PANEL 7 — Media Centre
+   ========================== */
+.featured-content-item-7 {
+  grid-column: 9 / 13;
+  grid-row: 3;
+  min-height: 340px;
 }
 
-/* Card 7 - Media Centre */
-.featured-content-card-7::after {
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, transparent 50%);
-}
-
-.featured-content-card-7 .featured-content-card-body {
+.featured-content-item-7 .featured-content-body {
   justify-content: flex-end;
   padding: 16px 20px;
 }
 
-.featured-content-card-7 h3 {
-  display: none;
+.featured-content-item-7 h3 {
+  font-size: 15px;
 }
 
-/* Responsive - tablet */
-@media (max-width: 1024px) {
-  .featured-content {
-    grid-template-columns: repeat(6, 1fr);
-  }
-
-  .featured-content-card-1 { grid-column: 1 / 5; }
-  .featured-content-card-2 { grid-column: 5 / 7; }
-  .featured-content-card-3 { grid-column: 1 / 3; }
-  .featured-content-card-4 { grid-column: 3 / 6; }
-  .featured-content-card-5 { grid-column: 6 / 7; }
-  .featured-content-card-6 { grid-column: 1 / 5; }
-  .featured-content-card-7 { grid-column: 5 / 7; }
-
-  .featured-content-card-1 .featured-content-card-body {
-    padding: 20px 20px 20px 45%;
-  }
-}
-
-/* Responsive - mobile */
-@media (max-width: 768px) {
+/* ==========================
+   Responsive — Mobile
+   ========================== */
+@media (max-width: 899px) {
   .featured-content {
     grid-template-columns: 1fr;
     grid-template-rows: auto;
   }
 
-  .featured-content-card,
-  .featured-content-card-1,
-  .featured-content-card-2,
-  .featured-content-card-3,
-  .featured-content-card-4,
-  .featured-content-card-5,
-  .featured-content-card-6,
-  .featured-content-card-7 {
-    grid-column: 1 / -1;
-    min-height: 220px;
+  .featured-content-item-1,
+  .featured-content-item-2,
+  .featured-content-item-3,
+  .featured-content-item-4,
+  .featured-content-item-5,
+  .featured-content-item-6,
+  .featured-content-item-7 {
+    grid-column: 1;
+    grid-row: auto;
+    min-height: 240px;
   }
 
-  .featured-content-card-1 .featured-content-card-body {
+  .featured-content-item-1 .featured-content-body {
     padding: 20px;
-    justify-content: flex-end;
+    max-width: 100%;
   }
 }
