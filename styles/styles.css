@@ -24,13 +24,13 @@
   --heading-font-size-xxl: 44px;
   --heading-font-size-xl: 30px;
   --heading-font-size-l: 12px;
-  --heading-font-size-m: 22px;
+  --heading-font-size-m: 10px;
   --heading-font-size-s: 10px;
   --heading-font-size-xs: 15px;
   --nav-height: 64px;
 }
 /* fallback fonts */@font-face {
-  font-family:"NeueMachinaInktrap Fallback";font-style:normal;font-weight:400;src:local("Arial");ascent-override:73.5%;descent-override:23.0%;line-gap-override:6.0%;size-adjust:104.6%;
+  font-family:"Unknown Fallback";font-style:normal;font-weight:400;src:local("Arial");ascent-override:73.5%;descent-override:23.0%;line-gap-override:6.0%;size-adjust:104.6%;
 }
 
 @media (width>=900px) {
@@ -41,7 +41,7 @@
     --heading-font-size-xxl: 80px;
     --heading-font-size-xl: 48px;
     --heading-font-size-l: 12px;
-    --heading-font-size-m: 22px;
+    --heading-font-size-m: 10px;
     --heading-font-size-s: 10px;
     --heading-font-size-xs: 15px;
   }

@@ -8,7 +8,7 @@
 
 @font-face {
   font-family: NeueMachinaInktrap;
-  src: url('/fonts/neuemachinainktrap-400-normal.woff') format('woff');
+  src: url('/fonts/neuemachinainktrap-400-normal.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -16,7 +16,7 @@
 
 @font-face {
   font-family: Unknown;
-  src: url('/fonts/unknown-400-normal.woff2') format('woff2');
+  src: url('/fonts/unknown-400-normal.woff') format('woff');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
