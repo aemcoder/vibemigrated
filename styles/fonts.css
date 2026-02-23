@@ -1,15 +1,15 @@
 @font-face {
-  font-family: Syncopate;
-  src: url('/fonts/syncopate-700-normal.woff2') format('woff2');
-  font-weight: 700;
+  font-family: "Instrument Sans";
+  src: url('/fonts/instrument-sans-400-700-normal.woff2') format('woff2');
+  font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Instrument Sans";
-  src: url('/fonts/instrument-sans-400-700-normal.woff2') format('woff2');
-  font-weight: 400 700;
+  font-family: Syncopate;
+  src: url('/fonts/syncopate-700-normal.woff2') format('woff2');
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
