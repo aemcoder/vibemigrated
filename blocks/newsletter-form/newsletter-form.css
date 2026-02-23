@@ -1,0 +1,142 @@
+/* Newsletter Form Block */
+.newsletter-form-container .newsletter-form-wrapper {
+  max-width: unset;
+  padding: 0;
+}
+
+.newsletter-form {
+  --nf-bg: #000000;
+  --nf-text: #ffffff;
+  --nf-heading-size: 56px;
+  --nf-body-size: 16px;
+  --nf-padding-y: 48px;
+  --nf-padding-x: 24px;
+  --nf-btn-bg: #ffffff;
+  --nf-btn-text: #000000;
+  --nf-btn-radius: 2.4em;
+
+  position: relative;
+  background-color: var(--nf-bg);
+  color: var(--nf-text);
+  padding: var(--nf-padding-y) var(--nf-padding-x);
+  min-height: 559px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
+  overflow: hidden;
+  font-size: 16px;
+  line-height: 25.6px;
+}
+
+/* Background image */
+.newsletter-form > picture.newsletter-form-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.newsletter-form > picture.newsletter-form-bg img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+/* Content area */
+.newsletter-form .newsletter-form-content {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 8px;
+}
+
+/* Headings */
+.newsletter-form h1,
+.newsletter-form h2,
+.newsletter-form h3 {
+  font-family: var(--heading-font-family);
+  font-weight: 700;
+  font-style: normal;
+  color: var(--nf-text);
+  text-transform: uppercase;
+  line-height: 1.15;
+  margin-top: 0;
+  margin-bottom: 0.5em;
+  letter-spacing: 0.02em;
+}
+
+.newsletter-form h1 {
+  font-size: var(--nf-heading-size);
+  max-width: 580px;
+}
+
+.newsletter-form h2 {
+  font-size: var(--nf-heading-size);
+  max-width: 580px;
+}
+
+/* Body text */
+.newsletter-form p {
+  font-family: var(--body-font-family);
+  font-size: var(--nf-body-size);
+  font-weight: 400;
+  color: var(--nf-text);
+  line-height: 1.6;
+  margin-top: 0.8em;
+  margin-bottom: 0.25em;
+  max-width: 580px;
+  opacity: 0.85;
+}
+
+/* CTA Button */
+.newsletter-form .button-wrapper {
+  margin-top: 24px;
+}
+
+.newsletter-form a.button:any-link {
+  background-color: var(--nf-btn-bg);
+  color: var(--nf-btn-text);
+  border: 2px solid var(--nf-btn-bg);
+  border-radius: var(--nf-btn-radius);
+  padding: 0.6em 1.5em;
+  font-family: var(--body-font-family);
+  font-weight: 500;
+  font-size: var(--nf-body-size);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+
+.newsletter-form a.button:hover {
+  background-color: transparent;
+  color: var(--nf-btn-bg);
+  border-color: var(--nf-btn-bg);
+  text-decoration: none;
+}
+
+/* Remove default section margins when inside inverse-section */
+.section.inverse-section .newsletter-form-container {
+  margin: 0;
+}
+
+@media (width < 900px) {
+  .newsletter-form {
+    --nf-padding-y: 48px;
+    --nf-padding-x: 16px;
+    min-height: 300px;
+  }
+
+  .newsletter-form h1 {
+    font-size: var(--heading-font-size-xxl, 32px);
+  }
+
+  .newsletter-form h2 {
+    font-size: var(--heading-font-size-xl, 28px);
+  }
+}

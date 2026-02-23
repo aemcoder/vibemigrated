@@ -1,0 +1,167 @@
+/* Footer Links Block - Design tokens from source */
+.footer-links {
+  --fl-bg: #000000;
+  --fl-text: #ffffff;
+  --fl-heading-color: #999999;
+  --fl-heading-size: 14px;
+  --fl-heading-weight: 700;
+  --fl-body-size: 16px;
+  --fl-padding-v: 80px;
+  --fl-padding-h: 0px;
+  --fl-line-height: 1.6;
+  --fl-heading-line-height: 1.1;
+
+  background-color: var(--fl-bg) !important;
+  color: var(--fl-text) !important;
+  padding: var(--fl-padding-v) var(--fl-padding-h) !important;
+  font-family: var(--body-font-family, "Instrument Sans", sans-serif) !important;
+  font-size: var(--fl-body-size) !important;
+  line-height: var(--fl-line-height) !important;
+  margin: 0 !important;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* Make parent section full-width with black bg too */
+.footer-links-wrapper,
+.section:has(.footer-links) {
+  background-color: #000000;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.section:has(.footer-links) > div {
+  max-width: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Row layout: 4-column grid */
+.footer-links > div {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Override ALL global heading styles inside footer-links */
+.footer-links h1,
+.footer-links h2,
+.footer-links h3,
+.footer-links h4,
+.footer-links h5,
+.footer-links h6 {
+  font-family: var(--body-font-family, "Instrument Sans", sans-serif) !important;
+  font-size: var(--fl-heading-size) !important;
+  font-weight: var(--fl-heading-weight) !important;
+  font-style: normal !important;
+  line-height: var(--fl-heading-line-height) !important;
+  color: var(--fl-heading-color) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 16px 0 !important;
+  scroll-margin: 0;
+}
+
+/* Override global link styles */
+.footer-links a:any-link {
+  color: var(--fl-text) !important;
+  text-decoration: none !important;
+  font-size: var(--fl-body-size);
+  font-weight: 400;
+}
+
+.footer-links a:hover {
+  color: var(--fl-text) !important;
+  text-decoration: none !important;
+  opacity: 0.8;
+}
+
+/* Reset list styles */
+.footer-links ul {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.footer-links li {
+  margin: 0 !important;
+  padding: 0;
+}
+
+/* Override global p/ul/ol margins */
+.footer-links p,
+.footer-links dl,
+.footer-links ol,
+.footer-links pre,
+.footer-links blockquote {
+  margin: 0 !important;
+}
+
+/* Navigation columns */
+.footer-links-nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-links-nav li {
+  line-height: var(--fl-line-height);
+}
+
+/* Brand column: logo heading */
+.footer-links-brand h2 {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: var(--fl-text) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 24px !important;
+}
+
+/* Social icons */
+.footer-links-social {
+  display: flex !important;
+  flex-direction: row !important;
+  gap: 12px;
+  align-items: center;
+}
+
+.footer-links-social li {
+  display: inline-flex !important;
+}
+
+.footer-links-social a:any-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #333333;
+  color: var(--fl-text) !important;
+  transition: background-color 0.2s;
+  font-size: 0;
+  overflow: hidden;
+}
+
+.footer-links-social a:hover {
+  background-color: #555555;
+  opacity: 1;
+}
+
+/* Responsive */
+@media (max-width: 899px) {
+  .footer-links > div {
+    grid-template-columns: 1fr !important;
+    gap: 40px;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1199px) {
+  .footer-links > div {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 32px;
+  }
+}
