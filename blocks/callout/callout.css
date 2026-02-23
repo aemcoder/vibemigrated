@@ -1,0 +1,57 @@
+/* Callout Block */
+.callout {
+  --callout-text-color: #000000;
+  --callout-bg: transparent;
+  --callout-heading-size: 40px;
+  --callout-heading-weight: 700;
+  --callout-heading-line-height: 44px;
+  --callout-body-size: 18px;
+  --callout-body-line-height: 28.8px;
+  --callout-spacing: 12px;
+  --callout-margin-bottom: 128px;
+
+  text-align: center;
+  background: var(--callout-bg);
+  color: var(--callout-text-color);
+  margin-bottom: var(--callout-margin-bottom);
+  padding: 0;
+  font-size: 16px;
+  line-height: 25.6px;
+  max-width: 1152px;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+.callout > div {
+  padding: 0;
+  margin: 0;
+}
+
+.callout-wrapper {
+  padding: 0;
+  margin: 0;
+}
+
+/* Override global heading styles */
+.callout h2 {
+  font-family: var(--body-font-family, 'Instrument Sans', sans-serif);
+  font-style: normal;
+  font-size: var(--callout-heading-size);
+  font-weight: var(--callout-heading-weight);
+  line-height: var(--callout-heading-line-height);
+  color: var(--callout-text-color);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: normal;
+}
+
+/* Override global paragraph styles */
+.callout p {
+  font-family: var(--body-font-family, 'Instrument Sans', sans-serif);
+  font-size: var(--callout-body-size);
+  font-weight: 400;
+  line-height: var(--callout-body-line-height);
+  color: var(--callout-text-color);
+  margin: var(--callout-spacing) 0 0;
+}

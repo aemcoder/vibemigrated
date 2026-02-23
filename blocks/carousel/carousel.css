@@ -1,0 +1,147 @@
+/* Carousel Block */
+.carousel {
+  --carousel-bg: #000000;
+  --carousel-text: #ffffff;
+  --carousel-heading-size: 56px;
+  --carousel-heading-weight: 700;
+  --carousel-heading-line-height: 1.1;
+  --carousel-body-size: 16px;
+  --carousel-body-line-height: 1.6;
+  --carousel-padding-y: 128px;
+  --carousel-padding-x: 64px;
+  --carousel-content-max-width: 600px;
+  --carousel-btn-bg: #ffffff;
+  --carousel-btn-text: #000000;
+  --carousel-btn-radius: 9999px;
+  --carousel-btn-padding: 12px 24px;
+
+  background-color: var(--carousel-bg);
+  color: var(--carousel-text);
+  font-size: 16px;
+  line-height: 1.6;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+/* Remove default section margins/padding — override EDS section constraints */
+.carousel-container,
+.carousel-wrapper {
+  max-width: unset;
+  padding: 0;
+}
+
+/* Override section div max-width constraint */
+.section > .carousel-wrapper {
+  max-width: unset;
+  padding: 0;
+}
+
+/* Slide row */
+.carousel > div {
+  position: relative;
+  min-height: 500px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: flex-start;
+}
+
+.carousel > div.carousel-slide {
+  min-height: 815px;
+}
+
+/* Dark overlay on the background image */
+.carousel > div.carousel-slide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 1;
+}
+
+/* Inner cell */
+.carousel > div > div {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: var(--carousel-padding-y) var(--carousel-padding-x);
+}
+
+/* Overlay content wrapper */
+.carousel-slide-overlay {
+  max-width: var(--carousel-content-max-width);
+}
+
+/* Heading overrides (override global Syncopate styles) */
+.carousel h1,
+.carousel h2,
+.carousel h3,
+.carousel h4,
+.carousel h5,
+.carousel h6 {
+  font-family: var(--body-font-family, "Instrument Sans", sans-serif);
+  font-style: normal;
+  font-weight: var(--carousel-heading-weight);
+  font-size: var(--carousel-heading-size);
+  line-height: var(--carousel-heading-line-height);
+  color: var(--carousel-text);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Paragraph */
+.carousel p {
+  font-family: var(--body-font-family, "Instrument Sans", sans-serif);
+  font-size: var(--carousel-body-size);
+  line-height: var(--carousel-body-line-height);
+  color: var(--carousel-text);
+  margin: 16px 0 0;
+}
+
+/* Button styling */
+.carousel .carousel-button-wrapper {
+  margin-top: 24px;
+}
+
+.carousel a.button,
+.carousel a.carousel-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--carousel-btn-bg);
+  color: var(--carousel-btn-text);
+  border: none;
+  border-radius: var(--carousel-btn-radius);
+  padding: var(--carousel-btn-padding);
+  font-family: var(--body-font-family, "Instrument Sans", sans-serif);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.carousel a.button:hover,
+.carousel a.carousel-button:hover {
+  opacity: 0.9;
+  color: var(--carousel-btn-text);
+  text-decoration: none;
+}
+
+/* Responsive */
+@media (max-width: 899px) {
+  .carousel {
+    --carousel-heading-size: 36px;
+    --carousel-padding-y: 64px;
+    --carousel-padding-x: 24px;
+    --carousel-body-size: 16px;
+  }
+
+  .carousel > div.carousel-slide {
+    min-height: 400px;
+  }
+}

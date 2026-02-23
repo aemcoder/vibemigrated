@@ -1,0 +1,45 @@
+/* Callout2 Block - Centered heading with subtitle */
+.callout2 {
+  --callout2-text-color: #000000;
+  --callout2-heading-size: 40px;
+  --callout2-heading-weight: 700;
+  --callout2-subtitle-size: 18px;
+  --callout2-subtitle-weight: 400;
+  --callout2-heading-line-height: 1.1;
+  --callout2-subtitle-line-height: 1.6;
+  --callout2-gap: 12px;
+
+  text-align: center;
+  color: var(--callout2-text-color);
+  font-size: 16px;
+  line-height: 25.6px;
+  padding: 0;
+}
+
+/* Override global heading styles */
+.callout2 h2 {
+  font-family: var(--body-font-family, "Instrument Sans", sans-serif);
+  font-size: var(--callout2-heading-size);
+  font-weight: var(--callout2-heading-weight);
+  line-height: var(--callout2-heading-line-height);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 0;
+  padding: 0;
+}
+
+/* Override global paragraph styles */
+.callout2 p {
+  font-family: var(--body-font-family, "Instrument Sans", sans-serif);
+  font-size: var(--callout2-subtitle-size);
+  font-weight: var(--callout2-subtitle-weight);
+  line-height: var(--callout2-subtitle-line-height);
+  margin: var(--callout2-gap) 0 0;
+  padding: 0;
+}
+
+/* Remove default wrapper div padding/margins from EDS decoration */
+.callout2 > div {
+  padding: 0;
+  margin: 0;
+}
