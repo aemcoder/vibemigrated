@@ -261,3 +261,7 @@ main>.section:first-of-type {
   margin: 0;
   padding: 40px 0;
 }
+
+.footer {
+  background-color: #0d0d1a
+}
