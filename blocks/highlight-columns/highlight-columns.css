@@ -1,0 +1,70 @@
+/* Highlight Columns Block
+ * 3-column text highlight layout on dark background
+ * Migrated from frame.io "Touts" component
+ */
+
+/* Design tokens extracted from source */
+.highlight-columns {
+  --hc-text-color: rgb(252, 252, 252);
+  --hc-text-muted: rgba(234, 234, 255, 0.5);
+  --hc-bg: #0d0d14;
+  --hc-heading-size: 15px;
+  --hc-body-size: 15px;
+  --hc-heading-weight: 500;
+  --hc-body-weight: 400;
+  --hc-heading-line-height: 19.5px;
+  --hc-body-line-height: 21.75px;
+  --hc-padding-top: 24px;
+  --hc-paragraph-margin-top: 4px;
+}
+
+/* Container: full-width dark background, 3-column grid */
+.highlight-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding: var(--hc-padding-top) 0 0;
+  background-color: var(--hc-bg);
+  color: var(--hc-text-color);
+  font-family: var(--body-font-family, sans-serif);
+}
+
+/* Each column item */
+.highlight-columns .highlight-columns-item {
+  padding: 0;
+}
+
+/* Content wrapper */
+.highlight-columns .highlight-columns-content {
+  padding: 0;
+}
+
+/* Headings — override global h6 styles */
+.highlight-columns h6 {
+  font-family: var(--body-font-family, sans-serif);
+  font-size: var(--hc-heading-size);
+  font-weight: var(--hc-heading-weight);
+  line-height: var(--hc-heading-line-height);
+  color: var(--hc-text-color);
+  margin: 0;
+  font-style: normal;
+}
+
+/* Body text — muted color */
+.highlight-columns p {
+  font-family: var(--body-font-family, sans-serif);
+  font-size: var(--hc-body-size);
+  font-weight: var(--hc-body-weight);
+  line-height: var(--hc-body-line-height);
+  color: var(--hc-text-muted);
+  margin: var(--hc-paragraph-margin-top) 0 0;
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 899px) {
+  .highlight-columns {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 24px 16px;
+  }
+}

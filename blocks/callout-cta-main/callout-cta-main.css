@@ -1,0 +1,103 @@
+/* Callout CTA Main - Frame.io style dark CTA section */
+.callout-cta-main-container {
+  /* Remove default section margins and padding */
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+}
+
+.callout-cta-main-container > div {
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+.callout-cta-main {
+  --cta-bg: #0a0a0f;
+  --cta-text: #fcfcfc;
+  --cta-heading-size: 38px;
+  --cta-heading-weight: 600;
+  --cta-heading-line-height: 44px;
+  --cta-btn-bg: rgba(255, 255, 255, 0.1);
+  --cta-btn-border: rgba(255, 255, 255, 0.15);
+  --cta-btn-text: #fcfcfc;
+  --cta-btn-radius: 100px;
+  --cta-padding-top: 100px;
+  --cta-padding-bottom: 80px;
+
+  background: var(--cta-bg);
+  background-image: radial-gradient(ellipse at 50% 100%, rgba(40, 50, 100, 0.5) 0%, transparent 60%);
+  color: var(--cta-text);
+  padding: var(--cta-padding-top) 0 var(--cta-padding-bottom);
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 392px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.callout-cta-main .callout-cta-main-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Override global heading styles */
+.callout-cta-main h3 {
+  font-family: var(--heading-font-family, sans-serif);
+  font-size: var(--cta-heading-size);
+  font-weight: var(--cta-heading-weight);
+  line-height: var(--cta-heading-line-height);
+  color: var(--cta-text);
+  margin: 0;
+  padding: 0;
+  font-style: normal;
+}
+
+/* Button wrapper override */
+.callout-cta-main p.button-wrapper {
+  margin: 24px 0 0;
+}
+
+/* Glass-style CTA button */
+.callout-cta-main a.button:any-link,
+.callout-cta-main a.button.primary:any-link {
+  background-color: var(--cta-btn-bg);
+  border: 1px solid var(--cta-btn-border);
+  border-radius: var(--cta-btn-radius);
+  color: var(--cta-btn-text);
+  padding: 10px 24px;
+  font-family: var(--body-font-family, sans-serif);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.callout-cta-main a.button:hover,
+.callout-cta-main a.button.primary:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: var(--cta-btn-text);
+  text-decoration: none;
+}
+
+/* Override global link styles inside block */
+.callout-cta-main a:any-link {
+  color: var(--cta-text);
+  text-decoration: none;
+}
+
+.callout-cta-main a:hover {
+  color: var(--cta-text);
+  text-decoration: none;
+}

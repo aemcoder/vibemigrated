@@ -1,0 +1,172 @@
+/* Workflow Visual Block - Frame.io Interface Showcase */
+.workflow-visual {
+  --wv-bg: #0c0e19;
+  --wv-padding-top: 31px;
+  --wv-padding-bottom: 31px;
+  --wv-media-width: 83.28%; /* 1066 / 1280 */
+
+  position: relative;
+  display: block;
+  background: var(--wv-bg);
+  padding: var(--wv-padding-top) 0 var(--wv-padding-bottom);
+  overflow: hidden;
+  margin: 0;
+}
+
+/* Remove default section container constraints */
+main .section > div:has(.workflow-visual) {
+  max-width: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Override global heading/paragraph margins */
+.workflow-visual h1,
+.workflow-visual h2,
+.workflow-visual h3,
+.workflow-visual h4,
+.workflow-visual h5,
+.workflow-visual h6,
+.workflow-visual p,
+.workflow-visual ul,
+.workflow-visual ol,
+.workflow-visual dl {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Wrapper — relative grid so shadows can position around media */
+.workflow-visual .workflow-visual-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 601px;
+}
+
+/* Media container */
+.workflow-visual .workflow-visual-media {
+  position: relative;
+  width: var(--wv-media-width);
+  max-width: 1066px;
+  z-index: 2;
+}
+
+/* Glass effect */
+.workflow-visual .workflow-visual-glass {
+  position: relative;
+  line-height: 0;
+}
+
+.workflow-visual .workflow-visual-glass picture {
+  display: block;
+  line-height: 0;
+}
+
+.workflow-visual .workflow-visual-glass picture img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: fill;
+}
+
+/* Shadows container — absolutely positioned over the whole block */
+.workflow-visual .workflow-visual-shadows {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* === Bottom shadow strip === */
+.workflow-visual .workflow-visual-shadow-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: flex-end;
+  height: 240px;
+}
+
+.workflow-visual .workflow-visual-shadow-bottom-left {
+  flex: 0 0 24%;
+}
+
+.workflow-visual .workflow-visual-shadow-bottom-middle {
+  flex: 1 1 auto;
+}
+
+.workflow-visual .workflow-visual-shadow-bottom-right {
+  flex: 0 0 24%;
+}
+
+.workflow-visual .workflow-visual-shadow-bottom picture {
+  display: block;
+  line-height: 0;
+}
+
+.workflow-visual .workflow-visual-shadow-bottom picture img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: fill;
+}
+
+/* === Right shadow column === */
+.workflow-visual .workflow-visual-shadow-right {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 24%;
+  bottom: 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+
+.workflow-visual .workflow-visual-shadow-top-right {
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+.workflow-visual .workflow-visual-shadow-middle-right {
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+.workflow-visual .workflow-visual-shadow-right picture {
+  display: block;
+  line-height: 0;
+}
+
+.workflow-visual .workflow-visual-shadow-right picture img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: fill;
+}
+
+.workflow-visual .workflow-visual-shadow-middle-right picture img {
+  height: 100%;
+  object-fit: fill;
+}
+
+/* Responsive */
+@media (max-width: 899px) {
+  .workflow-visual {
+    --wv-media-width: 90%;
+  }
+}
+
+@media (max-width: 599px) {
+  .workflow-visual {
+    --wv-media-width: 95%;
+  }
+
+  .workflow-visual .workflow-visual-wrapper {
+    min-height: 300px;
+  }
+}

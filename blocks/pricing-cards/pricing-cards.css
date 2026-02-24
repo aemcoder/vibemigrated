@@ -1,0 +1,289 @@
+/* Pricing Cards Block - Frame.io Pricing Migration */
+
+/* ===== Design Tokens ===== */
+.pricing-cards {
+  --pricing-bg: #0d0d12;
+  --pricing-text: #fcfcfc;
+  --pricing-text-muted: rgba(252, 252, 252, 0.7);
+  --pricing-eyebrow-color: rgba(252, 252, 252, 0.6);
+  --pricing-border: rgba(145, 149, 174, 0.2);
+  --pricing-highlight-border: rgba(59, 99, 251, 0.6);
+  --pricing-button-bg: #ffffff;
+  --pricing-button-text: #000000;
+  --pricing-card-gap: 24px;
+  --pricing-font-family: var(--body-font-family, 'FrameGothic', sans-serif);
+  --pricing-divider: rgba(145, 149, 174, 0.15);
+}
+
+/* ===== Container Layout ===== */
+.pricing-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--pricing-card-gap);
+  padding: 24px 0 120px;
+  background-color: var(--pricing-bg);
+  color: var(--pricing-text);
+  font-family: var(--pricing-font-family);
+  max-width: 1280px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Override global section styles */
+main .section > .pricing-cards-wrapper {
+  max-width: 100%;
+  padding: 0;
+}
+
+main .section:has(.pricing-cards-wrapper) {
+  margin: 0;
+  background-color: #0d0d12;
+}
+
+main .section:has(.pricing-cards-wrapper) > div {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* ===== Row & Card Structure ===== */
+.pricing-cards > div {
+  display: flex;
+  border-right: 1px solid var(--pricing-divider);
+}
+
+.pricing-cards > div:last-child {
+  border-right: none;
+}
+
+.pricing-cards > div > .pricing-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0 8px;
+}
+
+/* ===== Highlighted Card (Team/Most Popular) ===== */
+.pricing-cards > div:has(.pricing-card.highlighted) {
+  border-right-color: var(--pricing-divider);
+}
+
+.pricing-card.highlighted {
+  position: relative;
+}
+
+/* ===== Eyebrow ===== */
+.pricing-card .card-eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--pricing-eyebrow-color);
+  margin-bottom: 8px;
+  font-family: var(--pricing-font-family);
+}
+
+/* ===== Title ===== */
+.pricing-card .card-title {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--pricing-text);
+  margin: 0 0 12px;
+  font-family: var(--pricing-font-family);
+}
+
+/* ===== Content Wrapper ===== */
+.pricing-card .card-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* ===== Intro Section (Price + Context + Description) ===== */
+.pricing-card .card-intro {
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--pricing-divider);
+}
+
+/* ===== Price ===== */
+.pricing-card .card-price {
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--pricing-text);
+  margin-bottom: 4px;
+  font-family: var(--pricing-font-family);
+}
+
+/* ===== Price Context ===== */
+.pricing-card .card-price-context {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 12px;
+}
+
+.pricing-card .card-price-context span {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--pricing-text-muted);
+  line-height: 1.4;
+  font-family: var(--pricing-font-family);
+}
+
+/* ===== Description ===== */
+.pricing-card .card-description {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--pricing-text-muted);
+  margin-top: 8px;
+  font-family: var(--pricing-font-family);
+}
+
+/* ===== Details Section (Features) ===== */
+.pricing-card .card-details {
+  flex: 1;
+}
+
+.pricing-card .card-details-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--pricing-eyebrow-color);
+  margin-bottom: 16px;
+  font-family: var(--pricing-font-family);
+}
+
+/* ===== Feature List ===== */
+.pricing-card .card-feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pricing-card .card-feature-list li {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--pricing-text);
+  padding: 0;
+  margin: 0;
+  font-family: var(--pricing-font-family);
+}
+
+/* ===== CTA Button ===== */
+.pricing-card .card-cta {
+  margin-top: auto;
+  padding-top: 32px;
+}
+
+.pricing-card .card-cta .pricing-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 12px 24px;
+  background-color: var(--pricing-button-bg);
+  color: var(--pricing-button-text);
+  font-size: 14px;
+  font-weight: 500;
+  font-family: var(--pricing-font-family);
+  text-decoration: none;
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: opacity 0.2s ease;
+  line-height: 1.25;
+}
+
+.pricing-card .card-cta .pricing-button:hover {
+  opacity: 0.85;
+  text-decoration: none;
+  color: var(--pricing-button-text);
+}
+
+/* ===== Override Global Heading/Link Styles ===== */
+.pricing-cards h2,
+.pricing-cards h3 {
+  font-family: var(--pricing-font-family) !important;
+  font-style: normal !important;
+  color: var(--pricing-text) !important;
+  margin: 0 !important;
+}
+
+.pricing-cards a:any-link {
+  color: var(--pricing-button-text);
+}
+
+.pricing-cards p {
+  margin: 0;
+}
+
+.pricing-cards ul {
+  margin: 0;
+}
+
+/* ===== Responsive: Tablet ===== */
+@media (max-width: 1024px) {
+  .pricing-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    row-gap: 40px;
+    padding: 40px 24px;
+  }
+
+  .pricing-cards > div:nth-child(2) {
+    border-right: none;
+  }
+
+  .pricing-cards > div:nth-child(3),
+  .pricing-cards > div:nth-child(4) {
+    border-top: 1px solid var(--pricing-divider);
+    padding-top: 40px;
+  }
+
+  .pricing-cards > div:nth-child(3) {
+    border-right: 1px solid var(--pricing-divider);
+  }
+
+  .pricing-cards > div:nth-child(4) {
+    border-right: none;
+  }
+}
+
+/* ===== Responsive: Mobile ===== */
+@media (max-width: 640px) {
+  .pricing-cards {
+    grid-template-columns: 1fr;
+    gap: 0;
+    row-gap: 40px;
+    padding: 32px 20px;
+  }
+
+  .pricing-cards > div {
+    border-right: none;
+    border-bottom: 1px solid var(--pricing-divider);
+    padding-bottom: 40px;
+  }
+
+  .pricing-cards > div:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .pricing-card .card-title {
+    font-size: 28px;
+  }
+
+  .pricing-card .card-price {
+    font-size: 32px;
+  }
+}

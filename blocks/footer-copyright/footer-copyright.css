@@ -1,0 +1,161 @@
+/* Footer Copyright Block
+   Source: frame.io footer secondary row
+   Layout: two-column grid — left (logo + copyright + links), right (social icons)
+*/
+
+/* Design tokens extracted from source */
+.footer-copyright {
+  --fc-text-color: #fcfcfc;
+  --fc-bg-color: #0d0e18;
+  --fc-icon-color: #81859f;
+  --fc-font-family: "Times New Roman", Times, serif;
+  --fc-font-size: 10px;
+  --fc-font-weight: 400;
+  --fc-line-height: 10px;
+  --fc-gap: 24px;
+  --fc-social-size: 24px;
+  --fc-logo-height: 16px;
+}
+
+/* Block container */
+.footer-copyright {
+  background-color: var(--fc-bg-color);
+  color: var(--fc-text-color);
+  font-family: var(--fc-font-family);
+  font-size: var(--fc-font-size);
+  font-weight: var(--fc-font-weight);
+  line-height: var(--fc-line-height);
+  padding: 10px 40px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Override global styles */
+.footer-copyright p,
+.footer-copyright span,
+.footer-copyright div {
+  font-family: var(--fc-font-family);
+  font-size: var(--fc-font-size);
+  font-weight: var(--fc-font-weight);
+  color: var(--fc-text-color);
+  margin: 0;
+  padding: 0;
+}
+
+.footer-copyright a:any-link {
+  color: var(--fc-text-color);
+  text-decoration: none;
+  font-family: var(--fc-font-family);
+  font-size: var(--fc-font-size);
+  font-weight: var(--fc-font-weight);
+}
+
+.footer-copyright a:hover {
+  color: var(--fc-text-color);
+  text-decoration: underline;
+}
+
+/* Main row: two-column grid layout */
+.footer-copyright .footer-copyright-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--fc-gap);
+  width: 100%;
+}
+
+/* Left column: copyright info + links stacked */
+.footer-copyright .footer-copyright-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Adobe logo paragraph */
+.footer-copyright .footer-copyright-logo {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  line-height: 1;
+}
+
+.footer-copyright .footer-copyright-logo svg {
+  width: 19px;
+  height: var(--fc-logo-height);
+  flex-shrink: 0;
+}
+
+/* Copyright text */
+.footer-copyright .footer-copyright-text {
+  margin: 0;
+  line-height: var(--fc-line-height);
+}
+
+.footer-copyright .footer-copyright-text strong {
+  font-weight: var(--fc-font-weight);
+  font-family: var(--fc-font-family);
+  font-size: var(--fc-font-size);
+  color: var(--fc-text-color);
+}
+
+/* Legal links row */
+.footer-copyright .footer-copyright-links {
+  margin: 0;
+  line-height: var(--fc-line-height);
+}
+
+.footer-copyright .footer-copyright-links a:any-link {
+  color: var(--fc-text-color);
+  text-decoration: none;
+}
+
+.footer-copyright .footer-copyright-links a:hover {
+  text-decoration: underline;
+}
+
+/* Right column: social icons */
+.footer-copyright .footer-copyright-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.footer-copyright .footer-copyright-right p {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+
+/* Social icon links */
+.footer-copyright .footer-copyright-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--fc-social-size);
+  height: var(--fc-social-size);
+  flex-shrink: 0;
+}
+
+.footer-copyright .footer-copyright-social-link svg {
+  width: var(--fc-social-size);
+  height: var(--fc-social-size);
+}
+
+/* Remove button styling from cookie preferences if present */
+.footer-copyright button {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  color: var(--fc-text-color);
+  font-family: var(--fc-font-family);
+  font-size: var(--fc-font-size);
+  font-weight: var(--fc-font-weight);
+  cursor: pointer;
+  line-height: inherit;
+}
+
+.footer-copyright button:hover {
+  text-decoration: underline;
+}

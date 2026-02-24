@@ -1,0 +1,108 @@
+/* Callout Block - Frame.io style text lockup */
+.callout {
+  --callout-bg: #0c0c1a;
+  --callout-text: rgba(234, 234, 255, 0.5);
+  --callout-text-bright: rgba(234, 234, 255, 0.85);
+  --callout-eyebrow-color: rgba(130, 140, 255, 0.7);
+  --callout-heading-size: 48px;
+  --callout-body-size: 18px;
+  --callout-eyebrow-size: 16px;
+  --callout-heading-weight: 600;
+  --callout-heading-line-height: 1.02;
+  --callout-body-line-height: 1.45;
+  --callout-padding-top: 52px;
+  --callout-padding-bottom: 28px;
+  --callout-gap: 10px;
+
+  background: radial-gradient(ellipse at 60% 120%, rgba(40, 35, 80, 0.45) 0%, #0c0c1a 60%);
+  background-color: var(--callout-bg);
+  padding: var(--callout-padding-top) 0 var(--callout-padding-bottom);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Override EDS section wrapper styles */
+.callout > div {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+.callout .callout-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 830px;
+}
+
+/* Eyebrow */
+.callout .callout-eyebrow {
+  font-family: var(--body-font-family, 'FrameGothic', sans-serif);
+  font-size: var(--callout-eyebrow-size);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--callout-eyebrow-color);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 0 0;
+}
+
+/* Heading */
+.callout .callout-heading,
+.callout h2 {
+  font-family: var(--heading-font-family, 'FrameGothic', sans-serif);
+  font-size: var(--callout-heading-size);
+  font-weight: var(--callout-heading-weight);
+  line-height: var(--callout-heading-line-height);
+  color: var(--callout-text);
+  margin: var(--callout-gap) 0 0 0;
+  font-style: normal;
+}
+
+/* Emphasized text in heading (brighter) */
+.callout h2 em {
+  font-style: normal;
+  color: var(--callout-text-bright);
+}
+
+/* Description */
+.callout .callout-description,
+.callout .callout-content > p:last-child {
+  font-family: var(--body-font-family, 'FrameGothic', sans-serif);
+  font-size: var(--callout-body-size);
+  font-weight: 400;
+  line-height: var(--callout-body-line-height);
+  color: var(--callout-text);
+  margin: var(--callout-gap) 0 0 0;
+  max-width: 680px;
+}
+
+/* Override global heading/paragraph margins inside callout */
+.callout h1,
+.callout h2,
+.callout h3,
+.callout h4,
+.callout h5,
+.callout h6 {
+  margin-top: var(--callout-gap);
+  margin-bottom: 0;
+}
+
+.callout p {
+  margin-top: var(--callout-gap);
+  margin-bottom: 0;
+}
+
+/* Mobile adjustments */
+@media (max-width: 899px) {
+  .callout {
+    --callout-heading-size: 32px;
+    --callout-body-size: 16px;
+    --callout-padding-top: 40px;
+    --callout-padding-bottom: 24px;
+  }
+
+  .callout > div {
+    padding: 0 24px;
+  }
+}

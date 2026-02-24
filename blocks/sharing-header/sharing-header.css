@@ -1,0 +1,167 @@
+/* Sharing Header Block
+ * Source: frame.io - "Sharing & Presenting" section
+ * Dark themed text lockup with eyebrow, heading, and ghost CTA button
+ */
+
+/* ---- Design Tokens ---- */
+.sharing-header {
+  --sh-bg: #0d0d1a;
+  --sh-text: #fcfcfc;
+  --sh-heading-color: rgba(234, 234, 255, 0.5);
+  --sh-eyebrow-color: rgba(234, 234, 255, 0.5);
+  --sh-heading-size: 48px;
+  --sh-heading-weight: 600;
+  --sh-heading-line-height: 1.02;
+  --sh-eyebrow-size: 10px;
+  --sh-eyebrow-weight: 400;
+  --sh-eyebrow-letter-spacing: 2px;
+  --sh-padding-top: 124px;
+  --sh-padding-bottom: 24px;
+  --sh-button-radius: 100px;
+  --sh-button-padding: 0 24px;
+  --sh-button-height: 40px;
+  --sh-button-border-color: rgba(234, 234, 255, 0.25);
+}
+
+/* ---- Container ---- */
+.sharing-header {
+  background-color: var(--sh-bg);
+  color: var(--sh-text);
+  padding: var(--sh-padding-top) 0 var(--sh-padding-bottom);
+  display: flex;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  width: 100%;
+  font-size: 10px;
+  line-height: 10px;
+}
+
+/* Override section wrapper margins/padding for full-bleed dark bg */
+main .section > .sharing-header-wrapper {
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+main .section:has(.sharing-header-wrapper) {
+  margin: 0;
+  background-color: var(--sh-bg);
+}
+
+/* ---- Inner content ---- */
+.sharing-header > div {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+  width: 100%;
+}
+
+.sharing-header > div > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 680px;
+}
+
+/* ---- Eyebrow ---- */
+.sharing-header .eyebrow {
+  font-size: var(--sh-eyebrow-size);
+  font-weight: var(--sh-eyebrow-weight);
+  color: var(--sh-eyebrow-color);
+  text-transform: uppercase;
+  letter-spacing: var(--sh-eyebrow-letter-spacing);
+  line-height: 1;
+  margin: 0 0 8px;
+  display: block;
+}
+
+/* ---- Heading ---- */
+.sharing-header h2 {
+  font-family: var(--heading-font-family);
+  font-size: var(--sh-heading-size);
+  font-weight: var(--sh-heading-weight);
+  line-height: var(--sh-heading-line-height);
+  color: var(--sh-heading-color);
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.sharing-header h2 em {
+  font-style: italic;
+  color: var(--sh-heading-color);
+}
+
+/* ---- Button / CTA ---- */
+.sharing-header .button-container {
+  margin: 16px 0 0;
+}
+
+.sharing-header a.button.ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: 1px solid var(--sh-button-border-color);
+  border-radius: var(--sh-button-radius);
+  padding: 0 20px;
+  height: 38px;
+  color: var(--sh-text);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.sharing-header a.button.ghost:hover {
+  border-color: rgba(234, 234, 255, 0.5);
+  color: var(--sh-text);
+  text-decoration: none;
+  background: transparent;
+}
+
+.sharing-header .button-text {
+  display: inline;
+}
+
+.sharing-header .button-arrow {
+  display: inline-flex;
+  align-items: center;
+}
+
+.sharing-header .button-arrow svg {
+  width: 12px;
+  height: auto;
+  fill: var(--sh-text);
+}
+
+/* ---- Global style overrides ---- */
+.sharing-header a:any-link {
+  color: var(--sh-text);
+  text-decoration: none;
+}
+
+.sharing-header a:hover {
+  color: var(--sh-text);
+  text-decoration: none;
+}
+
+.sharing-header p {
+  margin: 0;
+  padding: 0;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 899px) {
+  .sharing-header {
+    --sh-heading-size: 32px;
+    --sh-padding-top: 80px;
+    --sh-padding-bottom: 16px;
+  }
+
+  .sharing-header > div {
+    padding: 0 24px;
+  }
+}

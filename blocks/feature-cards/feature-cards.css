@@ -1,0 +1,105 @@
+/* Feature Cards — migrated from frame.io */
+.feature-cards-wrapper {
+  background: #0d0e1a;
+}
+
+.feature-cards {
+  /* Design tokens */
+  --fc-bg: #0d0e1a;
+  --fc-text: rgb(252, 252, 252);
+  --fc-text-secondary: rgba(234, 234, 255, 0.5);
+  --fc-accent: #8952fd;
+  --fc-heading-size: 15px;
+  --fc-body-size: 15px;
+  --fc-heading-weight: 500;
+  --fc-line-height-heading: 1.3;
+  --fc-line-height-body: 1.45;
+  --fc-icon-size: 20px;
+  --fc-gap: 24px;
+  --fc-padding: 32px 0;
+
+  background: var(--fc-bg);
+  color: var(--fc-text);
+  padding: 32px 32px 228px;
+  max-width: 1280px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Grid layout */
+.feature-cards > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--fc-gap);
+}
+
+/* Card item */
+.feature-cards > ul > li {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: transparent;
+  border: none;
+}
+
+/* Icon wrapper */
+.feature-cards .feature-cards-icon {
+  line-height: 0;
+  margin-bottom: 8px;
+}
+
+.feature-cards .feature-cards-icon img {
+  width: var(--fc-icon-size);
+  height: auto;
+  object-fit: contain;
+}
+
+/* Body content */
+.feature-cards .feature-cards-body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Heading overrides (global h1-h6 conflicts) */
+.feature-cards h2,
+.feature-cards h3,
+.feature-cards h4,
+.feature-cards h5,
+.feature-cards h6 {
+  font-family: var(--body-font-family, sans-serif);
+  font-style: normal;
+  font-size: var(--fc-heading-size);
+  font-weight: var(--fc-heading-weight);
+  line-height: var(--fc-line-height-heading);
+  color: var(--fc-text);
+  margin: 0;
+  padding: 0;
+  scroll-margin-top: 0;
+}
+
+/* Paragraph overrides */
+.feature-cards p {
+  font-size: var(--fc-body-size);
+  font-weight: 400;
+  line-height: var(--fc-line-height-body);
+  color: var(--fc-text-secondary);
+  margin: 4px 0 0;
+  padding: 0;
+}
+
+/* Responsive: 2-column on tablet */
+@media (max-width: 900px) {
+  .feature-cards > ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Responsive: 1-column on mobile */
+@media (max-width: 600px) {
+  .feature-cards > ul {
+    grid-template-columns: 1fr;
+  }
+}

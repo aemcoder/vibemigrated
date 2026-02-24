@@ -1,0 +1,244 @@
+/* Customers Section - Mosaic Gallery Block */
+.customers-section {
+  --cs-bg: #0b0b17;
+  --cs-text: #fcfcfc;
+  --cs-eyebrow-color: #7b8aff;
+  --cs-heading-size: 48px;
+  --cs-heading-weight: 600;
+  --cs-heading-line-height: 1.02;
+  --cs-eyebrow-size: 12px;
+  --cs-eyebrow-spacing: 2px;
+  --cs-card-radius: 16px;
+  --cs-card-gap: 12px;
+  --cs-column-gap: 12px;
+  --cs-btn-radius: 100px;
+  --cs-padding-top: 62px;
+  --cs-padding-bottom: 0;
+  --cs-mosaic-height: 720px;
+
+  background: var(--cs-bg);
+  color: var(--cs-text);
+  padding: var(--cs-padding-top) 0 var(--cs-padding-bottom);
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Override global styles */
+.customers-section h2,
+.customers-section h3,
+.customers-section p,
+.customers-section span,
+.customers-section a {
+  color: var(--cs-text);
+  font-style: normal;
+}
+
+.customers-section h2 {
+  font-family: var(--heading-font-family, sans-serif);
+  font-style: normal;
+  font-weight: var(--cs-heading-weight);
+  margin: 12px 0 0;
+}
+
+.customers-section p {
+  margin: 0;
+}
+
+.customers-section a:any-link {
+  color: var(--cs-text);
+  text-decoration: none;
+}
+
+/* Header Section */
+.customers-section .customers-section-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 32px;
+  padding: 0 24px;
+}
+
+.customers-section .customers-section-header > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.customers-section .eyebrow {
+  font-size: var(--cs-eyebrow-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--cs-eyebrow-spacing);
+  color: var(--cs-eyebrow-color);
+  margin-bottom: 4px;
+}
+
+.customers-section .customers-section-header h2 {
+  font-size: var(--cs-heading-size);
+  line-height: var(--cs-heading-line-height);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.customers-section .button-container {
+  margin-top: 8px;
+}
+
+.customers-section a.button.ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border: 1.5px solid rgba(252, 252, 252, 0.35);
+  border-radius: var(--cs-btn-radius);
+  background: transparent;
+  color: var(--cs-text);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.customers-section a.button.ghost:hover {
+  border-color: rgba(252, 252, 252, 0.7);
+  background: rgba(252, 252, 252, 0.05);
+}
+
+.customers-section a.button.ghost::after {
+  content: "→";
+  font-size: 16px;
+}
+
+/* Mosaic Grid */
+.customers-section .customers-section-mosaic {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr 1fr 1fr;
+  gap: var(--cs-column-gap);
+  height: var(--cs-mosaic-height);
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+  overflow: hidden;
+}
+
+/* Card Columns */
+.customers-section .customers-section-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-card-gap);
+}
+
+.customers-section .customers-section-column > div {
+  flex: 1;
+  border-radius: var(--cs-card-radius);
+  overflow: hidden;
+  position: relative;
+  background: #14141f;
+}
+
+.customers-section .customers-section-column > div picture,
+.customers-section .customers-section-column > div img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: var(--cs-card-radius);
+}
+
+/* Center Device Column */
+.customers-section .customers-section-device {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.customers-section .customers-section-device > div {
+  flex: none;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--cs-card-radius);
+  overflow: hidden;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.customers-section .customers-section-device > div picture,
+.customers-section .customers-section-device > div img {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 0;
+}
+
+/* Side columns offset for visual depth */
+.customers-section .customers-section-column:nth-child(1) {
+  transform: translateY(-25px);
+}
+
+.customers-section .customers-section-column:nth-child(2) {
+  transform: translateY(15px);
+}
+
+.customers-section .customers-section-column:nth-child(4) {
+  transform: translateY(15px);
+}
+
+.customers-section .customers-section-column:nth-child(5) {
+  transform: translateY(-25px);
+}
+
+/* Gradient fade at bottom */
+.customers-section-mosaic::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(to bottom, transparent, var(--cs-bg));
+  pointer-events: none;
+  z-index: 1;
+}
+
+.customers-section {
+  position: relative;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .customers-section .customers-section-header h2 {
+    font-size: 36px;
+  }
+
+  .customers-section .customers-section-mosaic {
+    height: 500px;
+  }
+}
+
+@media (max-width: 768px) {
+  .customers-section {
+    --cs-padding-top: 48px;
+  }
+
+  .customers-section .customers-section-header h2 {
+    font-size: 28px;
+  }
+
+  .customers-section .customers-section-mosaic {
+    grid-template-columns: 1fr 1fr 1.3fr 1fr 1fr;
+    height: 400px;
+    gap: 8px;
+    padding: 0 12px;
+  }
+
+  .customers-section .customers-section-column > div {
+    border-radius: 10px;
+  }
+}

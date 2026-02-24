@@ -1,0 +1,260 @@
+/* Review & Approval Cards Block
+ * Migrated from frame.io - Side-by-side feature layout with alternating text/image
+ */
+
+/* === Design Tokens === */
+.review-approval-cards {
+  --rac-bg: #080812;
+  --rac-text: rgb(252, 252, 252);
+  --rac-text-muted: rgba(234, 234, 255, 0.5);
+  --rac-eyebrow-color: #8b7bea;
+  --rac-heading-size: 48px;
+  --rac-heading-weight: 600;
+  --rac-heading-line-height: 1.02;
+  --rac-tout-title-size: 15px;
+  --rac-tout-title-weight: 700;
+  --rac-body-size: 15px;
+  --rac-body-line-height: 1.45;
+  --rac-section-padding: 50px 0 70px;
+  --rac-row-gap: 70px;
+  --rac-col-gap: 48px;
+  --rac-tout-gap: 4px;
+  --rac-heading-margin-top: 12px;
+  --rac-media-radius: 12px;
+  --rac-media-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* === Block Container === */
+.review-approval-cards {
+  background: var(--rac-bg);
+  color: var(--rac-text);
+  padding: var(--rac-section-padding);
+  max-width: 100vw;
+  overflow: hidden;
+}
+
+/* Override global section constraints */
+main .section > .review-approval-cards-wrapper {
+  max-width: 100%;
+  padding: 0;
+}
+
+main .section:has(.review-approval-cards) {
+  margin: 0;
+  padding: 0;
+}
+
+main .section:has(.review-approval-cards) > div {
+  max-width: 100%;
+  padding: 0;
+}
+
+/* === Row Layout === */
+.review-approval-cards .rac-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--rac-col-gap);
+  align-items: center;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.review-approval-cards .rac-row + .rac-row {
+  margin-top: var(--rac-row-gap);
+  padding-top: var(--rac-row-gap);
+  border-top: 1px solid rgba(234, 234, 255, 0.08);
+}
+
+/* Text-left: text first column, image second */
+.review-approval-cards .rac-row-text-left {
+  grid-template-columns: 30% 1fr;
+}
+
+/* Text-right: image first column, text second */
+.review-approval-cards .rac-row-text-right {
+  grid-template-columns: 1fr 32%;
+}
+
+/* === Text Column === */
+.review-approval-cards .rac-col-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* === Eyebrow === */
+.review-approval-cards .rac-eyebrow {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--rac-eyebrow-color);
+}
+
+.review-approval-cards .rac-eyebrow em {
+  font-style: normal;
+}
+
+/* === Global Style Overrides === */
+.review-approval-cards h2 {
+  font-family: var(--heading-font-family);
+  font-style: normal;
+  font-weight: var(--rac-heading-weight);
+  font-size: var(--rac-heading-size);
+  line-height: var(--rac-heading-line-height);
+  margin-top: var(--rac-heading-margin-top);
+  margin-bottom: 24px;
+  color: var(--rac-text);
+}
+
+.review-approval-cards h3,
+.review-approval-cards .rac-tout-title {
+  font-family: var(--body-font-family);
+  font-style: normal;
+  font-weight: var(--rac-tout-title-weight);
+  font-size: var(--rac-tout-title-size);
+  line-height: var(--rac-body-line-height);
+  color: var(--rac-text);
+  margin-top: 20px;
+  margin-bottom: 0;
+}
+
+.review-approval-cards h3:first-child,
+.review-approval-cards .rac-tout-title:first-child {
+  margin-top: 0;
+}
+
+.review-approval-cards p {
+  margin-top: var(--rac-tout-gap);
+  margin-bottom: 0;
+  font-size: var(--rac-body-size);
+  line-height: var(--rac-body-line-height);
+}
+
+.review-approval-cards .rac-tout-desc {
+  color: var(--rac-text-muted);
+  margin-top: var(--rac-tout-gap);
+}
+
+/* === CTA Button === */
+.review-approval-cards .rac-cta {
+  margin-top: 24px;
+}
+
+.review-approval-cards .rac-cta a,
+.review-approval-cards .rac-cta a.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--rac-text);
+  background: transparent;
+  border: 1px solid rgba(234, 234, 255, 0.2);
+  border-radius: 100px;
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.review-approval-cards .rac-cta a:hover,
+.review-approval-cards .rac-cta a.button:hover {
+  border-color: rgba(234, 234, 255, 0.5);
+  color: var(--rac-text);
+  text-decoration: none;
+  background: transparent;
+}
+
+/* === Media Column === */
+.review-approval-cards .rac-col-media {
+  position: relative;
+  min-height: 400px;
+}
+
+.review-approval-cards .rac-col-media p {
+  margin: 0;
+}
+
+.review-approval-cards .rac-media-bg {
+  position: relative;
+  z-index: 1;
+  border-radius: var(--rac-media-radius);
+  overflow: hidden;
+  box-shadow: var(--rac-media-shadow);
+}
+
+.review-approval-cards .rac-media-bg picture,
+.review-approval-cards .rac-media-fg picture {
+  display: block;
+  line-height: 0;
+}
+
+.review-approval-cards .rac-media-bg img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--rac-media-radius);
+  object-fit: cover;
+}
+
+.review-approval-cards .rac-media-fg {
+  position: absolute;
+  z-index: 2;
+  width: 45%;
+  bottom: -20px;
+  border-radius: var(--rac-media-radius);
+  overflow: hidden;
+  box-shadow: var(--rac-media-shadow);
+}
+
+/* Text-left row: foreground image on left side of media */
+.review-approval-cards .rac-row-text-left .rac-media-fg {
+  left: 0;
+}
+
+/* Text-right row: foreground image on right side of media */
+.review-approval-cards .rac-row-text-right .rac-media-fg {
+  right: 0;
+}
+
+.review-approval-cards .rac-media-fg img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--rac-media-radius);
+  object-fit: cover;
+}
+
+/* === Link color override === */
+.review-approval-cards a:any-link {
+  color: var(--rac-text);
+}
+
+/* === Responsive === */
+@media (max-width: 899px) {
+  .review-approval-cards .rac-row {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 0 24px;
+  }
+
+  .review-approval-cards .rac-row-text-left,
+  .review-approval-cards .rac-row-text-right {
+    grid-template-columns: 1fr;
+  }
+
+  .review-approval-cards .rac-row-text-right .rac-col-media {
+    order: -1;
+  }
+
+  .review-approval-cards h2 {
+    font-size: 32px;
+  }
+
+  .review-approval-cards .rac-col-media {
+    min-height: 250px;
+  }
+}

@@ -1,0 +1,106 @@
+/* Image Cards — Frame.io Bentos Grid */
+:root {
+  --image-cards-bg: #0c0c1a;
+  --image-cards-card-bg: #14142b;
+  --image-cards-text: rgb(252, 252, 252);
+  --image-cards-text-muted: rgba(234, 234, 255, 0.5);
+  --image-cards-gap: 24px;
+  --image-cards-card-radius: 16px;
+  --image-cards-heading-size: 15px;
+  --image-cards-body-size: 15px;
+  --image-cards-heading-weight: 500;
+  --image-cards-line-height-heading: 1.3;
+  --image-cards-line-height-body: 1.45;
+}
+
+/* full-bleed dark background */
+.image-cards-wrapper {
+  background: var(--image-cards-bg);
+  padding: 24px 0 124px;
+}
+
+.image-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--image-cards-gap);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 0 124px;
+  box-sizing: border-box;
+  background: transparent;
+}
+
+/* individual card */
+.image-cards .image-cards-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--image-cards-card-bg);
+  border-radius: var(--image-cards-card-radius);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* image container */
+.image-cards .image-cards-image {
+  width: 100%;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-cards .image-cards-image picture {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.image-cards .image-cards-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* text body */
+.image-cards .image-cards-body {
+  padding: 20px 24px 28px;
+  text-align: center;
+}
+
+/* heading overrides (fight global styles) */
+.image-cards h1,
+.image-cards h2,
+.image-cards h3,
+.image-cards h4,
+.image-cards h5,
+.image-cards h6 {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-style: normal !important;
+  font-size: var(--image-cards-heading-size) !important;
+  font-weight: var(--image-cards-heading-weight) !important;
+  line-height: var(--image-cards-line-height-heading) !important;
+  color: var(--image-cards-text) !important;
+  margin: 0 !important;
+  letter-spacing: 0;
+}
+
+/* paragraph overrides */
+.image-cards p {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-style: normal !important;
+  font-size: var(--image-cards-body-size);
+  font-weight: 400;
+  line-height: var(--image-cards-line-height-body);
+  color: var(--image-cards-text-muted);
+  margin: 4px 0 0 !important;
+}
+
+/* responsive */
+@media (max-width: 900px) {
+  .image-cards {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+  }
+}

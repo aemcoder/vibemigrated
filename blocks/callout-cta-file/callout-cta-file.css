@@ -1,0 +1,149 @@
+/* Callout CTA File — migrated from frame.io */
+
+/* Section-level dark background */
+.callout-cta-file-wrapper,
+.callout-cta-file.block {
+  --callout-bg: #0d0e1c;
+  --callout-text: rgb(252, 252, 252);
+  --callout-heading-color: rgba(234, 234, 255, 0.5);
+  --callout-eyebrow-color: rgba(234, 234, 255, 0.5);
+  --callout-btn-text: rgb(252, 252, 252);
+  --callout-btn-border: rgba(234, 234, 255, 0.25);
+  --callout-btn-radius: 100px;
+  --callout-padding-top: 124px;
+  --callout-padding-bottom: 24px;
+  --callout-heading-size: 48px;
+  --callout-eyebrow-size: 12px;
+}
+
+/* Block container */
+.callout-cta-file.block {
+  background-color: var(--callout-bg);
+  color: var(--callout-text);
+  padding: var(--callout-padding-top) 0 var(--callout-padding-bottom);
+  font-family: var(--body-font-family, 'FrameGothic', sans-serif);
+  max-width: 100%;
+  margin: 0;
+  min-height: 332px;
+  box-sizing: border-box;
+}
+
+/* Remove EDS section default margins */
+main > .section > div:has(.callout-cta-file) {
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+main > .section:has(.callout-cta-file) {
+  margin: 0;
+  background-color: #0d0e1c;
+}
+
+/* Inner content area */
+.callout-cta-file > div {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.callout-cta-file > div > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Eyebrow label */
+.callout-cta-file p.eyebrow {
+  font-size: var(--callout-eyebrow-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--callout-eyebrow-color);
+  margin: 0;
+  padding: 0;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* Heading override — must override global h2 styles */
+.callout-cta-file h2 {
+  font-size: var(--callout-heading-size);
+  font-weight: 600;
+  line-height: 1.02;
+  color: var(--callout-heading-color);
+  margin: 12px 0 0;
+  font-family: var(--heading-font-family, 'FrameGothic', sans-serif);
+  max-width: 700px;
+}
+
+/* Emphasized text in heading */
+.callout-cta-file h2 em {
+  font-style: italic;
+  color: var(--callout-heading-color);
+}
+
+/* Button container override */
+.callout-cta-file p.button-container {
+  margin: 16px 0 0;
+}
+
+/* Ghost pill button — override global button styles */
+.callout-cta-file a.button:any-link {
+  color: var(--callout-btn-text);
+  background-color: transparent;
+  border: 1px solid var(--callout-btn-border);
+  border-radius: var(--callout-btn-radius);
+  padding: 8px 24px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.callout-cta-file a.button:hover {
+  color: var(--callout-btn-text);
+  text-decoration: none;
+  border-color: rgba(234, 234, 255, 0.5);
+  background-color: rgba(234, 234, 255, 0.05);
+}
+
+/* Arrow icon inside button */
+.callout-cta-file .button-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.callout-cta-file .button-arrow::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 1px;
+  background-color: var(--callout-btn-text);
+}
+
+.callout-cta-file .button-arrow svg {
+  width: 8px;
+  height: 8px;
+  color: var(--callout-btn-text);
+  margin-left: -2px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 899px) {
+  .callout-cta-file.block {
+    --callout-heading-size: 32px;
+    --callout-padding-top: 64px;
+  }
+
+  .callout-cta-file h2 {
+    max-width: 100%;
+  }
+}

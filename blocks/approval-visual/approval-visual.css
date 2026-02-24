@@ -1,0 +1,140 @@
+/* Approval Visual – full-bleed stat/testimonial block */
+
+/* Break out of content container for full-width background */
+.approval-visual-wrapper {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  margin-left: -50vw;
+  max-width: none !important;
+  padding: 0 !important;
+}
+
+.approval-visual {
+  /* Design tokens from source */
+  --av-bg: #0a0a14;
+  --av-text: #fcfcfc;
+  --av-text-muted: rgba(252, 252, 252, 0.6);
+  --av-heading-size: 48px;
+  --av-heading-weight: 600;
+  --av-heading-line-height: 1.02;
+  --av-body-size: 15px;
+  --av-body-line-height: 1.45;
+  --av-content-gap: 24px;
+  --av-section-min-height: 824px;
+
+  display: grid;
+  grid-template-columns: 1fr;
+  background-color: var(--av-bg);
+  color: var(--av-text);
+  min-height: var(--av-section-min-height);
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+}
+
+/* Single row – grid with two columns */
+.approval-visual > div {
+  display: grid;
+  grid-template-columns: 6fr 6fr;
+  align-items: end;
+  min-height: var(--av-section-min-height);
+  padding: 0;
+  margin: 0;
+  gap: 0 24px;
+}
+
+/* Text column */
+.approval-visual .approval-visual-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 0 80px 80px;
+  z-index: 1;
+}
+
+/* Media column – position image to match source background placement */
+.approval-visual .approval-visual-media {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  align-self: stretch;
+}
+
+.approval-visual .approval-visual-media picture {
+  position: absolute;
+  top: 15%;
+  right: -5%;
+  bottom: -15%;
+  left: 0;
+}
+
+.approval-visual .approval-visual-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* Heading styles – override global h2 margins & font */
+.approval-visual h2 {
+  font-family: var(--heading-font-family);
+  font-size: var(--av-heading-size);
+  font-weight: var(--av-heading-weight);
+  line-height: var(--av-heading-line-height);
+  color: var(--av-text);
+  margin: 0;
+  padding: 0;
+  letter-spacing: -0.01em;
+}
+
+/* Attribution paragraph – override global p margins */
+.approval-visual p {
+  margin: var(--av-content-gap) 0 0;
+  padding: 0;
+  font-size: var(--av-body-size);
+  line-height: var(--av-body-line-height);
+  color: var(--av-text-muted);
+}
+
+/* Em-dash before attribution (replicating source CSS decoration) */
+.approval-visual .approval-visual-attribution em {
+  font-style: normal;
+  color: var(--av-text-muted);
+}
+
+.approval-visual .approval-visual-attribution em::before {
+  content: "\2014\00a0";
+  color: var(--av-text-muted);
+}
+
+/* Override global link colors inside this block */
+.approval-visual a:any-link {
+  color: var(--av-text);
+}
+
+/* Responsive */
+@media (max-width: 899px) {
+  .approval-visual {
+    --av-heading-size: 32px;
+    --av-section-min-height: 500px;
+  }
+
+  .approval-visual > div {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .approval-visual .approval-visual-text {
+    padding: 40px 24px;
+    max-width: none;
+    order: 2;
+  }
+
+  .approval-visual .approval-visual-media {
+    order: 1;
+    max-height: 300px;
+  }
+}

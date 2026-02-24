@@ -1,0 +1,57 @@
+/* Logo Carousel Block - Logo Wall Grid */
+.logo-carousel-wrapper {
+  /* Dark gradient background matching frame.io */
+  background: linear-gradient(135deg, #1a1632 0%, #1e1b3a 30%, #232044 60%, #1a1632 100%);
+  padding: 0;
+  margin: 0;
+}
+
+/* Override section constraints for full-width background */
+main .section:has(.logo-carousel-wrapper) {
+  margin: 0;
+  padding: 0;
+}
+
+main .section:has(.logo-carousel-wrapper) > div {
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+.logo-carousel-wrapper .logo-carousel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 24px 48px;
+  padding: 62px 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.logo-carousel .logo-carousel-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.logo-carousel .logo-carousel-item > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-carousel .logo-carousel-item picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-carousel .logo-carousel-item img {
+  width: auto;
+  height: 39px;
+  max-width: 140px;
+  object-fit: contain;
+}
