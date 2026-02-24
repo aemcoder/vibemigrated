@@ -2,12 +2,7 @@
 
 /* Break out of content container for full-width background */
 .approval-visual-wrapper {
-  width: 100vw;
-  position: relative;
-  left: 50%;
   margin-left: -50vw;
-  max-width: none !important;
-  padding: 0 !important;
 }
 
 .approval-visual {
