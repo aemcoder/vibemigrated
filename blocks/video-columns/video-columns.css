@@ -1,0 +1,154 @@
+/* Video Columns Block
+ * Two-column layout: text content left, video/image right
+ * Source: astrazeneca.com .l-two-block--padded
+ */
+
+/* Design tokens from source */
+.video-columns {
+  --vc-text-color: #3c4242;
+  --vc-bg-color: transparent;
+  --vc-heading-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --vc-heading-size: 23px;
+  --vc-heading-weight: 400;
+  --vc-heading-line-height: 30px;
+  --vc-body-size: 16px;
+  --vc-body-line-height: 20px;
+  --vc-btn-padding: 15px 45px 15px 15px;
+  --vc-btn-border-radius: 2px;
+  --vc-btn-border-color: #3c4242;
+  --vc-section-padding: 0 20px;
+}
+
+.video-columns {
+  background-color: var(--vc-bg-color);
+  color: var(--vc-text-color);
+  padding: var(--vc-section-padding);
+  font-family: var(--vc-heading-family);
+  font-size: var(--vc-body-size);
+  line-height: var(--vc-body-line-height);
+}
+
+/* Row layout — stacked on mobile, side-by-side on desktop */
+.video-columns > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  align-items: stretch;
+}
+
+/* Column children */
+.video-columns > div > div {
+  order: 1;
+}
+
+/* Image column shows first on mobile */
+.video-columns > div > .video-columns-img-col {
+  order: 0;
+}
+
+.video-columns > div > .video-columns-img-col img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Override global heading styles */
+.video-columns h2 {
+  font-family: var(--vc-heading-family);
+  font-size: var(--vc-heading-size);
+  font-weight: var(--vc-heading-weight);
+  line-height: var(--vc-heading-line-height);
+  font-style: normal;
+  color: var(--vc-text-color);
+  margin-top: 0.8em;
+  margin-bottom: 10px;
+}
+
+/* Body text */
+.video-columns p {
+  font-family: var(--vc-heading-family);
+  font-size: var(--vc-body-size);
+  line-height: var(--vc-body-line-height);
+  color: var(--vc-text-color);
+  margin: 0;
+}
+
+/* CTA button — styled as outlined button with arrow */
+.video-columns .video-columns-button-wrapper {
+  margin-top: 40px;
+  margin-bottom: 16px;
+}
+
+.video-columns a.button {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--vc-btn-padding);
+  border: 1px solid var(--vc-btn-border-color);
+  border-radius: var(--vc-btn-border-radius);
+  background-color: transparent;
+  color: var(--vc-text-color);
+  font-family: var(--vc-heading-family);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  text-transform: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.video-columns a.button::after {
+  content: ">";
+  margin-left: 12px;
+  font-weight: 400;
+  font-size: 16px;
+}
+
+.video-columns a.button:hover {
+  background-color: var(--vc-text-color);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Image column styling */
+.video-columns img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Desktop: side-by-side layout */
+@media (width >= 900px) {
+  .video-columns > div {
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+  }
+
+  .video-columns > div > div {
+    flex: 1;
+    order: unset;
+  }
+
+  /* Text column */
+  .video-columns > div > div:first-child {
+    flex: 1 1 48%;
+    padding: 0 20px 20px 0;
+  }
+
+  /* Image column — flush top and right */
+  .video-columns > div > div:last-child {
+    flex: 1 1 52%;
+  }
+
+  .video-columns > div > .video-columns-img-col {
+    align-self: stretch;
+  }
+
+  .video-columns > div > .video-columns-img-col img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}

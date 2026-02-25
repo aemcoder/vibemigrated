@@ -1,0 +1,307 @@
+/* Content Cards — AstraZeneca homepage grid */
+.content-cards {
+  --card-bg-navy: #0d2240;
+  --card-text-light: #fff;
+  --card-text-dark: rgb(60, 66, 66);
+  --card-accent-gold: #c89b3c;
+  --card-gap: 10px;
+  --card-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: 390px 340px 340px;
+  gap: var(--card-gap);
+  font-family: var(--card-font);
+  font-size: 16px;
+  line-height: 20px;
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+/* ── Global overrides ─────────────────────────────── */
+.content-cards h2,
+.content-cards h3,
+.content-cards p,
+.content-cards span,
+.content-cards em,
+.content-cards cite {
+  font-family: var(--card-font) !important;
+  font-style: normal !important;
+  font-weight: 400;
+  margin: 0;
+}
+
+.content-cards a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.content-cards picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Base card ────────────────────────────────────── */
+.content-cards .content-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  min-height: 260px;
+}
+
+.content-cards .content-card .card-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.content-cards .content-card .card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.content-cards .content-card .card-body {
+  position: relative;
+  z-index: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  box-sizing: border-box;
+  color: var(--card-text-light);
+}
+
+.content-cards .content-card .card-body h2 {
+  font-size: 18px;
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+
+.content-cards .content-card .card-body p {
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 4px;
+}
+
+/* ── Card 1 — CEO Feature (side-by-side) ─────────── */
+.content-cards .card-1 {
+  grid-column: span 8;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--card-bg-navy);
+}
+
+.content-cards .card-1 .card-image {
+  position: relative;
+}
+
+.content-cards .card-1 .card-body {
+  background: var(--card-bg-navy);
+  justify-content: center;
+  padding: 30px 35px;
+  color: var(--card-text-light);
+}
+
+.content-cards .card-1 .card-body::before {
+  content: "\201C\201C";
+  display: block;
+  font-size: 32px;
+  color: var(--card-accent-gold);
+  margin-bottom: 10px;
+  line-height: 1;
+  letter-spacing: -4px;
+}
+
+.content-cards .card-1 .card-body p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--card-text-light);
+  margin-bottom: 8px;
+}
+
+.content-cards .card-1 .card-body p em {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.75);
+  display: block;
+  margin-top: 8px;
+}
+
+.content-cards .card-1 .card-body p.button-container {
+  margin-top: 16px;
+}
+
+.content-cards .card-1 .card-body a.button {
+  display: inline-block;
+  border: 1px solid var(--card-text-light);
+  color: var(--card-text-light);
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 400;
+  text-align: center;
+  transition: background 0.2s;
+  background: transparent;
+}
+
+.content-cards .card-1 .card-body a.button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ── Card 2 — Inclusion & Diversity ──────────────── */
+.content-cards .card-2 {
+  grid-column: span 4;
+  grid-row: 1;
+}
+
+.content-cards .card-2 .card-body {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 60%);
+  justify-content: flex-end;
+  padding: 20px;
+}
+
+.content-cards .card-2 .card-body p {
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--card-text-light);
+}
+
+/* ── Card 3 — Pipeline Stats (no image) ──────────── */
+.content-cards .card-3 {
+  grid-column: span 3;
+  grid-row: 2;
+  background: var(--card-bg-navy);
+}
+
+.content-cards .card-3 .card-image {
+  display: none;
+}
+
+.content-cards .card-3 .card-body {
+  justify-content: center;
+  padding: 25px;
+  color: var(--card-text-light);
+}
+
+.content-cards .card-3 .card-body h2 {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--card-accent-gold);
+  margin-bottom: 4px;
+}
+
+.content-cards .card-3 .card-body p:first-of-type {
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--card-text-light);
+  margin-bottom: 4px;
+}
+
+.content-cards .card-3 .card-body p:nth-of-type(2) {
+  font-size: 18px;
+  font-weight: 400;
+  font-style: italic !important;
+  color: var(--card-text-light);
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+.content-cards .card-3 .card-body p.button-container {
+  margin-top: 8px;
+}
+
+.content-cards .card-3 .card-body a.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--card-text-light);
+  border: 1px solid var(--card-text-light);
+  border-radius: 50px;
+  padding: 8px 18px;
+  font-size: 13px;
+  background: transparent;
+  transition: background 0.2s;
+}
+
+.content-cards .card-3 .card-body a.button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ── Card 4 — Cell Therapies ─────────────────────── */
+.content-cards .card-4 {
+  grid-column: span 6;
+  grid-row: 2;
+}
+
+.content-cards .card-4 .card-body {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, transparent 50%);
+  justify-content: flex-end;
+  padding: 20px;
+}
+
+.content-cards .card-4 .card-body p {
+  font-size: 15px;
+}
+
+/* ── Card 5 — Science Centres ────────────────────── */
+.content-cards .card-5 {
+  grid-column: span 3;
+  grid-row: 2;
+}
+
+.content-cards .card-5 .card-body {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, transparent 50%);
+  justify-content: flex-end;
+  padding: 15px;
+}
+
+.content-cards .card-5 .card-body h2 {
+  font-size: 15px;
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+
+.content-cards .card-5 .card-body p {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* ── Card 6 — Sustainability Banner ──────────────── */
+.content-cards .card-6 {
+  grid-column: span 8;
+  grid-row: 3;
+}
+
+.content-cards .card-6 .card-body {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.45) 0%, transparent 50%);
+  justify-content: flex-end;
+  padding: 25px;
+}
+
+.content-cards .card-6 .card-body h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--card-accent-gold);
+}
+
+/* ── Card 7 — Media Centre ───────────────────────── */
+.content-cards .card-7 {
+  grid-column: span 4;
+  grid-row: 3;
+}
+
+.content-cards .card-7 .card-body {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, transparent 50%);
+  justify-content: flex-end;
+  padding: 20px;
+}
+
+.content-cards .card-7 .card-body p {
+  font-size: 15px;
+  color: var(--card-text-light);
+}

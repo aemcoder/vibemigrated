@@ -1,37 +1,172 @@
+/* Hero Block – AstraZeneca-inspired hero banner */
+
+/* Design tokens extracted from source */
+.hero {
+  --hero-text-color: #fff;
+  --hero-heading-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --hero-heading-size: 42px;
+  --hero-heading-weight: 300;
+  --hero-heading-line-height: 48px;
+  --hero-body-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --hero-body-size: 16px;
+  --hero-body-weight: 400;
+  --hero-content-max-width: 500px;
+  --hero-min-height: 410px;
+  --hero-content-padding: 60px 40px 60px 80px;
+  --hero-button-border-color: rgba(255, 255, 255, 0.7);
+  --hero-button-padding: 12px 28px;
+  --hero-button-font-size: 14px;
+  --hero-overlay-gradient: linear-gradient(
+    to right,
+    rgba(10, 15, 30, 0.70) 0%,
+    rgba(10, 15, 30, 0.45) 40%,
+    rgba(10, 15, 30, 0.0) 65%
+  );
+}
+
+/* Remove any default EDS wrapper padding */
 .hero-container .hero-wrapper {
   max-width: unset;
   padding: 0;
 }
 
+/* Block container */
 .hero {
   position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
+  width: 100%;
+  min-height: var(--hero-min-height);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  color: var(--hero-text-color);
+  font-family: var(--hero-body-font);
+  font-size: var(--hero-body-size);
+  line-height: 20px;
 }
 
-.hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
-}
-
-.hero picture {
+/* Background image */
+.hero .hero-background {
   position: absolute;
-  z-index: -1;
   inset: 0;
-  object-fit: cover;
-  box-sizing: border-box;
+  z-index: 0;
 }
 
-.hero img {
-  object-fit: cover;
+.hero .hero-background picture {
+  display: block;
   width: 100%;
   height: 100%;
 }
 
-@media (width >= 900px) {
+.hero .hero-background img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Dark gradient overlay for text readability */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--hero-overlay-gradient);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Content overlay */
+.hero .hero-content {
+  position: relative;
+  z-index: 2;
+  padding: var(--hero-content-padding);
+  max-width: var(--hero-content-max-width);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Global style overrides for headings */
+.hero h1,
+.hero h2,
+.hero h3 {
+  font-family: var(--hero-heading-font) !important;
+  font-style: normal !important;
+  font-weight: var(--hero-heading-weight) !important;
+  font-size: var(--hero-heading-size);
+  line-height: var(--hero-heading-line-height);
+  color: var(--hero-text-color);
+  margin: 0 0 10px;
+  padding: 0;
+}
+
+/* Subtitle text */
+.hero .hero-subtitle {
+  font-family: var(--hero-body-font);
+  font-size: var(--hero-body-size);
+  font-weight: var(--hero-body-weight);
+  line-height: 1.4;
+  color: var(--hero-text-color);
+  margin: 0 0 24px;
+  opacity: 0.9;
+}
+
+/* CTA button */
+.hero .hero-cta {
+  margin: 0;
+  padding: 0;
+}
+
+.hero .hero-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: var(--hero-button-padding);
+  border: 1px solid var(--hero-button-border-color);
+  border-radius: 2px;
+  color: var(--hero-text-color) !important;
+  font-family: var(--hero-body-font);
+  font-size: var(--hero-button-font-size);
+  font-weight: var(--hero-body-weight);
+  font-style: italic;
+  text-decoration: none !important;
+  background: transparent;
+  transition: background-color 0.2s, border-color 0.2s;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+}
+
+.hero .hero-button::after {
+  content: '›';
+  font-size: 20px;
+  line-height: 1;
+  font-style: normal;
+}
+
+.hero .hero-button:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: #fff;
+  color: var(--hero-text-color) !important;
+  text-decoration: none !important;
+}
+
+/* Global link override */
+.hero a {
+  color: var(--hero-text-color) !important;
+  text-decoration: none !important;
+}
+
+.hero a:hover {
+  color: var(--hero-text-color) !important;
+  text-decoration: none !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
   .hero {
-    padding: 40px 32px;
+    --hero-heading-size: 28px;
+    --hero-heading-line-height: 34px;
+    --hero-content-padding: 40px 24px;
+    --hero-min-height: 320px;
   }
 }
