@@ -1,0 +1,236 @@
+/* Trending Story Block */
+.trending-story {
+  --ts-text-color: #3c4242;
+  --ts-accent-color: #830051;
+  --ts-heading-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ts-heading-size: 28px;
+  --ts-heading-weight: 400;
+  --ts-body-size: 23px;
+  --ts-body-line-height: 30px;
+  --ts-sidebar-title-size: 18px;
+  --ts-sidebar-title-line-height: 24px;
+  --ts-category-size: 16px;
+  --ts-button-bg: #830051;
+  --ts-button-text: #fff;
+
+  display: flex;
+  gap: 40px;
+  padding: 24px 0 16px;
+  color: var(--ts-text-color);
+  font-family: var(--ts-heading-font);
+}
+
+/* Override global styles */
+.trending-story h2,
+.trending-story p,
+.trending-story a {
+  font-family: var(--ts-heading-font) !important;
+  font-style: normal !important;
+  color: var(--ts-text-color);
+}
+
+/* Section headings ("Trending story" / "Featured articles") */
+.trending-story .trending-story-heading {
+  font-size: var(--ts-heading-size);
+  font-weight: var(--ts-heading-weight);
+  line-height: 1.3;
+  margin: 0 0 12px;
+  color: var(--ts-text-color);
+}
+
+/* ===================== */
+/* LEFT COLUMN: Feature  */
+/* ===================== */
+.trending-story .trending-story-feature {
+  flex: 0 0 55%;
+  max-width: 55%;
+}
+
+.trending-story .trending-story-feature-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.trending-story .trending-story-feature-image {
+  width: 100%;
+  overflow: hidden;
+}
+
+.trending-story .trending-story-feature-image picture {
+  display: block;
+  width: 100%;
+}
+
+.trending-story .trending-story-feature-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 900 / 500;
+}
+
+.trending-story .trending-story-feature-body {
+  padding-top: 12px;
+}
+
+.trending-story .trending-story-feature-body h2 {
+  font-size: 21px;
+  font-weight: var(--ts-heading-weight);
+  line-height: 28px;
+  margin: 0 0 5px;
+}
+
+.trending-story .trending-story-feature-body a {
+  color: var(--ts-text-color) !important;
+  text-decoration: none;
+}
+
+.trending-story .trending-story-feature-body a:hover {
+  text-decoration: underline;
+}
+
+.trending-story .trending-story-feature-body p {
+  margin: 8px 0 0;
+}
+
+.trending-story .trending-story-feature-body p a {
+  color: var(--ts-accent-color) !important;
+  font-size: var(--ts-category-size);
+  font-weight: 400;
+  font-style: italic !important;
+  text-decoration: none;
+}
+
+.trending-story .trending-story-feature-body p a:hover {
+  text-decoration: underline;
+}
+
+/* ====================== */
+/* RIGHT COLUMN: Sidebar  */
+/* ====================== */
+.trending-story .trending-story-sidebar {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Sidebar article cards */
+.trending-story .trending-story-sidebar-card {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.trending-story .trending-story-sidebar-image {
+  flex: 0 0 42%;
+  max-width: 42%;
+  overflow: hidden;
+}
+
+.trending-story .trending-story-sidebar-image picture {
+  display: block;
+  width: 100%;
+}
+
+.trending-story .trending-story-sidebar-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 900 / 500;
+}
+
+.trending-story .trending-story-sidebar-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.trending-story .trending-story-sidebar-body h2 {
+  font-size: 18px;
+  font-weight: var(--ts-heading-weight);
+  line-height: 23px;
+  margin: 0 0 5px;
+}
+
+.trending-story .trending-story-sidebar-body a {
+  color: var(--ts-text-color) !important;
+  text-decoration: none;
+}
+
+.trending-story .trending-story-sidebar-body a:hover {
+  text-decoration: underline;
+}
+
+.trending-story .trending-story-sidebar-body p {
+  margin: 4px 0 0;
+}
+
+.trending-story .trending-story-sidebar-body p a {
+  color: var(--ts-accent-color) !important;
+  font-size: 13px;
+  font-weight: 400;
+  font-style: italic !important;
+  text-decoration: none;
+}
+
+.trending-story .trending-story-sidebar-body p a:hover {
+  text-decoration: underline;
+}
+
+/* CTA Button Row */
+.trending-story .trending-story-cta {
+  margin-top: 8px;
+  padding-top: 0;
+}
+
+.trending-story .trending-story-cta > div:first-child {
+  display: none;
+}
+
+.trending-story .trending-story-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--ts-button-bg);
+  color: var(--ts-button-text) !important;
+  padding: 14px 28px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none !important;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.trending-story .trending-story-button::after {
+  content: '\203A';
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.trending-story .trending-story-button:hover {
+  background-color: #6a0042;
+  text-decoration: none !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .trending-story {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .trending-story .trending-story-feature {
+    flex: 1;
+    max-width: 100%;
+  }
+
+  .trending-story .trending-story-sidebar-card {
+    flex-direction: row;
+  }
+}

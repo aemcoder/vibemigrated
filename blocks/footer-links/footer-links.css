@@ -1,0 +1,138 @@
+/* Footer Links Block — AstraZeneca footer top region */
+
+/* Design tokens from source */
+.footer-links {
+  --fl-bg: #2d2d3c;
+  --fl-text: #ffffff;
+  --fl-link: #ffffff;
+  --fl-heading-size: 23px;
+  --fl-heading-weight: 400;
+  --fl-body-size: 16px;
+  --fl-small-size: 10px;
+  --fl-heading-lh: 30px;
+  --fl-body-lh: 24px;
+  --fl-small-lh: 13px;
+  --fl-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --fl-icon-size: 42px;
+
+  background-color: var(--fl-bg);
+  color: var(--fl-text);
+  font-family: var(--fl-font-family);
+  font-size: var(--fl-body-size);
+  line-height: 20px;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+/* Row: 4-column grid */
+.footer-links > div {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1.1fr auto;
+  gap: 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Override global heading styles */
+.footer-links h3 {
+  font-family: var(--fl-font-family) !important;
+  font-style: normal !important;
+  font-weight: var(--fl-heading-weight) !important;
+  font-size: var(--fl-heading-size) !important;
+  line-height: var(--fl-heading-lh) !important;
+  color: var(--fl-text) !important;
+  margin: 0 0 12px 0 !important;
+}
+
+/* Override global link styles */
+.footer-links a:any-link {
+  color: var(--fl-link) !important;
+  text-decoration: none !important;
+}
+
+.footer-links a:hover {
+  text-decoration: underline !important;
+  color: var(--fl-link) !important;
+}
+
+/* Override global paragraph styles */
+.footer-links p {
+  color: var(--fl-text);
+  font-size: var(--fl-small-size);
+  line-height: var(--fl-small-lh);
+  margin: 8px 0;
+}
+
+/* Override global list styles */
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin: 0;
+  padding: 2px 0;
+}
+
+.footer-links li a {
+  font-size: var(--fl-body-size);
+  line-height: 20px;
+}
+
+/* Info column (first column) */
+.footer-links .footer-links-info h3 a {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.footer-links .footer-links-info p:last-child {
+  margin-top: 32px;
+}
+
+/* Social Media column */
+.footer-links .footer-links-social ul {
+  display: grid;
+  grid-template-columns: repeat(4, var(--fl-icon-size));
+  gap: 10px;
+}
+
+.footer-links .footer-links-social h3 {
+  /* visually hidden heading */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.footer-links .social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--fl-icon-size);
+  height: var(--fl-icon-size);
+  border: 2px solid var(--fl-link);
+  border-radius: 50%;
+  font-size: 0;
+  text-indent: -9999px;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.footer-links .social-icon::after {
+  font-size: 18px;
+  text-indent: 0;
+  color: var(--fl-link);
+  font-family: var(--fl-font-family);
+  font-weight: 700;
+}
+
+/* Platform initials as icons */
+.footer-links .social-linkedin::after { content: "in"; font-weight: 800; }
+.footer-links .social-instagram::after { content: "○"; font-size: 22px; }
+.footer-links .social-facebook::after { content: "f"; font-size: 20px; font-weight: 700; }
+.footer-links .social-twitter::after { content: "𝕏"; font-size: 18px; }
+.footer-links .social-youtube::after { content: "▶"; font-size: 16px; }
+.footer-links .social-glassdoor::after { content: "G"; font-size: 18px; }

@@ -1,37 +1,176 @@
-.hero-container .hero-wrapper {
+/* Hero Block - AstraZeneca Style */
+.hero-wrapper {
+  max-width: unset;
+  padding: 0;
+}
+
+.hero-container {
+  max-width: unset;
+  padding: 0;
+}
+
+/* Override section max-width constraint for full-bleed hero */
+main > .section.hero-container > div {
   max-width: unset;
   padding: 0;
 }
 
 .hero {
+  --hero-bg-color: #0d1b2a;
+  --hero-text-color: #ffffff;
+  --hero-heading-size: 42px;
+  --hero-heading-weight: 300;
+  --hero-heading-line-height: 48px;
+  --hero-body-size: 16px;
+  --hero-body-line-height: 20px;
+  --hero-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --hero-height: 410px;
+  --hero-btn-radius: 2px;
+  --hero-btn-padding: 15px 45px 15px 15px;
+
   position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
+  width: 100%;
+  height: var(--hero-height);
+  overflow: hidden;
+  background-color: var(--hero-bg-color);
+  color: var(--hero-text-color);
+  font-family: var(--hero-font-family);
 }
 
-.hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
-}
-
-.hero picture {
+/* Background image layer */
+.hero .hero-bg {
   position: absolute;
-  z-index: -1;
   inset: 0;
-  object-fit: cover;
-  box-sizing: border-box;
+  z-index: 0;
 }
 
-.hero img {
-  object-fit: cover;
+.hero .hero-bg picture {
+  display: block;
   width: 100%;
   height: 100%;
 }
 
-@media (width >= 900px) {
+.hero .hero-bg picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Foreground content layer */
+.hero .hero-foreground {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 40px 56px;
+  box-sizing: border-box;
+}
+
+/* Text content */
+.hero .hero-content {
+  max-width: 480px;
+}
+
+/* Override global heading styles */
+.hero .hero-content h1,
+.hero .hero-content h2,
+.hero .hero-content h3 {
+  font-family: var(--hero-font-family);
+  font-style: italic;
+  font-weight: var(--hero-heading-weight);
+  font-size: var(--hero-heading-size);
+  line-height: var(--hero-heading-line-height);
+  color: var(--hero-text-color);
+  margin: 0 0 10px;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* Body text / strapline */
+.hero .hero-content p {
+  font-family: var(--hero-font-family);
+  font-size: var(--hero-body-size);
+  line-height: var(--hero-body-line-height);
+  color: var(--hero-text-color);
+  margin: 0 0 16px;
+}
+
+/* Remove paragraph that originally held the picture (now moved to bg) */
+.hero .hero-content p:empty {
+  display: none;
+}
+
+/* CTA Button */
+.hero .hero-content a.hero-cta,
+.hero .hero-content .button-container a {
+  display: inline-block;
+  font-family: var(--hero-font-family);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--hero-text-color);
+  background: transparent;
+  border: 1px solid var(--hero-text-color);
+  border-radius: var(--hero-btn-radius);
+  padding: var(--hero-btn-padding);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.hero .hero-content a.hero-cta::after,
+.hero .hero-content .button-container a::after {
+  content: "›";
+  display: inline-block;
+  margin-left: 10px;
+  font-size: 18px;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.hero .hero-content a.hero-cta:hover,
+.hero .hero-content .button-container a:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--hero-text-color);
+  text-decoration: none;
+}
+
+/* Override global link styles */
+.hero a,
+.hero a:visited {
+  color: var(--hero-text-color);
+  text-decoration: none;
+}
+
+.hero a:hover {
+  text-decoration: none;
+  color: var(--hero-text-color);
+}
+
+/* Hide original block row structure */
+.hero > div:not(.hero-bg):not(.hero-foreground) {
+  display: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
   .hero {
-    padding: 40px 32px;
+    --hero-height: 300px;
+    --hero-heading-size: 28px;
+    --hero-heading-line-height: 34px;
+  }
+
+  .hero .hero-foreground {
+    padding: 0 16px 32px;
+  }
+
+  .hero .hero-content {
+    max-width: 100%;
   }
 }

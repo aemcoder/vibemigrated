@@ -1,0 +1,351 @@
+/* === Cards Grid Block === */
+.cards-grid-wrapper {
+  max-width: 100%;
+  padding: 0;
+  margin: 0 auto;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  box-sizing: border-box;
+}
+
+.cards-grid-wrapper .cards-grid {
+  --cg-gap: 4px;
+  --cg-navy: #0d2244;
+  --cg-gold: #c8a951;
+  --cg-white: #fff;
+  --cg-text-dark: #3c4242;
+  --cg-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--cg-gap);
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  font-family: var(--cg-font);
+  font-size: 16px;
+  line-height: 20px;
+}
+
+/* --- Reset EDS global styles --- */
+.cards-grid h2,
+.cards-grid h3,
+.cards-grid p,
+.cards-grid a,
+.cards-grid em,
+.cards-grid strong,
+.cards-grid cite {
+  font-family: var(--cg-font);
+  font-style: normal;
+}
+
+.cards-grid h2 {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 28px;
+  color: var(--cg-white);
+  margin: 0 0 8px;
+}
+
+.cards-grid p {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--cg-white);
+  margin: 0 0 8px;
+}
+
+.cards-grid a {
+  color: var(--cg-white);
+  text-decoration: none;
+}
+
+/* --- Grid spanning --- */
+.cards-grid > div:nth-child(1) {
+  grid-column: span 2;
+}
+
+.cards-grid > div:nth-child(6) {
+  grid-column: span 2;
+}
+
+/* --- Base card --- */
+.cards-grid > div {
+  position: relative;
+  overflow: hidden;
+  min-height: 300px;
+}
+
+.cards-grid > div:nth-child(1),
+.cards-grid > div:nth-child(2) {
+  min-height: 455px;
+}
+
+.cards-grid > div:nth-child(3),
+.cards-grid > div:nth-child(4),
+.cards-grid > div:nth-child(5) {
+  min-height: 300px;
+}
+
+.cards-grid > div:nth-child(6),
+.cards-grid > div:nth-child(7) {
+  min-height: 360px;
+}
+
+/* ======= QUOTE CARD (Card 1) ======= */
+.cards-grid .quote-card {
+  display: flex;
+  flex-direction: row;
+  background-color: var(--cg-navy);
+}
+
+.cards-grid .quote-card .card-image {
+  flex: 0 0 45%;
+  overflow: hidden;
+}
+
+.cards-grid .quote-card .card-image picture {
+  display: block;
+  height: 100%;
+}
+
+.cards-grid .quote-card .card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cards-grid .quote-card .card-content {
+  flex: 1;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+.cards-grid .quote-card .card-content::before {
+  content: "\275D\275D";
+  font-size: 36px;
+  color: var(--cg-gold);
+  line-height: 1;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.cards-grid .quote-card .card-content p {
+  font-size: 15.5px;
+  line-height: 23px;
+  font-style: italic;
+  color: var(--cg-white);
+  margin-bottom: 10px;
+}
+
+.cards-grid .quote-card .card-content p em {
+  font-style: normal;
+  font-size: 13px;
+  line-height: 18px;
+  display: block;
+  margin-top: 8px;
+  opacity: 0.85;
+}
+
+.cards-grid .quote-card a {
+  display: inline-block;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 12px 35px 12px 15px;
+  font-size: 14px;
+  font-style: normal;
+  color: var(--cg-white);
+  margin-top: 10px;
+  position: relative;
+  transition: background 0.2s;
+  max-width: fit-content;
+}
+
+.cards-grid .quote-card a::after {
+  content: "\203A";
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+}
+
+.cards-grid .quote-card a:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ======= STAT CARD (Card 3) ======= */
+.cards-grid .stat-card {
+  background-color: var(--cg-navy);
+  display: flex;
+  flex-direction: column;
+}
+
+.cards-grid .stat-card .card-content {
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+}
+
+.cards-grid .stat-card p {
+  margin: 0;
+  color: var(--cg-white);
+}
+
+.cards-grid .stat-card .card-content > p:first-child {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.cards-grid .stat-card strong {
+  font-size: 80px;
+  font-weight: 300;
+  line-height: 0.95;
+  display: block;
+  margin: 6px 0;
+  color: var(--cg-white);
+}
+
+.cards-grid .stat-card em {
+  font-style: italic;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.3;
+  display: block;
+  margin-bottom: 16px;
+  color: var(--cg-white);
+}
+
+.cards-grid .stat-card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--cg-white);
+  margin-top: 4px;
+}
+
+.cards-grid .stat-card a::after {
+  content: "";
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--cg-white);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' fill='white'%3E%3Cpath d='M3 1l4 4-4 4' stroke='white' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") center/10px no-repeat;
+}
+
+/* ======= IMAGE OVERLAY CARDS ======= */
+.cards-grid .image-card {
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.cards-grid .image-card .card-content {
+  padding: 12px 15px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.15) 50%, transparent 100%);
+  min-height: 45px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.cards-grid .image-card h2 {
+  display: none;
+}
+
+.cards-grid .image-card p {
+  margin: 0;
+}
+
+.cards-grid .image-card a {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--cg-white);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cards-grid .image-card a::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--cg-white);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' fill='white'%3E%3Cpath d='M2.5 1l3.5 3-3.5 3' stroke='white' stroke-width='1.2' fill='none'/%3E%3C/svg%3E") center/8px no-repeat;
+  flex-shrink: 0;
+}
+
+/* --- Card 5 (Science Centers) — title at top, link at bottom --- */
+.cards-grid > div:nth-child(5).image-card {
+  justify-content: space-between;
+}
+
+.cards-grid > div:nth-child(5).image-card .card-content {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.35) 0%,
+    transparent 35%,
+    transparent 55%,
+    rgba(0, 0, 0, 0.45) 100%
+  );
+  height: 100%;
+  justify-content: space-between;
+  padding: 18px 15px;
+}
+
+.cards-grid > div:nth-child(5).image-card h2 {
+  display: block;
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--cg-white);
+  line-height: 1.35;
+}
+
+/* --- Card 6 (Sustainability) — large card, gold heading --- */
+.cards-grid > div:nth-child(6).image-card .card-content {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.15) 55%, transparent 100%);
+  padding: 25px;
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+
+.cards-grid > div:nth-child(6).image-card h2 {
+  display: block;
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--cg-gold);
+  margin: 0;
+}
+
+.cards-grid > div:nth-child(6).image-card h2::after {
+  content: " \203A";
+  font-size: 26px;
+  margin-left: 4px;
+}
+
+.cards-grid > div:nth-child(6).image-card p {
+  display: none;
+}
+
+/* --- Card 7 (Media Centre) — text at bottom --- */
+.cards-grid > div:nth-child(7).image-card .card-content {
+  justify-content: flex-end;
+  padding: 15px;
+}
