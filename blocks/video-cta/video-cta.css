@@ -1,0 +1,178 @@
+/* Video CTA Block - "We Are Grace" style */
+.video-cta {
+  --video-cta-bg: #000;
+  --video-cta-text: #fff;
+  --video-cta-heading-size: 42px;
+  --video-cta-heading-weight: 100;
+  --video-cta-body-size: 20px;
+  --video-cta-body-line-height: 34px;
+  --video-cta-font-family: Roboto, sans-serif;
+  --video-cta-play-size: 80px;
+
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  font-family: var(--video-cta-font-family);
+  color: var(--video-cta-text);
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+/* Remove default EDS wrapper padding and make full-width */
+.video-cta-wrapper {
+  padding: 0;
+  max-width: 100%;
+}
+
+.video-cta-wrapper .video-cta {
+  max-width: 100%;
+}
+
+/* Background image container */
+.video-cta .video-cta-background {
+  position: relative;
+  width: 100%;
+  display: block;
+}
+
+.video-cta .video-cta-background picture {
+  display: block;
+  width: 100%;
+  line-height: 0;
+}
+
+.video-cta .video-cta-background picture img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 16 / 9;
+}
+
+/* Dark gradient overlay over image */
+.video-cta .video-cta-gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(0 0 0 / 15%) 0%,
+    rgba(0 0 0 / 40%) 60%,
+    rgba(0 0 0 / 70%) 100%
+  );
+  pointer-events: none;
+}
+
+/* Play button centered on image */
+.video-cta .video-cta-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: var(--video-cta-play-size);
+  height: var(--video-cta-play-size);
+  border-radius: 50%;
+  background: rgba(255 255 255 / 90%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+  z-index: 2;
+}
+
+.video-cta .video-cta-play:hover {
+  background: rgba(255 255 255 / 100%);
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+.video-cta .video-cta-play .play-icon {
+  display: block;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 14px 0 14px 26px;
+  border-color: transparent transparent transparent #333;
+  margin-left: 4px;
+}
+
+/* Text content below the image */
+.video-cta .video-cta-content {
+  padding: 32px 40px 44px;
+  background: var(--video-cta-bg);
+}
+
+/* Override global heading styles */
+.video-cta h1,
+.video-cta h2,
+.video-cta h3 {
+  font-family: var(--video-cta-font-family) !important;
+  font-weight: var(--video-cta-heading-weight) !important;
+  font-style: normal !important;
+  font-size: var(--video-cta-heading-size);
+  line-height: 1.35;
+  color: var(--video-cta-text);
+  margin: 0 0 10px;
+}
+
+/* Body text / description */
+.video-cta .video-cta-content p {
+  font-family: var(--video-cta-font-family);
+  font-size: var(--video-cta-body-size);
+  line-height: var(--video-cta-body-line-height);
+  color: var(--video-cta-text);
+  margin: 0 0 16px;
+}
+
+/* CTA link styling */
+.video-cta .video-cta-link {
+  margin: 0;
+}
+
+.video-cta .video-cta-link a,
+.video-cta .video-cta-link a:any-link {
+  color: var(--video-cta-text) !important;
+  text-decoration: underline;
+  font-family: var(--video-cta-font-family);
+  font-size: 14px;
+  font-weight: 400;
+  background: none !important;
+  padding: 0;
+  border: none;
+  transition: opacity 0.2s ease;
+}
+
+.video-cta .video-cta-link a:hover {
+  opacity: 0.8;
+}
+
+/* Responsive adjustments */
+@media (max-width: 899px) {
+  .video-cta .video-cta-content {
+    padding: 24px 20px 32px;
+  }
+
+  .video-cta h1,
+  .video-cta h2,
+  .video-cta h3 {
+    font-size: 28px;
+  }
+
+  .video-cta .video-cta-content p {
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .video-cta .video-cta-play {
+    --video-cta-play-size: 60px;
+  }
+
+  .video-cta .video-cta-play .play-icon {
+    border-width: 10px 0 10px 18px;
+    margin-left: 3px;
+  }
+}

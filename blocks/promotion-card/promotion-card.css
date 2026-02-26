@@ -1,0 +1,108 @@
+/* Promotion Card Block – migrated from grace.com */
+
+/* Widen section container to match source (1280px) */
+main > .section > .promotion-card-wrapper {
+  max-width: 1280px;
+  padding: 0;
+}
+
+/* Design tokens extracted from source */
+.promotion-card {
+  --card-bg: transparent;
+  --card-text: #000;
+  --card-title-color: #2e7d32;
+  --card-font-family: 'Roboto', sans-serif;
+  --card-title-size: 18px;
+  --card-body-size: 14px;
+  --card-title-weight: 700;
+  --card-body-weight: 400;
+  --card-line-height: 1.4;
+  --card-gap: 24px;
+  --card-body-padding: 24px 8px 55px;
+  --card-img-aspect: 2.2 / 1;
+}
+
+/* Grid layout */
+.promotion-card > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--card-gap);
+  color: var(--card-text);
+}
+
+/* Individual card */
+.promotion-card > ul > li {
+  background-color: var(--card-bg);
+  border: none;
+  text-align: center;
+}
+
+/* Card image */
+.promotion-card .promotion-card-image {
+  line-height: 0;
+}
+
+.promotion-card > ul > li img {
+  width: 100%;
+  aspect-ratio: var(--card-img-aspect);
+  object-fit: cover;
+  display: block;
+}
+
+/* Card body */
+.promotion-card .promotion-card-body {
+  padding: var(--card-body-padding);
+  font-family: var(--card-font-family);
+}
+
+/* Override global heading/paragraph margins */
+.promotion-card .promotion-card-body p {
+  margin: 0;
+  font-family: var(--card-font-family);
+  font-style: normal;
+  color: var(--card-text);
+  font-size: var(--card-body-size);
+  font-weight: var(--card-body-weight);
+  line-height: var(--card-line-height);
+}
+
+/* Title link (first paragraph with link) */
+.promotion-card .promotion-card-body p:first-child {
+  margin-bottom: 8px;
+}
+
+.promotion-card .promotion-card-body p:first-child a {
+  color: var(--card-title-color);
+  text-decoration: none;
+  font-size: var(--card-title-size);
+  font-weight: var(--card-title-weight);
+  font-family: var(--card-font-family);
+  font-style: normal;
+}
+
+.promotion-card .promotion-card-body p:first-child a:hover {
+  text-decoration: underline;
+  color: var(--card-title-color);
+}
+
+/* Description text */
+.promotion-card .promotion-card-body p:last-child {
+  color: var(--card-text);
+}
+
+/* Responsive: 2 columns on tablet */
+@media (max-width: 1024px) {
+  .promotion-card > ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Responsive: 1 column on mobile */
+@media (max-width: 600px) {
+  .promotion-card > ul {
+    grid-template-columns: 1fr;
+  }
+}

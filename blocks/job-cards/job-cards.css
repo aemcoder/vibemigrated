@@ -1,0 +1,155 @@
+/* Job Cards Block
+ * Two-column card layout with image, text, and CTA link
+ * Migrated from grace.com
+ */
+
+.job-cards {
+  --job-cards-bg: #ffffff;
+  --job-cards-text: #000000;
+  --job-cards-font: var(--body-font-family, 'Roboto', sans-serif);
+  --job-cards-font-size: 14px;
+  --job-cards-line-height: 1.7;
+  --job-cards-link-color: #000000;
+  --job-cards-link-hover: #505050;
+  --job-cards-content-padding: 0 0 16px;
+  --job-cards-gap: 64px;
+
+  background-color: transparent;
+  color: var(--job-cards-text);
+  font-family: var(--job-cards-font);
+  font-size: var(--job-cards-font-size);
+  line-height: var(--job-cards-line-height);
+  padding: 0;
+  max-width: 1280px;
+}
+
+/* Row layout - two equal columns */
+.job-cards .job-cards-row {
+  display: flex;
+  gap: var(--job-cards-gap);
+  align-items: stretch;
+}
+
+/* Individual card */
+.job-cards .job-cards-card {
+  flex: 1 1 50%;
+  display: flex;
+  flex-direction: column;
+  background: var(--job-cards-bg);
+  min-width: 0;
+}
+
+/* Image container */
+.job-cards .job-cards-image {
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.job-cards .job-cards-image picture {
+  display: block;
+  width: 100%;
+}
+
+.job-cards .job-cards-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 560 / 247;
+  object-fit: cover;
+}
+
+/* Text content area */
+.job-cards .job-cards-content {
+  padding: var(--job-cards-content-padding);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Override global paragraph styles */
+.job-cards p {
+  font-family: var(--job-cards-font);
+  font-size: var(--job-cards-font-size);
+  line-height: var(--job-cards-line-height);
+  color: var(--job-cards-text);
+  margin: 0 0 21px;
+}
+
+.job-cards .job-cards-content > p:first-child {
+  margin-top: 4px;
+}
+
+.job-cards .job-cards-content > p:last-child {
+  margin-bottom: 0;
+}
+
+/* Override global heading styles if any headings are used */
+.job-cards h2,
+.job-cards h3,
+.job-cards h4,
+.job-cards h5,
+.job-cards h6 {
+  font-family: var(--job-cards-font);
+  font-style: normal;
+  font-weight: 400;
+}
+
+/* CTA link paragraph */
+.job-cards .job-cards-cta {
+  margin-top: auto;
+  margin-bottom: 0 !important;
+  padding-top: 4px;
+}
+
+/* Override global link styles - source uses black underlined links */
+.job-cards a:any-link {
+  color: var(--job-cards-link-color);
+  text-decoration: none;
+  font-family: var(--job-cards-font);
+  font-size: var(--job-cards-font-size);
+  font-weight: 400;
+}
+
+.job-cards a:hover {
+  color: var(--job-cards-link-hover);
+  text-decoration: underline;
+}
+
+/* Ensure links don't get button styling */
+.job-cards p.button-wrapper {
+  margin: 0;
+}
+
+.job-cards a.button:any-link {
+  display: inline;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  background: none;
+  color: var(--job-cards-link-color);
+  font-weight: 400;
+  font-size: var(--job-cards-font-size);
+  white-space: normal;
+  text-decoration: none;
+  line-height: var(--job-cards-line-height);
+}
+
+.job-cards a.button:hover {
+  background: none;
+  border: none;
+  color: var(--job-cards-link-hover);
+  text-decoration: underline;
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 899px) {
+  .job-cards .job-cards-row {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .job-cards .job-cards-card {
+    flex: 1 1 100%;
+  }
+}

@@ -1,0 +1,142 @@
+/* Insight Main Three Block */
+.insight-main-three {
+  --block-text: #000;
+  --block-link: #000;
+  --block-heading-family: 'Roboto', sans-serif;
+  --block-heading-size: 10px;
+  --block-heading-weight: 500;
+  --block-body-size: 14px;
+  --block-body-line-height: 23.8px;
+  --block-body-weight: 400;
+  --block-cta-bg: #4a8c2a;
+  --block-cta-text: #fff;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr auto;
+  gap: 0;
+  color: var(--block-text);
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  font-family: var(--block-heading-family);
+  font-size: var(--block-body-size);
+  line-height: var(--block-body-line-height);
+  box-sizing: border-box;
+}
+
+/* Override global heading styles */
+.insight-main-three h5 {
+  font-family: var(--block-heading-family) !important;
+  font-style: normal !important;
+  font-weight: var(--block-heading-weight) !important;
+  font-size: var(--block-heading-size) !important;
+  line-height: 17px !important;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0 0 7.5px !important;
+  color: var(--block-text);
+}
+
+/* Override global link styles */
+.insight-main-three a {
+  color: var(--block-link) !important;
+  text-decoration: none !important;
+}
+
+.insight-main-three a:hover {
+  text-decoration: underline !important;
+}
+
+/* Override global paragraph styles */
+.insight-main-three p {
+  margin: 0 !important;
+  padding: 0;
+  font-size: var(--block-body-size);
+  line-height: var(--block-body-line-height);
+  font-weight: var(--block-body-weight);
+  font-family: var(--block-heading-family);
+}
+
+/* ============ Featured Card (Left Column) ============ */
+.insight-main-three .featured-card {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  display: flex;
+  flex-direction: column;
+  padding-right: 20px;
+  padding-top: 0;
+}
+
+.insight-main-three .featured-card > div:first-child {
+  width: 100%;
+  overflow: hidden;
+}
+
+.insight-main-three .featured-card > div:first-child picture,
+.insight-main-three .featured-card > div:first-child img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.insight-main-three .featured-card > div:last-child {
+  padding: 10px 0 0;
+}
+
+/* ============ Small Cards (Right Column) ============ */
+.insight-main-three .small-card {
+  grid-column: 2;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 10px 0;
+  gap: 15px;
+}
+
+.insight-main-three .small-card > div:first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.insight-main-three .small-card > div:last-child {
+  flex: 0 0 209px;
+}
+
+.insight-main-three .small-card > div:last-child picture,
+.insight-main-three .small-card > div:last-child img {
+  width: 209px;
+  height: 117px;
+  object-fit: cover;
+  display: block;
+}
+
+/* ============ CTA Button Row ============ */
+.insight-main-three .cta-row {
+  grid-column: 1 / 3;
+  grid-row: 4;
+  display: flex;
+  justify-content: center;
+  padding: 30px 0 10px;
+}
+
+.insight-main-three .cta-row .cta-button {
+  display: inline-block;
+  background-color: var(--block-cta-bg);
+  color: var(--block-cta-text) !important;
+  padding: 14px 50px;
+  font-size: 16px;
+  font-weight: 400;
+  text-decoration: none !important;
+  border: 2px solid var(--block-cta-bg);
+  transition: background-color 0.2s, color 0.2s;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+.insight-main-three .cta-row .cta-button:hover {
+  background-color: transparent;
+  color: var(--block-cta-bg) !important;
+}

@@ -1,0 +1,151 @@
+/* Hero Image CTA - Design Tokens from grace.com */
+.hero-image-cta {
+  --hero-text-color: #ffffff;
+  --hero-heading-size: 42px;
+  --hero-heading-weight: 100;
+  --hero-heading-line-height: 57px;
+  --hero-heading-family: 'Roboto', sans-serif;
+  --hero-btn-bg: rgb(122, 193, 67);
+  --hero-btn-text: #000000;
+  --hero-btn-padding: 18px 30px;
+  --hero-btn-radius: 0px;
+  --hero-min-height: 637px;
+  --hero-body-font: 'Roboto', sans-serif;
+}
+
+/* Container - full width */
+.hero-image-cta-container .hero-image-cta-wrapper {
+  max-width: unset;
+  padding: 0;
+}
+
+/* Block layout */
+.hero-image-cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--hero-min-height);
+  color: var(--hero-text-color);
+  text-align: center;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+}
+
+/* Dark overlay - inserted by JS */
+.hero-image-cta .hero-image-cta-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Background image - structural selector, no JS class needed */
+.hero-image-cta picture {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-image-cta picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Picture paragraph - absolute fill, pulled out of flow */
+.hero-image-cta > div > div > p:first-child {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  z-index: 0;
+}
+
+/* Content row - static so picture positions against the block */
+.hero-image-cta > div {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--hero-min-height);
+}
+
+/* Content cell - static, flex column for centering text */
+.hero-image-cta > div > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 60px 24px;
+  min-height: var(--hero-min-height);
+  box-sizing: border-box;
+}
+
+/* Heading - override global serif/italic/weight styles */
+.hero-image-cta h1 {
+  position: relative;
+  z-index: 2;
+  font-family: var(--hero-heading-family) !important;
+  font-size: var(--hero-heading-size) !important;
+  font-weight: var(--hero-heading-weight) !important;
+  line-height: var(--hero-heading-line-height) !important;
+  font-style: normal !important;
+  color: var(--hero-text-color);
+  margin: 0 0 31.5px;
+  text-align: center;
+}
+
+/* CTA Button - override global rounded pill button style */
+.hero-image-cta p a.button.primary,
+.hero-image-cta p a.button {
+  background-color: var(--hero-btn-bg) !important;
+  color: var(--hero-btn-text) !important;
+  padding: var(--hero-btn-padding) !important;
+  border-radius: var(--hero-btn-radius) !important;
+  border: none !important;
+  font-family: var(--hero-body-font);
+  font-size: 14px;
+  font-weight: 400;
+  text-decoration: none;
+  text-transform: none;
+  display: inline-block;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.hero-image-cta p a.button.primary:hover,
+.hero-image-cta p a.button:hover {
+  background-color: rgb(100, 170, 50) !important;
+  color: var(--hero-btn-text) !important;
+}
+
+/* Button wrapper paragraph - raised above image */
+.hero-image-cta > div > div > p:last-child {
+  margin: 0;
+  position: relative;
+  z-index: 2;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-image-cta {
+    min-height: 400px;
+  }
+
+  .hero-image-cta > div {
+    min-height: 400px;
+  }
+
+  .hero-image-cta h1 {
+    font-size: 28px !important;
+    line-height: 36px !important;
+  }
+}

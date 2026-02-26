@@ -1,0 +1,114 @@
+/* CTA Block — migrated from grace.com #aboutgrace */
+
+.cta {
+  --cta-bg: #e6e7e8;
+  --cta-text: #000000;
+  --cta-label-size: 10px;
+  --cta-heading-size: 26px;
+  --cta-heading-weight: 400;
+  --cta-font-family: Roboto, sans-serif;
+  --cta-padding: 50px 24px;
+  --cta-btn-bg: #7ab648;
+  --cta-btn-text: #000000;
+  --cta-btn-padding: 12px 28px;
+  --cta-line-height: 1.6;
+
+  background-color: var(--cta-bg);
+  color: var(--cta-text);
+  padding: var(--cta-padding);
+  text-align: center;
+  font-family: var(--cta-font-family);
+}
+
+.cta .cta-content {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Override global heading styles */
+.cta h5,
+.cta h2 {
+  font-family: var(--cta-font-family);
+  font-weight: var(--cta-heading-weight);
+  font-style: normal;
+  margin: 0;
+  color: var(--cta-text);
+  line-height: var(--cta-line-height);
+}
+
+.cta .cta-label {
+  font-size: var(--cta-label-size);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.cta .cta-heading {
+  font-size: var(--cta-heading-size);
+  line-height: 1.4;
+  margin-bottom: 18px;
+}
+
+/* Override global paragraph/link styles */
+.cta p {
+  margin: 0;
+  font-family: var(--cta-font-family);
+}
+
+.cta .cta-action {
+  margin: 0;
+}
+
+.cta a.cta-button,
+.cta a:any-link {
+  display: inline-block;
+  background-color: var(--cta-btn-bg);
+  color: var(--cta-btn-text);
+  padding: var(--cta-btn-padding);
+  text-decoration: none;
+  font-family: var(--cta-font-family);
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 0;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.cta a.cta-button:hover,
+.cta a:any-link:hover {
+  background-color: #6a9e3e;
+  color: var(--cta-btn-text);
+  text-decoration: none;
+}
+
+/* Override EDS default button styling */
+.cta .button-wrapper {
+  margin: 0;
+}
+
+.cta a.button:any-link {
+  background-color: var(--cta-btn-bg);
+  color: var(--cta-btn-text);
+  border: none;
+  border-radius: 0;
+  padding: var(--cta-btn-padding);
+  font-weight: 600;
+  font-family: var(--cta-font-family);
+}
+
+.cta a.button:any-link:hover {
+  background-color: #6a9e3e;
+  color: var(--cta-btn-text);
+  text-decoration: none;
+}
+
+@media (width >= 900px) {
+  .cta {
+    --cta-heading-size: 26px;
+    --cta-padding: 50px 32px;
+  }
+}
