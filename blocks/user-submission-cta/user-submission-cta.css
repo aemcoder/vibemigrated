@@ -1,0 +1,166 @@
+/* User Submission CTA - Recipe Search Banner */
+.user-submission-cta-wrapper {
+  max-width: unset !important;
+  padding: 0 !important;
+}
+
+.user-submission-cta {
+  --cta-bg: #3d4f5f;
+  --cta-heading-color: #f6f6f6;
+  --cta-text-color: #666666;
+  --cta-link-color: #ffffff;
+  --cta-tag-bg: #a2aaad;
+  --cta-tag-hover-bg: #b6bec1;
+  --cta-input-bg: #ffffff;
+  --cta-button-bg: transparent;
+  --cta-button-border: #ffffff;
+  --cta-font-family: var(--body-font-family, sans-serif);
+  --cta-heading-size: 25px;
+  --cta-heading-weight: 500;
+  --cta-body-size: 16px;
+  --cta-tag-padding: 12px 20px;
+
+  background-color: var(--cta-bg);
+  color: var(--cta-text-color);
+  font-family: var(--cta-font-family);
+  font-size: var(--cta-body-size);
+  line-height: 20.8px;
+  padding: 40px 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Row layout - two columns side by side */
+.user-submission-cta .user-submission-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+/* Left column: search form */
+.user-submission-cta .user-submission-cta-search {
+  flex: 1 1 50%;
+}
+
+.user-submission-cta h2 {
+  color: var(--cta-heading-color);
+  font-size: var(--cta-heading-size);
+  font-weight: var(--cta-heading-weight);
+  font-family: var(--cta-font-family);
+  font-style: normal;
+  line-height: 1.3;
+  margin: 0 0 16px;
+  text-transform: none;
+}
+
+/* Form layout */
+.user-submission-cta .user-submission-cta-form {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+}
+
+.user-submission-cta .user-submission-cta-form input {
+  flex: 1 1 auto;
+  max-width: 320px;
+  padding: 14px 16px;
+  font-size: var(--cta-body-size);
+  font-family: var(--cta-font-family);
+  border: 1px solid #ccc;
+  border-right: none;
+  background: var(--cta-input-bg);
+  color: #333;
+  outline: none;
+  min-width: 0;
+}
+
+.user-submission-cta .user-submission-cta-form input::placeholder {
+  color: #999;
+}
+
+.user-submission-cta .user-submission-cta-form button {
+  padding: 14px 32px;
+  font-size: 14px;
+  font-family: var(--cta-font-family);
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  background: var(--cta-button-bg);
+  color: var(--cta-link-color);
+  border: 1px solid var(--cta-button-border);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.user-submission-cta .user-submission-cta-form button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Right column: popular searches */
+.user-submission-cta .user-submission-cta-popular {
+  flex: 0 1 50%;
+}
+
+.user-submission-cta h3 {
+  color: var(--cta-link-color);
+  font-size: 14px;
+  font-weight: 700;
+  font-family: var(--cta-font-family);
+  font-style: normal;
+  text-transform: none;
+  margin: 0 0 12px;
+  line-height: 1.4;
+}
+
+.user-submission-cta .user-submission-cta-popular p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+}
+
+/* Tag-style links */
+.user-submission-cta a.user-submission-cta-tag {
+  display: inline-block;
+  padding: var(--cta-tag-padding);
+  background-color: var(--cta-tag-bg);
+  color: var(--cta-link-color);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.2s;
+}
+
+.user-submission-cta a.user-submission-cta-tag:hover {
+  background-color: var(--cta-tag-hover-bg);
+}
+
+/* Override global link styles */
+.user-submission-cta a {
+  color: var(--cta-link-color);
+}
+
+.user-submission-cta a:hover {
+  color: var(--cta-link-color);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .user-submission-cta .user-submission-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .user-submission-cta .user-submission-cta-search,
+  .user-submission-cta .user-submission-cta-popular {
+    flex: 1 1 100%;
+  }
+}

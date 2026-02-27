@@ -1,0 +1,109 @@
+/* Save Recipes CTA Block
+ * Two dark CTA cards side by side with eyebrow, heading, and action link
+ */
+
+/* Break out of EDS default 1200px max-width wrapper */
+.save-recipes-cta-wrapper {
+  max-width: 1280px !important;
+  width: 100%;
+}
+
+.save-recipes-cta {
+  --cta-card-bg: #344049;
+  --cta-text-light: #f6f6f6;
+  --cta-text-white: #ffffff;
+  --cta-eyebrow-size: 14px;
+  --cta-heading-size: 30px;
+  --cta-heading-weight: 300;
+  --cta-body-font: gotham-narrow, gotham-narrow-fallback, helvetica, sans-serif;
+  --cta-card-padding: 72px 48px;
+  --cta-card-gap: 24px;
+
+  display: flex;
+  gap: var(--cta-card-gap);
+  padding: 0;
+  font-family: var(--cta-body-font);
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  font-size: 16px;
+  line-height: 20.8px;
+  color: rgb(102, 102, 102);
+}
+
+/* Card */
+.save-recipes-cta .save-recipes-cta-card {
+  flex: 1 1 0;
+  background-color: var(--cta-card-bg);
+  padding: var(--cta-card-padding);
+  display: flex;
+  align-items: flex-start;
+  min-height: 330px;
+  box-sizing: border-box;
+}
+
+/* Card body - flex row to put content left, link right */
+.save-recipes-cta .save-recipes-cta-card-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+/* Eyebrow */
+.save-recipes-cta .save-recipes-cta-eyebrow {
+  font-size: var(--cta-eyebrow-size);
+  font-weight: 400;
+  color: var(--cta-text-light);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin: 0;
+  width: 100%;
+}
+
+/* Heading override global styles */
+.save-recipes-cta h3 {
+  font-family: var(--cta-body-font) !important;
+  font-style: normal !important;
+  font-size: var(--cta-heading-size);
+  font-weight: var(--cta-heading-weight);
+  line-height: 35px;
+  color: var(--cta-text-light);
+  margin: 8px 0 0;
+  flex: 1 1 0;
+}
+
+/* CTA link wrapper */
+.save-recipes-cta .save-recipes-cta-link {
+  margin: 0;
+  flex: 0 0 auto;
+  align-self: center;
+  padding-top: 0;
+}
+
+/* Link styling - text link, not button */
+.save-recipes-cta a:any-link {
+  color: var(--cta-text-white);
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 400;
+  font-family: var(--cta-body-font);
+  border-bottom: 1px solid var(--cta-text-white);
+  padding: 4px 0 3px;
+  background: none;
+  white-space: nowrap;
+}
+
+.save-recipes-cta a:hover {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  border-bottom-color: rgba(255, 255, 255, 0.8);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .save-recipes-cta {
+    flex-direction: column;
+  }
+}

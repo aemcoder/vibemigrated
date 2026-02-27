@@ -1,0 +1,271 @@
+/* Account Management Block — split footer with image panel + newsletter panel */
+
+/* Full-width breakout */
+.account-management-wrapper,
+.account-management.block {
+  max-width: 100%;
+  width: 100%;
+}
+
+/* Remove section container constraints */
+main .section > .account-management-wrapper {
+  max-width: none;
+  margin-left: calc(-50vw + 50%);
+  margin-right: calc(-50vw + 50%);
+  width: 100vw;
+  padding: 0;
+}
+
+/* Block layout — two panels side by side */
+.account-management.block {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  min-height: 480px;
+  margin: 0;
+  padding: 0;
+  font-family: var(--heading-font-family);
+}
+
+/* Panel base styles */
+.account-management-panel {
+  flex: 1 1 50%;
+  display: flex;
+  align-items: center;
+  position: relative;
+  min-height: 480px;
+  box-sizing: border-box;
+}
+
+/* Left panel — image background with dark overlay */
+.account-management-panel-left {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 120px 50px 60px;
+}
+
+.account-management-panel-left::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+
+.account-management-panel-left .account-management-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Right panel — dark blue-gray background */
+.account-management-panel-right {
+  --panel-bg: #333f48;
+
+  background-color: var(--panel-bg);
+  justify-content: center;
+  padding: 60px 50px;
+}
+
+/* Content area */
+.account-management-content {
+  color: #fff;
+  max-width: 520px;
+}
+
+/* Eyebrow text */
+.account-management-eyebrow {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0 0 8px;
+  line-height: 1.4;
+}
+
+.account-management-eyebrow strong {
+  font-weight: 500;
+}
+
+/* Headings — override global serif italic styles */
+.account-management.block h2 {
+  font-family: var(--heading-font-family);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 36px;
+  line-height: 1.15;
+  color: #fff;
+  margin: 0 0 24px;
+  letter-spacing: -0.5px;
+}
+
+/* Buttons in left panel */
+.account-management-panel-left a.button:any-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fff;
+  color: #333f48;
+  border: none;
+  border-radius: 2px;
+  padding: 17px 36px;
+  font-family: var(--heading-font-family);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  line-height: 1;
+}
+
+.account-management-panel-left a.button:hover {
+  background-color: #e8e8e8;
+  color: #333f48;
+  text-decoration: none;
+}
+
+.account-management-panel-left .button-wrapper {
+  display: inline-block;
+  margin: 0 16px 0 0;
+}
+
+/* Text link — "Have One? Log In" */
+.account-management-text-link,
+.account-management-panel-left a:not(.button):any-link {
+  color: #fff !important;
+  text-decoration: none !important;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: var(--heading-font-family);
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  background: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  display: inline !important;
+}
+
+.account-management-text-link:hover,
+.account-management-panel-left a:not(.button):hover {
+  opacity: 0.8;
+  text-decoration: underline !important;
+  background: none !important;
+  color: #fff !important;
+}
+
+/* Login link wrapper */
+.account-management-login-wrapper {
+  display: inline-flex !important;
+  align-items: center;
+  height: 48px;
+  margin: 0 !important;
+}
+
+/* Button + link wrapper alignment */
+.account-management-panel-left p {
+  margin: 0 0 8px;
+  color: #fff;
+}
+
+.account-management-panel-left p:has(a.button) {
+  display: inline-block;
+  margin-right: 16px;
+}
+
+.account-management-panel-left p:has(.account-management-text-link) {
+  display: inline-flex !important;
+  align-items: center;
+  height: 48px;
+}
+
+/* Right panel text */
+.account-management-panel-right p {
+  margin: 0 0 8px;
+  color: #fff;
+}
+
+/* Email form */
+.account-management-form {
+  margin-top: 16px;
+  width: 100%;
+}
+
+.account-management-form-group {
+  display: flex;
+  flex-direction: row;
+  gap: 0;
+  width: 100%;
+}
+
+.account-management-email-input {
+  flex: 1;
+  padding: 16px 20px;
+  font-family: var(--heading-font-family);
+  font-size: 16px;
+  font-weight: 400;
+  color: #666;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-right: none;
+  border-radius: 0;
+  outline: none;
+  box-sizing: border-box;
+  line-height: 1.3;
+}
+
+.account-management-email-input::placeholder {
+  color: #999;
+}
+
+.account-management-email-input:focus {
+  border-color: #999;
+}
+
+.account-management-signup-btn {
+  padding: 16px 28px;
+  font-family: var(--heading-font-family);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #fff;
+  background-color: #c4122e;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+  line-height: 1;
+}
+
+.account-management-signup-btn:hover {
+  background-color: #a50f27;
+}
+
+/* Responsive — stack panels on mobile */
+@media (max-width: 899px) {
+  .account-management.block {
+    flex-direction: column;
+  }
+
+  .account-management-panel {
+    flex: 1 1 auto;
+    min-height: 360px;
+  }
+
+  .account-management-panel-left,
+  .account-management-panel-right {
+    padding: 40px 24px;
+  }
+
+  .account-management.block h2 {
+    font-size: 32px;
+  }
+}

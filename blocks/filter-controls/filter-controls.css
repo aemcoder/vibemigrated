@@ -1,0 +1,145 @@
+/* Filter Controls Block - Recipe Search Bar */
+/* Design tokens extracted from source: vitamix.com/vr/en_us/recipes */
+
+.filter-controls {
+  --fc-bg: #3d3d3d;
+  --fc-text: #ffffff;
+  --fc-input-bg: transparent;
+  --fc-input-border: #ffffff;
+  --fc-placeholder: rgba(255, 255, 255, 0.7);
+  --fc-font-family: gotham-narrow, gotham-narrow-fallback, helvetica, sans-serif;
+  --fc-font-size: 16px;
+  --fc-font-weight: 400;
+  --fc-line-height: 20.8px;
+  --fc-input-height: 48px;
+  --fc-button-width: 48px;
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+  font-family: var(--fc-font-family);
+  background-color: transparent;
+  color: var(--fc-text);
+  font-size: var(--fc-font-size);
+  line-height: var(--fc-line-height);
+}
+
+/* Override EDS global section margin/padding that wraps the block */
+main > div:has(.filter-controls) {
+  background-color: var(--fc-bg);
+  margin: 0;
+  padding: 0 24px;
+}
+
+@media (width >= 900px) {
+  main > div:has(.filter-controls) {
+    padding: 0 32px;
+  }
+}
+
+.filter-controls-form {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.filter-controls-input-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+  height: var(--fc-input-height);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.filter-controls-input {
+  flex: 1 1 auto;
+  height: var(--fc-input-height);
+  padding: 0 8px;
+  margin: 0;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  color: var(--fc-text) !important;
+  font-family: var(--fc-font-family) !important;
+  font-size: var(--fc-font-size) !important;
+  font-weight: var(--fc-font-weight);
+  line-height: var(--fc-line-height);
+  box-sizing: border-box;
+}
+
+.filter-controls-input::placeholder {
+  color: var(--fc-placeholder);
+  opacity: 1;
+  font-family: var(--fc-font-family);
+  font-size: var(--fc-font-size);
+}
+
+.filter-controls-input:focus {
+  outline: none;
+  border: none;
+}
+
+.filter-controls-button {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--fc-button-width);
+  height: var(--fc-input-height);
+  padding: 0;
+  margin: 0;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.filter-controls-button:hover {
+  opacity: 0.8;
+}
+
+.filter-controls-button:focus-visible {
+  outline: 2px solid var(--fc-text);
+  outline-offset: -2px;
+}
+
+.filter-controls-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.filter-controls-button svg {
+  width: 24px;
+  height: 24px;
+  color: var(--fc-text);
+}
+
+/* Override global heading styles inside this block */
+.filter-controls h1,
+.filter-controls h2,
+.filter-controls h3,
+.filter-controls h4,
+.filter-controls h5,
+.filter-controls h6 {
+  font-family: var(--fc-font-family) !important;
+  font-style: normal !important;
+  color: var(--fc-text);
+  margin: 0;
+}
+
+/* Override global p margin */
+.filter-controls p {
+  margin: 0;
+  color: var(--fc-text);
+}
+
+/* Override global link styles */
+.filter-controls a:any-link {
+  color: var(--fc-text);
+}

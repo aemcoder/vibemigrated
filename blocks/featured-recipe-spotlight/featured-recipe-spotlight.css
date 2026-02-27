@@ -1,0 +1,269 @@
+/* ===== Featured Recipe Spotlight Block ===== */
+
+/* --- Design Tokens --- */
+.featured-recipe-spotlight {
+  --frs-text: #333f48;
+  --frs-text-secondary: #666;
+  --frs-eyebrow-color: #c45a3f;
+  --frs-bg: #fff;
+  --frs-card-bg: #f8f8f8;
+  --frs-heading-family: var(--body-font-family, 'gotham-narrow', helvetica, sans-serif);
+  --frs-heading-weight: 300;
+  --frs-card-title-size: 24px;
+  --frs-condensed-title-size: 18px;
+  --frs-meta-size: 11px;
+  --frs-eyebrow-size: 11px;
+  --frs-radius: 5px;
+  --frs-cta-border: 1px solid #333f48;
+  --frs-cta-radius: 24px;
+}
+
+/* --- Section heading (h2 above block) --- */
+.featured-recipe-spotlight-container h2 {
+  font-family: var(--body-font-family, 'gotham-narrow', helvetica, sans-serif);
+  font-size: 36px;
+  font-weight: 300;
+  font-style: normal;
+  text-align: center;
+  color: #333f48;
+  margin: 0 0 32px;
+  line-height: 1.2;
+}
+
+/* --- Block Layout: 2-column grid --- */
+.featured-recipe-spotlight {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+  font-family: var(--frs-heading-family);
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--frs-text);
+}
+
+/* --- Featured Column (left) --- */
+.featured-recipe-spotlight-featured {
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Condensed Column (right) --- */
+.featured-recipe-spotlight-condensed {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: flex-start;
+}
+
+/* === Card Base === */
+.featured-recipe-spotlight-card {
+  background: var(--frs-card-bg);
+  border-radius: var(--frs-radius);
+  overflow: hidden;
+}
+
+/* === Featured (Main) Card === */
+.featured-recipe-spotlight-card-main {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.featured-recipe-spotlight-card-main .featured-recipe-spotlight-card-image {
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--frs-radius) var(--frs-radius) 0 0;
+  flex: 1 1 auto;
+  min-height: 420px;
+}
+
+.featured-recipe-spotlight-card-main .featured-recipe-spotlight-card-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.featured-recipe-spotlight-card-main .featured-recipe-spotlight-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: var(--frs-radius) var(--frs-radius) 0 0;
+}
+
+.featured-recipe-spotlight-card-main .featured-recipe-spotlight-card-content {
+  padding: 20px 24px 24px;
+}
+
+.featured-recipe-spotlight-card-main h3 {
+  font-family: var(--frs-heading-family);
+  font-size: var(--frs-card-title-size);
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.3;
+  margin: 0 0 12px;
+  color: var(--frs-text);
+}
+
+.featured-recipe-spotlight-card-main h3 a {
+  color: var(--frs-text);
+  text-decoration: none;
+}
+
+.featured-recipe-spotlight-card-main h3 a:hover {
+  text-decoration: underline;
+}
+
+/* === Condensed (Small) Cards === */
+.featured-recipe-spotlight-card-small {
+  display: grid;
+  grid-template-columns: 166px 1fr;
+  gap: 0;
+  align-items: center;
+  min-height: 0;
+}
+
+.featured-recipe-spotlight-card-small .featured-recipe-spotlight-card-image {
+  width: 166px;
+  height: 166px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.featured-recipe-spotlight-card-small .featured-recipe-spotlight-card-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.featured-recipe-spotlight-card-small .featured-recipe-spotlight-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.featured-recipe-spotlight-card-small .featured-recipe-spotlight-card-content {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.featured-recipe-spotlight-card-small h3 {
+  font-family: var(--frs-heading-family);
+  font-size: var(--frs-condensed-title-size);
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.3;
+  margin: 0 0 8px;
+  color: var(--frs-text);
+}
+
+.featured-recipe-spotlight-card-small h3 a {
+  color: var(--frs-text);
+  text-decoration: none;
+}
+
+.featured-recipe-spotlight-card-small h3 a:hover {
+  text-decoration: underline;
+}
+
+/* === Eyebrow === */
+.featured-recipe-spotlight-eyebrow {
+  margin: 0 0 4px;
+  font-size: var(--frs-eyebrow-size);
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--frs-eyebrow-color);
+}
+
+.featured-recipe-spotlight-eyebrow em {
+  font-style: normal;
+}
+
+/* === Metadata Row === */
+.featured-recipe-spotlight-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+}
+
+.featured-recipe-spotlight-meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  font-size: var(--frs-meta-size);
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--frs-text-secondary);
+  white-space: nowrap;
+}
+
+.featured-recipe-spotlight-meta img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* === CTA Button (Featured Card Only) === */
+.featured-recipe-spotlight-cta {
+  margin: 16px 0 0;
+}
+
+.featured-recipe-spotlight-cta strong {
+  font-weight: 400;
+}
+
+.featured-recipe-spotlight-cta a {
+  display: inline-block;
+  padding: 10px 32px;
+  border: var(--frs-cta-border);
+  border-radius: var(--frs-cta-radius);
+  font-family: var(--frs-heading-family);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--frs-text);
+  background: transparent;
+  transition: background 0.2s, color 0.2s;
+}
+
+.featured-recipe-spotlight-cta a:hover {
+  background: var(--frs-text);
+  color: #fff;
+}
+
+/* === Global Style Overrides === */
+.featured-recipe-spotlight a:any-link {
+  color: var(--frs-text);
+  text-decoration: none;
+}
+
+.featured-recipe-spotlight p {
+  margin: 0;
+}
+
+.featured-recipe-spotlight h3 {
+  font-style: normal;
+}
+
+/* Section-level overrides */
+.featured-recipe-spotlight-container {
+  margin-bottom: 0;
+}
+
+.section:has(.featured-recipe-spotlight) {
+  margin-bottom: 0;
+  padding-bottom: 32px;
+}

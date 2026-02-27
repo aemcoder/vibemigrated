@@ -1,0 +1,177 @@
+/* Chef Profile Block - Vitamix Culinary Team */
+.chef-profile {
+  --chef-bg: #fafafa;
+  --chef-text: #333f48;
+  --chef-accent: #c8102e;
+  --chef-font: var(--heading-font-family, gotham-narrow, helvetica, sans-serif);
+  --chef-img-size: 166px;
+  --chef-card-radius: 5px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+  font-family: var(--chef-font);
+  font-size: 16px;
+  line-height: 20.8px;
+  color: var(--chef-text);
+  text-align: left;
+}
+
+/* Header row — spans both columns */
+.chef-profile .chef-profile-header {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 0 80px 20px;
+  background: none;
+}
+
+.chef-profile .chef-profile-section-eyebrow {
+  font-family: var(--chef-font);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--chef-accent);
+  margin: 0 0 4px;
+  line-height: 16px;
+}
+
+.chef-profile .chef-profile-section-eyebrow em {
+  font-style: normal;
+}
+
+.chef-profile .chef-profile-header h2 {
+  font-family: var(--chef-font);
+  font-size: 45px;
+  font-weight: 300;
+  line-height: 52.5px;
+  color: var(--chef-text);
+  margin: 8px 0 16px;
+}
+
+.chef-profile .chef-profile-header p:last-child {
+  font-family: var(--chef-font);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20.8px;
+  color: #666;
+  margin: 0;
+}
+
+/* Card rows */
+.chef-profile > div:not(.chef-profile-header) {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background-color: var(--chef-bg);
+  border-radius: var(--chef-card-radius);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--chef-text);
+}
+
+/* Image column */
+.chef-profile .chef-profile-image {
+  flex: 0 0 var(--chef-img-size);
+  width: var(--chef-img-size);
+  height: var(--chef-img-size);
+  overflow: hidden;
+}
+
+.chef-profile .chef-profile-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.chef-profile .chef-profile-image img {
+  width: var(--chef-img-size);
+  height: var(--chef-img-size);
+  object-fit: cover;
+  border-radius: 0;
+  display: block;
+}
+
+/* Content column */
+.chef-profile .chef-profile-content {
+  flex: 1;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+}
+
+/* Eyebrow - role/title */
+.chef-profile .chef-profile-eyebrow {
+  font-family: var(--chef-font);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--chef-accent);
+  margin: 0 0 4px;
+  line-height: 16px;
+}
+
+.chef-profile .chef-profile-eyebrow em {
+  font-style: normal;
+}
+
+/* Chef name */
+.chef-profile h3 {
+  font-family: var(--chef-font);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--chef-text);
+  margin: 0 0 8px;
+}
+
+/* Favorite recipe */
+.chef-profile .chef-profile-recipe {
+  font-family: var(--chef-font);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--chef-text);
+  margin: 0;
+  line-height: 16px;
+}
+
+/* Override global styles */
+.chef-profile p {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.chef-profile a:any-link {
+  color: var(--chef-text);
+  text-decoration: none;
+}
+
+.chef-profile a:hover {
+  color: var(--chef-text);
+  text-decoration: none;
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 899px) {
+  .chef-profile {
+    grid-template-columns: 1fr;
+    padding: 0 16px;
+  }
+
+  .chef-profile .chef-profile-header {
+    padding: 0 0 20px;
+  }
+
+  .chef-profile .chef-profile-header h2 {
+    font-size: 35px;
+    line-height: 1.25;
+  }
+}

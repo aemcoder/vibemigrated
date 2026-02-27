@@ -1,0 +1,141 @@
+/* Seasonal Recipes Carousel Block */
+.seasonal-recipes-carousel {
+  --src-bg: #f5efe6;
+  --src-text: #333f48;
+  --src-btn-bg: #333f48;
+  --src-btn-text: #ffffff;
+  --src-heading-size: 36px;
+  --src-body-size: 16px;
+  --src-body-line-height: 1.3;
+  --src-btn-padding: 16px 48px;
+  --src-btn-radius: 4px;
+  --src-content-padding: 60px 48px;
+
+  background-color: var(--src-bg);
+  color: var(--src-text);
+  font-size: var(--src-body-size);
+  font-family: var(--heading-font-family);
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Row layout: two equal columns side by side */
+.seasonal-recipes-carousel .seasonal-recipes-carousel-row {
+  display: flex;
+  align-items: center;
+  min-height: 600px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Image column */
+.seasonal-recipes-carousel .seasonal-recipes-carousel-image {
+  flex: 0 0 52%;
+  max-width: 52%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 10px 20px 30px;
+  box-sizing: border-box;
+}
+
+.seasonal-recipes-carousel .seasonal-recipes-carousel-image picture {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+}
+
+.seasonal-recipes-carousel .seasonal-recipes-carousel-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* Content column */
+.seasonal-recipes-carousel .seasonal-recipes-carousel-content {
+  flex: 0 0 48%;
+  max-width: 48%;
+  padding: 60px 40px 60px 32px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Heading override - reset global heading styles */
+.seasonal-recipes-carousel h2 {
+  font-family: var(--heading-font-family);
+  font-size: var(--src-heading-size);
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.25;
+  color: var(--src-text);
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+/* Body text */
+.seasonal-recipes-carousel p {
+  font-family: var(--heading-font-family);
+  font-size: var(--src-body-size);
+  font-weight: 400;
+  line-height: var(--src-body-line-height);
+  color: var(--src-text);
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+/* Button overrides */
+.seasonal-recipes-carousel p.button-wrapper {
+  margin-top: 24px;
+  margin-bottom: 0;
+}
+
+.seasonal-recipes-carousel a.button.primary {
+  background-color: var(--src-btn-bg);
+  border-color: var(--src-btn-bg);
+  color: var(--src-btn-text);
+  border-radius: var(--src-btn-radius);
+  padding: var(--src-btn-padding);
+  font-family: var(--heading-font-family);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-block;
+  transition: background-color 0.2s ease;
+}
+
+.seasonal-recipes-carousel a.button.primary:hover {
+  background-color: #2a333d;
+  border-color: #2a333d;
+  color: var(--src-btn-text);
+  text-decoration: none;
+}
+
+/* Link color override */
+.seasonal-recipes-carousel a:any-link {
+  color: var(--src-text);
+}
+
+/* Stronger button overrides for EDS decoration */
+.seasonal-recipes-carousel .button-wrapper a,
+.seasonal-recipes-carousel .button-wrapper a:any-link,
+.seasonal-recipes-carousel .button-wrapper .button {
+  background-color: var(--src-btn-bg) !important;
+  border-color: var(--src-btn-bg) !important;
+  color: var(--src-btn-text) !important;
+  border-radius: var(--src-btn-radius) !important;
+  padding: var(--src-btn-padding) !important;
+  font-family: var(--heading-font-family);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none !important;
+  display: inline-block;
+}
