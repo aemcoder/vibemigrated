@@ -1,0 +1,352 @@
+/* Grid Cards Block
+ * Asymmetric grid layout based on AstraZeneca homepage
+ * Row 1: 2/3 + 1/3  |  Row 2: 1/3 + 1/3 + 1/3  |  Row 3: 2/3 + 1/3
+ */
+
+/* ---- Design Tokens ---- */
+.grid-cards {
+  --gc-navy: #2d2d5e;
+  --gc-dark: #3c4242;
+  --gc-gold: #d4a843;
+  --gc-white: #ffffff;
+  --gc-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --gc-gap: 8px;
+  --gc-heading-size: 22px;
+  --gc-body-size: 16px;
+  --gc-cite-size: 13px;
+  --gc-stat-size: 72px;
+}
+
+/* ---- Global Style Overrides ---- */
+.grid-cards h2,
+.grid-cards h3,
+.grid-cards p,
+.grid-cards a {
+  font-family: var(--gc-font);
+  font-style: normal;
+}
+
+.grid-cards h2 {
+  font-size: var(--gc-heading-size);
+  font-weight: 400;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.grid-cards p {
+  margin: 0 0 6px;
+  font-size: var(--gc-body-size);
+  line-height: 1.4;
+  color: inherit;
+}
+
+.grid-cards a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.grid-cards a:hover {
+  text-decoration: underline;
+}
+
+/* ---- Grid Layout ---- */
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gc-gap);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0;
+  font-size: var(--gc-body-size);
+  line-height: 1.3;
+}
+
+/* ---- Base Card ---- */
+.grid-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+  font-size: var(--gc-body-size);
+  line-height: 1.3;
+}
+
+.grid-card picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.grid-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---- Card 0: CEO Quote (spans 2 cols, side-by-side) ---- */
+.grid-card-0 {
+  grid-column: 1 / 3;
+  grid-row: 1;
+  display: flex;
+  flex-direction: row;
+  min-height: 460px;
+}
+
+.grid-card-quote .grid-card-image {
+  flex: 0 0 50%;
+  overflow: hidden;
+}
+
+.grid-card-quote .grid-card-content {
+  flex: 1;
+  background: #2e2e48;
+  color: var(--gc-white);
+  padding: 36px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.grid-card-quote .grid-card-content p:first-child::before {
+  content: "\201C\201C";
+  display: block;
+  font-size: 40px;
+  color: var(--gc-gold);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.grid-card-quote .grid-card-content p:first-child {
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.45;
+  margin-bottom: 14px;
+}
+
+.grid-card-quote .grid-card-content p:nth-child(2) {
+  font-size: var(--gc-cite-size);
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 24px;
+  line-height: 1.4;
+}
+
+.grid-card-quote .grid-card-content p:last-child a {
+  display: inline-block;
+  border: 2px solid var(--gc-white);
+  color: var(--gc-white);
+  padding: 12px 40px 12px 16px;
+  font-size: 16px;
+  font-weight: 400;
+  position: relative;
+  text-decoration: none;
+}
+
+.grid-card-quote .grid-card-content p:last-child a::after {
+  content: "\203A";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+}
+
+.grid-card-quote .grid-card-content p:last-child a:hover {
+  background: var(--gc-white);
+  color: #3c3c50;
+  text-decoration: none;
+}
+
+/* ---- Card 1: I&D (1 col, right) ---- */
+.grid-card-1 {
+  grid-column: 3 / 4;
+  grid-row: 1;
+  min-height: 460px;
+}
+
+/* ---- Card 2: Stats (solid navy bg) ---- */
+.grid-card-2 {
+  grid-column: 1 / 2;
+  grid-row: 2;
+  min-height: 300px;
+}
+
+.grid-card-stats {
+  background: var(--gc-navy);
+  color: var(--gc-white);
+  display: flex;
+  flex-direction: column;
+}
+
+.grid-card-stats .grid-card-content {
+  padding: 30px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+}
+
+.grid-card-stats .grid-card-content p:first-child {
+  color: var(--gc-gold);
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 0;
+  text-transform: none;
+}
+
+.grid-card-stats .grid-card-content h2 {
+  font-size: var(--gc-stat-size);
+  font-weight: 300;
+  line-height: 1;
+  margin: 4px 0;
+  color: var(--gc-white);
+}
+
+.grid-card-stats .grid-card-content p:nth-child(3) {
+  font-size: 18px;
+  font-weight: 400;
+  font-style: italic;
+  margin-bottom: 14px;
+  color: var(--gc-white);
+}
+
+.grid-card-stats .grid-card-content p:last-child a {
+  color: var(--gc-white);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.grid-card-stats .grid-card-content p:last-child a::after {
+  content: "\25CB";
+  font-size: 20px;
+  border: 2px solid var(--gc-white);
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+}
+
+/* ---- Card 3: Cell Therapy (middle col) ---- */
+.grid-card-3 {
+  grid-column: 2 / 3;
+  grid-row: 2;
+  min-height: 300px;
+}
+
+/* ---- Card 4: Discovery Centre (right col) ---- */
+.grid-card-4 {
+  grid-column: 3 / 4;
+  grid-row: 2;
+  min-height: 300px;
+}
+
+/* ---- Card 5: Sustainability (spans 2 cols) ---- */
+.grid-card-5 {
+  grid-column: 1 / 3;
+  grid-row: 3;
+  min-height: 300px;
+}
+
+/* ---- Card 6: Media Centre (right col) ---- */
+.grid-card-6 {
+  grid-column: 3 / 4;
+  grid-row: 3;
+  min-height: 300px;
+}
+
+/* ---- Background Image Cards ---- */
+.grid-card-bg {
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.grid-card-bg .grid-card-content {
+  padding: 16px 18px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.15) 60%, transparent 100%);
+  color: var(--gc-white);
+  min-height: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.grid-card-bg .grid-card-content h2 {
+  color: var(--gc-white);
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.grid-card-bg .grid-card-content p {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+.grid-card-bg .grid-card-content p a {
+  color: var(--gc-white);
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.grid-card-bg .grid-card-content p a::after {
+  content: "\25CB";
+  font-size: 9px;
+}
+
+/* Card 5 Sustainability: gold text overlay */
+.grid-card-5 .grid-card-content {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.5) 0%, transparent 60%);
+}
+
+.grid-card-5 .grid-card-content h2 {
+  color: var(--gc-gold);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.grid-card-5 .grid-card-content h2 a {
+  color: var(--gc-gold);
+}
+
+.grid-card-5 .grid-card-content p a::after {
+  content: "\203A";
+}
+
+/* Card 4 with overlay title on the image */
+.grid-card-4 .grid-card-content h2 {
+  font-size: 18px;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .grid-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-card-0,
+  .grid-card-5 {
+    grid-column: 1;
+  }
+
+  .grid-card-quote {
+    flex-direction: column;
+  }
+
+  .grid-card-quote .grid-card-image {
+    flex: 0 0 250px;
+  }
+}

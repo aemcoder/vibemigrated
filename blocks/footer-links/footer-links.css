@@ -1,0 +1,190 @@
+/* Footer Links Block */
+.footer-links {
+  --footer-bg: #2d2d2d;
+  --footer-text: #ffffff;
+  --footer-text-muted: #cccccc;
+  --footer-heading-size: 23px;
+  --footer-heading-weight: 400;
+  --footer-body-size: 14px;
+  --footer-link-size: 14px;
+  --footer-small-size: 10px;
+  --footer-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --footer-link-hover: #cccccc;
+  --footer-social-icon-size: 40px;
+  --footer-padding: 0 20px;
+
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  padding: var(--footer-padding);
+  font-family: var(--footer-font-family);
+  font-size: var(--footer-body-size);
+  line-height: 20px;
+}
+
+/* Row layout */
+.footer-links .footer-links-row {
+  display: flex;
+  gap: 0;
+  width: 100%;
+}
+
+/* Column base */
+.footer-links .footer-links-col {
+  padding: 0 20px;
+}
+
+/* Info column (first - AstraZeneca Websites) */
+.footer-links .footer-links-info {
+  flex: 0 0 22%;
+  max-width: 22%;
+}
+
+/* Link list columns (Resources, Quick Links) */
+.footer-links .footer-links-col:not(.footer-links-info):not(.footer-links-social) {
+  flex: 0 0 22%;
+  max-width: 22%;
+}
+
+/* Social media column */
+.footer-links .footer-links-social {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-right: 20px;
+}
+
+/* Headings override global styles */
+.footer-links h3 {
+  font-family: var(--footer-font-family);
+  font-size: var(--footer-heading-size);
+  font-weight: var(--footer-heading-weight);
+  font-style: normal;
+  line-height: 1.3;
+  color: var(--footer-text);
+  margin: 0 0 10px 0;
+  padding: 0;
+}
+
+/* Paragraphs (info column description) */
+.footer-links p {
+  color: var(--footer-text);
+  font-size: var(--footer-small-size);
+  line-height: 1.3;
+  margin: 10px 0;
+  font-family: var(--footer-font-family);
+}
+
+/* Link lists */
+.footer-links .footer-links-list {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0 0;
+}
+
+.footer-links .footer-links-list li {
+  margin: 0;
+  padding: 2px 0;
+  line-height: 20px;
+}
+
+/* Links */
+.footer-links a:any-link {
+  color: var(--footer-text);
+  text-decoration: none;
+  font-family: var(--footer-font-family);
+  font-size: var(--footer-link-size);
+  line-height: 20px;
+}
+
+.footer-links a:hover {
+  color: var(--footer-link-hover);
+  text-decoration: underline;
+}
+
+/* Social media list */
+.footer-links .footer-links-social-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  max-width: 220px;
+}
+
+.footer-links .footer-links-social-list li {
+  margin: 0;
+  padding: 0;
+}
+
+/* Social media icon links */
+.footer-links .footer-links-social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--footer-social-icon-size);
+  height: var(--footer-social-icon-size);
+  border: 1px solid var(--footer-text);
+  border-radius: 50%;
+  color: transparent;
+  font-size: 0;
+  overflow: hidden;
+  transition: background-color 0.2s, border-color 0.2s;
+  position: relative;
+  text-indent: -9999px;
+}
+
+.footer-links .footer-links-social-icon::before {
+  display: block;
+  text-indent: 0;
+  font-size: 16px;
+  color: var(--footer-text);
+  font-family: var(--footer-font-family);
+  font-weight: 700;
+  text-align: center;
+  line-height: var(--footer-social-icon-size);
+}
+
+/* Platform-specific initials as fallback */
+.footer-links .footer-links-social-icon[data-platform="linkedin"]::before { content: "in"; }
+.footer-links .footer-links-social-icon[data-platform="instagram"]::before { content: "IG"; font-size: 13px; }
+.footer-links .footer-links-social-icon[data-platform="facebook"]::before { content: "f"; font-size: 18px; }
+.footer-links .footer-links-social-icon[data-platform="twitter"]::before { content: "𝕏"; font-size: 18px; }
+.footer-links .footer-links-social-icon[data-platform="youtube"]::before { content: "▶"; font-size: 14px; }
+.footer-links .footer-links-social-icon[data-platform="glassdoor"]::before { content: "G"; }
+
+.footer-links .footer-links-social-icon:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  text-decoration: none;
+}
+
+/* Override global section margins */
+.footer-links-wrapper {
+  margin: 0;
+}
+
+/* Hide social heading visually */
+.footer-links .footer-links-social > h3 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Override global ul/ol margins */
+.footer-links ul {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Override global body font-size */
+.footer-links-wrapper {
+  font-size: 14px;
+}

@@ -1,0 +1,139 @@
+/* Content Cards Block - Two-column layout with text + CTA and image */
+
+/* Design tokens extracted from source */
+.content-cards {
+  --content-cards-text-color: #3c4242;
+  --content-cards-bg: transparent;
+  --content-cards-heading-size: 23px;
+  --content-cards-heading-weight: 400;
+  --content-cards-heading-line-height: 30px;
+  --content-cards-body-size: 16px;
+  --content-cards-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --content-cards-btn-padding: 15px 45px 15px 15px;
+  --content-cards-btn-radius: 2px;
+  --content-cards-gap: 32px;
+
+  background: var(--content-cards-bg);
+  color: var(--content-cards-text-color);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+  font-family: var(--content-cards-font-family);
+  font-size: var(--content-cards-body-size);
+  line-height: 20px;
+}
+
+/* Row layout */
+.content-cards > div {
+  display: flex;
+  align-items: stretch;
+  gap: var(--content-cards-gap);
+}
+
+/* Equal columns */
+.content-cards > div > div {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Text column */
+.content-cards .content-cards-text-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+/* Override global heading styles */
+.content-cards h2 {
+  font-family: var(--content-cards-font-family) !important;
+  font-size: var(--content-cards-heading-size);
+  font-weight: var(--content-cards-heading-weight) !important;
+  line-height: var(--content-cards-heading-line-height);
+  color: var(--content-cards-text-color);
+  margin: 10px 0 30px 0;
+  font-style: normal !important;
+  letter-spacing: normal;
+}
+
+/* Button container spacing */
+.content-cards .button-container {
+  margin: 0;
+}
+
+/* Outlined CTA button */
+.content-cards a.button:any-link {
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  color: var(--content-cards-text-color);
+  border: 1px solid var(--content-cards-text-color);
+  border-radius: var(--content-cards-btn-radius);
+  padding: var(--content-cards-btn-padding);
+  font-family: var(--content-cards-font-family);
+  font-size: var(--content-cards-body-size);
+  font-weight: 700;
+  text-decoration: none;
+  position: relative;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.content-cards a.button:any-link::after {
+  content: '›';
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.content-cards a.button:hover {
+  text-decoration: underline;
+  color: var(--content-cards-text-color);
+  background: transparent;
+}
+
+/* Image column */
+.content-cards .content-cards-image-col {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+
+.content-cards .content-cards-image-col picture {
+  display: block;
+  width: 100%;
+}
+
+.content-cards .content-cards-image-col img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* Override global link styles */
+.content-cards a:any-link {
+  color: var(--content-cards-text-color);
+  text-decoration: none;
+}
+
+.content-cards a:hover {
+  color: var(--content-cards-text-color);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .content-cards > div {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .content-cards > div > div {
+    flex: none;
+    width: 100%;
+  }
+}

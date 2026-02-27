@@ -1,0 +1,177 @@
+/* Footer Utilities Block
+ * Migrated from: https://www.astrazeneca.com/
+ * Source selector: #footer > div > div.block-wrapper.footer__bottom-region
+ */
+
+/* Design tokens */
+.footer-utilities {
+  --footer-util-bg: #3d3d3d;
+  --footer-util-text: #d2d2d2;
+  --footer-util-copyright-color: #ffffff;
+  --footer-util-link-color: #d2d2d2;
+  --footer-util-link-hover-color: #ffffff;
+  --footer-util-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --footer-util-font-size: 16px;
+  --footer-util-copyright-font-size: 10px;
+  --footer-util-line-height: 20px;
+  --footer-util-copyright-line-height: 13px;
+  --footer-util-padding: 30px 20px 26px;
+}
+
+/* Section wrapper — ensure dark background extends full width */
+.footer-utilities-wrapper {
+  background: #3d3d3d;
+  max-width: unset;
+  padding: 0;
+}
+
+.footer-utilities-wrapper .footer-utilities {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Block container */
+.footer-utilities {
+  background: var(--footer-util-bg);
+  font-family: var(--footer-util-font-family);
+  font-size: var(--footer-util-font-size);
+  line-height: var(--footer-util-line-height);
+  padding: var(--footer-util-padding);
+  color: var(--footer-util-text);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* Row: horizontal flex layout — logo | links | copyright */
+.footer-utilities .footer-utilities-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+}
+
+/* Logo column */
+.footer-utilities .footer-utilities-logo {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+.footer-utilities .footer-utilities-logo picture {
+  display: flex;
+  align-items: center;
+}
+
+.footer-utilities .footer-utilities-logo img {
+  height: 27px;
+  width: 108px;
+  object-fit: contain;
+}
+
+/* Links column */
+.footer-utilities .footer-utilities-links {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Override global heading styles */
+.footer-utilities h4 {
+  display: none; /* heading is visually hidden in source */
+  font-family: var(--footer-util-font-family);
+  font-style: normal;
+  font-weight: 700;
+  font-size: var(--footer-util-font-size);
+  margin: 0;
+}
+
+/* Utility links list */
+.footer-utilities .footer-utilities-list {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  align-items: center;
+}
+
+.footer-utilities .footer-utilities-list li {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-utilities .footer-utilities-list li::after {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: 14px;
+  background: var(--footer-util-link-color);
+  margin: 0 16px;
+  opacity: 0.5;
+}
+
+.footer-utilities .footer-utilities-list li:last-child::after {
+  display: none;
+}
+
+/* Link styles — override global */
+.footer-utilities a {
+  color: var(--footer-util-link-color);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: var(--footer-util-line-height);
+  white-space: nowrap;
+}
+
+.footer-utilities a:hover {
+  color: var(--footer-util-link-hover-color);
+  text-decoration: underline;
+}
+
+/* Copyright column */
+.footer-utilities .footer-utilities-copyright {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+.footer-utilities .footer-utilities-copyright p {
+  font-size: var(--footer-util-copyright-font-size);
+  line-height: var(--footer-util-copyright-line-height);
+  color: var(--footer-util-copyright-color);
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* Override global list/paragraph styles */
+.footer-utilities ul {
+  margin: 0;
+  padding: 0;
+}
+
+.footer-utilities p {
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-utilities .footer-utilities-row {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+
+  .footer-utilities .footer-utilities-links {
+    justify-content: center;
+  }
+
+  .footer-utilities .footer-utilities-list {
+    justify-content: center;
+  }
+}

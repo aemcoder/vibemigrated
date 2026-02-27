@@ -1,37 +1,178 @@
-.hero-container .hero-wrapper {
-  max-width: unset;
-  padding: 0;
+/* Hero Block – AstraZeneca style */
+
+/* ── Design Tokens ── */
+.hero {
+  --hero-text-color: #fff;
+  --hero-heading-family: "lexia", serif;
+  --hero-heading-weight: 300;
+  --hero-heading-size: 42px;
+  --hero-heading-line-height: 48px;
+  --hero-body-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --hero-body-size: 16px;
+  --hero-btn-radius: 2px;
+  --hero-btn-padding: 15px 45px 15px 15px;
+  --hero-container-max-width: 1200px;
+  --hero-content-padding: 48px 32px;
 }
 
+/* ── Block Shell ── */
 .hero {
   position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  min-height: 410px;
+  overflow: hidden;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding: 0;
+  font-size: 16px;
+  line-height: 1.25;
 }
 
-.hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
-}
-
-.hero picture {
+/* ── Background Image Layer ── */
+.hero .hero-bg {
   position: absolute;
-  z-index: -1;
   inset: 0;
-  object-fit: cover;
-  box-sizing: border-box;
+  z-index: 0;
 }
 
-.hero img {
-  object-fit: cover;
+.hero .hero-bg picture {
+  display: block;
   width: 100%;
   height: 100%;
 }
 
-@media (width >= 900px) {
-  .hero {
-    padding: 40px 32px;
+.hero .hero-bg picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ── Content Overlay ── */
+.hero .hero-body {
+  position: relative;
+  z-index: 1;
+  max-width: var(--hero-container-max-width);
+  margin: 0 auto;
+  padding: var(--hero-content-padding);
+  display: flex;
+  align-items: center;
+  min-height: 410px;
+}
+
+.hero .hero-content {
+  max-width: 50%;
+}
+
+/* ── Heading (override global "lexia" 600 → 300) ── */
+.hero h1,
+.hero h2,
+.hero h3 {
+  font-family: var(--hero-heading-family) !important;
+  font-weight: var(--hero-heading-weight) !important;
+  font-style: italic !important;
+  font-size: var(--hero-heading-size);
+  line-height: var(--hero-heading-line-height);
+  color: var(--hero-text-color);
+  margin: 0 0 10px;
+  letter-spacing: normal;
+}
+
+/* ── Body / Strapline ── */
+.hero p {
+  font-family: var(--hero-body-family);
+  font-size: var(--hero-body-size);
+  line-height: 1.5;
+  color: var(--hero-text-color);
+  margin: 0 0 20px;
+}
+
+/* ── CTA Button (override global 2.4em radius → 2px) ── */
+.hero .button-container {
+  margin: 0;
+  padding: 0;
+}
+
+.hero p.button-container a,
+.hero .button-container a,
+.hero a.button,
+.hero .hero-content a {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0 !important;
+  background: transparent !important;
+  color: var(--hero-text-color) !important;
+  border: 1px solid var(--hero-text-color) !important;
+  border-radius: var(--hero-btn-radius) !important;
+  padding: var(--hero-btn-padding) !important;
+  font-family: var(--hero-body-family) !important;
+  font-size: var(--hero-body-size) !important;
+  font-weight: 400 !important;
+  text-decoration: none !important;
+  position: relative !important;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.hero p.button-container a:hover,
+.hero .button-container a:hover,
+.hero a.button:hover,
+.hero .hero-content a:hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+  color: var(--hero-text-color) !important;
+  text-decoration: none !important;
+}
+
+/* ── CTA Arrow ── */
+.hero .hero-cta-arrow {
+  position: absolute;
+  right: 15px;
+  font-size: 22px;
+  line-height: 1;
+}
+
+/* ── Links (override global) ── */
+.hero a:any-link {
+  color: var(--hero-text-color);
+  text-decoration: none;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .hero .hero-content {
+    max-width: 80%;
+  }
+
+  .hero h1,
+  .hero h2,
+  .hero h3 {
+    font-size: 32px;
+    line-height: 38px;
+  }
+
+  .hero .hero-body {
+    padding: 32px 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero .hero-content {
+    max-width: 100%;
+  }
+
+  .hero h1,
+  .hero h2,
+  .hero h3 {
+    font-size: 26px;
+    line-height: 32px;
+  }
+
+  .hero .hero-body {
+    padding: 24px 16px;
+    min-height: 220px;
   }
 }
