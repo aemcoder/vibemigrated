@@ -1,0 +1,107 @@
+/* Products Grid Block — Design Tokens */
+.products-grid {
+  --products-grid-bg: transparent;
+  --products-grid-text: #000;
+  --products-grid-title-color: #2e7d32;
+  --products-grid-font: 'Roboto', var(--body-font-family, sans-serif);
+  --products-grid-title-size: 20px;
+  --products-grid-desc-size: 14px;
+  --products-grid-label-size: 10px;
+  --products-grid-gap: 30px;
+  --products-grid-img-ratio: 2 / 1;
+  --products-grid-padding: 0;
+
+  padding: var(--products-grid-padding);
+  background: var(--products-grid-bg);
+  font-family: var(--products-grid-font);
+  font-size: 14px;
+  line-height: 23.8px;
+  color: var(--products-grid-text);
+}
+
+/* Reset list */
+.products-grid ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--products-grid-gap);
+}
+
+/* Card */
+.products-grid ul li {
+  margin: 0;
+  padding: 0 0 70px;
+}
+
+/* Card Image */
+.products-grid .products-grid-card-image {
+  overflow: hidden;
+}
+
+.products-grid .products-grid-card-image picture {
+  display: block;
+  line-height: 0;
+}
+
+.products-grid .products-grid-card-image img {
+  width: 100%;
+  aspect-ratio: var(--products-grid-img-ratio);
+  object-fit: cover;
+  display: block;
+  border-radius: 0;
+}
+
+/* Card Body */
+.products-grid .products-grid-card-body {
+  text-align: center;
+  padding: 24px 0 0;
+}
+
+/* Override global heading styles */
+.products-grid .products-grid-card-body h4,
+.products-grid .products-grid-card-body h5,
+.products-grid .products-grid-card-body h6 {
+  font-family: var(--products-grid-font);
+  font-style: normal;
+  margin: 0;
+}
+
+/* Title (h4) */
+.products-grid .products-grid-card-body h4 {
+  font-size: var(--products-grid-title-size);
+  font-weight: 400;
+  color: var(--products-grid-title-color);
+  line-height: 1.4;
+  margin: 0 0 4px;
+}
+
+/* Description */
+.products-grid .products-grid-card-body p {
+  font-family: var(--products-grid-font);
+  font-size: var(--products-grid-desc-size);
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--products-grid-text);
+  margin: 0;
+}
+
+/* Links — override global blue/underline */
+.products-grid a:any-link {
+  color: var(--products-grid-title-color);
+  text-decoration: none;
+}
+
+.products-grid a:hover {
+  text-decoration: none;
+  color: var(--products-grid-title-color);
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 768px) {
+  .products-grid ul {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}

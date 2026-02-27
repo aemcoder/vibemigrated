@@ -1,0 +1,250 @@
+/* Video CTA Callout — full-bleed video banner with overlay text */
+
+/* === Section breakout: remove all width constraints === */
+main > .section:has(.video-cta-callout) {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+main > .section > div:has(> .video-cta-callout-wrapper) {
+  max-width: unset !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.video-cta-callout-wrapper {
+  max-width: unset !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* === Block root === */
+.video-cta-callout {
+  --vcta-slate: #3d3d3d;
+  --vcta-text: #fff;
+  --vcta-font: Roboto, var(--body-font-family, sans-serif);
+
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* === Row: aspect-ratio container === */
+.video-cta-callout > div {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1280 / 589;
+  overflow: hidden;
+}
+
+/* === Cell: flex column for vertical centering of text === */
+.video-cta-callout > div > div {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 20px 40px 56px;
+  box-sizing: border-box;
+}
+
+/* === Image paragraph: absolutely fills the container === */
+.video-cta-callout > div > div > p:first-child {
+  position: absolute !important;
+  inset: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 0;
+  line-height: 0;
+}
+
+.video-cta-callout picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.video-cta-callout img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: unset !important;
+  object-fit: cover !important;
+  display: block;
+}
+
+/* === Gradient overlay via pseudo-element on cell === */
+.video-cta-callout > div > div::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    var(--vcta-slate) 0%,
+    var(--vcta-slate) 26%,
+    rgba(61, 61, 61, 0.75) 35%,
+    rgba(61, 61, 61, 0.3) 46%,
+    transparent 58%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* === Heading override (Roboto Slab → Roboto, bold → light) === */
+.video-cta-callout h2 {
+  font-family: var(--vcta-font) !important;
+  font-style: normal !important;
+  font-weight: 300 !important;
+  font-size: 28px !important;
+  line-height: 1.3 !important;
+  color: var(--vcta-text) !important;
+  margin: 0 0 12px !important;
+  position: relative;
+  z-index: 2;
+  max-width: 340px;
+}
+
+/* === Description paragraph === */
+.video-cta-callout > div > div > p:not(:first-child) {
+  font-family: var(--vcta-font);
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--vcta-text) !important;
+  margin: 0 0 14px !important;
+  position: relative;
+  z-index: 2;
+  max-width: 340px;
+}
+
+/* === CTA link — override all EDS button/link globals === */
+.video-cta-callout a,
+.video-cta-callout a:any-link,
+.video-cta-callout a.button,
+.video-cta-callout a.button:any-link {
+  color: var(--vcta-text) !important;
+  text-decoration: none !important;
+  font-family: var(--vcta-font) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  background: none !important;
+  border: none !important;
+  border-color: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  display: inline !important;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+}
+
+.video-cta-callout a::after {
+  content: '  \203A';
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.video-cta-callout a:hover,
+.video-cta-callout a.button:hover {
+  color: #ccc !important;
+  text-decoration: underline !important;
+}
+
+/* === Play button circle === */
+.video-cta-callout-play {
+  position: absolute;
+  top: 50%;
+  left: 58%;
+  transform: translate(-50%, -50%);
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.82);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  padding: 0;
+  outline: none;
+}
+
+.video-cta-callout-play:hover {
+  background: rgba(255, 255, 255, 1);
+}
+
+/* Play triangle */
+.video-cta-callout-play-icon {
+  display: block;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 12px 0 12px 21px;
+  border-color: transparent transparent transparent #444;
+  margin-left: 4px;
+}
+
+/* === Responsive === */
+@media (max-width: 900px) {
+  .video-cta-callout > div {
+    aspect-ratio: auto;
+    min-height: 340px;
+  }
+
+  .video-cta-callout > div > div {
+    padding: 30px 20px 30px 30px;
+  }
+
+  .video-cta-callout h2 {
+    font-size: 24px !important;
+  }
+
+  .video-cta-callout > div > div > p:not(:first-child) {
+    font-size: 15px;
+  }
+
+  .video-cta-callout-play {
+    left: 65%;
+  }
+}
+
+@media (max-width: 600px) {
+  .video-cta-callout > div {
+    min-height: 300px;
+  }
+
+  .video-cta-callout > div > div::before {
+    background: linear-gradient(
+      to top,
+      var(--vcta-slate) 0%,
+      rgba(61, 61, 61, 0.7) 50%,
+      transparent 100%
+    );
+  }
+
+  .video-cta-callout > div > div {
+    justify-content: flex-end;
+    padding: 20px;
+  }
+
+  .video-cta-callout h2,
+  .video-cta-callout > div > div > p:not(:first-child) {
+    max-width: 100%;
+  }
+
+  .video-cta-callout-play {
+    left: 50%;
+    top: 35%;
+    width: 54px;
+    height: 54px;
+  }
+
+  .video-cta-callout-play-icon {
+    border-width: 10px 0 10px 17px;
+    margin-left: 3px;
+  }
+}

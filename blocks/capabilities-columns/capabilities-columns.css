@@ -1,0 +1,137 @@
+/* Capabilities Columns Block */
+.capabilities-columns {
+  --card-label-bg: #8dc63f;
+  --card-label-color: #000;
+  --section-bg: #e9ecf4;
+  --intro-font-size: 26px;
+  --intro-font-weight: 300;
+  --card-label-font-size: 14px;
+  --card-gap: 20px;
+
+  background-color: var(--section-bg);
+  padding: 60px 0 50px;
+  font-family: var(--body-font-family, 'Roboto', sans-serif);
+  font-size: 14px;
+  line-height: 1.7;
+  color: #000;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  box-sizing: border-box;
+}
+
+/* Main layout: intro left + cards right */
+.capabilities-columns .capabilities-columns-layout {
+  display: flex;
+  gap: 40px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+  align-items: flex-start;
+}
+
+/* Intro text (left column ~1/3) */
+.capabilities-columns .capabilities-columns-intro {
+  flex: 0 0 30%;
+  max-width: 30%;
+  padding-top: 8px;
+}
+
+.capabilities-columns .capabilities-columns-intro h3 {
+  font-family: var(--body-font-family, 'Roboto', sans-serif);
+  font-weight: var(--intro-font-weight);
+  font-size: var(--intro-font-size);
+  font-style: normal;
+  line-height: 1.15;
+  color: #000;
+  margin: 0;
+}
+
+/* Cards grid (right column ~2/3) */
+.capabilities-columns .capabilities-columns-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px 20px;
+}
+
+/* Individual card */
+.capabilities-columns .capabilities-columns-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Card image */
+.capabilities-columns .capabilities-columns-card-image {
+  width: 100%;
+  line-height: 0;
+}
+
+.capabilities-columns .capabilities-columns-card-image picture {
+  display: block;
+  width: 100%;
+}
+
+.capabilities-columns .capabilities-columns-card-image img {
+  width: 100%;
+  aspect-ratio: 254 / 115;
+  object-fit: cover;
+  display: block;
+}
+
+/* Card label (green bar) */
+.capabilities-columns .capabilities-columns-card-label {
+  background-color: var(--card-label-bg);
+  padding: 10px 16px;
+  text-align: center;
+}
+
+.capabilities-columns .capabilities-columns-card-label p {
+  margin: 0;
+}
+
+.capabilities-columns .capabilities-columns-card-label a:any-link {
+  color: var(--card-label-color);
+  text-decoration: none;
+  font-size: var(--card-label-font-size);
+  font-weight: 700;
+  font-family: var(--body-font-family, 'Roboto', sans-serif);
+  letter-spacing: 0.02em;
+}
+
+.capabilities-columns .capabilities-columns-card-label a:hover {
+  text-decoration: underline;
+}
+
+/* CTA button row */
+.capabilities-columns .capabilities-columns-cta {
+  text-align: left;
+  margin-top: 40px;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 32px;
+  padding-left: calc(30% + 52px);
+}
+
+.capabilities-columns .capabilities-columns-cta p {
+  margin: 0;
+}
+
+.capabilities-columns .capabilities-columns-cta a.button:any-link {
+  background-color: transparent;
+  border: 2px solid #000;
+  color: #000;
+  border-radius: 0;
+  padding: 12px 32px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--body-font-family, 'Roboto', sans-serif);
+  text-decoration: none;
+  text-transform: none;
+}
+
+.capabilities-columns .capabilities-columns-cta a.button:hover {
+  background-color: #000;
+  color: #fff;
+}

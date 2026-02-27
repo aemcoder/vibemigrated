@@ -1,0 +1,209 @@
+/* Insight Cards CTA Block */
+.insight-cards-cta {
+  --card-text-color: #000;
+  --card-bg: transparent;
+  --card-link-color: #000;
+  --card-category-size: 10px;
+  --card-category-weight: 500;
+  --card-body-size: 14px;
+  --card-body-weight: 400;
+  --card-body-line-height: 23.8px;
+  --card-heading-line-height: 17px;
+  --card-font-family: Roboto, sans-serif;
+  --card-featured-img-height: 326px;
+  --card-side-img-width: 209px;
+  --card-side-img-height: 117px;
+  --cta-btn-bg: #4a8c2a;
+  --cta-btn-color: #fff;
+  --cta-btn-hover-bg: #3d7523;
+
+  font-family: var(--card-font-family);
+  font-size: var(--card-body-size);
+  line-height: var(--card-body-line-height);
+  color: var(--card-text-color);
+  background: var(--card-bg);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 0 0;
+  box-sizing: border-box;
+}
+
+/* Grid: 2-column layout */
+.insight-cards-cta .insight-cards-cta-grid {
+  display: flex;
+  flex-direction: row;
+  gap: 0;
+}
+
+/* Left column: featured card */
+.insight-cards-cta .insight-cards-cta-left {
+  flex: 0 0 46%;
+  max-width: 46%;
+  padding-right: 20px;
+  box-sizing: border-box;
+}
+
+/* Right column: stacked side cards */
+.insight-cards-cta .insight-cards-cta-right {
+  flex: 0 0 50%;
+  max-width: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0;
+}
+
+/* Featured card */
+.insight-cards-cta .insight-card-featured {
+  display: flex;
+  flex-direction: column;
+}
+
+.insight-cards-cta .insight-card-featured .insight-card-image {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.insight-cards-cta .insight-card-featured .insight-card-image picture {
+  display: block;
+  width: 100%;
+}
+
+.insight-cards-cta .insight-card-featured .insight-card-image img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 580 / 326;
+  object-fit: cover;
+  display: block;
+  border-radius: 0;
+}
+
+.insight-cards-cta .insight-card-featured .insight-card-content {
+  padding: 8px 0 0;
+}
+
+/* Side cards: horizontal layout with text left, image right */
+.insight-cards-cta .insight-card-side {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 0;
+  border-top: none;
+}
+
+.insight-cards-cta .insight-card-side .insight-card-content {
+  flex: 1;
+  padding-right: 16px;
+  min-width: 0;
+}
+
+.insight-cards-cta .insight-card-side .insight-card-image {
+  flex: 0 0 auto;
+  width: var(--card-side-img-width);
+}
+
+.insight-cards-cta .insight-card-side .insight-card-image picture {
+  display: block;
+}
+
+.insight-cards-cta .insight-card-side .insight-card-image img {
+  width: var(--card-side-img-width);
+  height: var(--card-side-img-height);
+  object-fit: cover;
+  display: block;
+  border-radius: 0;
+}
+
+/* Typography: override global serif styles */
+.insight-cards-cta h5 {
+  font-family: var(--card-font-family) !important;
+  font-style: normal !important;
+  font-size: var(--card-category-size);
+  font-weight: var(--card-category-weight);
+  line-height: var(--card-heading-line-height);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--card-text-color);
+  margin: 0 0 7.5px;
+}
+
+.insight-cards-cta p {
+  font-family: var(--card-font-family);
+  font-size: var(--card-body-size);
+  font-weight: var(--card-body-weight);
+  line-height: var(--card-body-line-height);
+  color: var(--card-text-color);
+  margin: 0;
+}
+
+/* Link styles: override global blue */
+.insight-cards-cta a:any-link {
+  color: var(--card-link-color) !important;
+  text-decoration: none;
+  font-family: var(--card-font-family);
+  font-size: var(--card-body-size);
+  font-weight: var(--card-body-weight);
+  line-height: var(--card-body-line-height);
+}
+
+.insight-cards-cta a:hover {
+  color: var(--card-link-color) !important;
+  text-decoration: underline;
+}
+
+/* "Read more >" link styling */
+.insight-cards-cta .insight-card-content p:last-child a {
+  font-weight: 700;
+}
+
+/* CTA Button row */
+.insight-cards-cta .insight-cards-cta-button {
+  text-align: center;
+  margin-top: 15px;
+  padding: 8px 0;
+}
+
+.insight-cards-cta .insight-cards-cta-button > div {
+  display: flex;
+  justify-content: center;
+}
+
+.insight-cards-cta .cta-btn {
+  display: inline-block;
+  background-color: transparent !important;
+  color: var(--cta-btn-bg) !important;
+  font-family: var(--card-font-family);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none !important;
+  padding: 14px 48px;
+  border: 2px solid var(--cta-btn-bg);
+  border-radius: 0;
+  letter-spacing: 0.5px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  text-transform: none;
+}
+
+.insight-cards-cta .cta-btn:hover {
+  background-color: var(--cta-btn-bg) !important;
+  color: var(--cta-btn-color) !important;
+  text-decoration: none !important;
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 900px) {
+  .insight-cards-cta .insight-cards-cta-grid {
+    flex-direction: column;
+  }
+
+  .insight-cards-cta .insight-cards-cta-left,
+  .insight-cards-cta .insight-cards-cta-right {
+    flex: 1 1 100%;
+    max-width: 100%;
+    padding-right: 0;
+  }
+
+  .insight-cards-cta .insight-card-side {
+    flex-direction: row;
+  }
+}

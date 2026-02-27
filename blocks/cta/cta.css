@@ -1,0 +1,103 @@
+/* CTA Block */
+.cta {
+  --cta-bg: #e0e0e0;
+  --cta-text: #000;
+  --cta-label-size: 10px;
+  --cta-heading-size: 24px;
+  --cta-heading-weight: 600;
+  --cta-heading-line-height: 1.25;
+  --cta-font-family: Roboto, 'Roboto Fallback', sans-serif;
+  --cta-btn-bg: #7ab648;
+  --cta-btn-text: #000;
+  --cta-btn-padding: 12px 28px;
+  --cta-container-padding: 60px 20px;
+
+  background-color: var(--cta-bg);
+  color: var(--cta-text);
+  font-family: var(--cta-font-family);
+  text-align: center;
+  padding: var(--cta-container-padding);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Override global heading styles */
+.cta h2,
+.cta h5,
+.cta p {
+  font-family: var(--cta-font-family);
+  font-style: normal;
+  margin: 0;
+}
+
+/* Label / Eyebrow (e.g. "PROMOTION") */
+.cta .cta-label {
+  font-size: var(--cta-label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  color: var(--cta-text);
+}
+
+/* Main heading */
+.cta h2,
+.cta .cta-heading {
+  font-size: var(--cta-heading-size);
+  font-weight: var(--cta-heading-weight);
+  line-height: 1.2;
+  max-width: 800px;
+  margin: 0 auto 20px;
+  color: var(--cta-text);
+}
+
+/* CTA action wrapper */
+.cta .cta-action {
+  margin-top: 8px;
+}
+
+/* CTA button link */
+.cta a,
+.cta .cta-button {
+  display: inline-block;
+  background-color: var(--cta-btn-bg);
+  color: var(--cta-btn-text);
+  padding: var(--cta-btn-padding);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border: none !important;
+  border-radius: 0 !important;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.cta a:hover,
+.cta .cta-button:hover {
+  background-color: #6a9e3e;
+}
+
+/* Chevron icon */
+.cta .cta-chevron {
+  margin-left: 6px;
+  font-size: 16px;
+}
+
+/* Row/column reset - EDS block structure */
+.cta > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.cta > div > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 800px;
+}

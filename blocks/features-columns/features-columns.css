@@ -1,0 +1,136 @@
+/* Features Columns Block
+ * Two-column layout with stacked image, text, and CTA per column
+ * Migrated from grace.com features section
+ */
+
+.features-columns {
+  --fc-bg: #ffffff;
+  --fc-text: #000000;
+  --fc-link: #000000;
+  --fc-font-family: var(--body-font-family, Roboto, sans-serif);
+  --fc-font-size: 14px;
+  --fc-line-height: 1.7;
+  --fc-paragraph-margin: 0 0 21px 0;
+  --fc-col-gap: 30px;
+
+  font-size: var(--fc-font-size);
+  line-height: var(--fc-line-height);
+  color: var(--fc-text);
+  font-family: var(--fc-font-family);
+}
+
+/* Single row container — columns side by side */
+.features-columns > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fc-col-gap);
+}
+
+.features-columns strong {
+  font-weight: 700;
+}
+
+@media (min-width: 900px) {
+  .features-columns > div {
+    flex-direction: row;
+    gap: var(--fc-col-gap);
+  }
+
+  .features-columns > div > div {
+    flex: 1;
+  }
+}
+
+/* Each column */
+.features-columns > div > div {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Images — full width within column, natural aspect ratio */
+.features-columns img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.features-columns picture {
+  display: block;
+  line-height: 0;
+}
+
+/* Image wrapper */
+.features-columns .features-columns-img-col {
+  margin-bottom: 0;
+}
+
+/* Text content */
+.features-columns p {
+  font-family: var(--fc-font-family);
+  font-size: var(--fc-font-size);
+  font-weight: 400;
+  line-height: var(--fc-line-height);
+  color: var(--fc-text);
+  margin: var(--fc-paragraph-margin);
+  text-align: center;
+  margin-top: 0;
+}
+
+.features-columns > div > div > p:first-of-type {
+  margin-top: 14px;
+}
+
+/* Override global heading styles */
+.features-columns h1,
+.features-columns h2,
+.features-columns h3,
+.features-columns h4,
+.features-columns h5,
+.features-columns h6 {
+  font-family: var(--fc-font-family);
+  font-style: normal;
+  font-weight: 400;
+  color: var(--fc-text);
+}
+
+/* CTA links — plain text style, not buttons */
+.features-columns .features-columns-cta {
+  margin: 12px 0 0 0;
+  text-align: center;
+}
+
+.features-columns a:any-link {
+  color: var(--fc-link);
+  text-decoration: none;
+  font-family: var(--fc-font-family);
+  font-size: var(--fc-font-size);
+  font-weight: 400;
+  line-height: var(--fc-line-height);
+}
+
+.features-columns a:hover {
+  color: var(--fc-link);
+  text-decoration: underline;
+}
+
+/* Override EDS button decoration on CTA links */
+.features-columns .features-columns-cta a.button:any-link,
+.features-columns .features-columns-cta a:any-link {
+  display: inline;
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  color: var(--fc-link);
+  text-decoration: none;
+  font-weight: 400;
+  font-size: var(--fc-font-size);
+  white-space: normal;
+  cursor: pointer;
+}
+
+/* Button wrapper override — remove EDS default margin */
+.features-columns p.button-wrapper {
+  margin: 12px 0 0 0;
+  text-align: center;
+}

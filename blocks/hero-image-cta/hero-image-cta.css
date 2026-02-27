@@ -1,0 +1,145 @@
+/* Hero Image CTA - Grace.com style hero with background image, heading, and CTA */
+
+/* Remove section constraints for full-width hero */
+main .section > div:has(> .hero-image-cta) {
+  max-width: none;
+  padding: 0;
+}
+
+main > .section:has(.hero-image-cta) {
+  margin: 0;
+}
+
+main > div:has(.hero-image-cta) {
+  margin: 0;
+}
+
+.hero-image-cta {
+  --hero-height: 637px;
+  --hero-bg-overlay: rgba(0, 0, 0, 0.3);
+  --hero-text-color: #ffffff;
+  --hero-heading-size: 42px;
+  --hero-heading-weight: 100;
+  --hero-heading-line-height: 57px;
+  --hero-heading-font: Roboto, var(--body-font-family, sans-serif);
+  --hero-btn-bg: #7ac143;
+  --hero-btn-text: #000000;
+  --hero-btn-padding: 18px 30px;
+  --hero-btn-radius: 0px;
+
+  position: relative;
+  width: 100%;
+  height: var(--hero-height);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Background image layer */
+.hero-image-cta .hero-image-cta-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.hero-image-cta .hero-image-cta-bg picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-image-cta .hero-image-cta-bg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* Dark overlay */
+.hero-image-cta .hero-image-cta-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--hero-bg-overlay);
+  z-index: 1;
+}
+
+/* Content layer */
+.hero-image-cta .hero-image-cta-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  padding-bottom: 80px;
+  max-width: 900px;
+}
+
+/* Heading overrides - must override global Roboto Slab / weight 600 */
+.hero-image-cta h1 {
+  font-family: var(--hero-heading-font);
+  font-size: var(--hero-heading-size);
+  font-weight: var(--hero-heading-weight);
+  line-height: var(--hero-heading-line-height);
+  color: var(--hero-text-color);
+  margin: 0 0 31.5px;
+  font-style: normal;
+  text-align: center;
+}
+
+/* Button overrides - must override global rounded pill style */
+.hero-image-cta a.button:any-link,
+.hero-image-cta a.button.primary:any-link {
+  background-color: var(--hero-btn-bg);
+  color: var(--hero-btn-text);
+  border: none;
+  border-color: var(--hero-btn-bg);
+  border-radius: var(--hero-btn-radius);
+  padding: var(--hero-btn-padding);
+  font-family: var(--hero-heading-font);
+  font-size: 14px;
+  font-weight: 400;
+  text-transform: none;
+  text-decoration: none;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+
+.hero-image-cta a.button:hover,
+.hero-image-cta a.button.primary:hover {
+  background-color: #69a939;
+  color: var(--hero-btn-text);
+  border-color: #69a939;
+}
+
+/* Button wrapper paragraph */
+.hero-image-cta .hero-image-cta-content p.button-wrapper {
+  margin: 0;
+}
+
+.hero-image-cta .hero-image-cta-content p {
+  margin: 0;
+}
+
+/* Responsive adjustments */
+@media (width < 900px) {
+  .hero-image-cta {
+    --hero-height: 400px;
+    --hero-heading-size: 28px;
+    --hero-heading-line-height: 38px;
+  }
+
+  .hero-image-cta .hero-image-cta-content {
+    padding: 24px 16px;
+  }
+}
