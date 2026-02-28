@@ -1,0 +1,195 @@
+/* Footer Links Block */
+.footer-links {
+  --footer-bg: #2d2d2d;
+  --footer-text: #ffffff;
+  --footer-link: #ffffff;
+  --footer-link-hover: #cccccc;
+  --footer-heading-size: 23px;
+  --footer-heading-weight: 400;
+  --footer-body-size: 13px;
+  --footer-meta-size: 10px;
+  --footer-heading-line-height: 30px;
+  --footer-body-line-height: 22px;
+  --footer-meta-line-height: 13px;
+  --footer-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  font-family: var(--footer-font-family);
+  font-size: var(--footer-body-size);
+  line-height: 1.3;
+  padding: 0 20px 0;
+  box-sizing: border-box;
+}
+
+/* Row layout - 4 columns */
+.footer-links .footer-links-row {
+  display: flex;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8px 0;
+}
+
+/* Column base styles */
+.footer-links .footer-links-col {
+  flex: 1;
+  min-width: 0;
+}
+
+/* First column (AZ Websites) slightly wider */
+.footer-links .footer-links-col[data-col="1"] {
+  flex: 1.1;
+}
+
+/* Social column narrower */
+.footer-links .footer-links-col[data-col="4"] {
+  flex: 0.8;
+}
+
+/* Override global heading styles */
+.footer-links h3 {
+  font-family: var(--footer-font-family);
+  font-size: var(--footer-heading-size);
+  font-weight: var(--footer-heading-weight);
+  font-style: normal;
+  line-height: var(--footer-heading-line-height);
+  color: var(--footer-text);
+  margin: 0 0 4px;
+  padding: 0;
+}
+
+/* Override global paragraph styles */
+.footer-links p {
+  font-family: var(--footer-font-family);
+  font-size: var(--footer-body-size);
+  line-height: 1.3;
+  color: var(--footer-text);
+  margin: 0 0 4px;
+}
+
+/* Meta text (Veeva ID) */
+.footer-links .footer-links-meta {
+  font-size: var(--footer-meta-size);
+  line-height: var(--footer-meta-line-height);
+  color: var(--footer-text);
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Override global list styles */
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0 0;
+}
+
+.footer-links ul li {
+  margin: 0;
+  padding: 1px 0;
+}
+
+/* Override global link styles */
+.footer-links a:any-link {
+  color: var(--footer-link);
+  text-decoration: none;
+  font-family: var(--footer-font-family);
+  font-size: var(--footer-body-size);
+  line-height: 1.3;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: var(--footer-link-hover);
+  text-decoration: underline;
+}
+
+/* Social Media Icons */
+.footer-links .footer-links-social ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.footer-links .footer-links-social ul li {
+  padding: 0;
+}
+
+.footer-links .social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  font-size: 0;
+  overflow: hidden;
+  text-indent: -9999px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.footer-links .social-icon:hover {
+  border-color: #fff;
+  background-color: rgba(255, 255, 255, 0.1);
+  text-decoration: none;
+}
+
+/* Social icon labels using pseudo-elements */
+.footer-links .social-icon::before {
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--footer-text);
+  font-family: var(--footer-font-family);
+  text-indent: 0;
+  display: block;
+}
+
+.footer-links .social-icon[data-platform="linkedin"]::before {
+  content: "in";
+  font-weight: 700;
+}
+
+.footer-links .social-icon[data-platform="instagram"]::before {
+  content: "○";
+  font-size: 22px;
+}
+
+.footer-links .social-icon[data-platform="facebook"]::before {
+  content: "f";
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.footer-links .social-icon[data-platform="twitter"]::before {
+  content: "𝕏";
+  font-size: 20px;
+}
+
+.footer-links .social-icon[data-platform="youtube"]::before {
+  content: "▶";
+  font-size: 16px;
+}
+
+.footer-links .social-icon[data-platform="glassdoor"]::before {
+  content: "◻";
+  font-size: 20px;
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 899px) {
+  .footer-links .footer-links-row {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .footer-links .footer-links-col {
+    flex: none;
+    width: 100%;
+  }
+
+  .footer-links .footer-links-social ul {
+    gap: 8px;
+  }
+}
