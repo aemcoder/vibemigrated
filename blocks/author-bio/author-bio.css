@@ -1,0 +1,120 @@
+/* Author Bio Block */
+.author-bio {
+  --author-bio-bg: transparent;
+  --author-bio-text: #000;
+  --author-bio-font: var(--body-font-family, 'Instrument Sans', sans-serif);
+  --author-bio-name-size: 20px;
+  --author-bio-role-size: 16px;
+  --author-bio-quote-size: 20px;
+  --author-bio-name-weight: 700;
+  --author-bio-line-height: 1.6;
+  --author-bio-quote-line-height: 32px;
+  --author-bio-quote-margin: 48px;
+  --author-bio-gap: 24px;
+  --author-bio-img-aspect: 4 / 3;
+
+  background: var(--author-bio-bg);
+  color: var(--author-bio-text);
+  font-family: var(--author-bio-font);
+  font-size: 16px;
+  line-height: 25.6px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* Tab Navigation - hidden by default, shown above content area */
+.author-bio .author-bio-tabs {
+  display: none;
+}
+
+/* Panels */
+.author-bio .author-bio-panels {
+  width: 100%;
+}
+
+.author-bio .author-bio-panel[hidden] {
+  display: none;
+}
+
+/* Grid layout: image left, content right */
+.author-bio .author-bio-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--author-bio-gap);
+  align-items: center;
+}
+
+/* Image column */
+.author-bio .author-bio-image {
+  width: 100%;
+  overflow: hidden;
+}
+
+.author-bio .author-bio-image img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--author-bio-img-aspect);
+  object-fit: cover;
+  display: block;
+  border-radius: 0;
+}
+
+/* Content column */
+.author-bio .author-bio-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 48px;
+}
+
+/* Override global heading/font styles */
+.author-bio .author-bio-content p {
+  font-family: var(--author-bio-font);
+  font-style: normal;
+  margin: 0;
+}
+
+/* Author name */
+.author-bio .author-bio-content .author-name {
+  font-size: var(--author-bio-name-size);
+  font-weight: var(--author-bio-name-weight);
+  line-height: 1.3;
+  margin-bottom: 0;
+}
+
+.author-bio .author-bio-content .author-name strong {
+  font-weight: var(--author-bio-name-weight);
+}
+
+/* Author role */
+.author-bio .author-bio-content .author-role {
+  font-size: var(--author-bio-role-size);
+  font-weight: 400;
+  line-height: var(--author-bio-line-height);
+  color: var(--author-bio-text);
+  margin-bottom: 24px;
+}
+
+/* Testimonial quote */
+.author-bio .author-bio-content .author-quote {
+  font-size: var(--author-bio-quote-size);
+  font-weight: 400;
+  line-height: var(--author-bio-quote-line-height);
+  margin-bottom: 0;
+}
+
+/* Responsive: stack on tablet/mobile */
+@media (max-width: 768px) {
+  .author-bio .author-bio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .author-bio .author-bio-content {
+    padding: 0;
+  }
+
+  .author-bio .author-bio-tabs {
+    flex-wrap: nowrap;
+  }
+}

@@ -1,0 +1,115 @@
+/* Tabs Navigation Block */
+.tabs-navigation {
+  --tab-bg: #f0f0f0;
+  --tab-bg-active: #e0e0e0;
+  --tab-text-color: rgb(0, 0, 0);
+  --tab-gap: 16px;
+  --tab-padding: 14px 20px;
+  --tab-radius: 30px;
+  --avatar-size: 48px;
+  --tab-font-size: 16px;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--tab-gap);
+  width: 100%;
+  max-width: 1152px;
+  box-sizing: border-box;
+  font-size: var(--tab-font-size);
+  line-height: 1.6;
+}
+
+/* Tab button base */
+.tabs-navigation .tab-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: var(--tab-padding);
+  background-color: var(--tab-bg);
+  border: 1px solid #e0e0e0;
+  border-radius: var(--tab-radius);
+  cursor: pointer;
+  font-family: var(--body-font-family, 'Instrument Sans', sans-serif);
+  font-size: var(--tab-font-size);
+  color: var(--tab-text-color);
+  text-align: left;
+  line-height: 1.6;
+  transition: background-color 0.2s ease;
+  overflow: hidden;
+}
+
+.tabs-navigation .tab-button:hover,
+.tabs-navigation .tab-button:focus-visible {
+  background-color: var(--tab-bg-active);
+  outline: none;
+}
+
+.tabs-navigation .tab-button[aria-selected="true"] {
+  background-color: var(--tab-bg-active);
+  border-color: #ccc;
+}
+
+/* Avatar */
+.tabs-navigation .tab-avatar {
+  flex-shrink: 0;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.tabs-navigation .tab-avatar img {
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+/* Text */
+.tabs-navigation .tab-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+/* Override global paragraph margins */
+.tabs-navigation .tab-text p {
+  margin: 0;
+  padding: 0;
+  font-size: var(--tab-font-size);
+  line-height: 1.6;
+  font-family: var(--body-font-family, 'Instrument Sans', sans-serif);
+}
+
+.tabs-navigation .tab-text p:first-child {
+  font-weight: 600;
+}
+
+.tabs-navigation .tab-text p:last-child {
+  font-weight: 400;
+  color: var(--tab-text-color);
+  font-size: var(--tab-font-size);
+}
+
+/* Override global image styles */
+.tabs-navigation img {
+  max-width: none;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+}
+
+/* Responsive: tablet 2 columns */
+@media (max-width: 899px) {
+  .tabs-navigation {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Responsive: mobile 1 column */
+@media (max-width: 599px) {
+  .tabs-navigation {
+    grid-template-columns: 1fr;
+  }
+}

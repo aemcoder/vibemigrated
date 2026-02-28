@@ -1,0 +1,63 @@
+/* Image Grid Block – Design tokens extracted from source */
+.image-grid {
+  --image-grid-gap: 12px;
+  --image-grid-radius: 8px;
+  --image-grid-columns-desktop: 4;
+  --image-grid-columns-tablet: 2;
+  --image-grid-columns-mobile: 1;
+
+  display: grid;
+  grid-template-columns: repeat(var(--image-grid-columns-desktop), 1fr);
+  gap: var(--image-grid-gap);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1152px;
+  margin: 0 auto;
+}
+
+/* Override EDS default wrapper margins */
+.image-grid-container {
+  margin: 0;
+  padding: 0;
+}
+
+/* Override EDS section default width behaviour */
+.section > .image-grid-wrapper {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* Each picture element acts as a grid cell */
+.image-grid picture {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: var(--image-grid-radius);
+}
+
+/* Image styling – override global "main img" rules */
+.image-grid picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--image-grid-radius);
+}
+
+/* ---- Responsive breakpoints ---- */
+@media (max-width: 768px) {
+  .image-grid {
+    grid-template-columns: repeat(var(--image-grid-columns-mobile), 1fr);
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .image-grid {
+    grid-template-columns: repeat(var(--image-grid-columns-tablet), 1fr);
+  }
+}

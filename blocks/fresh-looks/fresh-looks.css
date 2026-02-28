@@ -1,0 +1,143 @@
+/* Fresh Looks Block - Hero section with dark background overlay */
+.fresh-looks {
+  --fresh-looks-bg: #000000;
+  --fresh-looks-text: #ffffff;
+  --fresh-looks-btn-bg: #ffffff;
+  --fresh-looks-btn-text: #000000;
+  --fresh-looks-heading-size: 56px;
+  --fresh-looks-body-size: 18px;
+  --fresh-looks-heading-weight: 700;
+  --fresh-looks-heading-line-height: 1.1;
+  --fresh-looks-body-line-height: 1.6;
+  --fresh-looks-padding-v: 128px;
+  --fresh-looks-btn-radius: 9999px;
+  --fresh-looks-btn-padding: 12px 24px;
+  --fresh-looks-max-width: 600px;
+
+  font-size: 16px;
+  line-height: 25.6px;
+  position: relative;
+  background: var(--fresh-looks-bg);
+  color: var(--fresh-looks-text);
+  padding: var(--fresh-looks-padding-v) 0;
+  overflow: hidden;
+  min-height: 815px;
+  display: block;
+}
+
+/* Background image */
+.fresh-looks > picture {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.fresh-looks > picture img,
+.fresh-looks img.fresh-looks-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Dark overlay on top of image */
+.fresh-looks > picture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  z-index: 1;
+}
+
+/* Content rows */
+.fresh-looks > div {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 100px;
+  box-sizing: border-box;
+}
+
+/* Overlay content wrapper */
+.fresh-looks .fresh-looks-overlay {
+  max-width: var(--fresh-looks-max-width);
+}
+
+/* Override global heading styles */
+.fresh-looks h1,
+.fresh-looks h2,
+.fresh-looks h3,
+.fresh-looks h4,
+.fresh-looks h5,
+.fresh-looks h6 {
+  font-family: 'Instrument Sans', var(--body-font-family, sans-serif);
+  font-style: normal;
+  font-weight: var(--fresh-looks-heading-weight);
+  font-size: var(--fresh-looks-heading-size);
+  line-height: var(--fresh-looks-heading-line-height);
+  color: var(--fresh-looks-text);
+  margin: 0;
+  padding: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Override global paragraph styles */
+.fresh-looks p {
+  font-family: 'Instrument Sans', var(--body-font-family, sans-serif);
+  font-size: var(--fresh-looks-body-size);
+  line-height: var(--fresh-looks-body-line-height);
+  color: var(--fresh-looks-text);
+  margin: 16px 0 0;
+}
+
+.fresh-looks p:first-child {
+  margin-top: 0;
+}
+
+/* Button styling - pill-shaped white button */
+.fresh-looks .button-container,
+.fresh-looks p:last-child {
+  margin-top: 24px;
+}
+
+.fresh-looks a.button,
+.fresh-looks a.fresh-looks-btn,
+.fresh-looks .button-container a {
+  display: inline-block;
+  background: var(--fresh-looks-btn-bg);
+  color: var(--fresh-looks-btn-text);
+  padding: var(--fresh-looks-btn-padding);
+  border-radius: var(--fresh-looks-btn-radius);
+  text-decoration: none;
+  font-family: 'Instrument Sans', var(--body-font-family, sans-serif);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.fresh-looks a.button:hover,
+.fresh-looks a.fresh-looks-btn:hover,
+.fresh-looks .button-container a:hover {
+  color: var(--fresh-looks-btn-text);
+  text-decoration: none;
+  opacity: 0.9;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .fresh-looks {
+    --fresh-looks-heading-size: 36px;
+    --fresh-looks-padding-v: 80px;
+    min-height: 400px;
+  }
+
+  .fresh-looks > div {
+    padding: 0 24px;
+  }
+}
