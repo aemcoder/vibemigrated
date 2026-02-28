@@ -1,0 +1,144 @@
+/* Article Cards Block
+ * Source: https://www.wknd-trendsetters.site/
+ * 4-column card grid with images, category tags, dates, and headings
+ */
+
+.article-cards {
+  --card-bg: #f5f5f5;
+  --card-radius: 20px;
+  --card-gap: 16px;
+  --card-text-color: #000;
+  --tag-bg: #d4eb4e;
+  --tag-color: #000;
+  --tag-radius: 20px;
+  --tag-font-size: 12px;
+  --date-color: #666;
+  --date-font-size: 14px;
+  --heading-font-size: 18px;
+  --heading-font-weight: 700;
+  --heading-line-height: 19.8px;
+  --body-font: "Instrument Sans", sans-serif;
+  --image-aspect: 171.25 / 274;
+
+  padding: 0;
+  margin: 0;
+  max-width: 1152px;
+  font-size: 16px;
+  line-height: 25.6px;
+}
+
+/* Reset list styles */
+.article-cards ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--card-gap);
+}
+
+/* Individual card */
+.article-cards ul li {
+  background: var(--card-bg);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: var(--card-text-color);
+}
+
+/* Card image */
+.article-cards .article-cards-card-image {
+  width: 100%;
+  overflow: hidden;
+}
+
+.article-cards .article-cards-card-image picture {
+  display: block;
+  width: 100%;
+}
+
+.article-cards .article-cards-card-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 274 / 171;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+/* Card body */
+.article-cards .article-cards-card-body {
+  padding: 16px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Metadata row (tag + date) */
+.article-cards .article-cards-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Tag badge */
+.article-cards .article-cards-tag {
+  display: inline-block;
+  background: var(--tag-bg);
+  color: var(--tag-color);
+  font-family: var(--body-font);
+  font-size: var(--tag-font-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 12px;
+  border-radius: var(--tag-radius);
+  line-height: 1.4;
+}
+
+/* Date text */
+.article-cards .article-cards-date {
+  font-family: var(--body-font);
+  font-size: var(--date-font-size);
+  color: var(--date-color);
+  font-weight: 400;
+}
+
+/* Heading - override globals */
+.article-cards h3 {
+  font-family: var(--body-font) !important;
+  font-size: var(--heading-font-size) !important;
+  font-weight: var(--heading-font-weight) !important;
+  font-style: normal !important;
+  line-height: var(--heading-line-height) !important;
+  text-transform: uppercase;
+  margin: 0 !important;
+  padding: 0;
+  color: var(--card-text-color);
+}
+
+/* Override global link styles */
+.article-cards a {
+  color: var(--card-text-color) !important;
+  text-decoration: none !important;
+}
+
+/* Override global paragraph styles inside cards */
+.article-cards p {
+  margin: 0;
+  font-family: var(--body-font);
+}
+
+/* Responsive: Tablet - 2 columns */
+@media (max-width: 1024px) {
+  .article-cards ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Responsive: Mobile - 1 column */
+@media (max-width: 600px) {
+  .article-cards ul {
+    grid-template-columns: 1fr;
+  }
+}

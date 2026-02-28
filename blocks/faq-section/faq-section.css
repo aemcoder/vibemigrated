@@ -1,0 +1,189 @@
+/* FAQ Section Block */
+.faq-section {
+  --faq-bg: transparent;
+  --faq-text: #000;
+  --faq-heading-size: 40px;
+  --faq-heading-weight: 700;
+  --faq-heading-line-height: 44px;
+  --faq-body-size: 16px;
+  --faq-body-weight: 400;
+  --faq-body-line-height: 25.6px;
+  --faq-subtitle-size: 18px;
+  --faq-subtitle-line-height: 28.8px;
+  --faq-card-bg: #f7f7f7;
+  --faq-card-radius: 12px;
+  --faq-font-family: "Instrument Sans", sans-serif;
+  --faq-section-padding: 128px 0;
+  --faq-icon-size: 20px;
+
+  background: var(--faq-bg);
+  color: var(--faq-text);
+  font-family: var(--faq-font-family);
+  font-size: var(--faq-body-size);
+  line-height: var(--faq-body-line-height);
+  padding: 0;
+  max-width: 100%;
+}
+
+/* Section-level padding */
+.faq-section-container {
+  padding: var(--faq-section-padding);
+}
+
+/* Two-column layout wrapper */
+.faq-section .faq-section-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 64px;
+  align-items: start;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 128px 32px;
+}
+
+/* Left column: heading + subtitle */
+.faq-section .faq-section-left {
+  position: sticky;
+  top: 32px;
+}
+
+.faq-section .faq-section-left h2 {
+  font-family: var(--faq-font-family);
+  font-size: var(--faq-heading-size);
+  font-weight: var(--faq-heading-weight);
+  line-height: var(--faq-heading-line-height);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin: 0 0 16px 0;
+  font-style: normal;
+  color: var(--faq-text);
+}
+
+.faq-section .faq-section-left p {
+  font-family: var(--faq-font-family);
+  font-size: var(--faq-subtitle-size);
+  line-height: var(--faq-subtitle-line-height);
+  font-weight: var(--faq-body-weight);
+  color: #555;
+  margin: 0;
+}
+
+/* Right column: accordion items */
+.faq-section .faq-section-right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-section .faq-section-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Individual FAQ item card */
+.faq-section .faq-item {
+  background: var(--faq-card-bg);
+  border-radius: var(--faq-card-radius);
+  border: none;
+  overflow: hidden;
+  transition: background-color 0.2s ease;
+}
+
+.faq-section .faq-item[open] {
+  background: var(--faq-card-bg);
+}
+
+/* Question / summary */
+.faq-section .faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 28px;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--faq-font-family);
+  font-size: var(--faq-body-size);
+  font-weight: 500;
+  line-height: var(--faq-body-line-height);
+  color: var(--faq-text);
+  gap: 16px;
+  user-select: none;
+}
+
+.faq-section .faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-section .faq-question::marker {
+  content: '';
+}
+
+/* Plus/minus icon */
+.faq-section .faq-icon {
+  flex-shrink: 0;
+  width: var(--faq-icon-size);
+  height: var(--faq-icon-size);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.faq-section .faq-icon::before,
+.faq-section .faq-icon::after {
+  content: '';
+  position: absolute;
+  background: var(--faq-text);
+  transition: transform 0.3s ease;
+}
+
+/* Horizontal bar */
+.faq-section .faq-icon::before {
+  width: var(--faq-icon-size);
+  height: 2px;
+}
+
+/* Vertical bar */
+.faq-section .faq-icon::after {
+  width: 2px;
+  height: var(--faq-icon-size);
+}
+
+/* Rotate vertical bar when open */
+.faq-section .faq-item[open] .faq-icon::after {
+  transform: rotate(90deg);
+  opacity: 0;
+}
+
+/* Answer section */
+.faq-section .faq-answer {
+  padding: 0 28px 24px;
+  font-family: var(--faq-font-family);
+  font-size: var(--faq-body-size);
+  font-weight: var(--faq-body-weight);
+  line-height: var(--faq-body-line-height);
+  color: #444;
+}
+
+.faq-section .faq-answer p {
+  margin: 0;
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 768px) {
+  .faq-section .faq-section-wrapper {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 64px 16px;
+  }
+
+  .faq-section .faq-section-left {
+    position: static;
+  }
+
+  .faq-section .faq-section-left h2 {
+    font-size: 28px;
+    line-height: 32px;
+  }
+}

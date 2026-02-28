@@ -1,0 +1,92 @@
+/* Profile Card Block */
+.profile-card {
+  --profile-card-bg: transparent;
+  --profile-card-text: #000;
+  --profile-card-name-size: 20px;
+  --profile-card-subtitle-size: 16px;
+  --profile-card-quote-size: 20px;
+  --profile-card-quote-line-height: 32px;
+  --profile-card-font: var(--body-font-family, "Instrument Sans", sans-serif);
+  --profile-card-img-width: 568px;
+  --profile-card-img-height: 426px;
+  --profile-card-gap: 24px;
+
+  background: var(--profile-card-bg);
+  color: var(--profile-card-text);
+  font-family: var(--profile-card-font);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Card row — 2-column grid layout */
+.profile-card .profile-card-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--profile-card-gap);
+  align-items: center;
+}
+
+/* Image column */
+.profile-card .profile-card-image {
+  overflow: hidden;
+}
+
+.profile-card .profile-card-image picture {
+  display: block;
+  line-height: 0;
+}
+
+.profile-card .profile-card-image img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 568 / 426;
+  object-fit: cover;
+  display: block;
+}
+
+/* Content column */
+.profile-card .profile-card-content {
+  padding: 0 16px;
+}
+
+/* Name — override global h2 Syncopate styles */
+.profile-card .profile-card-name {
+  font-family: var(--profile-card-font);
+  font-size: var(--profile-card-name-size);
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1.3;
+  margin-top: 0;
+  margin-bottom: 2px;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* Subtitle */
+.profile-card .profile-card-subtitle {
+  font-family: var(--profile-card-font);
+  font-size: var(--profile-card-subtitle-size);
+  font-weight: 400;
+  line-height: 1.6;
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: var(--profile-card-text);
+}
+
+/* Quote */
+.profile-card .profile-card-quote {
+  font-family: var(--profile-card-font);
+  font-size: var(--profile-card-quote-size);
+  font-weight: 400;
+  line-height: var(--profile-card-quote-line-height);
+  margin-top: 0;
+  margin-bottom: 0;
+  color: var(--profile-card-text);
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 899px) {
+  .profile-card .profile-card-row {
+    grid-template-columns: 1fr;
+  }
+}

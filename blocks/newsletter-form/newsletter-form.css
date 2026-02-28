@@ -1,0 +1,115 @@
+/* Newsletter Form Block */
+.newsletter-form-wrapper {
+  margin: 0;
+  padding: 0;
+}
+
+.newsletter-form-wrapper .newsletter-form-container {
+  max-width: 100%;
+  padding: 0;
+}
+
+.newsletter-form {
+  --nf-bg: #000000;
+  --nf-text: #ffffff;
+  --nf-heading-size: 56px;
+  --nf-heading-family: var(--heading-font-family, "Syncopate", sans-serif);
+  --nf-body-family: var(--body-font-family, "Instrument Sans", sans-serif);
+  --nf-body-size: 16px;
+  --nf-padding-block: 64px;
+  --nf-padding-inline: 64px;
+  --nf-content-max-width: 620px;
+  --nf-btn-bg: #ffffff;
+  --nf-btn-text: #000000;
+  --nf-btn-radius: 2.4em;
+  --nf-btn-padding: 0.5em 1.5em;
+
+  background-color: var(--nf-bg);
+  color: var(--nf-text);
+  padding: var(--nf-padding-block) var(--nf-padding-inline);
+  display: flex;
+  flex-direction: column;
+  min-height: 500px;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.newsletter-form > div {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.newsletter-form > div > div {
+  max-width: var(--nf-content-max-width);
+}
+
+/* Headings */
+.newsletter-form h1,
+.newsletter-form h2,
+.newsletter-form h3 {
+  font-family: var(--nf-heading-family);
+  font-size: var(--nf-heading-size);
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: var(--nf-text);
+  margin-top: 0;
+  margin-bottom: 0.4em;
+  letter-spacing: 0.02em;
+  max-width: var(--nf-content-max-width);
+}
+
+/* Description text */
+.newsletter-form p {
+  font-family: var(--nf-body-family);
+  font-size: var(--nf-body-size);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--nf-text);
+  margin-top: 0.6em;
+  margin-bottom: 0.25em;
+  max-width: var(--nf-content-max-width);
+}
+
+/* Button / CTA */
+.newsletter-form p.button-wrapper {
+  margin-top: 24px;
+  margin-bottom: 0;
+}
+
+.newsletter-form a.button:any-link {
+  background-color: var(--nf-btn-bg);
+  color: var(--nf-btn-text);
+  border: 2px solid var(--nf-btn-bg);
+  border-radius: var(--nf-btn-radius);
+  padding: var(--nf-btn-padding);
+  font-family: var(--nf-body-family);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.newsletter-form a.button:any-link:hover {
+  background-color: #e0e0e0;
+  border-color: #e0e0e0;
+  color: var(--nf-btn-text);
+}
+
+/* Responsive */
+@media (max-width: 899px) {
+  .newsletter-form {
+    --nf-heading-size: 36px;
+    --nf-padding-block: 48px;
+    --nf-padding-inline: 24px;
+    min-height: 360px;
+  }
+}

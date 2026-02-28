@@ -1,0 +1,159 @@
+/* Tabs Navigation Block
+ * Avatar-based tab navigation in a responsive grid layout
+ * Source: wknd-trendsetters.site tab menu component
+ */
+
+/* Block-level token overrides */
+.tabs-navigation {
+  --tabs-nav-gap: 16px;
+  --tabs-nav-avatar-size: 48px;
+  --tabs-nav-name-size: 14px;
+  --tabs-nav-role-size: 14px;
+  --tabs-nav-font-family: var(--body-font-family, "Instrument Sans", sans-serif);
+  --tabs-nav-text-color: rgb(0, 0, 0);
+  --tabs-nav-bg: transparent;
+  --tabs-nav-tab-bg: rgb(245, 245, 245);
+  --tabs-nav-tab-radius: 8px;
+  --tabs-nav-tab-padding: 16px;
+  --tabs-nav-line-height: 1.4;
+}
+
+.tabs-navigation {
+  background-color: var(--tabs-nav-bg);
+  padding: 0;
+  width: 100%;
+  max-width: 1152px;
+  margin: 0 auto;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Override section container constraints if needed */
+.tabs-navigation-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--tabs-nav-gap);
+  width: 100%;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Tab button - override global button styles */
+.tabs-navigation .tabs-navigation-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px;
+  background-color: var(--tabs-nav-tab-bg);
+  border: 1px solid rgb(224, 224, 224);
+  border-radius: var(--tabs-nav-tab-radius);
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--tabs-nav-font-family);
+  font-size: var(--tabs-nav-name-size);
+  line-height: var(--tabs-nav-line-height);
+  color: var(--tabs-nav-text-color);
+  transition: background-color 0.2s ease;
+  box-sizing: border-box;
+  width: 100%;
+  /* Override global button styles */
+  border-radius: var(--tabs-nav-tab-radius);
+  max-width: none;
+  white-space: normal;
+  text-overflow: unset;
+  overflow: visible;
+  font-weight: 400;
+  justify-content: flex-start;
+}
+
+.tabs-navigation .tabs-navigation-tab:hover {
+  background-color: rgb(238, 238, 238);
+  border-color: rgb(200, 200, 200);
+}
+
+.tabs-navigation .tabs-navigation-tab[aria-selected="true"] {
+  background-color: rgb(238, 238, 238);
+  border-color: rgb(200, 200, 200);
+}
+
+/* Avatar image */
+.tabs-navigation .tabs-navigation-avatar {
+  flex-shrink: 0;
+  width: var(--tabs-nav-avatar-size);
+  height: var(--tabs-nav-avatar-size);
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.tabs-navigation .tabs-navigation-avatar img,
+.tabs-navigation .tabs-navigation-avatar-img {
+  width: var(--tabs-nav-avatar-size);
+  height: var(--tabs-nav-avatar-size);
+  object-fit: cover;
+  display: block;
+  border-radius: 50%;
+}
+
+/* Text container */
+.tabs-navigation .tabs-navigation-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+/* Name (bold) */
+.tabs-navigation .tabs-navigation-name {
+  font-family: var(--tabs-nav-font-family);
+  font-size: var(--tabs-nav-name-size);
+  font-weight: 600;
+  font-style: normal;
+  line-height: var(--tabs-nav-line-height);
+  color: var(--tabs-nav-text-color);
+  margin: 0;
+}
+
+/* Role (subtitle) */
+.tabs-navigation .tabs-navigation-role {
+  font-family: var(--tabs-nav-font-family);
+  font-size: var(--tabs-nav-role-size);
+  font-weight: 400;
+  font-style: normal;
+  line-height: var(--tabs-nav-line-height);
+  color: var(--tabs-nav-text-color);
+  margin: 0;
+}
+
+/* Override global heading styles inside block */
+.tabs-navigation h1,
+.tabs-navigation h2,
+.tabs-navigation h3,
+.tabs-navigation h4,
+.tabs-navigation h5,
+.tabs-navigation h6 {
+  font-family: var(--tabs-nav-font-family);
+  font-style: normal;
+  margin: 0;
+}
+
+/* Override global paragraph styles */
+.tabs-navigation p {
+  margin: 0;
+  font-size: var(--tabs-nav-name-size);
+  line-height: var(--tabs-nav-line-height);
+}
+
+/* Responsive: Tablet - 2 columns */
+@media (max-width: 1024px) {
+  .tabs-navigation-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Responsive: Mobile - 1 column */
+@media (max-width: 599px) {
+  .tabs-navigation-list {
+    grid-template-columns: 1fr;
+  }
+}

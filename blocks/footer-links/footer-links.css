@@ -1,0 +1,158 @@
+/* Footer Links Block — Design tokens extracted from source */
+.footer-links-wrapper {
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: 100% !important;
+  width: 100vw !important;
+  margin-left: calc(-50vw + 50%) !important;
+}
+
+.footer-links {
+  --footer-bg: #000000;
+  --footer-text: #ffffff;
+  --footer-heading-color: #999999;
+  --footer-heading-size: 14px;
+  --footer-body-size: 16px;
+  --footer-heading-weight: 700;
+  --footer-padding-v: 80px;
+  --footer-padding-h: 32px;
+  --footer-icon-size: 36px;
+  --footer-icon-bg: #333333;
+
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  padding: var(--footer-padding-v) 0;
+  font-family: "Instrument Sans", var(--body-font-family, sans-serif);
+  font-size: var(--footer-body-size);
+  max-width: 100% !important;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Row: 4-column grid layout */
+.footer-links .footer-links-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* Column base */
+.footer-links .footer-links-col {
+  display: flex;
+  flex-direction: column;
+}
+
+/* =============================================
+   Brand Column (logo + social icons)
+   ============================================= */
+.footer-links .footer-links-brand p {
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin: 0 0 auto;
+  padding: 0;
+  line-height: 1.4;
+  color: var(--footer-text);
+}
+
+.footer-links .footer-links-brand p strong {
+  font-weight: 700;
+}
+
+/* Social icon list — horizontal row of circles */
+.footer-links .footer-links-brand ul {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.footer-links .footer-links-brand ul li {
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links .footer-links-brand ul li a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--footer-icon-size);
+  height: var(--footer-icon-size);
+  background-color: var(--footer-icon-bg);
+  border-radius: 50%;
+  font-size: 0;
+  line-height: 0;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.footer-links .footer-links-brand ul li a:hover {
+  background-color: #444444;
+  text-decoration: none;
+}
+
+/* =============================================
+   Navigation Columns (headings + link lists)
+   ============================================= */
+
+/* Override global heading styles for footer */
+.footer-links h2 {
+  font-family: "Instrument Sans", var(--body-font-family, sans-serif) !important;
+  font-size: var(--footer-heading-size) !important;
+  font-weight: var(--footer-heading-weight) !important;
+  font-style: normal !important;
+  color: var(--footer-heading-color);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin: 0 0 16px;
+  padding: 0;
+  line-height: 1.1;
+}
+
+/* Navigation link lists */
+.footer-links .footer-links-col:not(.footer-links-brand) ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links .footer-links-col:not(.footer-links-brand) ul li {
+  margin: 0;
+  padding: 4px 0;
+}
+
+/* Link styles */
+.footer-links a:any-link {
+  color: var(--footer-text);
+  text-decoration: none;
+  font-size: var(--footer-body-size);
+  font-weight: 400;
+  line-height: 1.6;
+  font-family: "Instrument Sans", var(--body-font-family, sans-serif);
+}
+
+.footer-links a:hover {
+  color: var(--link-hover-color, #cccccc);
+  text-decoration: underline;
+}
+
+/* =============================================
+   Responsive: stack on mobile
+   ============================================= */
+@media (max-width: 899px) {
+  .footer-links .footer-links-row {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .footer-links {
+    padding: 48px 24px;
+  }
+}
