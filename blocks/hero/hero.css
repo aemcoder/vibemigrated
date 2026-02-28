@@ -1,37 +1,165 @@
-.hero-container .hero-wrapper {
-  max-width: unset;
+/* Hero Block — AstraZeneca Annual Report style */
+
+/* Design tokens extracted from source */
+.hero {
+  --hero-bg: #0d1137;
+  --hero-text: #fff;
+  --hero-heading-size: 42px;
+  --hero-heading-weight: 300;
+  --hero-heading-lh: 48px;
+  --hero-body-size: 16px;
+  --hero-btn-radius: 2px;
+  --hero-btn-padding: 15px 45px 15px 15px;
+  --hero-height: 410px;
+
+  position: relative;
+  overflow: hidden;
+  height: var(--hero-height);
+  color: var(--hero-text);
+  background-color: var(--hero-bg);
+  margin: 0;
   padding: 0;
 }
 
-.hero {
-  position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
-}
-
-.hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
-}
-
-.hero picture {
+/* Background image layer */
+.hero .hero-background {
   position: absolute;
-  z-index: -1;
   inset: 0;
-  object-fit: cover;
-  box-sizing: border-box;
+  z-index: 0;
 }
 
-.hero img {
-  object-fit: cover;
+.hero .hero-background picture {
+  display: block;
   width: 100%;
   height: 100%;
 }
 
-@media (width >= 900px) {
+.hero .hero-background img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0;
+}
+
+/* Foreground text content */
+.hero .hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 40px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* Heading override — source uses weight 300, global uses 600 + lexia serif */
+.hero h1,
+.hero h2,
+.hero h3 {
+  font-family: var(--body-font-family, "Helvetica Neue", Helvetica, Arial, sans-serif) !important;
+  font-style: normal !important;
+  font-weight: var(--hero-heading-weight) !important;
+  font-size: var(--hero-heading-size) !important;
+  line-height: var(--hero-heading-lh) !important;
+  color: var(--hero-text);
+  margin: 0 0 10px !important;
+  max-width: 480px;
+}
+
+/* Strapline / subtitle */
+.hero .hero-content > p {
+  font-size: var(--hero-body-size) !important;
+  color: var(--hero-text);
+  margin: 0 0 20px !important;
+  line-height: 1.5;
+}
+
+/* EDS button-container wrapper */
+.hero .hero-content > .button-container,
+.hero .hero-content > p.button-wrapper {
+  margin: 0 !important;
+  padding: 0;
+}
+
+/* Button / CTA override — source uses 2px radius, not 2.4em rounded */
+.hero .hero-content a.button,
+.hero .hero-content a.button:any-link,
+.hero .hero-content a.button.primary,
+.hero .hero-content a.button.primary:any-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: transparent !important;
+  color: var(--hero-text) !important;
+  border: 1px solid var(--hero-text) !important;
+  border-radius: var(--hero-btn-radius) !important;
+  padding: var(--hero-btn-padding) !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  font-style: italic;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.hero .hero-content a.button:hover {
+  background-color: rgba(255 255 255 / 15%);
+}
+
+/* Arrow indicator after button text */
+.hero .hero-content a.button::after {
+  content: "›";
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 1;
+  margin-left: 4px;
+}
+
+/* Remove default EDS button container paragraph margin */
+.hero .hero-content > p:last-child {
+  margin-bottom: 0;
+}
+
+/* Remove the default button container styling that EDS may apply */
+.hero .button-container {
+  margin: 0;
+  padding: 0;
+}
+
+.hero .button-container a.button {
+  margin: 0;
+}
+
+/* Full-width section removal — ensure hero spans full viewport */
+/* Override global `main > div { margin: 40px 16px }` */
+.hero-container {
+  max-width: unset !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.hero-wrapper {
+  padding: 0 !important;
+  max-width: unset !important;
+  margin: 0 !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
   .hero {
-    padding: 40px 32px;
+    --hero-height: 300px;
+    --hero-heading-size: 28px;
+    --hero-heading-lh: 34px;
+  }
+
+  .hero .hero-content {
+    padding: 40px 20px;
   }
 }

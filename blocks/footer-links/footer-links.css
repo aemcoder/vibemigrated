@@ -1,0 +1,207 @@
+/* Footer Links Block */
+.footer-links {
+  --footer-bg: #2d2d3c;
+  --footer-text: #fff;
+  --footer-link-color: #fff;
+  --footer-link-hover: #ccc;
+  --footer-heading-size: 23px;
+  --footer-heading-weight: 400;
+  --footer-body-size: 16px;
+  --footer-small-size: 10px;
+  --footer-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --footer-line-height: 20px;
+  --footer-heading-line-height: 30px;
+  --footer-social-icon-size: 36px;
+
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  font-family: var(--footer-font-family);
+  font-size: var(--footer-body-size);
+  line-height: var(--footer-line-height);
+  padding: 0 20px;
+}
+
+/* Row layout: 4 columns */
+.footer-links > div {
+  display: flex;
+  gap: 40px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Column sizing */
+.footer-links > div > div {
+  flex: 1;
+}
+
+.footer-links .footer-links-info {
+  flex: 1.2;
+}
+
+.footer-links .footer-links-resources {
+  flex: 1.3;
+}
+
+.footer-links .footer-links-quick {
+  flex: 1.2;
+}
+
+.footer-links .footer-links-social {
+  flex: 0.8;
+}
+
+/* Override global heading styles */
+.footer-links h3 {
+  font-family: var(--footer-font-family);
+  font-style: normal;
+  font-weight: var(--footer-heading-weight);
+  font-size: var(--footer-heading-size);
+  line-height: var(--footer-heading-line-height);
+  color: var(--footer-text);
+  margin: 0 0 10px;
+  scroll-margin: unset;
+}
+
+/* Override global paragraph styles */
+.footer-links p {
+  font-family: var(--footer-font-family);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--footer-text);
+  margin: 0 0 10px;
+}
+
+/* Colophon (Veeva ID info) - smaller text */
+.footer-links .footer-links-info p:last-child {
+  font-size: var(--footer-small-size);
+  line-height: 13px;
+  margin-top: 20px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Link styles */
+.footer-links a:any-link {
+  color: var(--footer-link-color);
+  text-decoration: none;
+  font-family: var(--footer-font-family);
+}
+
+.footer-links a:hover {
+  color: var(--footer-link-hover);
+  text-decoration: underline;
+}
+
+/* List styles - override globals */
+.footer-links ul,
+.footer-links ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin: 0;
+  padding: 2px 0;
+}
+
+.footer-links li a {
+  font-size: var(--footer-body-size);
+  line-height: var(--footer-line-height);
+}
+
+/* Social media heading - hide on desktop like source */
+.footer-links .footer-links-social h3 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Social media icons */
+.footer-links .footer-links-social ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 200px;
+}
+
+.footer-links .footer-links-social li {
+  padding: 0;
+}
+
+.footer-links .social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--footer-social-icon-size);
+  height: var(--footer-social-icon-size);
+  border: 2px solid var(--footer-text);
+  border-radius: 50%;
+  font-size: 0;
+  transition: background-color 0.2s, border-color 0.2s;
+  position: relative;
+}
+
+.footer-links .social-icon::before {
+  font-size: 16px;
+  color: var(--footer-text);
+  font-family: var(--footer-font-family);
+  font-weight: 700;
+}
+
+/* Social icon labels */
+.footer-links .social-icon-linkedin::before {
+  content: "in";
+  font-size: 18px;
+}
+
+.footer-links .social-icon-instagram::before {
+  content: "○";
+  font-size: 20px;
+}
+
+.footer-links .social-icon-facebook::before {
+  content: "f";
+  font-size: 20px;
+}
+
+.footer-links .social-icon-twitter::before {
+  content: "𝕏";
+  font-size: 18px;
+}
+
+.footer-links .social-icon-youtube::before {
+  content: "▶";
+  font-size: 14px;
+}
+
+.footer-links .social-icon-glassdoor::before {
+  content: "●";
+  font-size: 16px;
+}
+
+.footer-links .social-icon:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Heading link in first column */
+.footer-links .footer-links-info h3 a {
+  color: var(--footer-text);
+  text-decoration: none;
+}
+
+.footer-links .footer-links-info h3 a:hover {
+  text-decoration: underline;
+}
+
+/* Separator in first column */
+.footer-links hr {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  margin: 15px 0;
+}

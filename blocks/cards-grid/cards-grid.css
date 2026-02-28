@@ -1,0 +1,374 @@
+/* Cards Grid Block - AstraZeneca Homepage Grid Layout */
+.cards-grid {
+  --cg-navy: #1e1c4e;
+  --cg-gold: #d4a843;
+  --cg-text-dark: #3c4242;
+  --cg-text-white: #fff;
+  --cg-bg-light: #e8e8e8;
+  --cg-gap: 4px;
+  --cg-font-heading: "lexia", Georgia, serif;
+  --cg-font-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  padding: 0;
+  margin: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+/* Reset list */
+.cards-grid ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--cg-gap);
+}
+
+/* Base card styles */
+.cards-grid li {
+  position: relative;
+  overflow: hidden;
+  min-height: 300px;
+}
+
+.cards-grid picture {
+  display: block;
+  line-height: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cards-grid img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==============================
+   CARD 0 — CEO Quote Panel
+   ============================== */
+.cards-grid .cards-grid-card-0 {
+  grid-column: span 7;
+  display: flex;
+  flex-direction: row;
+  min-height: 450px;
+}
+
+.cards-grid .cards-grid-card-0 .cards-grid-card-image {
+  flex: 0 0 48%;
+  overflow: hidden;
+}
+
+.cards-grid .cards-grid-card-0 .cards-grid-card-body {
+  flex: 1;
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--cg-bg-light);
+  font-family: var(--cg-font-body);
+}
+
+/* Gold quotation mark */
+.cards-grid .cards-grid-card-0 .cards-grid-card-body::before {
+  content: '\201C\201C';
+  display: block;
+  color: var(--cg-gold);
+  font-size: 40px;
+  line-height: 1;
+  margin-bottom: 8px;
+  font-family: Georgia, serif;
+}
+
+.cards-grid .cards-grid-card-0 .cards-grid-card-body p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--cg-text-dark);
+  font-style: italic;
+  font-family: var(--cg-font-heading);
+  margin: 0 0 10px;
+}
+
+.cards-grid .cards-grid-card-0 .cards-grid-card-body p em {
+  font-size: 11px;
+  font-style: normal;
+  font-family: var(--cg-font-body);
+  color: #666;
+  display: block;
+  line-height: 1.45;
+  margin-top: 4px;
+}
+
+.cards-grid .cards-grid-card-0 .cards-grid-card-body p:last-child {
+  font-style: normal;
+  font-family: var(--cg-font-body);
+  margin-top: 4px;
+}
+
+.cards-grid .cards-grid-card-0 .cards-grid-card-body a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--cg-text-dark);
+  border: 2px solid var(--cg-text-dark);
+  border-radius: 2px;
+  padding: 10px 38px 10px 14px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--cg-font-body);
+  position: relative;
+  background: transparent;
+  width: fit-content;
+}
+
+.cards-grid .cards-grid-card-0 .cards-grid-card-body a::after {
+  content: '›';
+  position: absolute;
+  right: 15px;
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* ==============================
+   CARD 1 — Inclusion & Diversity
+   ============================== */
+.cards-grid .cards-grid-card-1 {
+  grid-column: span 5;
+  min-height: 450px;
+}
+
+/* ==============================
+   CARD 2 — Pipeline Stats
+   ============================== */
+.cards-grid .cards-grid-card-2 {
+  grid-column: span 3;
+  background: var(--cg-navy);
+  color: var(--cg-text-white);
+}
+
+.cards-grid .cards-grid-card-2 .cards-grid-card-empty {
+  display: none;
+}
+
+.cards-grid .cards-grid-card-2 .cards-grid-card-body {
+  padding: 28px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.cards-grid .cards-grid-card-2 .cards-grid-card-body p {
+  color: var(--cg-text-white);
+  margin: 0 0 2px;
+  font-family: var(--cg-font-body);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.cards-grid .cards-grid-card-2 .cards-grid-card-body p em {
+  font-style: italic;
+  font-family: var(--cg-font-heading);
+  font-weight: 400;
+  font-size: 18px;
+}
+
+.cards-grid .cards-grid-card-2 h2 {
+  font-size: 80px;
+  font-weight: 300;
+  line-height: 1;
+  margin: 4px 0;
+  color: var(--cg-text-white);
+  font-family: var(--cg-font-body);
+  font-style: normal;
+}
+
+.cards-grid .cards-grid-card-2 .cards-grid-card-body p:last-child {
+  margin-top: 12px;
+}
+
+.cards-grid .cards-grid-card-2 a {
+  color: var(--cg-text-white);
+  border: 2px solid var(--cg-text-white);
+  border-radius: 2.4em;
+  padding: 8px 20px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--cg-font-body);
+  width: fit-content;
+  background: transparent;
+}
+
+.cards-grid .cards-grid-card-2 a::after {
+  content: '▸';
+  font-size: 12px;
+}
+
+/* ==============================
+   CARD 3 — Cell Therapy
+   ============================== */
+.cards-grid .cards-grid-card-3 {
+  grid-column: span 5;
+}
+
+/* ==============================
+   CARD 4 — Cambridge Discovery Centre
+   ============================== */
+.cards-grid .cards-grid-card-4 {
+  grid-column: span 4;
+}
+
+/* ==============================
+   CARD 5 — Sustainability Banner
+   ============================== */
+.cards-grid .cards-grid-card-5 {
+  grid-column: span 8;
+  min-height: 360px;
+}
+
+/* ==============================
+   CARD 6 — Media Centre
+   ============================== */
+.cards-grid .cards-grid-card-6 {
+  grid-column: span 4;
+  min-height: 360px;
+}
+
+/* ==============================
+   Image-as-background overlay cards
+   (cards 1, 3, 4, 5, 6)
+   ============================== */
+.cards-grid .cards-grid-card-1 .cards-grid-card-image,
+.cards-grid .cards-grid-card-3 .cards-grid-card-image,
+.cards-grid .cards-grid-card-4 .cards-grid-card-image,
+.cards-grid .cards-grid-card-5 .cards-grid-card-image,
+.cards-grid .cards-grid-card-6 .cards-grid-card-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.cards-grid .cards-grid-card-1 .cards-grid-card-body,
+.cards-grid .cards-grid-card-3 .cards-grid-card-body,
+.cards-grid .cards-grid-card-6 .cards-grid-card-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  padding: 20px;
+  color: var(--cg-text-white);
+  box-sizing: border-box;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.15) 50%, transparent 100%);
+}
+
+/* Card 4 — text at top AND bottom */
+.cards-grid .cards-grid-card-4 .cards-grid-card-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 18px;
+  color: var(--cg-text-white);
+  box-sizing: border-box;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.45) 0%, transparent 40%, transparent 60%, rgba(0, 0, 0, 0.5) 100%);
+}
+
+/* Card 5 — Sustainability overlay */
+.cards-grid .cards-grid-card-5 .cards-grid-card-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  padding: 24px;
+  color: var(--cg-text-white);
+  box-sizing: border-box;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.4) 0%, transparent 60%);
+}
+
+/* Overlay card text styles */
+.cards-grid .cards-grid-card-1 p,
+.cards-grid .cards-grid-card-3 p,
+.cards-grid .cards-grid-card-6 p {
+  color: var(--cg-text-white);
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  font-family: var(--cg-font-body);
+}
+
+.cards-grid .cards-grid-card-1 a,
+.cards-grid .cards-grid-card-3 a,
+.cards-grid .cards-grid-card-6 a {
+  color: var(--cg-text-white);
+  text-decoration: none;
+  font-size: 15px;
+  font-family: var(--cg-font-body);
+}
+
+/* Card 4 heading & link */
+.cards-grid .cards-grid-card-4 h2 {
+  color: var(--cg-text-white);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0;
+  font-family: var(--cg-font-body);
+  font-style: normal;
+}
+
+.cards-grid .cards-grid-card-4 p {
+  color: var(--cg-text-white);
+  margin: 0;
+  font-size: 14px;
+  font-family: var(--cg-font-body);
+}
+
+.cards-grid .cards-grid-card-4 a {
+  color: var(--cg-text-white);
+  text-decoration: underline;
+  font-size: 14px;
+}
+
+/* Card 5 — Sustainability title */
+.cards-grid .cards-grid-card-5 h2 {
+  color: var(--cg-text-white);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0;
+  font-family: var(--cg-font-body);
+  font-style: normal;
+}
+
+.cards-grid .cards-grid-card-5 h2 a {
+  color: var(--cg-text-white);
+  text-decoration: none;
+  border-bottom: 3px solid var(--cg-gold);
+  padding-bottom: 3px;
+}
+
+.cards-grid .cards-grid-card-5 h2 a::after {
+  content: ' ›';
+}
+
+/* Card 6 — Media Centre */
+.cards-grid .cards-grid-card-6 a {
+  font-size: 15px;
+}

@@ -1,0 +1,153 @@
+/* Footer Utilities — design tokens from AstraZeneca source */
+.footer-utilities {
+  --fu-bg: #2d2d39;
+  --fu-text: #d2d2d2;
+  --fu-link: #d2d2d2;
+  --fu-link-hover: #fff;
+  --fu-copyright-text: #fff;
+  --fu-font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --fu-font-size: 16px;
+  --fu-copyright-size: 10px;
+  --fu-padding: 30px 20px;
+
+  background: var(--fu-bg);
+  color: var(--fu-text);
+  font-family: var(--fu-font);
+  font-size: var(--fu-font-size);
+  line-height: 20px;
+  padding: var(--fu-padding);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Row: 3-column flex layout */
+.footer-utilities .footer-utilities-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 24px;
+}
+
+/* Column base */
+.footer-utilities .footer-utilities-col {
+  display: flex;
+  align-items: center;
+}
+
+/* Logo column */
+.footer-utilities .footer-utilities-logo {
+  flex: 0 0 auto;
+}
+
+.footer-utilities .footer-utilities-logo img {
+  display: block;
+  height: 27px;
+  width: auto;
+}
+
+.footer-utilities .footer-utilities-logo picture {
+  display: flex;
+  align-items: center;
+}
+
+/* Links column */
+.footer-utilities .footer-utilities-links {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+.footer-utilities .footer-utilities-links ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-utilities .footer-utilities-links li {
+  margin: 0;
+  padding: 0;
+  white-space: nowrap;
+}
+
+/* Link styles — override global link color */
+.footer-utilities a:any-link {
+  color: var(--fu-link);
+  text-decoration: none;
+  font-size: var(--fu-font-size);
+  font-family: var(--fu-font);
+}
+
+.footer-utilities a:hover {
+  color: var(--fu-link-hover);
+  text-decoration: underline;
+}
+
+/* Copyright column */
+.footer-utilities .footer-utilities-copyright {
+  flex: 0 0 auto;
+  justify-content: flex-end;
+}
+
+.footer-utilities .footer-utilities-copyright p {
+  margin: 0;
+  font-size: var(--fu-copyright-size);
+  line-height: 13px;
+  color: var(--fu-copyright-text);
+  white-space: nowrap;
+}
+
+/* Visually hidden heading (for accessibility) */
+.footer-utilities .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Override global heading styles */
+.footer-utilities h4 {
+  font-family: var(--fu-font);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 20px;
+  margin: 0;
+}
+
+/* Override global paragraph styles */
+.footer-utilities p {
+  margin: 0;
+}
+
+/* Responsive: stack on small screens */
+@media (max-width: 768px) {
+  .footer-utilities .footer-utilities-row {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+
+  .footer-utilities .footer-utilities-links {
+    justify-content: center;
+  }
+
+  .footer-utilities .footer-utilities-links ul {
+    justify-content: center;
+  }
+
+  .footer-utilities .footer-utilities-copyright {
+    justify-content: center;
+  }
+}

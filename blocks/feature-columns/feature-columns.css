@@ -1,0 +1,138 @@
+/* Override EDS global section max-width for full-width layout */
+main > .section > div:has(.feature-columns-wrapper) {
+  max-width: 1280px;
+  padding: 0;
+}
+
+/* Feature Columns Block – Design Tokens */
+.feature-columns {
+  --fc-bg: transparent;
+  --fc-text-color: rgb(60, 66, 66);
+  --fc-heading-color: rgb(0, 0, 0);
+  --fc-heading-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --fc-body-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --fc-heading-size: 23px;
+  --fc-heading-weight: 400;
+  --fc-heading-line-height: 30px;
+  --fc-btn-color: rgb(60, 66, 66);
+  --fc-btn-border: 1px solid rgb(60, 66, 66);
+  --fc-btn-radius: 2px;
+  --fc-btn-padding: 15px 45px 15px 15px;
+  --fc-container-max: 1280px;
+
+  display: flex;
+  flex-direction: column;
+  background: var(--fc-bg);
+  max-width: var(--fc-container-max);
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 20px;
+  font-family: var(--fc-body-font);
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--fc-text-color);
+  box-sizing: border-box;
+}
+
+/* Row layout */
+.feature-columns > div {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+}
+
+/* Text column */
+.feature-columns .feature-columns-text {
+  flex: 1 1 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+/* Image column */
+.feature-columns .feature-columns-image {
+  flex: 1 1 50%;
+}
+
+.feature-columns .feature-columns-image picture {
+  display: block;
+  width: 100%;
+}
+
+.feature-columns .feature-columns-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Heading overrides – override global serif/italic styles */
+.feature-columns h2 {
+  font-family: var(--fc-heading-font) !important;
+  font-style: normal !important;
+  font-weight: var(--fc-heading-weight) !important;
+  font-size: var(--fc-heading-size);
+  line-height: var(--fc-heading-line-height);
+  color: var(--fc-heading-color);
+  margin: 10px 0;
+}
+
+/* Paragraph */
+.feature-columns p {
+  font-family: var(--fc-body-font);
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--fc-text-color);
+  margin: 0;
+}
+
+/* CTA Button */
+.feature-columns a.button {
+  display: inline-block;
+  color: var(--fc-btn-color) !important;
+  background: transparent !important;
+  border: var(--fc-btn-border) !important;
+  border-radius: var(--fc-btn-radius);
+  padding: var(--fc-btn-padding);
+  font-family: var(--fc-body-font);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: none;
+  position: relative;
+  cursor: pointer;
+  margin-top: 30px;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+
+.feature-columns a.button::after {
+  content: "›";
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.feature-columns a.button:hover {
+  background: rgb(60, 66, 66) !important;
+  color: #fff !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .feature-columns > div {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .feature-columns .feature-columns-text,
+  .feature-columns .feature-columns-image {
+    flex: 1 1 100%;
+  }
+}

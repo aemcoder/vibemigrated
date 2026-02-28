@@ -1,0 +1,208 @@
+/* Trending Story Block — design tokens from AstraZeneca source */
+
+/* Break out of section container to match source width */
+.trending-story-wrapper {
+  max-width: 1280px !important;
+  padding: 0 !important;
+}
+
+.trending-story {
+  --ts-text-color: #3c4242;
+  --ts-heading-font: "lexia", serif;
+  --ts-body-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ts-category-color: #830051;
+  --ts-heading-size: 28px;
+  --ts-title-size: 23px;
+  --ts-body-size: 16px;
+
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0;
+  color: var(--ts-text-color);
+  font-family: var(--ts-body-font);
+  font-size: 16px;
+  line-height: 20px;
+}
+
+/* Override global EDS styles */
+.trending-story h2 {
+  font-family: var(--ts-heading-font) !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  font-size: var(--ts-heading-size) !important;
+  color: var(--ts-text-color);
+  margin: 0 0 15px;
+  margin-top: 0;
+}
+
+.trending-story p {
+  margin-top: 0;
+  margin-bottom: 0.25em;
+}
+
+.trending-story a:any-link {
+  color: var(--ts-text-color);
+  text-decoration: none;
+}
+
+.trending-story a:hover {
+  text-decoration: underline;
+  color: var(--ts-text-color);
+}
+
+/* Force image sizing to override global main img { width: auto } */
+.trending-story img {
+  width: 100% !important;
+  height: auto !important;
+  display: block;
+}
+
+/* Two-column grid layout */
+.trending-story .trending-story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+
+/* ===== Left Column: Featured Story ===== */
+.trending-story .trending-story-featured {
+  display: flex;
+  flex-direction: column;
+}
+
+.trending-story .featured-story {
+  display: flex;
+  flex-direction: column;
+}
+
+.trending-story .featured-story > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.trending-story .featured-story h2 {
+  font-size: var(--ts-heading-size);
+  line-height: 1.3;
+}
+
+.trending-story .featured-story picture {
+  display: block;
+  margin-bottom: 25px;
+}
+
+.trending-story .featured-story p {
+  margin: 0 0 5px;
+}
+
+.trending-story .featured-story p:first-of-type {
+  margin-top: 25px;
+}
+
+.trending-story .featured-story p a {
+  font-size: var(--ts-title-size);
+  line-height: 30px;
+  font-weight: 400;
+  color: var(--ts-text-color);
+}
+
+.trending-story .featured-story p em,
+.trending-story .featured-story p em a {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--ts-category-color);
+}
+
+/* ===== Right Column: Featured Articles ===== */
+.trending-story .trending-story-articles {
+  display: flex;
+  flex-direction: column;
+}
+
+.trending-story .articles-heading h2 {
+  font-size: var(--ts-heading-size);
+  line-height: 1.3;
+}
+
+/* Article cards: image left, text right */
+.trending-story .article-card {
+  display: grid;
+  grid-template-columns: 45% 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+  align-items: start;
+}
+
+.trending-story .article-card > div:first-child {
+  overflow: hidden;
+}
+
+.trending-story .article-card picture {
+  display: block;
+}
+
+.trending-story .article-card picture img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 900 / 500;
+}
+
+.trending-story .article-card p {
+  margin: 0 0 8px;
+}
+
+.trending-story .article-card p a {
+  font-size: var(--ts-body-size);
+  line-height: 1.4;
+  color: var(--ts-text-color);
+  font-weight: 400;
+}
+
+.trending-story .article-card p em,
+.trending-story .article-card p em a {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--ts-category-color);
+}
+
+/* ===== CTA Button ===== */
+.trending-story .trending-story-cta {
+  margin-top: 8px;
+}
+
+.trending-story .trending-story-cta p {
+  margin: 0;
+}
+
+.trending-story .trending-story-cta a,
+.trending-story .trending-story-cta strong a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--ts-category-color);
+  color: #fff !important;
+  padding: 14px 28px;
+  text-decoration: none !important;
+  font-size: 16px;
+  font-weight: 400;
+  font-family: var(--ts-body-font);
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  white-space: nowrap;
+}
+
+.trending-story .trending-story-cta a::after,
+.trending-story .trending-story-cta strong a::after {
+  content: "›";
+  font-size: 22px;
+  line-height: 1;
+}
+
+.trending-story .trending-story-cta a:hover,
+.trending-story .trending-story-cta strong a:hover {
+  background-color: #6a0042;
+  text-decoration: none !important;
+}
