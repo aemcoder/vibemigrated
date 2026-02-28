@@ -1,0 +1,165 @@
+/* Tabs Block - Tab Menu Navigation */
+
+.tabs {
+  --tabs-bg: transparent;
+  --tabs-text: #000;
+  --tabs-font-family: "Instrument Sans", sans-serif;
+  --tabs-font-size: 16px;
+  --tabs-font-weight: 400;
+  --tabs-line-height: 1.6;
+  --tabs-gap: 16px;
+  --tabs-avatar-size: 48px;
+  --tabs-tab-bg: #f0f0f0;
+  --tabs-tab-radius: 100px;
+  --tabs-tab-padding: 17px 20px;
+
+  background: var(--tabs-bg);
+  color: var(--tabs-text);
+  font-family: var(--tabs-font-family);
+  font-size: var(--tabs-font-size);
+  font-weight: var(--tabs-font-weight);
+  line-height: var(--tabs-line-height);
+  width: 100%;
+  max-width: 1152px;
+  box-sizing: border-box;
+}
+
+/* Override global heading styles */
+.tabs h1,
+.tabs h2,
+.tabs h3,
+.tabs h4,
+.tabs h5,
+.tabs h6 {
+  font-family: var(--tabs-font-family);
+  font-style: normal;
+  font-weight: var(--tabs-font-weight);
+  margin: 0;
+}
+
+/* Override global link styles */
+.tabs a:any-link {
+  color: var(--tabs-text);
+}
+
+.tabs a:hover {
+  color: var(--tabs-text);
+  text-decoration: none;
+}
+
+/* Override global paragraph styles */
+.tabs p {
+  margin: 0;
+  padding: 0;
+}
+
+/* Tab list container */
+.tabs .tabs-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--tabs-gap);
+  width: 100%;
+}
+
+/* Individual tab button */
+.tabs .tabs-tab {
+  display: flex;
+  align-items: center;
+  background: var(--tabs-tab-bg);
+  border: none;
+  border-radius: var(--tabs-tab-radius);
+  padding: var(--tabs-tab-padding);
+  cursor: pointer;
+  font-family: var(--tabs-font-family);
+  font-size: var(--tabs-font-size);
+  color: var(--tabs-text);
+  text-align: left;
+  transition: background-color 0.2s ease;
+  outline: none;
+  width: 100%;
+}
+
+.tabs .tabs-tab:hover {
+  background: #e4e4e4;
+}
+
+.tabs .tabs-tab[aria-selected="true"] {
+  background: var(--tabs-tab-bg);
+}
+
+/* Inner layout: avatar + text side by side */
+.tabs .tabs-tab-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+/* Avatar */
+.tabs .tabs-avatar {
+  flex-shrink: 0;
+  width: var(--tabs-avatar-size);
+  height: var(--tabs-avatar-size);
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.tabs .tabs-avatar picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tabs .tabs-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 50%;
+}
+
+/* Text content */
+.tabs .tabs-tab-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+.tabs .tabs-tab-text p {
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--tabs-font-family);
+  font-style: normal;
+}
+
+.tabs .tabs-tab-text p:first-child {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.tabs .tabs-tab-text p:last-child {
+  font-size: 14px;
+  font-weight: 400;
+  color: #333;
+}
+
+/* Responsive: tablet 2 columns */
+@media (max-width: 1024px) {
+  .tabs .tabs-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Responsive: mobile 1 column */
+@media (max-width: 600px) {
+  .tabs .tabs-list {
+    grid-template-columns: 1fr;
+  }
+}

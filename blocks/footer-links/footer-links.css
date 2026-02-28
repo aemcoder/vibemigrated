@@ -1,0 +1,149 @@
+/* Footer Links Block – Inverse dark footer with 4-column link layout */
+
+.footer-links {
+  /* Design tokens from source */
+  --footer-bg: #000000;
+  --footer-text: #ffffff;
+  --footer-heading-color: #999999;
+  --footer-heading-size: 14px;
+  --footer-heading-weight: 700;
+  --footer-body-size: 16px;
+  --footer-body-weight: 400;
+  --footer-line-height: 1.6;
+  --footer-heading-line-height: 1.1;
+  --footer-padding-v: 80px;
+  --footer-padding-h: 32px;
+  --footer-max-width: 1200px;
+  --footer-font-family: var(--body-font-family, "Instrument Sans", sans-serif);
+
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  padding: var(--footer-padding-v) 0;
+  font-family: var(--footer-font-family);
+  font-size: var(--footer-body-size);
+  font-weight: var(--footer-body-weight);
+  line-height: var(--footer-line-height);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* Row = the single row containing all 4 columns */
+.footer-links .footer-links-row {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 40px;
+  max-width: var(--footer-max-width);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* Each column */
+.footer-links .footer-links-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Override global heading styles for footer headings */
+.footer-links h2 {
+  font-family: var(--footer-font-family) !important;
+  font-size: var(--footer-heading-size) !important;
+  font-weight: var(--footer-heading-weight) !important;
+  line-height: var(--footer-heading-line-height) !important;
+  color: var(--footer-heading-color) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 8px 0 !important;
+  font-style: normal !important;
+}
+
+/* Link lists */
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.footer-links li {
+  margin: 0;
+  padding: 0;
+}
+
+/* Links */
+.footer-links a:any-link {
+  color: var(--footer-text);
+  text-decoration: none;
+  font-size: var(--footer-body-size);
+  font-family: var(--footer-font-family);
+  line-height: var(--footer-line-height);
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: #cccccc;
+  text-decoration: none;
+}
+
+/* Brand column (logo + social) */
+.footer-links .footer-links-brand h2 {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: var(--footer-text) !important;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 16px !important;
+}
+
+/* Social icons row */
+.footer-links .footer-links-social {
+  flex-direction: row;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.footer-links .footer-links-social li {
+  display: inline-flex;
+}
+
+.footer-links .footer-links-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #333333;
+  color: var(--footer-text);
+  transition: background-color 0.2s ease;
+}
+
+.footer-links .footer-links-social a:hover {
+  background-color: #555555;
+}
+
+/* Override global p/ul margins inside the block */
+.footer-links p {
+  margin: 0;
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 899px) {
+  .footer-links .footer-links-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 599px) {
+  .footer-links {
+    padding: 48px 16px;
+  }
+
+  .footer-links .footer-links-row {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}

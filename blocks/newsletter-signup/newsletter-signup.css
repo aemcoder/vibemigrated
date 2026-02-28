@@ -1,0 +1,121 @@
+/* Newsletter Signup Block */
+.newsletter-signup {
+  --ns-bg: #000000;
+  --ns-text: #ffffff;
+  --ns-body-text: #ffffff;
+  --ns-padding-y: 80px;
+  --ns-padding-x: 24px;
+  --ns-heading-size: var(--heading-font-size-xxl, 36px);
+  --ns-body-size: var(--body-font-size-m, 18px);
+  --ns-max-width: 1200px;
+  --ns-btn-bg: #ffffff;
+  --ns-btn-text: #000000;
+  --ns-btn-radius: 2.4em;
+
+  background-color: var(--ns-bg);
+  color: var(--ns-text);
+  padding: var(--ns-padding-y) var(--ns-padding-x);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 500px;
+}
+
+/* Override section margin when used inside a section */
+main .section > div > .newsletter-signup-wrapper {
+  max-width: 100%;
+}
+
+.newsletter-signup > div {
+  max-width: var(--ns-max-width);
+  margin: 0 auto;
+}
+
+.newsletter-signup > div > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Heading overrides — prevent global italic/serif from leaking in */
+.newsletter-signup h1,
+.newsletter-signup h2,
+.newsletter-signup h3 {
+  font-family: var(--heading-font-family, "Syncopate", sans-serif);
+  font-style: normal;
+  font-weight: 600;
+  color: var(--ns-text);
+  margin-top: 0;
+  margin-bottom: 0.4em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  font-size: var(--ns-heading-size);
+  letter-spacing: 0.02em;
+  max-width: 520px;
+}
+
+/* Body text */
+.newsletter-signup p {
+  color: var(--ns-body-text);
+  font-family: var(--body-font-family, "Instrument Sans", sans-serif);
+  font-size: var(--ns-body-size);
+  line-height: 1.6;
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+  max-width: 600px;
+}
+
+/* Button styles — white pill button */
+.newsletter-signup .button-wrapper {
+  margin-top: 24px;
+}
+
+.newsletter-signup a.button:any-link,
+.newsletter-signup button.button {
+  background-color: var(--ns-btn-bg);
+  color: var(--ns-btn-text);
+  border: 2px solid var(--ns-btn-bg);
+  border-radius: var(--ns-btn-radius);
+  padding: 0.5em 1.5em;
+  font-family: var(--body-font-family, "Instrument Sans", sans-serif);
+  font-size: var(--ns-body-size);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.newsletter-signup a.button:hover,
+.newsletter-signup button.button:hover {
+  background-color: transparent;
+  color: var(--ns-btn-bg);
+  border-color: var(--ns-btn-bg);
+}
+
+/* Link color override */
+.newsletter-signup a:any-link {
+  color: var(--ns-text);
+}
+
+/* Image handling */
+.newsletter-signup img {
+  display: none;
+}
+
+/* Text wrapper from JS decoration */
+.newsletter-signup .newsletter-signup-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* Responsive */
+@media (width >= 900px) {
+  .newsletter-signup {
+    --ns-padding-x: 32px;
+    --ns-padding-y: 56px;
+    --ns-heading-size: 56px;
+  }
+}

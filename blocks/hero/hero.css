@@ -1,37 +1,174 @@
-.hero-container .hero-wrapper {
-  max-width: unset;
-  padding: 0;
-}
-
+/* Hero Block */
 .hero {
-  position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
+  --hero-bg: #f5f5f5;
+  --hero-text: #000000;
+  --hero-heading-size: 56px;
+  --hero-body-size: 18px;
+  --hero-heading-weight: 700;
+  --hero-heading-line-height: 1.1;
+  --hero-body-line-height: 1.6;
+  --hero-padding-block: 128px;
+  --hero-image-radius: 20px;
+  --hero-button-radius: 9999px;
+  --hero-gap: 48px;
+  --hero-image-gap: 12px;
+
+  background-color: var(--hero-bg);
+  color: var(--hero-text);
+  padding: var(--hero-padding-block) 0;
+  font-size: 16px;
+  line-height: 25.6px;
 }
 
+/* Row wrapper - direct child of .hero is the row */
+.hero > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--hero-gap);
+  align-items: center;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+/* Content column */
+.hero .hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 16px;
+}
+
+/* Heading overrides (global uses Syncopate serif, we need Instrument Sans) */
 .hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
+  font-family: "Instrument Sans", var(--body-font-family), sans-serif;
+  font-size: var(--hero-heading-size);
+  font-weight: var(--hero-heading-weight);
+  line-height: var(--hero-heading-line-height);
+  text-transform: uppercase;
+  font-style: normal;
+  margin: 0;
+  letter-spacing: -0.02em;
+  color: var(--hero-text);
 }
 
-.hero picture {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  object-fit: cover;
-  box-sizing: border-box;
+/* Body text */
+.hero p {
+  font-family: "Instrument Sans", var(--body-font-family), sans-serif;
+  font-size: var(--hero-body-size);
+  font-weight: 400;
+  line-height: 1.6;
+  margin: 24px 0 0;
+  font-style: normal;
 }
 
-.hero img {
-  object-fit: cover;
+/* Hide paragraphs that only contain images (in the images column) */
+.hero .hero-images p {
+  margin: 0;
+}
+
+/* Button group */
+.hero .hero-button-group {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+  align-items: center;
+}
+
+.hero .hero-button-group .button-container {
+  margin: 0;
+}
+
+/* Primary button (strong > a) */
+.hero a.button {
+  display: inline-block;
+  background-color: #000;
+  color: #fff;
+  padding: 14px 28px;
+  border-radius: var(--hero-button-radius);
+  border: 2px solid #000;
+  font-family: "Instrument Sans", var(--body-font-family), sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+
+.hero a.button:hover {
+  background-color: #333;
+  border-color: #333;
+}
+
+/* Secondary button (em > a) */
+.hero a.button.secondary {
+  background-color: transparent;
+  color: #000;
+  border: 2px solid #000;
+}
+
+.hero a.button.secondary:hover {
+  background-color: #000;
+  color: #fff;
+}
+
+/* Images column */
+.hero .hero-images {
+  display: flex;
+  align-items: start;
+}
+
+/* Image grid: 2 on top, 1 on bottom-left */
+.hero .hero-image-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--hero-image-gap);
+  width: 100%;
+  aspect-ratio: auto;
+}
+
+.hero .hero-image-item {
+  overflow: hidden;
+  border-radius: var(--hero-image-radius);
+}
+
+.hero .hero-image-item:nth-child(3) {
+  grid-column: 1 / 2;
+}
+
+.hero .hero-image-item picture {
+  display: block;
   width: 100%;
   height: 100%;
 }
 
-@media (width >= 900px) {
+.hero .hero-image-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  aspect-ratio: 268 / 179;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
   .hero {
-    padding: 40px 32px;
+    --hero-heading-size: 36px;
+    --hero-padding-block: 64px;
+  }
+
+  .hero > div > div {
+    grid-template-columns: 1fr;
+  }
+
+  .hero .hero-image-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero .hero-button-group {
+    flex-wrap: wrap;
   }
 }

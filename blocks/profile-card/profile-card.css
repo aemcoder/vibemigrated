@@ -1,0 +1,104 @@
+/* Profile Card Block */
+.profile-card {
+  --profile-card-bg: #ffffff;
+  --profile-card-text: #000000;
+  --profile-card-font: var(--body-font-family, "Instrument Sans", sans-serif);
+  --profile-card-name-size: 20px;
+  --profile-card-name-weight: 700;
+  --profile-card-role-size: 16px;
+  --profile-card-quote-size: 20px;
+  --profile-card-quote-line-height: 32px;
+  --profile-card-gap: 24px;
+  --profile-card-img-width: 50%;
+
+  background: transparent;
+  color: var(--profile-card-text);
+  font-family: var(--profile-card-font);
+  font-size: 16px;
+  line-height: 25.6px;
+  padding: 0;
+  max-width: 1152px;
+}
+
+/* Each profile row */
+.profile-card .profile-card-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--profile-card-gap);
+  align-items: center;
+}
+
+/* Image column */
+.profile-card .profile-card-image {
+  overflow: hidden;
+}
+
+.profile-card .profile-card-image picture {
+  display: block;
+  line-height: 0;
+}
+
+.profile-card .profile-card-image img {
+  width: 100%;
+  height: 426px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Content column */
+.profile-card .profile-card-content {
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 80px;
+}
+
+/* Override global heading/paragraph styles */
+.profile-card .profile-card-content p {
+  font-family: var(--profile-card-font);
+  font-style: normal;
+  margin-top: 0;
+  margin-bottom: 0;
+  color: var(--profile-card-text);
+}
+
+/* Name */
+.profile-card .profile-card-name {
+  font-size: var(--profile-card-name-size);
+  font-weight: var(--profile-card-name-weight);
+  line-height: 1.25;
+  margin-bottom: 0;
+}
+
+.profile-card .profile-card-name strong {
+  font-weight: var(--profile-card-name-weight);
+}
+
+/* Role / subtitle */
+.profile-card .profile-card-role {
+  font-size: var(--profile-card-role-size);
+  font-weight: 400;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* Quote */
+.profile-card .profile-card-quote {
+  font-size: var(--profile-card-quote-size);
+  line-height: var(--profile-card-quote-line-height);
+  font-weight: 400;
+  margin-top: 48px;
+}
+
+/* Responsive: stack on small screens */
+@media (max-width: 899px) {
+  .profile-card .profile-card-item {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-card .profile-card-image img {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+}
