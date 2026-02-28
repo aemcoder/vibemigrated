@@ -13,15 +13,15 @@
 :root {
   /* colors */
   --background-color: rgba(0, 0, 0, 0);
-  --light-color: ;
-  --dark-color: rgb(255, 255, 255);
+  --light-color: rgb(230, 231, 232);
+  --dark-color: rgb(230, 231, 232);
   --text-color: rgb(0, 0, 0);
   --link-color: rgb(255, 255, 255);
-  --link-hover-color: #cccccc;
+  --link-hover-color: rgb(39, 133, 60);
 
   /* fonts */
-  --body-font-family: "Helvetica Neue", sans-serif;
-  --heading-font-family: "lexia",serif;
+  --body-font-family: "Roboto", sans-serif;
+  --heading-font-family: "roboto-slab",serif;
 
   /* body sizes */
   --body-font-size-m: 22px;
@@ -37,7 +37,7 @@
   --heading-font-size-xs: 16px;
 
   /* nav height */
-  --nav-height: 94px;
+  --nav-height: 40px;
 }
 
 /* fallback fonts */
@@ -51,10 +51,10 @@
 
     /* heading sizes */
     --heading-font-size-xxl: 42px;
-    --heading-font-size-xl: 23px;
-    --heading-font-size-l: 23px;
-    --heading-font-size-m: 16px;
-    --heading-font-size-s: ;
+    --heading-font-size-xl: 30px;
+    --heading-font-size-l: 26px;
+    --heading-font-size-m: 14px;
+    --heading-font-size-s: 10px;
     --heading-font-size-xs: ;
   }
 }
