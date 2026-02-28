@@ -1,0 +1,112 @@
+/* Article Cards Block */
+.article-cards {
+  --article-cards-bg: #f5f5f5;
+  --article-cards-text: #000;
+  --article-cards-tag-bg: #d4ff00;
+  --article-cards-tag-text: #000;
+  --article-cards-date-color: #666;
+  --article-cards-radius: 20px;
+  --article-cards-gap: 16px;
+  --article-cards-heading-size: 18px;
+  --article-cards-tag-size: 11px;
+  --article-cards-date-size: 14px;
+  --article-cards-body-padding: 16px;
+
+  max-width: 1152px;
+  margin: 0 auto;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.article-cards ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--article-cards-gap);
+}
+
+.article-cards ul li {
+  background: var(--article-cards-bg);
+  border-radius: var(--article-cards-radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Image */
+.article-cards .article-cards-card-image {
+  line-height: 0;
+}
+
+.article-cards .article-cards-card-image picture {
+  display: block;
+}
+
+.article-cards .article-cards-card-image img {
+  width: 100%;
+  aspect-ratio: 274 / 171;
+  object-fit: cover;
+  display: block;
+}
+
+/* Card Body */
+.article-cards .article-cards-card-body {
+  padding: 16px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Meta row: tag + date */
+.article-cards .article-cards-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.article-cards .article-cards-tag {
+  background: var(--article-cards-tag-bg);
+  color: var(--article-cards-tag-text);
+  font-family: var(--body-font-family, "Instrument Sans", sans-serif);
+  font-size: var(--article-cards-tag-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.article-cards .article-cards-date {
+  color: var(--article-cards-date-color);
+  font-family: var(--body-font-family, "Instrument Sans", sans-serif);
+  font-size: var(--article-cards-date-size);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* Heading – override global Syncopate heading styles */
+.article-cards h3 {
+  font-family: var(--body-font-family, "Instrument Sans", sans-serif) !important;
+  font-style: normal !important;
+  font-size: var(--article-cards-heading-size);
+  font-weight: 700;
+  line-height: 1.3;
+  text-transform: uppercase;
+  margin: 0;
+  color: var(--article-cards-text);
+}
+
+/* Links – override global white link color */
+.article-cards a:any-link {
+  color: var(--article-cards-text);
+  text-decoration: none;
+}
+
+.article-cards a:hover {
+  color: var(--article-cards-text);
+  text-decoration: none;
+}

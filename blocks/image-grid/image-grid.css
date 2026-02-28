@@ -1,0 +1,53 @@
+/* Image Grid Block
+ * Responsive grid of square images: 4 cols (desktop) → 2 cols (tablet) → 1 col (mobile)
+ * Source: wknd-trendsetters.site image grid component
+ */
+
+/* --- Design Tokens --- */
+.image-grid {
+  --grid-gap: 12px;
+  --grid-columns: 4;
+  --grid-radius: 16px;
+}
+
+/* --- Grid Container --- */
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), 1fr);
+  gap: var(--grid-gap);
+  padding: 0;
+  margin: 0;
+  max-width: 1152px;
+  font-size: 16px;
+}
+
+/* --- Grid Item --- */
+.image-grid .image-grid-item {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: var(--grid-radius);
+  position: relative;
+}
+
+/* --- Image Styling (overrides global `main img` rules) --- */
+.image-grid .image-grid-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: var(--grid-radius);
+}
+
+/* --- Responsive: Tablet (2 columns) --- */
+@media (width < 900px) {
+  .image-grid {
+    --grid-columns: 2;
+  }
+}
+
+/* --- Responsive: Mobile (1 column) --- */
+@media (width < 600px) {
+  .image-grid {
+    --grid-columns: 1;
+  }
+}

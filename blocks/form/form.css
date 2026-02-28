@@ -1,0 +1,92 @@
+/* Form Block - Dark CTA Section */
+.form-wrapper {
+  margin: 0;
+  padding: 0;
+}
+
+.form-wrapper .form-container {
+  max-width: 100%;
+  padding: 0;
+}
+
+.form {
+  --form-bg: #000000;
+  --form-text: #ffffff;
+  --form-heading-size: 56px;
+  --form-body-size: 16px;
+  --form-padding: 64px 48px 80px;
+  --form-max-content-width: 530px;
+
+  background-color: var(--form-bg);
+  color: var(--form-text);
+  padding: var(--form-padding);
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.form .form-row {
+  max-width: var(--form-max-content-width);
+}
+
+.form .form-col {
+  /* Reset column styling */
+}
+
+/* Heading styles */
+.form h1 {
+  font-family: var(--heading-font-family, "Syncopate", sans-serif);
+  font-size: var(--form-heading-size);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--form-text);
+  margin-top: 0;
+  margin-bottom: 0.4em;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Paragraph / description text */
+.form p {
+  font-family: var(--body-font-family, "Instrument Sans", sans-serif);
+  font-size: var(--form-body-size);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--form-text);
+  margin-top: 0.8em;
+  margin-bottom: 0.25em;
+  max-width: var(--form-max-content-width);
+}
+
+/* Button overrides for dark background */
+.form p.button-wrapper {
+  margin-top: 1.5em;
+}
+
+.form a.button.secondary {
+  border-color: var(--form-text);
+  background-color: var(--form-text);
+  color: var(--form-bg);
+  font-family: var(--body-font-family, "Instrument Sans", sans-serif);
+  font-size: var(--form-body-size);
+  font-weight: 500;
+  padding: 0.6em 1.6em;
+  border-radius: 2.4em;
+  text-decoration: none;
+}
+
+.form a.button.secondary:hover,
+.form a.button.secondary:focus-visible {
+  border-color: #cccccc;
+  background-color: #cccccc;
+  color: var(--form-bg);
+}
+
+/* Responsive adjustments */
+@media (max-width: 899px) {
+  .form {
+    --form-heading-size: 36px;
+    --form-padding: 48px 24px;
+  }
+}

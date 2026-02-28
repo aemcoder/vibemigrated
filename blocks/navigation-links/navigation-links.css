@@ -1,0 +1,144 @@
+/* Override parent section constraints */
+.navigation-links-wrapper {
+  max-width: unset !important;
+  padding: 0 !important;
+}
+
+/* Navigation Links Block */
+.navigation-links {
+  --nav-links-bg: transparent;
+  --nav-links-text: rgb(0, 0, 0);
+  --nav-links-heading-size: 40px;
+  --nav-links-heading-weight: 700;
+  --nav-links-heading-line-height: 44px;
+  --nav-links-body-size: 14px;
+  --nav-links-secondary-color: rgb(110, 110, 110);
+  --nav-links-img-radius: 20px;
+  --nav-links-padding-y: 128px;
+  --nav-links-gap: 48px;
+
+  background: var(--nav-links-bg);
+  color: var(--nav-links-text);
+  padding: var(--nav-links-padding-y) 0;
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Two-column layout */
+.navigation-links > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--nav-links-gap);
+  align-items: center;
+  padding: 0 64px;
+}
+
+/* Image column */
+.navigation-links .navigation-links-image picture {
+  display: block;
+  line-height: 0;
+}
+
+.navigation-links .navigation-links-image picture img {
+  width: 100%;
+  max-width: 564px;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--nav-links-img-radius);
+  display: block;
+}
+
+/* Content column */
+.navigation-links .navigation-links-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+}
+
+/* Override global link colors */
+.navigation-links a:any-link {
+  color: var(--nav-links-text);
+  text-decoration: none;
+}
+
+.navigation-links a:hover {
+  color: var(--nav-links-text);
+  text-decoration: underline;
+}
+
+/* Breadcrumb */
+.navigation-links .breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  font-size: var(--nav-links-body-size);
+  font-family: var(--body-font-family, "Instrument Sans", sans-serif);
+}
+
+.navigation-links .breadcrumb a {
+  font-size: var(--nav-links-body-size);
+  font-weight: 400;
+}
+
+.navigation-links .breadcrumb-separator {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  background: none;
+  position: relative;
+}
+
+.navigation-links .breadcrumb-separator::after {
+  content: '';
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-top: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin-top: -3px;
+  margin-left: -4px;
+}
+
+/* Heading - override global styles */
+.navigation-links h2 {
+  font-family: var(--heading-font-family, "Syncopate", sans-serif);
+  font-size: var(--nav-links-heading-size);
+  font-weight: var(--nav-links-heading-weight);
+  line-height: var(--nav-links-heading-line-height);
+  text-transform: uppercase;
+  margin: 0 0 16px;
+  letter-spacing: 0;
+}
+
+/* Author line */
+.navigation-links .author {
+  font-size: var(--nav-links-body-size);
+  font-family: var(--body-font-family, "Instrument Sans", sans-serif);
+  margin: 0 0 4px;
+  color: var(--nav-links-text);
+}
+
+/* Metadata line */
+.navigation-links .meta {
+  font-size: var(--nav-links-body-size);
+  font-family: var(--body-font-family, "Instrument Sans", sans-serif);
+  margin: 0;
+  color: var(--nav-links-secondary-color);
+}
+
+/* Responsive: stack on smaller screens */
+@media (max-width: 899px) {
+  .navigation-links > div {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
