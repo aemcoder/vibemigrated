@@ -1,0 +1,139 @@
+/* Creator Profile Block */
+
+/* Constrain the section wrapper */
+.creator-profile-wrapper {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 0 !important;
+}
+
+.creator-profile {
+  --cp-bg: #ffffff;
+  --cp-text: #000000;
+  --cp-font-body: "Instrument Sans", sans-serif;
+  --cp-paragraph-size: 20px;
+  --cp-paragraph-lh: 32px;
+  --cp-body-size: 16px;
+  --cp-body-lh: 1.6;
+  --cp-name-weight: 700;
+  --cp-image-height: 426px;
+
+  background: var(--cp-bg);
+  color: var(--cp-text);
+  font-family: var(--cp-font-body);
+  font-size: var(--cp-body-size);
+  line-height: var(--cp-body-lh);
+  padding: 0;
+  margin: 0;
+}
+
+/* Tab Navigation - hidden to match source (source only captured panel content) */
+.creator-profile .creator-profile-tabs {
+  display: none;
+}
+
+/* Panel Content - Two Column Layout: image left, text right */
+.creator-profile .creator-profile-content {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+}
+
+/* Image Column - roughly 50% width (568px / 1152px ≈ 49.3%) */
+.creator-profile .creator-profile-image {
+  flex: 0 0 49.3% !important;
+  max-width: 49.3%;
+  min-width: 0;
+  overflow: hidden;
+  line-height: 0;
+}
+
+/* Override global 'main img { width: auto; height: auto }' */
+.creator-profile .creator-profile-image picture {
+  display: block;
+  width: 100%;
+  height: var(--cp-image-height);
+}
+
+.creator-profile .creator-profile-image img,
+main .creator-profile .creator-profile-image img {
+  display: block;
+  width: 100% !important;
+  height: var(--cp-image-height) !important;
+  max-width: 100%;
+  object-fit: cover;
+}
+
+/* Text Column - remaining space with left padding */
+.creator-profile .creator-profile-text {
+  flex: 1 1 auto !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 0 0 50px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Name styling */
+.creator-profile .creator-profile-text strong {
+  font-family: var(--cp-font-body);
+  font-size: var(--cp-paragraph-size);
+  font-weight: var(--cp-name-weight);
+  font-style: normal;
+  line-height: var(--cp-paragraph-lh);
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* Name + Role group */
+.creator-profile .creator-profile-text > div:first-child {
+  margin-bottom: 28px;
+}
+
+/* Role/Subtitle text */
+.creator-profile .creator-profile-text > div:first-child > div:last-child {
+  font-size: var(--cp-body-size);
+  font-weight: 400;
+  line-height: var(--cp-body-lh);
+  color: var(--cp-text);
+  margin-top: 2px;
+}
+
+/* Quote paragraph */
+.creator-profile .creator-profile-text p {
+  font-size: var(--cp-paragraph-size);
+  line-height: var(--cp-paragraph-lh);
+  font-weight: 400;
+  font-style: normal;
+  font-family: var(--cp-font-body);
+  margin: 0;
+}
+
+/* Override global heading styles inside block */
+.creator-profile h1,
+.creator-profile h2,
+.creator-profile h3,
+.creator-profile h4,
+.creator-profile h5,
+.creator-profile h6 {
+  font-family: var(--cp-font-body);
+  font-style: normal;
+}
+
+/* Override global paragraph margins */
+.creator-profile p {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Global img override - ensure images are properly sized inside the block */
+main .creator-profile img {
+  width: 100% !important;
+  height: var(--cp-image-height) !important;
+  max-width: 100%;
+  object-fit: cover;
+}

@@ -1,0 +1,68 @@
+/* Image Gallery Grid Block
+ * A responsive grid of square images.
+ * Source: 4 columns desktop, 2 columns tablet, 1 column mobile
+ * Gap: 12px, Images: 1:1 aspect ratio with cover fit
+ */
+
+/* --- Design Tokens --- */
+.image-gallery-grid {
+  --gallery-gap: 12px;
+  --gallery-columns-desktop: 4;
+  --gallery-columns-tablet: 2;
+  --gallery-columns-mobile: 1;
+  --gallery-border-radius: 12px;
+}
+
+/* --- Block Layout --- */
+.image-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--gallery-columns-desktop), 1fr);
+  gap: var(--gallery-gap);
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  max-width: 1152px;
+}
+
+/* --- Grid Items --- */
+.image-gallery-grid > div {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: var(--gallery-border-radius);
+}
+
+/* Remove EDS default nested div styling */
+.image-gallery-grid > div > div {
+  margin: 0;
+  padding: 0;
+}
+
+/* --- Images --- */
+.image-gallery-grid picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.image-gallery-grid img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--gallery-border-radius);
+}
+
+/* --- Responsive: Tablet --- */
+@media (max-width: 1024px) {
+  .image-gallery-grid {
+    grid-template-columns: repeat(var(--gallery-columns-tablet), 1fr);
+  }
+}
+
+/* --- Responsive: Mobile --- */
+@media (max-width: 600px) {
+  .image-gallery-grid {
+    grid-template-columns: repeat(var(--gallery-columns-mobile), 1fr);
+  }
+}
