@@ -2,39 +2,50 @@ export default function decorate(block) {
   const row = block.children[0];
   if (!row) return;
 
-  const cols = [...row.children];
-  if (cols.length >= 2) {
-    cols[0].classList.add('hero-text');
-    cols[1].classList.add('hero-images');
+  const columns = [...row.children];
+  const textCol = columns[0];
+  const imageCols = columns.slice(1);
+
+  // Clear block
+  block.textContent = '';
+
+  // Create content wrapper
+  const content = document.createElement('div');
+  content.className = 'hero-content';
+
+  // Move text content
+  while (textCol.firstChild) {
+    content.appendChild(textCol.firstChild);
   }
 
-  // Group button containers side by side
-  const textCol = cols[0];
-  if (textCol) {
-    const buttonContainers = textCol.querySelectorAll('.button-container');
-    if (buttonContainers.length > 1) {
-      const group = document.createElement('div');
-      group.classList.add('hero-button-group');
-      buttonContainers.forEach((bc) => group.appendChild(bc));
-      textCol.appendChild(group);
-    }
+  // Group button containers
+  const buttonContainers = content.querySelectorAll('.button-container');
+  if (buttonContainers.length > 0) {
+    const btnGroup = document.createElement('div');
+    btnGroup.className = 'hero-button-group';
+    buttonContainers.forEach((bc, i) => {
+      const link = bc.querySelector('a');
+      if (link && i > 0) {
+        link.classList.add('secondary');
+      }
+      btnGroup.appendChild(bc);
+    });
+    content.appendChild(btnGroup);
   }
 
-  // Structure images into a grid
-  const imageCol = cols[1];
-  if (imageCol) {
-    const pictures = imageCol.querySelectorAll('picture');
-    if (pictures.length > 0) {
-      const grid = document.createElement('div');
-      grid.classList.add('hero-image-grid');
-      pictures.forEach((pic) => {
-        const wrapper = document.createElement('div');
-        wrapper.classList.add('hero-image-item');
-        wrapper.appendChild(pic);
-        grid.appendChild(wrapper);
-      });
-      imageCol.textContent = '';
-      imageCol.appendChild(grid);
+  // Create image grid
+  const imageGrid = document.createElement('div');
+  imageGrid.className = 'hero-images';
+  imageCols.forEach((col) => {
+    const pic = col.querySelector('picture');
+    if (pic) {
+      const imgWrapper = document.createElement('div');
+      imgWrapper.className = 'hero-image-item';
+      imgWrapper.appendChild(pic);
+      imageGrid.appendChild(imgWrapper);
     }
-  }
+  });
+
+  block.appendChild(content);
+  block.appendChild(imageGrid);
 }

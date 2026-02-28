@@ -1,12 +1,12 @@
 /* Fresh Looks Block — inverse hero section */
 
 /* Remove section wrapper constraints */
-.fresh-looks-container .fresh-looks-wrapper {
-  max-width: unset;
+main .section > div:has(.fresh-looks) {
+  max-width: 100%;
   padding: 0;
 }
 
-.fresh-looks-container {
+main .section:has(.fresh-looks) {
   margin: 0;
 }
 
@@ -14,7 +14,7 @@
 .fresh-looks {
   position: relative;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: flex-start;
   min-height: 815px;
   padding: 128px 0;
@@ -43,19 +43,25 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.92);
+  background: rgba(0, 0, 0, 0.96);
   z-index: 1;
+}
+
+/* Row wrapper — needs z-index to sit above image */
+.fresh-looks > div {
+  position: relative;
+  z-index: 2;
+  width: 100%;
 }
 
 /* Content layer */
 .fresh-looks .fresh-looks-content {
   position: relative;
-  z-index: 2;
   max-width: 600px;
   display: flex;
   flex-direction: column;
   gap: 0;
-  padding: 0 32px;
+  padding: 0 64px;
 }
 
 /* Headings */
@@ -65,7 +71,7 @@
 .fresh-looks h4,
 .fresh-looks h5,
 .fresh-looks h6 {
-  font-family: var(--heading-font-family, 'Syncopate', sans-serif);
+  font-family: var(--body-font-family, 'Instrument Sans', sans-serif);
   font-weight: 700;
   font-style: normal;
   color: #fff;
@@ -73,10 +79,12 @@
   padding: 0;
   text-transform: uppercase;
   line-height: 1.1;
+  letter-spacing: 0.04em;
 }
 
 .fresh-looks h1 {
   font-size: 56px;
+  max-width: 480px;
 }
 
 /* Paragraph text */

@@ -16,7 +16,7 @@ export default function decorate(block) {
     const labelCol = cols[0];
     const contentCol = cols[1];
 
-    // Create tab button from label column
+    // Create tab button
     const tabBtn = document.createElement('button');
     tabBtn.className = 'creator-profile-tab';
     tabBtn.setAttribute('role', 'tab');
@@ -37,18 +37,22 @@ export default function decorate(block) {
     panel.hidden = i !== 0;
 
     if (contentCol) {
-      const innerDivs = [...contentCol.children];
       const panelContent = document.createElement('div');
       panelContent.className = 'creator-profile-content';
 
-      innerDivs.forEach((div) => {
-        // Check if this div contains an image or picture element
-        const pic = div.querySelector('picture');
-        const img = div.querySelector('img');
-        if (pic || (img && !div.querySelector('strong'))) {
+      // Find image and text divs in the content column
+      const cellChildren = [...contentCol.children];
+
+      cellChildren.forEach((cellChild) => {
+        const pic = cellChild.querySelector('picture');
+        const img = cellChild.querySelector('img');
+        const hasImage = pic || img;
+        const hasHeading = cellChild.querySelector('h1, h2, h3, h4, h5, h6');
+
+        if (hasImage && !hasHeading) {
+          // Image cell
           const imageWrapper = document.createElement('div');
           imageWrapper.className = 'creator-profile-image';
-          // Keep the picture element (EDS wraps img in picture)
           if (pic) {
             imageWrapper.append(pic);
           } else if (img) {
@@ -56,9 +60,48 @@ export default function decorate(block) {
           }
           panelContent.append(imageWrapper);
         } else {
+          // Text cell - contains h3 (name), p>em (role), p (quote)
           const textWrapper = document.createElement('div');
           textWrapper.className = 'creator-profile-text';
-          textWrapper.innerHTML = div.innerHTML;
+
+          // Name group: heading + role
+          const nameGroup = document.createElement('div');
+          nameGroup.className = 'creator-profile-name-group';
+
+          const heading = cellChild.querySelector('h1, h2, h3, h4, h5, h6');
+          if (heading) {
+            const nameEl = document.createElement('div');
+            nameEl.className = 'creator-profile-name';
+            nameEl.textContent = heading.textContent;
+            nameGroup.append(nameEl);
+          }
+
+          // Find role: a p with em inside
+          const paragraphs = cellChild.querySelectorAll('p');
+          paragraphs.forEach((p) => {
+            const em = p.querySelector('em');
+            if (em && p.textContent.trim() === em.textContent.trim()) {
+              // This is the role paragraph
+              const roleEl = document.createElement('div');
+              roleEl.className = 'creator-profile-role';
+              roleEl.textContent = em.textContent;
+              nameGroup.append(roleEl);
+            }
+          });
+
+          textWrapper.append(nameGroup);
+
+          // Find quote: a p without em (or em doesn't match full text)
+          paragraphs.forEach((p) => {
+            const em = p.querySelector('em');
+            if (!em || p.textContent.trim() !== em.textContent.trim()) {
+              const quote = document.createElement('p');
+              quote.className = 'creator-profile-quote';
+              quote.textContent = p.textContent;
+              textWrapper.append(quote);
+            }
+          });
+
           panelContent.append(textWrapper);
         }
       });
@@ -78,6 +121,23 @@ export default function decorate(block) {
       p.hidden = pi !== index;
     });
   }
+
+  // Keyboard navigation
+  tabList.addEventListener('keydown', (e) => {
+    const tabs = [...tabList.querySelectorAll('.creator-profile-tab')];
+    const currentIndex = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
+    let newIndex = currentIndex;
+
+    if (e.key === 'ArrowRight') newIndex = (currentIndex + 1) % tabs.length;
+    else if (e.key === 'ArrowLeft') newIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+    else if (e.key === 'Home') newIndex = 0;
+    else if (e.key === 'End') newIndex = tabs.length - 1;
+    else return;
+
+    e.preventDefault();
+    activateTab(newIndex);
+    tabs[newIndex].focus();
+  });
 
   // Replace block content
   block.textContent = '';

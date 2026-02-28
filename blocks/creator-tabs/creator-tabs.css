@@ -1,9 +1,9 @@
-/* Creator Tabs Block — tab menu strip with avatar cards */
+/* Creator Tabs Block — horizontal tab-menu strip with avatar profile cards */
 
 .creator-tabs {
   --card-bg: #f5f5f5;
   --card-text: #000;
-  --card-padding: 14px 16px;
+  --card-padding: 17px 18px;
   --card-gap: 16px;
   --card-radius: 8px;
   --avatar-size: 48px;
@@ -15,26 +15,28 @@
   grid-template-columns: repeat(4, 1fr);
   gap: var(--card-gap);
   padding: 0;
-  margin: 0;
+  margin: 0 auto;
+  max-width: 1152px;
   font-family: var(--body-font);
   font-size: 16px;
   line-height: 1.6;
 }
 
-/* Each creator card */
-.creator-tabs .creator-card {
+/* Each creator card row */
+.creator-tabs > div.creator-card {
   display: flex;
+  flex-direction: row;
   align-items: center;
   gap: 12px;
   background: var(--card-bg);
   border-radius: var(--card-radius);
   padding: var(--card-padding);
-  border: none;
   cursor: pointer;
   transition: background 0.2s ease;
+  box-sizing: border-box;
 }
 
-.creator-tabs .creator-card:hover {
+.creator-tabs > div.creator-card:hover {
   background: #ebebeb;
 }
 
@@ -43,23 +45,18 @@
   flex-shrink: 0;
   width: var(--avatar-size);
   height: var(--avatar-size);
-}
-
-.creator-tabs .creator-avatar img {
-  width: var(--avatar-size);
-  height: var(--avatar-size);
-  border-radius: 50%;
-  object-fit: cover;
-  display: block;
+  line-height: 0;
 }
 
 .creator-tabs .creator-avatar picture {
+  display: block;
   width: var(--avatar-size);
   height: var(--avatar-size);
-  display: block;
+  border-radius: 50%;
+  overflow: hidden;
 }
 
-.creator-tabs .creator-avatar picture img {
+.creator-tabs .creator-avatar img {
   width: var(--avatar-size);
   height: var(--avatar-size);
   border-radius: 50%;
@@ -71,8 +68,19 @@
 .creator-tabs .creator-info {
   display: flex;
   flex-direction: column;
-  gap: 0;
+  justify-content: center;
   min-width: 0;
+}
+
+.creator-tabs .creator-info p {
+  margin: 0;
+  padding: 0;
+  font-family: var(--body-font);
+  font-style: normal;
+  font-size: var(--role-size);
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--card-text);
 }
 
 .creator-tabs .creator-info strong {
@@ -81,11 +89,7 @@
   font-weight: 600;
   line-height: 1.3;
   color: var(--card-text);
-  display: block;
-}
-
-.creator-tabs .creator-info br + * {
-  font-size: var(--role-size);
+  display: inline;
 }
 
 /* Override global heading/paragraph styles */
@@ -102,25 +106,9 @@
   font-weight: 600;
 }
 
-.creator-tabs p {
-  margin: 0;
-  padding: 0;
-  font-family: var(--body-font);
-  font-size: var(--role-size);
-  font-style: normal;
-  color: var(--card-text);
-  line-height: 1.4;
-}
-
-.creator-tabs a {
+.creator-tabs a:any-link {
   color: var(--card-text);
   text-decoration: none;
-}
-
-/* Reset global button styles if any */
-.creator-tabs button {
-  all: unset;
-  cursor: pointer;
 }
 
 /* Responsive: 2 columns on tablet, 1 on mobile */

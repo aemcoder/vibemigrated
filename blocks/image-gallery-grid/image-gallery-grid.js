@@ -1,22 +1,16 @@
 export default function decorate(block) {
-  // Each row in the block contains a single image wrapped in a picture element.
-  // Unwrap the nested divs so we get a flat grid of image containers.
-  const rows = [...block.children];
-  rows.forEach((row) => {
-    const cells = [...row.children];
-    // Each row has one cell with a picture > img
-    if (cells.length === 1) {
-      const cell = cells[0];
-      const picture = cell.querySelector('picture');
-      if (picture) {
-        const img = picture.querySelector('img');
-        if (img) {
-          img.setAttribute('loading', 'lazy');
-        }
-        // Replace the row content with just the picture element wrapped in a grid item div
-        row.textContent = '';
-        row.appendChild(picture);
-        row.className = 'image-gallery-grid-item';
+  // Each direct child div is a row containing one image
+  const items = [...block.children];
+  items.forEach((row) => {
+    row.classList.add('image-gallery-grid-item');
+    // The image is inside the first (and only) column div
+    const col = row.querySelector(':scope > div');
+    if (col) {
+      const img = col.querySelector('img');
+      if (img) {
+        // Unwrap: move img directly into the row for cleaner grid layout
+        row.innerHTML = '';
+        row.appendChild(img);
       }
     }
   });

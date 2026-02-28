@@ -1,0 +1,166 @@
+/* Accordion / FAQ Section Block */
+
+/* Section-level layout: heading left, accordion right */
+.section:has(.accordion-wrapper) > div {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  column-gap: 64px;
+  row-gap: 0;
+  align-items: start;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 32px;
+}
+
+/* Left column: default content wrapper (h2 + subtitle) */
+.section:has(.accordion-wrapper) > div > .default-content-wrapper {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+/* Heading overrides - source uses Instrument Sans, not Syncopate */
+.section:has(.accordion-wrapper) .default-content-wrapper h2 {
+  font-family: var(--body-font-family, "Instrument Sans", sans-serif);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  margin: 0;
+  color: rgb(0, 0, 0);
+}
+
+/* Subtitle text */
+.section:has(.accordion-wrapper) .default-content-wrapper p {
+  font-family: var(--body-font-family, "Instrument Sans", sans-serif);
+  font-size: 18px;
+  line-height: 1.6;
+  color: rgb(0, 0, 0);
+  margin: 16px 0 0;
+}
+
+/* Right column: Accordion block wrapper */
+.section:has(.accordion-wrapper) > div > .accordion-wrapper {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 0;
+}
+
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Individual accordion item */
+.accordion .accordion-item {
+  background: #f5f5f5;
+  border-radius: 12px;
+  border: none;
+  overflow: hidden;
+}
+
+.accordion .accordion-item[open] {
+  background: #f5f5f5;
+}
+
+/* Question / summary */
+.accordion .accordion-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--body-font-family, "Instrument Sans", sans-serif);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: rgb(0, 0, 0);
+  user-select: none;
+}
+
+.accordion .accordion-question::-webkit-details-marker {
+  display: none;
+}
+
+.accordion .accordion-question::marker {
+  content: '';
+}
+
+/* Plus/minus icon */
+.accordion .accordion-icon {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-left: 16px;
+}
+
+.accordion .accordion-icon::before,
+.accordion .accordion-icon::after {
+  content: '';
+  position: absolute;
+  background: rgb(0, 0, 0);
+  transition: transform 0.25s ease;
+}
+
+/* Horizontal line (always visible) */
+.accordion .accordion-icon::before {
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  transform: translateY(-50%);
+}
+
+/* Vertical line (rotates on open) */
+.accordion .accordion-icon::after {
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 100%;
+  transform: translateX(-50%);
+}
+
+.accordion .accordion-item[open] .accordion-icon::after {
+  transform: translateX(-50%) rotate(90deg);
+}
+
+/* Answer content */
+.accordion .accordion-answer {
+  padding: 0 24px 20px;
+  font-family: var(--body-font-family, "Instrument Sans", sans-serif);
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgb(0, 0, 0);
+}
+
+.accordion .accordion-answer p {
+  margin: 0;
+  font-family: var(--body-font-family, "Instrument Sans", sans-serif);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Responsive: stack on small screens */
+@media (max-width: 899px) {
+  .section:has(.accordion-wrapper) > div {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 48px 16px;
+  }
+
+  .section:has(.accordion-wrapper) > div > .default-content-wrapper {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .section:has(.accordion-wrapper) .default-content-wrapper h2 {
+    font-size: 32px;
+  }
+
+  .section:has(.accordion-wrapper) > div > .accordion-wrapper {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}

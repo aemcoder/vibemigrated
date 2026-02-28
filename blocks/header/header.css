@@ -5,14 +5,15 @@
    ========================================================================== */
 .header.block {
   /* Layout */
-  --header-section-padding: 0.5rem 1rem;
+  --header-section-padding: 1rem 2rem;
   --header-background: #fff;
   --header-max-width: 1400px;
 
   /* Navigation */
   --header-nav-gap: 2rem;
-  --header-nav-font-size: 1rem;
-  --header-nav-font-weight: 500;
+  --header-nav-font-size: 0.9375rem;
+  --header-nav-font-weight: 400;
+  font-family: "Instrument Sans", sans-serif;
 
   /* Dropdowns */
   --header-dropdown-background: #fff;
@@ -29,6 +30,18 @@
   /* Block-level styles */
   background: var(--header-background);
   position: relative;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+/* Override global white link color for all header links */
+.header.block a,
+.header.block a:any-link {
+  color: #000 !important;
+  text-decoration: none;
+}
+
+.header.block a:hover {
+  color: #000 !important;
 }
 
 /* ==========================================================================
@@ -122,12 +135,26 @@ header:has(.header.block) {
 }
 
 .header.block .header-brand-inline img {
-  max-height: 40px;
-  width: auto;
+  max-height: 32px;
+  width: 32px;
 }
 
 .header.block .header-brand-inline p {
   margin: 0;
+}
+
+.header.block .header-brand-inline a,
+.header.block .header-brand-inline a:any-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none !important;
+  color: #000 !important;
+  font-size: 1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 /* ==========================================================================
@@ -152,7 +179,31 @@ header:has(.header.block) {
 }
 
 .header.block .header-tools-inline a:hover {
-  text-decoration: underline;
+  text-decoration: none;
+}
+
+/* Subscribe button - styled as black pill */
+.header.block .header-tools-inline p a,
+.header.block .header-tools-inline p a:any-link,
+.header.block .header-tools-inline a,
+.header.block .header-tools-inline a:any-link {
+  background: #000 !important;
+  color: #fff !important;
+  padding: 0.625rem 1.5rem !important;
+  border-radius: 999px !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: background 0.2s;
+  display: inline-block !important;
+}
+
+.header.block .header-tools-inline p a:hover,
+.header.block .header-tools-inline a:hover {
+  background: #333 !important;
+  color: #fff !important;
+  text-decoration: none !important;
 }
 
 /* ==========================================================================
@@ -309,6 +360,12 @@ header:has(.header.block) {
 .header.block .header-dropdown--mega h5,
 .header.block .header-dropdown--mega h6 {
   margin: 0 0 0.5rem;
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 
 .header.block .header-dropdown--mega p {
@@ -571,102 +628,4 @@ header:has(.header.block) {
 
 .header.block .header-skip-link:focus {
   top: 0;
-}
-
-/* ==========================================================================
-   WKND Trendsetters - Brand Customizations
-   ========================================================================== */
-
-/* Overall header */
-.header.block {
-  --header-background: #fff;
-  --header-nav-font-size: 0.875rem;
-  --header-nav-font-weight: 400;
-  --header-nav-gap: 1.75rem;
-  --header-section-padding: 1rem 2.5rem;
-}
-
-/* Brand inline - logo icon + text */
-.header.block .header-brand-inline {
-  display: flex;
-  align-items: center;
-  gap: 0;
-}
-
-.header.block .header-brand-inline p {
-  margin: 0 !important;
-}
-
-.header.block .header-brand-inline a,
-.header.block .header-brand-inline a:any-link {
-  display: flex !important;
-  align-items: center !important;
-  gap: 0.5rem !important;
-  text-decoration: none !important;
-  color: #000 !important;
-  font-family: "Instrument Sans", sans-serif !important;
-  font-size: 0.875rem !important;
-  font-weight: 700 !important;
-  text-transform: uppercase !important;
-  letter-spacing: 0.05em !important;
-  white-space: nowrap !important;
-}
-
-.header.block .header-brand-inline img {
-  width: 20px !important;
-  height: 20px !important;
-  max-height: 20px !important;
-}
-
-/* Subscribe button styling */
-.header.block .header-tools-inline a,
-.header.block .header-tools-inline a:any-link {
-  background: #000 !important;
-  color: #fff !important;
-  padding: 0.625rem 1.5rem !important;
-  border-radius: 9999px !important;
-  font-size: 0.875rem !important;
-  font-weight: 500 !important;
-  text-decoration: none !important;
-  white-space: nowrap !important;
-}
-
-.header.block .header-tools-inline a:hover {
-  background: #333 !important;
-  text-decoration: none !important;
-  color: #fff !important;
-}
-
-/* Nav link styling - override global white link color */
-.header.block .header-nav-item > a,
-.header.block .header-nav-item > a:any-link {
-  font-family: "Instrument Sans", sans-serif !important;
-  font-size: 0.875rem !important;
-  font-weight: 400 !important;
-  color: #000 !important;
-  text-decoration: none !important;
-}
-
-.header.block .header-nav-item > a:hover {
-  text-decoration: underline !important;
-  color: #000 !important;
-}
-
-/* Dropdown links */
-.header.block .header-dropdown a,
-.header.block .header-dropdown a:any-link {
-  color: #000 !important;
-  text-decoration: none !important;
-}
-
-.header.block .header-dropdown a:hover {
-  text-decoration: underline !important;
-}
-
-/* Bottom border for header */
-.header.block::after {
-  content: '';
-  display: block;
-  height: 1px;
-  background: #e5e5e5;
 }
