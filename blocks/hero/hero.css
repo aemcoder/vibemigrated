@@ -1,37 +1,165 @@
-.hero-container .hero-wrapper {
-  max-width: unset;
+/* Hero Block - AstraZeneca style */
+/* Design tokens extracted from source */
+:root {
+  --hero-bg-color: #0d1137;
+  --hero-text-color: #ffffff;
+  --hero-heading-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --hero-heading-size: 42px;
+  --hero-heading-weight: 300;
+  --hero-heading-line-height: 48px;
+  --hero-body-size: 16px;
+  --hero-body-line-height: 20px;
+  --hero-btn-padding: 15px 45px 15px 15px;
+  --hero-btn-radius: 2px;
+  --hero-min-height: 410px;
+}
+
+/* Remove default section/container spacing for hero */
+main > .section > div:has(> .hero) {
+  max-width: 100%;
   padding: 0;
+}
+
+main > .section:has(.hero) {
+  margin: 0;
 }
 
 .hero {
   position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
+  min-height: var(--hero-min-height);
+  background-color: var(--hero-bg-color);
+  color: var(--hero-text-color);
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
 }
 
-.hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
-}
-
-.hero picture {
+/* Background image */
+.hero .hero-background {
   position: absolute;
-  z-index: -1;
   inset: 0;
-  object-fit: cover;
-  box-sizing: border-box;
+  z-index: 0;
 }
 
-.hero img {
-  object-fit: cover;
+.hero .hero-background picture {
+  display: block;
   width: 100%;
   height: 100%;
 }
 
-@media (width >= 900px) {
-  .hero {
-    padding: 40px 32px;
+.hero .hero-background img {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Content overlay */
+.hero .hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 48px 40px;
+  max-width: 600px;
+  min-height: var(--hero-min-height);
+  box-sizing: border-box;
+}
+
+/* Override global heading styles */
+.hero h1,
+.hero h2,
+.hero h3,
+.hero h4,
+.hero h5,
+.hero h6 {
+  font-family: var(--hero-heading-family);
+  font-weight: var(--hero-heading-weight);
+  font-style: normal;
+  color: var(--hero-text-color);
+  line-height: var(--hero-heading-line-height);
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.hero h1 {
+  font-size: var(--hero-heading-size);
+}
+
+/* Strapline / body text */
+.hero .hero-content > p {
+  font-family: var(--hero-heading-family);
+  font-size: var(--hero-body-size);
+  font-weight: 400;
+  line-height: var(--hero-body-line-height);
+  color: var(--hero-text-color);
+  margin-top: 0;
+  margin-bottom: 16px;
+  opacity: 0.85;
+}
+
+/* CTA button overrides */
+.hero .hero-content a,
+.hero .hero-content a:any-link {
+  color: var(--hero-text-color);
+  text-decoration: none;
+}
+
+.hero a.button:any-link,
+.hero .hero-content a.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: transparent;
+  color: var(--hero-text-color);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--hero-btn-radius);
+  padding: var(--hero-btn-padding);
+  font-family: var(--hero-heading-family);
+  font-size: 14px;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.3px;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  margin: 8px 0 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.hero a.button:hover,
+.hero a.button:focus {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.9);
+  color: var(--hero-text-color);
+}
+
+/* CTA arrow */
+.hero .hero-cta-arrow {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 7px solid var(--hero-text-color);
+  margin-left: 4px;
+}
+
+/* Responsive */
+@media (max-width: 899px) {
+  :root {
+    --hero-heading-size: 28px;
+    --hero-heading-line-height: 34px;
+    --hero-min-height: 300px;
+  }
+
+  .hero .hero-content {
+    padding: 32px 24px;
+    max-width: 100%;
   }
 }

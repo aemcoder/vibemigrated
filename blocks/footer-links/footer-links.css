@@ -1,0 +1,121 @@
+/* Footer Links Block */
+.footer-links {
+  --footer-bg: #3d3d3d;
+  --footer-text: #fff;
+  --footer-link-color: #d2d2d2;
+  --footer-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --footer-font-size: 16px;
+  --footer-copyright-size: 10px;
+  --footer-padding: 30px 20px 0px;
+
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  font-family: var(--footer-font-family);
+  font-size: var(--footer-font-size);
+  font-weight: 400;
+  line-height: 20px;
+  padding: 30px 20px 0px 20px;
+  box-sizing: border-box;
+}
+
+/* Override global heading styles */
+.footer-links h1,
+.footer-links h2,
+.footer-links h3,
+.footer-links h4,
+.footer-links h5,
+.footer-links h6 {
+  font-family: var(--footer-font-family) !important;
+  font-style: normal !important;
+  font-size: var(--footer-font-size) !important;
+  font-weight: 700 !important;
+  line-height: 20px !important;
+  margin: 0 !important;
+  color: var(--footer-text) !important;
+}
+
+/* Row layout: horizontal bar */
+.footer-links .footer-links-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1280px;
+  margin: 0 auto;
+  gap: 20px;
+}
+
+/* Logo column */
+.footer-links .footer-links-logo {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+.footer-links .footer-links-logo img {
+  height: 27px;
+  width: auto;
+  display: block;
+}
+
+/* Navigation links column */
+.footer-links .footer-links-nav {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-links .footer-links-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-links .footer-links-nav li {
+  margin: 0;
+  padding: 0;
+  white-space: nowrap;
+}
+
+/* Override global link styles */
+.footer-links a:any-link {
+  color: var(--footer-link-color) !important;
+  text-decoration: none !important;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.footer-links a:hover {
+  text-decoration: underline !important;
+}
+
+/* Copyright column */
+.footer-links .footer-links-copyright {
+  flex: 0 0 auto;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.footer-links .footer-links-copyright p {
+  font-size: var(--footer-copyright-size);
+  line-height: 13px;
+  color: var(--footer-text);
+  margin: 0;
+}
+
+/* Override EDS default content wrappers */
+.footer-links p {
+  margin: 0;
+}
+
+/* Remove picture wrapper default styles */
+.footer-links picture {
+  display: flex;
+  align-items: center;
+}
