@@ -1,0 +1,110 @@
+/* Medicare Cards Block — Aetna icon cards */
+.medicare-cards {
+  --mc-text: rgb(38, 38, 38);
+  --mc-link: rgb(137, 50, 175);
+  --mc-link-hover: rgb(110, 30, 148);
+  --mc-card-bg: #fff;
+  --mc-card-radius: 12px;
+  --mc-card-shadow: 0 1px 6px 0 rgba(0, 0, 0, 0.1);
+  --mc-icon-size: 64px;
+  --mc-heading-size: 20px;
+  --mc-body-size: 16px;
+  --mc-heading-weight: 400;
+  --mc-line-height: 1.6;
+
+  display: flex;
+  gap: 24px;
+  padding: 0;
+  margin: 0;
+  color: var(--mc-text);
+  font-family: var(--body-font-family, sans-serif);
+  font-size: var(--mc-body-size);
+  line-height: var(--mc-line-height);
+  max-width: 1280px;
+}
+
+/* Each card */
+.medicare-cards > div {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--mc-card-bg);
+  border-radius: var(--mc-card-radius);
+  box-shadow: var(--mc-card-shadow);
+  padding: 36px 28px 32px;
+}
+
+/* Icon image container */
+.medicare-cards .medicare-cards-image {
+  margin-bottom: 16px;
+}
+
+.medicare-cards .medicare-cards-image picture {
+  display: block;
+  width: var(--mc-icon-size);
+  height: var(--mc-icon-size);
+}
+
+.medicare-cards .medicare-cards-image img {
+  width: var(--mc-icon-size);
+  height: var(--mc-icon-size);
+  object-fit: contain;
+}
+
+/* Body content */
+.medicare-cards .medicare-cards-body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Heading overrides — override global h3 styles */
+.medicare-cards h3 {
+  font-family: var(--body-font-family, sans-serif);
+  font-size: var(--mc-heading-size);
+  font-weight: var(--mc-heading-weight);
+  font-style: normal;
+  line-height: 1.5;
+  margin: 0 0 8px;
+}
+
+/* Link styles — override global blue link color */
+.medicare-cards h3 a {
+  color: var(--mc-link);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.medicare-cards h3 a:hover {
+  color: var(--mc-link-hover);
+  text-decoration: underline;
+}
+
+/* Chevron arrow after link */
+.medicare-cards .medicare-cards-chevron {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentcolor;
+  border-bottom: 2px solid currentcolor;
+  transform: rotate(-45deg);
+  flex-shrink: 0;
+  margin-left: 2px;
+}
+
+/* Paragraph overrides — remove global margins */
+.medicare-cards p {
+  font-size: var(--mc-body-size);
+  font-weight: 400;
+  line-height: var(--mc-line-height);
+  margin: 0;
+  color: var(--mc-text);
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 899px) {
+  .medicare-cards {
+    flex-direction: column;
+  }
+}

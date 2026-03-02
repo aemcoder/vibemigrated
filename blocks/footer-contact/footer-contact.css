@@ -1,0 +1,181 @@
+/* Footer Contact Block - structural selectors for EDS decorated DOM */
+.footer-contact {
+  --footer-text: #262626;
+  --footer-bg: transparent;
+  --footer-link: #262626;
+  --footer-heading-size: 2.6rem;
+  --footer-col-heading-size: 1rem;
+  --footer-body-size: 1rem;
+  --footer-line-height: 1.6;
+  --footer-heading-weight: 400;
+  --footer-col-heading-weight: 700;
+  --footer-icon-size: 48px;
+
+  background: var(--footer-bg);
+  color: var(--footer-text);
+  font-size: var(--footer-body-size);
+  line-height: var(--footer-line-height);
+  padding: 0 24px;
+  max-width: 100%;
+}
+
+/* Override global heading styles */
+.footer-contact h2 {
+  font-family: var(--body-font-family, sans-serif);
+  font-style: normal;
+  color: var(--footer-text);
+  margin: 0 0 16px;
+}
+
+/* Override global link styles */
+.footer-contact a:any-link {
+  color: var(--footer-link);
+  text-decoration: none;
+}
+
+.footer-contact a:hover {
+  color: var(--footer-link);
+  text-decoration: underline;
+}
+
+/* ============================================
+   TOP SECTION: Logo + Social Icons
+   Structure: .footer-contact > div:first-child > div (cell)
+              cell > div:first-child (logo)
+              cell > div:last-child (social)
+   ============================================ */
+.footer-contact > div:first-child {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.footer-contact > div:first-child > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Logo */
+.footer-contact > div:first-child > div > div:first-child {
+  margin-bottom: 20px;
+}
+
+.footer-contact > div:first-child img {
+  height: 36px;
+  width: auto;
+}
+
+/* Social icons list */
+.footer-contact > div:first-child ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+.footer-contact > div:first-child li {
+  margin: 0;
+  padding: 0;
+}
+
+.footer-contact > div:first-child li::marker {
+  content: none;
+}
+
+/* Social icon circles */
+.footer-contact a.social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--footer-icon-size);
+  height: var(--footer-icon-size);
+  border-radius: 50%;
+  background: #262626;
+  color: #fff;
+  transition: background-color 0.2s;
+}
+
+.footer-contact a.social-icon:hover {
+  background: #444;
+  text-decoration: none;
+}
+
+.footer-contact a.social-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: #fff;
+}
+
+/* ============================================
+   COLUMNS SECTION: Link columns
+   Structure: .footer-contact > div:nth-child(2) (row = grid container)
+              row > div (column) x 5 (direct grid items)
+   ============================================ */
+.footer-contact > div:nth-child(2) {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 32px;
+}
+
+.footer-contact > div:nth-child(2) > div {
+  min-width: 0;
+}
+
+/* First column "Contact us" has larger heading */
+.footer-contact > div:nth-child(2) > div:first-child h2 {
+  font-size: var(--footer-heading-size);
+  font-weight: var(--footer-heading-weight);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+/* Other column headings */
+.footer-contact > div:nth-child(2) > div:not(:first-child) h2 {
+  font-size: var(--footer-col-heading-size);
+  font-weight: var(--footer-col-heading-weight);
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+/* Link lists in columns */
+.footer-contact > div:nth-child(2) ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-contact > div:nth-child(2) li {
+  margin: 0;
+  padding: 6px 0;
+}
+
+.footer-contact > div:nth-child(2) li::marker {
+  content: none;
+}
+
+.footer-contact > div:nth-child(2) a {
+  font-size: var(--footer-body-size);
+  line-height: var(--footer-line-height);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 900px) {
+  .footer-contact > div:nth-child(2) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .footer-contact > div:nth-child(2) > div:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-contact > div:nth-child(2) {
+    grid-template-columns: 1fr;
+  }
+}
