@@ -1,0 +1,347 @@
+/* Cards Grid Block
+   Asymmetric grid layout matching AstraZeneca homepage grid
+   Row 1: 3fr + 2fr (60/40)
+   Row 2: 1fr + 2fr + 2fr (20/40/40)
+   Row 3: 3fr + 2fr (60/40)
+*/
+
+/* Section + Wrapper: allow full 1280px width */
+main .section.cards-grid-container {
+  max-width: 1280px;
+  padding: 0;
+  margin: 0 auto;
+}
+
+.cards-grid-wrapper {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0;
+  width: 100%;
+}
+
+.cards-grid {
+  --cards-gap: 4px;
+  --card-text-color: #fff;
+  --card-quote-bg: #4a5859;
+  --card-stats-bg: #0d2d4e;
+  --card-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --card-row-height: 386px;
+
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: var(--card-row-height) var(--card-row-height) var(--card-row-height);
+  gap: var(--cards-gap);
+  max-width: 1280px;
+  margin: 0 auto;
+  font-family: var(--card-font-family);
+  font-size: 16px;
+  line-height: 20px;
+  color: rgb(0, 0, 0);
+}
+
+/* Reset ALL global heading/text overrides with strong specificity */
+.cards-grid.block h1,
+.cards-grid.block h2,
+.cards-grid.block h3,
+.cards-grid.block h4,
+.cards-grid.block h5,
+.cards-grid.block h6 {
+  font-family: var(--card-font-family) !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  margin: 0 !important;
+  color: var(--card-text-color);
+}
+
+.cards-grid.block p {
+  margin: 0;
+  font-family: var(--card-font-family);
+  font-style: normal;
+}
+
+.cards-grid.block a {
+  color: inherit;
+  text-decoration: none;
+  font-family: var(--card-font-family);
+  font-style: normal;
+}
+
+.cards-grid.block em {
+  font-family: var(--card-font-family);
+}
+
+.cards-grid.block strong {
+  font-family: var(--card-font-family);
+  font-style: normal;
+}
+
+/* Grid positioning */
+.cards-grid > div:nth-child(1) { grid-column: 1 / 4; }
+.cards-grid > div:nth-child(2) { grid-column: 4 / 6; }
+.cards-grid > div:nth-child(3) { grid-column: 1 / 2; }
+.cards-grid > div:nth-child(4) { grid-column: 2 / 4; }
+.cards-grid > div:nth-child(5) { grid-column: 4 / 6; }
+.cards-grid > div:nth-child(6) { grid-column: 1 / 4; }
+.cards-grid > div:nth-child(7) { grid-column: 4 / 6; }
+
+/* Base card styling */
+.cards-grid-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+}
+
+/* ========================
+   Image Cards (overlay style)
+   Cards 2, 4, 5, 6, 7
+   ======================== */
+.cards-grid > div:nth-child(2),
+.cards-grid > div:nth-child(4),
+.cards-grid > div:nth-child(5),
+.cards-grid > div:nth-child(6),
+.cards-grid > div:nth-child(7) {
+  position: relative;
+}
+
+.cards-grid > div:nth-child(2) .cards-grid-card-image,
+.cards-grid > div:nth-child(4) .cards-grid-card-image,
+.cards-grid > div:nth-child(5) .cards-grid-card-image,
+.cards-grid > div:nth-child(6) .cards-grid-card-image,
+.cards-grid > div:nth-child(7) .cards-grid-card-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.cards-grid > div:nth-child(2) .cards-grid-card-image picture,
+.cards-grid > div:nth-child(4) .cards-grid-card-image picture,
+.cards-grid > div:nth-child(5) .cards-grid-card-image picture,
+.cards-grid > div:nth-child(6) .cards-grid-card-image picture,
+.cards-grid > div:nth-child(7) .cards-grid-card-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cards-grid > div:nth-child(2) .cards-grid-card-image img,
+.cards-grid > div:nth-child(4) .cards-grid-card-image img,
+.cards-grid > div:nth-child(5) .cards-grid-card-image img,
+.cards-grid > div:nth-child(6) .cards-grid-card-image img,
+.cards-grid > div:nth-child(7) .cards-grid-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cards-grid > div:nth-child(2) .cards-grid-card-body,
+.cards-grid > div:nth-child(4) .cards-grid-card-body,
+.cards-grid > div:nth-child(5) .cards-grid-card-body,
+.cards-grid > div:nth-child(6) .cards-grid-card-body,
+.cards-grid > div:nth-child(7) .cards-grid-card-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  padding: 20px 15px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.25) 60%, transparent 100%);
+  color: var(--card-text-color);
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.cards-grid > div:nth-child(2) .cards-grid-card-body p,
+.cards-grid > div:nth-child(4) .cards-grid-card-body p,
+.cards-grid > div:nth-child(5) .cards-grid-card-body p,
+.cards-grid > div:nth-child(6) .cards-grid-card-body p,
+.cards-grid > div:nth-child(7) .cards-grid-card-body p {
+  color: var(--card-text-color);
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.cards-grid > div:nth-child(2) .cards-grid-card-body a,
+.cards-grid > div:nth-child(4) .cards-grid-card-body a,
+.cards-grid > div:nth-child(5) .cards-grid-card-body a,
+.cards-grid > div:nth-child(6) .cards-grid-card-body a,
+.cards-grid > div:nth-child(7) .cards-grid-card-body a {
+  color: var(--card-text-color);
+}
+
+/* Arrow indicator on overlay card links */
+.cards-grid > div:nth-child(2) .cards-grid-card-body p::after,
+.cards-grid > div:nth-child(4) .cards-grid-card-body a::after,
+.cards-grid > div:nth-child(5) .cards-grid-card-body p:last-child a::after,
+.cards-grid > div:nth-child(6) .cards-grid-card-body a::after,
+.cards-grid > div:nth-child(7) .cards-grid-card-body a::after {
+  content: " \203A";
+  font-size: 1.2em;
+  margin-left: 4px;
+}
+
+/* ========================
+   Card 1: CEO Quote
+   ======================== */
+.cards-grid-card--quote {
+  display: flex;
+  flex-direction: row;
+  background: var(--card-quote-bg);
+}
+
+.cards-grid-card--quote .cards-grid-card-image {
+  flex: 0 0 40%;
+  max-width: 40%;
+}
+
+.cards-grid-card--quote .cards-grid-card-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cards-grid-card--quote .cards-grid-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cards-grid-card--quote .cards-grid-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 30px 30px;
+  color: var(--card-text-color);
+  position: relative;
+}
+
+/* Gold quotation marks */
+.cards-grid-card--quote .cards-grid-card-body::before {
+  content: "\201C\201C";
+  display: block;
+  font-size: 36px;
+  line-height: 1;
+  color: #c8910a;
+  margin-bottom: 10px;
+  font-family: Georgia, serif;
+  letter-spacing: -4px;
+}
+
+.cards-grid-card--quote .cards-grid-card-body p {
+  color: var(--card-text-color);
+  font-size: 15px;
+  line-height: 22px;
+  margin-bottom: 10px;
+}
+
+.cards-grid-card--quote .cards-grid-card-body p em {
+  font-style: normal;
+  font-size: 13px;
+  line-height: 18px;
+  display: block;
+  margin-top: 5px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.cards-grid-card--quote .cards-grid-card-body p:last-child {
+  margin-top: auto;
+}
+
+.cards-grid-card--quote .cards-grid-card-body p:last-child a {
+  display: inline-block;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  padding: 10px 40px 10px 15px;
+  color: var(--card-text-color);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  position: relative;
+}
+
+.cards-grid-card--quote .cards-grid-card-body p:last-child a::after {
+  content: "\203A";
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+}
+
+/* ========================
+   Card 3: Stats (Pipeline)
+   ======================== */
+.cards-grid-card--stats {
+  background: var(--card-stats-bg);
+  flex-direction: column;
+}
+
+.cards-grid-card--stats > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 25px 20px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.cards-grid-card--stats p {
+  color: var(--card-text-color);
+  font-size: 16px;
+  line-height: 22px;
+  margin: 0;
+}
+
+.cards-grid-card--stats h2 {
+  font-family: var(--card-font-family) !important;
+  font-style: normal !important;
+  font-size: 80px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  color: var(--card-text-color) !important;
+  margin: 4px 0 !important;
+}
+
+.cards-grid-card--stats p:last-child {
+  margin-top: 12px;
+}
+
+.cards-grid-card--stats p:last-child a {
+  color: var(--card-text-color);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cards-grid-card--stats p:last-child a::after {
+  content: "\25CB";
+  font-size: 14px;
+  display: inline-block;
+}
+
+/* ========================
+   Card 5: Discovery Centre
+   with title overlay at top
+   ======================== */
+.cards-grid > div:nth-child(5) .cards-grid-card-body {
+  justify-content: space-between;
+}
+
+.cards-grid > div:nth-child(5) .cards-grid-card-body p:first-child {
+  font-size: 15px;
+  line-height: 20px;
+}
+
+/* ========================
+   Card 6: Sustainability
+   larger title text
+   ======================== */
+.cards-grid > div:nth-child(6) .cards-grid-card-body h2 {
+  font-size: 23px !important;
+  line-height: 30px;
+}

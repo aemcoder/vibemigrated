@@ -1,0 +1,213 @@
+/* Trending Story Block */
+.trending-story {
+  --ts-text: #3c4242;
+  --ts-accent: #7c0a3a;
+  --ts-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ts-heading-size: 28px;
+  --ts-body-size: 23px;
+  --ts-heading-weight: 400;
+  --ts-line-height-heading: 1.3;
+  --ts-line-height-body: 1.5;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  font-family: var(--ts-font);
+  color: var(--ts-text);
+  padding: 20px 0 10px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* ===== Reset EDS auto-button decoration ===== */
+.trending-story .button-container {
+  display: contents;
+  margin: 0;
+  padding: 0;
+}
+
+.trending-story a.button:any-link {
+  background: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: var(--ts-text) !important;
+  text-decoration: none !important;
+  font-size: inherit;
+  font-weight: inherit;
+  font-family: inherit;
+  white-space: normal;
+  display: inline;
+}
+
+.trending-story em a.button:any-link {
+  color: var(--ts-accent) !important;
+}
+
+/* Global style overrides for headings */
+.trending-story h2 {
+  font-family: var(--ts-font) !important;
+  font-weight: var(--ts-heading-weight) !important;
+  font-size: var(--ts-heading-size);
+  line-height: var(--ts-line-height-heading);
+  font-style: normal !important;
+  color: var(--ts-text);
+  margin: 0 0 15px;
+}
+
+.trending-story p {
+  font-size: var(--ts-body-size);
+  line-height: var(--ts-line-height-body);
+  margin: 0;
+  color: var(--ts-text);
+}
+
+.trending-story a:any-link {
+  color: var(--ts-text);
+  text-decoration: none;
+}
+
+/* Category / accent links (wrapped in <em>) */
+.trending-story em {
+  font-style: normal;
+}
+
+.trending-story em a:any-link {
+  color: var(--ts-accent);
+}
+
+/* ===== LEFT COLUMN: Featured Story ===== */
+.trending-story .trending-story-featured {
+  display: flex;
+  flex-direction: column;
+}
+
+.trending-story .trending-story-featured > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.trending-story .trending-story-featured picture {
+  display: block;
+  margin-bottom: 20px;
+}
+
+.trending-story .trending-story-featured img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 900 / 500;
+  object-fit: cover;
+}
+
+.trending-story .trending-story-featured p {
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+.trending-story .trending-story-featured p:first-of-type {
+  font-size: var(--ts-body-size);
+  line-height: var(--ts-line-height-body);
+}
+
+/* ===== RIGHT COLUMN: Articles Section ===== */
+.trending-story .trending-story-articles {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Articles heading row */
+.trending-story .trending-story-articles-heading {
+  margin-bottom: 10px;
+}
+
+.trending-story .trending-story-articles-heading h2 {
+  margin: 0 0 10px;
+}
+
+/* ===== Article Cards (image left, text right) ===== */
+.trending-story .trending-story-article-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 20px;
+  align-items: start;
+}
+
+.trending-story .trending-story-article-card > div:first-child {
+  overflow: hidden;
+}
+
+.trending-story .trending-story-article-card picture {
+  display: block;
+}
+
+.trending-story .trending-story-article-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 900 / 500;
+  object-fit: cover;
+}
+
+.trending-story .trending-story-article-card > div:last-child {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 4px;
+}
+
+.trending-story .trending-story-article-card p {
+  font-size: 17px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.trending-story .trending-story-article-card em {
+  display: block;
+  margin-top: 2px;
+}
+
+.trending-story .trending-story-article-card em a:any-link,
+.trending-story .trending-story-article-card em a.button:any-link {
+  color: var(--ts-accent) !important;
+  font-size: 15px;
+}
+
+/* ===== CTA Button ===== */
+.trending-story .trending-story-cta {
+  margin-top: 10px;
+}
+
+.trending-story .trending-story-cta p {
+  margin: 0;
+}
+
+.trending-story .trending-story-cta-button,
+.trending-story .trending-story-cta-button.button {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--ts-accent) !important;
+  color: #fff !important;
+  padding: 14px 24px !important;
+  font-size: 16px;
+  font-weight: 400;
+  font-family: var(--ts-font);
+  text-decoration: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  cursor: pointer;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.trending-story .trending-story-cta-button:hover {
+  background-color: #5e0830 !important;
+}
+
+.trending-story .trending-story-cta-arrow {
+  font-size: 22px;
+  line-height: 1;
+}

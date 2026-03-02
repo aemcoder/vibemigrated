@@ -1,0 +1,134 @@
+/* Intro Columns — AstraZeneca-style two-column intro section */
+.intro-columns {
+  --intro-text-color: #3c4242;
+  --intro-bg: transparent;
+  --intro-heading-size: 23px;
+  --intro-heading-weight: 400;
+  --intro-heading-line-height: 30px;
+  --intro-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --intro-btn-padding: 15px 45px 15px 15px;
+  --intro-btn-radius: 2px;
+  --intro-btn-border-color: #3c4242;
+
+  display: block;
+  background: var(--intro-bg);
+  color: var(--intro-text-color);
+  font-family: var(--intro-font-family);
+  font-size: 16px;
+  line-height: 20px;
+  padding: 0;
+}
+
+/* Row = single row containing two columns */
+.intro-columns > div {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* Column base */
+.intro-columns > div > div {
+  flex: 1 1 50%;
+  min-width: 0;
+}
+
+/* Text column */
+.intro-columns .intro-columns-text-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+/* Heading override — fight global serif/italic/bold heading styles */
+.intro-columns h2 {
+  font-family: var(--intro-font-family);
+  font-size: var(--intro-heading-size);
+  font-weight: var(--intro-heading-weight);
+  font-style: normal;
+  line-height: var(--intro-heading-line-height);
+  color: var(--intro-text-color);
+  margin: 10px 0;
+  letter-spacing: normal;
+}
+
+/* Button wrapper */
+.intro-columns p.button-wrapper {
+  margin: 24px 0 0;
+}
+
+/* CTA button — override global rounded/blue button styles */
+.intro-columns a.button:any-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: var(--intro-btn-padding);
+  border: 1px solid var(--intro-btn-border-color);
+  border-radius: var(--intro-btn-radius);
+  background: transparent;
+  color: var(--intro-text-color);
+  font-family: var(--intro-font-family);
+  font-size: 14px;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  position: relative;
+}
+
+.intro-columns a.button:any-link::after {
+  content: "›";
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.intro-columns a.button:hover {
+  background: var(--intro-text-color);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Link override — fight global blue link color */
+.intro-columns a:any-link {
+  color: var(--intro-text-color);
+  text-decoration: none;
+}
+
+/* Image column */
+.intro-columns .intro-columns-image-col {
+  flex: 1 1 50%;
+}
+
+.intro-columns .intro-columns-image-col picture {
+  display: block;
+  line-height: 0;
+}
+
+.intro-columns .intro-columns-image-col picture img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 899px) {
+  .intro-columns > div {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .intro-columns > div > div {
+    flex: 1 1 100%;
+  }
+}
