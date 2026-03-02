@@ -1,0 +1,171 @@
+/* Footer Links Block */
+.footer-links {
+  --footer-bg: #1e1e1e;
+  --footer-text: #ffffff;
+  --footer-text-secondary: #e6e7e8;
+  --footer-font-family: Roboto, 'Roboto Fallback', sans-serif;
+  --footer-font-size: 14px;
+  --footer-font-size-small: 12px;
+  --footer-line-height: 23.8px;
+  --footer-line-height-small: 18px;
+  --footer-padding: 55px 0px;
+  --footer-link-spacing: 24px;
+
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  padding: var(--footer-padding);
+  font-family: var(--footer-font-family);
+  font-size: var(--footer-font-size);
+  line-height: var(--footer-line-height);
+  text-align: center;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Override EDS global section margins */
+.footer-links.block {
+  margin: 0;
+}
+
+/* Override global heading styles */
+.footer-links h1,
+.footer-links h2,
+.footer-links h3,
+.footer-links h4,
+.footer-links h5,
+.footer-links h6 {
+  font-family: var(--footer-font-family);
+  font-style: normal;
+  font-weight: 400;
+  color: var(--footer-text);
+  font-size: var(--footer-font-size);
+  margin: 0;
+}
+
+/* Rows */
+.footer-links > div {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Cells / sections */
+.footer-links > div > div {
+  margin-bottom: 18px;
+}
+
+.footer-links > div > div:last-child {
+  margin-bottom: 0;
+}
+
+/* Copyright */
+.footer-links-copyright {
+  font-size: var(--footer-font-size);
+  font-weight: 400;
+  color: var(--footer-text);
+  line-height: var(--footer-line-height);
+}
+
+.footer-links-copyright p {
+  margin: 0;
+  font-size: var(--footer-font-size);
+  color: var(--footer-text);
+}
+
+.footer-links-copyright strong {
+  font-weight: 400;
+}
+
+/* Navigation links */
+.footer-links-nav {
+  margin: 24px 0;
+}
+
+.footer-links-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px var(--footer-link-spacing);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.footer-links-nav-links a,
+.footer-links-nav a {
+  color: var(--footer-text);
+  text-decoration: none;
+  font-size: var(--footer-font-size);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  line-height: var(--footer-line-height);
+  white-space: nowrap;
+}
+
+.footer-links-nav-links a:hover,
+.footer-links-nav a:hover {
+  color: var(--footer-text-secondary);
+  text-decoration: underline;
+}
+
+/* Override global link styles */
+.footer-links a:any-link {
+  color: var(--footer-text);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--footer-text-secondary);
+  text-decoration: underline;
+}
+
+/* Trademark notice */
+.footer-links-trademark {
+  font-size: var(--footer-font-size-small);
+  color: var(--footer-text-secondary);
+  line-height: var(--footer-line-height-small);
+  font-style: italic;
+  margin-top: 24px;
+}
+
+.footer-links-trademark p {
+  margin: 0;
+  font-size: var(--footer-font-size-small);
+  color: var(--footer-text-secondary);
+  line-height: var(--footer-line-height-small);
+}
+
+.footer-links-trademark strong {
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* Logo section */
+.footer-links-logo {
+  margin-top: 28px;
+}
+
+.footer-links-logo img {
+  max-width: 300px;
+  height: auto;
+}
+
+.footer-links-logo picture {
+  display: inline-block;
+}
+
+/* Override global paragraph styles in footer */
+.footer-links p {
+  margin: 0;
+  color: var(--footer-text);
+}
+
+/* Remove default list styling if any remains */
+.footer-links ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links li {
+  display: inline;
+}
