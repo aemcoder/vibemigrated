@@ -1,0 +1,171 @@
+/* Footer Utilities Block
+ * EDS DOM structure:
+ *   main > .section.footer-utilities-container
+ *     > .footer-utilities-wrapper
+ *       > .footer-utilities.block
+ *         > div (row)
+ *           > div (col1: logo) + div (col2: links) + div (col3: copyright)
+ */
+
+/* Section-level: full-width dark background, remove section margins */
+.section.footer-utilities-container {
+  background-color: #3c3c3c;
+  margin: 0;
+  padding: 0;
+}
+
+/* Wrapper: override global max-width and padding from main > .section > div */
+.footer-utilities-container > .footer-utilities-wrapper {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Block element */
+.footer-utilities {
+  --ft-text: #d2d2d2;
+  --ft-copyright-text: #fff;
+  --ft-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ft-link-size: 16px;
+  --ft-copyright-size: 10px;
+
+  font-family: var(--ft-font);
+  color: var(--ft-text);
+  padding: 30px 0;
+}
+
+/* Row layout: horizontal flex, vertically centered */
+.footer-utilities > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 24px;
+}
+
+/* Logo column */
+.footer-utilities .footer-utilities-logo {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+.footer-utilities .footer-utilities-logo picture {
+  display: flex;
+  align-items: center;
+}
+
+.footer-utilities .footer-utilities-logo img {
+  width: 108px;
+  height: auto;
+  display: block;
+}
+
+/* Links column */
+.footer-utilities .footer-utilities-links {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Screen-reader only heading */
+.footer-utilities .sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Override global heading styles */
+.footer-utilities h4 {
+  font-family: var(--ft-font);
+  font-style: normal;
+  font-weight: 700;
+  font-size: var(--ft-link-size);
+  line-height: 20px;
+  margin: 0;
+  color: var(--ft-text);
+}
+
+/* Horizontal link list */
+.footer-utilities .footer-utilities-link-list {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 8px;
+  align-items: center;
+}
+
+.footer-utilities .footer-utilities-link-list li {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-utilities .footer-utilities-link-list li::before {
+  content: none;
+}
+
+/* Separator between links */
+.footer-utilities .footer-utilities-link-list li + li::before {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: 14px;
+  background-color: var(--ft-text);
+  margin-right: 8px;
+  opacity: 0.5;
+}
+
+/* Override global link styles (a:any-link has high specificity) */
+.footer-utilities a:any-link {
+  color: var(--ft-text);
+  text-decoration: none;
+  font-family: var(--ft-font);
+  font-size: var(--ft-link-size);
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.footer-utilities a:hover {
+  text-decoration: underline;
+  color: #fff;
+}
+
+/* Copyright column */
+.footer-utilities .footer-utilities-copyright {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.footer-utilities .footer-utilities-copyright p {
+  color: var(--ft-copyright-text);
+  font-family: var(--ft-font);
+  font-size: var(--ft-copyright-size);
+  line-height: 13px;
+  margin: 0;
+  padding: 0;
+  white-space: nowrap;
+}
+
+/* Override global paragraph and list styles */
+.footer-utilities p {
+  font-family: var(--ft-font);
+  font-style: normal;
+  margin: 0;
+}
+
+.footer-utilities ul {
+  margin: 0;
+}

@@ -1,0 +1,182 @@
+/* Footer Links Block — migrated from AstraZeneca */
+
+/* Design tokens */
+.footer-links {
+  --fl-bg: #2d2d2d;
+  --fl-text: #ffffff;
+  --fl-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --fl-heading-size: 23px;
+  --fl-heading-weight: 400;
+  --fl-heading-lh: 30px;
+  --fl-body-size: 16px;
+  --fl-body-lh: 20px;
+  --fl-small-size: 10px;
+  --fl-small-lh: 13px;
+  --fl-social-icon-size: 40px;
+}
+
+/* Block container */
+.footer-links {
+  background-color: var(--fl-bg);
+  color: var(--fl-text);
+  font-family: var(--fl-font);
+  font-size: var(--fl-body-size);
+  line-height: var(--fl-body-lh);
+  padding: 0 20px;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+/* Row = flex container for 4 columns */
+.footer-links > div {
+  display: flex;
+  gap: 40px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* Columns */
+.footer-links .footer-links-col {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* First column (info) gets slightly more space */
+.footer-links .footer-links-col-info {
+  flex: 1.2 1 0;
+}
+
+/* Social column gets less space */
+.footer-links .footer-links-col-social {
+  flex: 0.8 1 0;
+}
+
+/* Override global heading styles */
+.footer-links h3 {
+  font-family: var(--fl-font);
+  font-size: var(--fl-heading-size);
+  font-weight: var(--fl-heading-weight);
+  line-height: var(--fl-heading-lh);
+  color: var(--fl-text);
+  margin: 0 0 10px 0;
+  font-style: normal;
+}
+
+/* Override global link styles */
+.footer-links a:any-link {
+  color: var(--fl-text);
+  text-decoration: none;
+  font-family: var(--fl-font);
+  font-size: var(--fl-body-size);
+  line-height: var(--fl-body-lh);
+  font-weight: 400;
+}
+
+.footer-links a:hover {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: underline;
+}
+
+/* Override global paragraph styles */
+.footer-links p {
+  font-family: var(--fl-font);
+  font-size: var(--fl-small-size);
+  line-height: var(--fl-small-lh);
+  color: var(--fl-text);
+  margin: 8px 0;
+  font-weight: 400;
+}
+
+/* First column description paragraph — slightly larger */
+.footer-links .footer-links-col-info p:first-of-type {
+  font-size: 14px;
+  line-height: 18px;
+  margin-bottom: 16px;
+}
+
+/* Override global list styles */
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin: 0;
+  padding: 1px 0;
+  line-height: 1.3;
+}
+
+.footer-links li a {
+  display: inline-block;
+  padding: 0;
+}
+
+/* Social media column heading — hidden in source (only icons shown) */
+.footer-links .footer-links-col-social h3 {
+  font-size: 0;
+  line-height: 0;
+  margin: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Social media column — display as icon circles */
+.footer-links .footer-links-col-social ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-links .footer-links-col-social li {
+  padding: 0;
+}
+
+.footer-links .footer-links-col-social li a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--fl-text);
+  font-size: 0;
+  padding: 0;
+  transition: background-color 0.2s;
+}
+
+.footer-links .footer-links-col-social li a::before {
+  font-size: 16px;
+  color: var(--fl-text);
+}
+
+.footer-links .footer-links-col-social li a:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  text-decoration: none;
+}
+
+/* Social icon labels — show single character abbreviation */
+.footer-links .footer-links-col-social li a {
+  font-size: 16px;
+  font-weight: 400;
+  text-align: center;
+  overflow: hidden;
+  text-indent: 0;
+  line-height: var(--fl-social-icon-size);
+  width: 36px;
+  height: 36px;
+  line-height: 36px;
+}
+
+/* Reduce first-column description paragraph spacing */
+.footer-links .footer-links-col-info p {
+  margin: 4px 0;
+}
+
+/* Tighten first column info paragraph */
+.footer-links .footer-links-col-info p:first-of-type {
+  font-size: 13px;
+  line-height: 17px;
+  margin-bottom: 12px;
+}

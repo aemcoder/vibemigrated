@@ -1,0 +1,143 @@
+/* Featured Cards Block - AstraZeneca homepage style */
+
+/* Expand the section wrapper to match source layout width */
+.section > div:has(.featured-cards) {
+  max-width: 1280px;
+  padding: 0;
+}
+
+.featured-cards {
+  --fc-text-color: #3c4242;
+  --fc-bg-color: #ffffff;
+  --fc-heading-size: 23px;
+  --fc-heading-weight: 400;
+  --fc-heading-line-height: 30px;
+  --fc-heading-family: var(--heading-font-family, roboto-condensed, sans-serif);
+  --fc-body-family: var(--body-font-family, roboto, sans-serif);
+  --fc-btn-padding: 15px 45px 15px 15px;
+  --fc-btn-border-radius: 2px;
+  --fc-btn-border-color: #3c4242;
+  --fc-gap: 0;
+
+  background-color: transparent;
+  color: var(--fc-text-color);
+  font-family: var(--fc-body-family);
+  font-size: 16px;
+  line-height: 20px;
+  padding: 0 20px;
+}
+
+/* Row layout */
+.featured-cards > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fc-gap);
+}
+
+/* Columns */
+.featured-cards > div > div {
+  flex: 1;
+  order: 1;
+}
+
+/* Image column */
+.featured-cards > div > .featured-cards-img-col {
+  order: 0;
+}
+
+.featured-cards img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* Text column */
+.featured-cards > div > div:not(.featured-cards-img-col) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+/* Heading overrides - override global h2 styles */
+.featured-cards h2 {
+  font-family: var(--fc-heading-family);
+  font-size: var(--fc-heading-size);
+  font-weight: var(--fc-heading-weight);
+  line-height: var(--fc-heading-line-height);
+  color: var(--fc-text-color);
+  margin-top: 10px;
+  margin-bottom: 0;
+  font-style: normal;
+}
+
+/* Paragraph */
+.featured-cards p {
+  margin-top: 2em;
+  margin-bottom: 0.25em;
+}
+
+/* Link / Button overrides */
+.featured-cards a:any-link {
+  color: var(--fc-text-color);
+  text-decoration: none;
+  font-family: var(--fc-body-family);
+  font-weight: 700;
+}
+
+.featured-cards a.button:any-link {
+  display: inline-block;
+  background-color: transparent;
+  color: var(--fc-text-color);
+  border: 1px solid var(--fc-btn-border-color);
+  border-radius: var(--fc-btn-border-radius);
+  padding: var(--fc-btn-padding);
+  font-size: 14px;
+  font-weight: 700;
+  font-style: normal;
+  text-transform: none;
+  text-decoration: none;
+  white-space: nowrap;
+  position: relative;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.featured-cards a.button:any-link::after {
+  content: '›';
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.featured-cards a.button:hover {
+  background-color: var(--fc-text-color);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Desktop layout */
+@media (width >= 900px) {
+  .featured-cards > div {
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+  }
+
+  .featured-cards > div > div {
+    flex: 1;
+    order: unset;
+  }
+
+  .featured-cards > div > div:not(.featured-cards-img-col) {
+    padding: 0 20px 0 0;
+  }
+
+  .featured-cards > div > .featured-cards-img-col {
+    flex: 1;
+  }
+}
