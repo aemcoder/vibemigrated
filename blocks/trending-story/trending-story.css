@@ -1,0 +1,246 @@
+/* Trending Story Block — CSS Grid two-column layout */
+.trending-story {
+  --ts-text-color: #3c4242;
+  --ts-accent-color: #830051;
+  --ts-heading-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ts-body-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ts-heading-size: 28px;
+  --ts-heading-weight: 400;
+  --ts-heading-line-height: 36px;
+  --ts-body-size: 16px;
+  --ts-large-text-size: 23px;
+  --ts-large-line-height: 30px;
+  --ts-cta-bg: #830051;
+  --ts-cta-text: #fff;
+
+  color: var(--ts-text-color);
+  font-family: var(--ts-body-font);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0;
+
+  /* Grid: 2 columns matching source proportions */
+  display: grid;
+  grid-template-columns: 46fr 54fr;
+  grid-template-rows: auto auto auto auto;
+  column-gap: 40px;
+  row-gap: 0;
+}
+
+/* Override global heading styles */
+.trending-story h2 {
+  font-family: var(--ts-heading-font);
+  font-style: normal;
+  font-weight: var(--ts-heading-weight);
+  font-size: var(--ts-heading-size);
+  line-height: var(--ts-heading-line-height);
+  color: var(--ts-text-color);
+  margin: 0 0 15px 0;
+  letter-spacing: normal;
+}
+
+/* Override global link styles */
+.trending-story a:any-link {
+  color: var(--ts-text-color);
+  text-decoration: none;
+}
+
+.trending-story a:hover {
+  text-decoration: underline;
+}
+
+/* Override global paragraph styles */
+.trending-story p {
+  margin: 0;
+}
+
+/* ===== ROW 1: Featured story — left column, spans all grid rows ===== */
+.trending-story > div.trending-story-main {
+  grid-column: 1;
+  grid-row: 1 / 5;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Single-column row: heading + image + text all in one div */
+.trending-story > div.trending-story-main > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.trending-story > div.trending-story-main picture {
+  margin-bottom: 15px;
+}
+
+.trending-story > div.trending-story-main picture img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 589 / 329;
+  object-fit: cover;
+}
+
+.trending-story > div.trending-story-main h2 {
+  margin-bottom: 15px;
+}
+
+.trending-story > div.trending-story-main p {
+  font-size: var(--ts-large-text-size);
+  line-height: var(--ts-large-line-height);
+  margin: 0 0 5px 0;
+}
+
+.trending-story > div.trending-story-main p:last-child em a,
+.trending-story > div.trending-story-main p:last-child em a:any-link {
+  color: var(--ts-accent-color);
+  font-style: italic;
+  font-size: var(--ts-body-size);
+  line-height: 20px;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: inline;
+  font-weight: 400;
+}
+
+/* Prevent EDS button auto-decoration on all em/strong links */
+.trending-story em a,
+.trending-story em a:any-link {
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+  display: inline !important;
+  font-weight: 400 !important;
+}
+
+.trending-story .button-container {
+  display: inline !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.trending-story .button {
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: var(--ts-accent-color) !important;
+  font-size: var(--ts-body-size) !important;
+}
+
+/* ===== ROW 2: Section heading "Featured articles" — right column ===== */
+.trending-story > div.trending-story-section-heading {
+  grid-column: 2;
+  grid-row: 1;
+  margin-bottom: 10px;
+}
+
+/* ===== ROWS 3-4: Article cards — right column ===== */
+.trending-story > div.trending-story-card {
+  grid-column: 2;
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+  margin-bottom: 15px;
+  align-items: flex-start;
+}
+
+.trending-story > div.trending-story-card > div:first-child {
+  flex: 0 0 45%;
+  min-width: 0;
+}
+
+.trending-story > div.trending-story-card > div:first-child picture img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 265 / 150;
+  object-fit: cover;
+}
+
+.trending-story > div.trending-story-card > div:last-child {
+  flex: 1 1 55%;
+  min-width: 0;
+}
+
+.trending-story > div.trending-story-card > div:last-child p {
+  font-size: var(--ts-body-size);
+  line-height: 22px;
+  margin: 0 0 5px 0;
+}
+
+.trending-story > div.trending-story-card > div:last-child p:last-child em a,
+.trending-story > div.trending-story-card > div:last-child p:last-child em a:any-link {
+  color: var(--ts-accent-color);
+  font-style: italic;
+  font-size: 14px;
+  line-height: 20px;
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+  display: inline !important;
+  font-weight: 400 !important;
+}
+
+/* ===== ROW 5: CTA button — right column ===== */
+.trending-story > div.trending-story-cta {
+  grid-column: 2;
+  margin-top: 10px;
+}
+
+.trending-story > div.trending-story-cta a:any-link,
+.trending-story > div.trending-story-cta .button,
+.trending-story > div.trending-story-cta a.button:any-link {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--ts-cta-bg) !important;
+  color: var(--ts-cta-text) !important;
+  padding: 12px 24px !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  text-decoration: none;
+  border: none !important;
+  cursor: pointer;
+  font-family: var(--ts-body-font);
+  line-height: 1.4;
+  border-radius: 0;
+  white-space: nowrap;
+}
+
+.trending-story > div.trending-story-cta .button-container {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.trending-story > div.trending-story-cta a:any-link::after {
+  content: "›";
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.trending-story > div.trending-story-cta a:hover {
+  background-color: #6b0042;
+  text-decoration: none;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .trending-story {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .trending-story > div.trending-story-main {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .trending-story > div.trending-story-section-heading,
+  .trending-story > div.trending-story-card,
+  .trending-story > div.trending-story-cta {
+    grid-column: 1;
+  }
+}
