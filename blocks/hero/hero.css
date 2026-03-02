@@ -1,37 +1,195 @@
-.hero-container .hero-wrapper {
-  max-width: unset;
+/* Hero Block - AstraZeneca-style hero with background image overlay */
+
+/* Design Tokens */
+.hero {
+  --hero-bg-color: #0d1130;
+  --hero-text-color: #ffffff;
+  --hero-heading-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --hero-body-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --hero-heading-size: 42px;
+  --hero-heading-weight: 300;
+  --hero-heading-line-height: 48px;
+  --hero-body-size: 16px;
+  --hero-body-line-height: 20px;
+  --hero-min-height: 410px;
+  --hero-btn-radius: 2px;
+  --hero-btn-padding: 15px 45px 15px 15px;
+}
+
+/* Block Container — full viewport width, fixed height */
+.hero {
+  position: relative;
+  width: 100vw;
+  max-width: 100vw;
+  height: var(--hero-min-height);
+  min-height: var(--hero-min-height);
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  background-color: var(--hero-bg-color);
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  color: var(--hero-text-color);
+  font-size: 16px;
+  line-height: 20px;
+  overflow: hidden;
+  box-sizing: border-box;
   padding: 0;
 }
 
-.hero {
+/* Remove default EDS block padding/structure */
+.hero > div {
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  height: var(--hero-min-height);
+}
+
+.hero > div > div {
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  height: var(--hero-min-height);
   position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
 }
 
-.hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
-}
-
-.hero picture {
+/* Dark gradient overlay for text readability */
+.hero .hero-overlay {
   position: absolute;
-  z-index: -1;
-  inset: 0;
-  object-fit: cover;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(13, 17, 48, 0.82) 0%,
+    rgba(13, 17, 48, 0.55) 35%,
+    rgba(13, 17, 48, 0.08) 58%,
+    transparent 72%
+  );
+  display: flex;
+  align-items: flex-start;
+  padding-top: 120px;
+}
+
+/* Content wrapper - constrained width, vertically centered */
+.hero .hero-content {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 40px;
   box-sizing: border-box;
 }
 
-.hero img {
-  object-fit: cover;
-  width: 100%;
-  height: 100%;
+/* Heading override (fight global serif/italic styles) */
+.hero h1,
+.hero h2,
+.hero h3 {
+  font-family: var(--hero-heading-family) !important;
+  font-style: normal !important;
+  font-weight: var(--hero-heading-weight) !important;
+  font-size: var(--hero-heading-size);
+  line-height: var(--hero-heading-line-height);
+  color: var(--hero-text-color);
+  margin: 0 0 10px;
+  padding: 0;
+  text-align: left;
+  letter-spacing: normal;
 }
 
-@media (width >= 900px) {
+/* Strapline / body text */
+.hero p {
+  font-family: var(--hero-body-family);
+  font-size: var(--hero-body-size);
+  line-height: var(--hero-body-line-height);
+  color: var(--hero-text-color);
+  margin: 0 0 18px;
+  padding: 0;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+}
+
+/* CTA Button */
+.hero a,
+.hero a:visited {
+  color: var(--hero-text-color) !important;
+  text-decoration: none !important;
+}
+
+.hero a.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--hero-body-family);
+  font-size: 14px;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--hero-text-color) !important;
+  background: transparent;
+  border: 1px solid var(--hero-text-color);
+  border-radius: var(--hero-btn-radius);
+  padding: var(--hero-btn-padding);
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  letter-spacing: 0.5px;
+  line-height: 1;
+  box-sizing: border-box;
+}
+
+.hero a.hero-cta:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--hero-text-color) !important;
+  text-decoration: none !important;
+}
+
+/* CTA Arrow */
+.hero .hero-cta-arrow {
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* Remove any default button styling from EDS */
+.hero .button-container {
+  margin: 0;
+  padding: 0;
+}
+
+.hero a.button {
+  background: transparent;
+  border: 1px solid var(--hero-text-color);
+  border-radius: var(--hero-btn-radius);
+  color: var(--hero-text-color) !important;
+  padding: var(--hero-btn-padding);
+  font-style: italic;
+  font-weight: 700;
+}
+
+.hero a.button:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--hero-text-color) !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
   .hero {
-    padding: 40px 32px;
+    --hero-heading-size: 28px;
+    --hero-heading-line-height: 34px;
+    --hero-min-height: 300px;
+  }
+
+  .hero .hero-content {
+    padding: 40px 20px;
+  }
+
+  .hero .hero-overlay {
+    background: linear-gradient(
+      to right,
+      rgba(13, 17, 48, 0.9) 0%,
+      rgba(13, 17, 48, 0.7) 50%,
+      rgba(13, 17, 48, 0.3) 100%
+    );
   }
 }
