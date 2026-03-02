@@ -1,0 +1,123 @@
+/* Footer Utilities Block — design tokens from AstraZeneca source */
+.footer-utilities {
+  --footer-bg: #2d2d2d;
+  --footer-text: #fff;
+  --footer-link-color: #d2d2d2;
+  --footer-link-hover: #fff;
+  --footer-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --footer-copyright-size: 10px;
+  --footer-link-size: 14px;
+
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  font-family: var(--footer-font);
+  font-size: 16px;
+  padding: 30px 20px 20px;
+  box-sizing: border-box;
+}
+
+/* Row: flex layout for 3 columns */
+.footer-utilities .footer-utilities-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1280px;
+  margin: 0 auto;
+  gap: 20px;
+}
+
+/* Column 1: Logo */
+.footer-utilities .footer-utilities-logo {
+  flex: 0 0 auto;
+}
+
+.footer-utilities .footer-utilities-logo img {
+  display: block;
+  height: 27px;
+  width: auto;
+}
+
+.footer-utilities .footer-utilities-logo picture {
+  display: block;
+  line-height: 0;
+}
+
+/* Column 2: Utility links */
+.footer-utilities .footer-utilities-links {
+  flex: 1 1 auto;
+  text-align: center;
+}
+
+.footer-utilities .footer-utilities-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.footer-utilities .footer-utilities-links li {
+  margin: 0;
+  padding: 0;
+}
+
+/* Links */
+.footer-utilities a {
+  color: var(--footer-link-color);
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.footer-utilities a:hover {
+  color: var(--footer-link-hover);
+  text-decoration: underline;
+}
+
+/* Column 3: Copyright */
+.footer-utilities .footer-utilities-copyright {
+  flex: 0 0 auto;
+  text-align: right;
+}
+
+.footer-utilities .footer-utilities-copyright p {
+  color: var(--footer-text);
+  font-size: var(--footer-copyright-size);
+  line-height: 13px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* Visually hidden heading for accessibility */
+.footer-utilities .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Override global heading styles */
+.footer-utilities h4 {
+  font-family: var(--footer-font);
+  font-weight: 700;
+  font-style: normal;
+  font-size: 16px;
+  line-height: 20px;
+  margin: 0;
+  color: var(--footer-text);
+}
+
+/* Override global paragraph styles */
+.footer-utilities p {
+  margin: 0;
+}

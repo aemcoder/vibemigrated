@@ -1,37 +1,155 @@
+/* Hero Block – AstraZeneca style */
 .hero-container .hero-wrapper {
   max-width: unset;
   padding: 0;
 }
 
 .hero {
+  --hero-bg-color: #0d1b2a;
+  --hero-text-color: #ffffff;
+  --hero-heading-size: 42px;
+  --hero-heading-weight: 300;
+  --hero-heading-line-height: 48px;
+  --hero-body-size: 16px;
+  --hero-body-line-height: 20px;
+  --hero-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --hero-btn-bg: rgba(0, 0, 0, 0.8);
+  --hero-btn-radius: 2px;
+  --hero-height: 410px;
+
   position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
-}
-
-.hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
-}
-
-.hero picture {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  object-fit: cover;
+  width: 100%;
+  min-height: var(--hero-height);
+  background-color: var(--hero-bg-color);
+  color: var(--hero-text-color);
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
   box-sizing: border-box;
 }
 
-.hero img {
-  object-fit: cover;
-  width: 100%;
-  height: 100%;
+/* Background image layer */
+.hero .hero-background {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
 }
 
-@media (width >= 900px) {
+/* Content rows wrapper */
+.hero > div:not(.hero-background) {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* Content overlay */
+.hero .hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 36px;
+  max-width: 500px;
+  min-height: var(--hero-height);
+  box-sizing: border-box;
+}
+
+/* Heading overrides – fight global serif/italic styles */
+.hero h1,
+.hero h2,
+.hero h3,
+.hero h4,
+.hero h5,
+.hero h6 {
+  font-family: var(--hero-font-family) !important;
+  font-style: normal !important;
+  font-weight: var(--hero-heading-weight) !important;
+  font-size: var(--hero-heading-size);
+  line-height: var(--hero-heading-line-height);
+  color: var(--hero-text-color);
+  margin: 0 0 10px;
+  letter-spacing: normal;
+}
+
+/* Body text / strapline */
+.hero p {
+  font-family: var(--hero-font-family);
+  font-size: var(--hero-body-size);
+  font-weight: 400;
+  line-height: var(--hero-body-line-height);
+  color: var(--hero-text-color);
+  margin: 0 0 20px;
+}
+
+/* Link overrides – fight global blue link color */
+.hero a:any-link {
+  color: var(--hero-text-color);
+  text-decoration: none;
+}
+
+.hero a:hover {
+  color: var(--hero-text-color);
+  text-decoration: none;
+}
+
+/* CTA button */
+.hero .button-container {
+  margin: 10px 0 0;
+}
+
+.hero a.button,
+.hero a.button.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--hero-font-family);
+  font-size: 14px;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1;
+  color: var(--hero-text-color) !important;
+  background-color: var(--hero-btn-bg) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: var(--hero-btn-radius);
+  padding: 15px 45px 15px 15px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.hero a.button:hover,
+.hero a.button.primary:hover {
+  background-color: rgba(0, 0, 0, 0.95) !important;
+  color: var(--hero-text-color) !important;
+  text-decoration: none;
+}
+
+/* Arrow icon in CTA */
+.hero .hero-cta-arrow {
+  font-style: normal;
+  font-size: 20px;
+  line-height: 1;
+  margin-left: 4px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
   .hero {
-    padding: 40px 32px;
+    --hero-heading-size: 28px;
+    --hero-heading-line-height: 34px;
+    --hero-height: 320px;
+  }
+
+  .hero .hero-content {
+    padding: 32px 20px;
+    max-width: 100%;
   }
 }

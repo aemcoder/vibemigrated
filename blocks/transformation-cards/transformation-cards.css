@@ -1,0 +1,152 @@
+/* Transformation Cards Block
+ * Source: AstraZeneca - Two-column text + media layout
+ * Design tokens extracted from source component */
+
+.transformation-cards {
+  --tc-text-color: rgb(60, 66, 66);
+  --tc-bg: transparent;
+  --tc-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --tc-heading-size: 23px;
+  --tc-heading-weight: 400;
+  --tc-heading-line-height: 30px;
+  --tc-body-size: 16px;
+  --tc-body-line-height: 20px;
+  --tc-button-border-color: rgb(60, 66, 66);
+  --tc-button-radius: 2px;
+  --tc-button-padding: 15px 45px 15px 15px;
+  --tc-column-gap: 0;
+
+  background: var(--tc-bg);
+  color: var(--tc-text-color);
+  font-family: var(--tc-font-family);
+  font-size: var(--tc-body-size);
+  line-height: var(--tc-body-line-height);
+  padding: 0 20px;
+  max-width: 1280px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Row layout — two columns side by side */
+.transformation-cards .transformation-cards-row {
+  display: flex;
+  align-items: center;
+  gap: var(--tc-column-gap);
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Left text column */
+.transformation-cards .transformation-cards-text {
+  flex: 0 0 50%;
+  padding: 20px 40px 20px 20px;
+  box-sizing: border-box;
+}
+
+/* Right media column */
+.transformation-cards .transformation-cards-media {
+  flex: 0 0 50%;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.transformation-cards .transformation-cards-media picture {
+  display: block;
+  line-height: 0;
+}
+
+.transformation-cards .transformation-cards-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* Heading overrides — fight global serif/bold styles */
+.transformation-cards h2 {
+  font-family: var(--tc-font-family);
+  font-size: var(--tc-heading-size);
+  font-weight: var(--tc-heading-weight);
+  line-height: var(--tc-heading-line-height);
+  font-style: normal;
+  color: var(--tc-text-color);
+  margin-top: 0;
+  margin-bottom: 0.25em;
+}
+
+/* CTA wrapper */
+.transformation-cards .transformation-cards-cta {
+  margin-top: 2em;
+  margin-bottom: 0;
+}
+
+/* Button styling — outlined, square corners, with arrow */
+.transformation-cards .transformation-cards-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--tc-text-color);
+  font-family: var(--tc-font-family);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  text-transform: none;
+  border: 1px solid var(--tc-button-border-color);
+  border-radius: var(--tc-button-radius);
+  background: transparent;
+  padding: var(--tc-button-padding);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.transformation-cards .transformation-cards-button:hover {
+  background-color: var(--tc-text-color);
+  color: #fff;
+  text-decoration: none;
+}
+
+.transformation-cards .transformation-cards-arrow {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+  position: absolute;
+  right: 15px;
+}
+
+/* Override global link styles */
+.transformation-cards a:any-link {
+  color: var(--tc-text-color);
+  text-decoration: none;
+}
+
+/* Override global button styles */
+.transformation-cards a.button:any-link {
+  border-radius: var(--tc-button-radius);
+  background: transparent;
+  border-color: var(--tc-button-border-color);
+  color: var(--tc-text-color);
+  padding: var(--tc-button-padding);
+  font-weight: 700;
+  font-size: 14px;
+  position: relative;
+}
+
+.transformation-cards a.button.primary:any-link {
+  background: transparent;
+  border-color: var(--tc-button-border-color);
+  color: var(--tc-text-color);
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 899px) {
+  .transformation-cards .transformation-cards-row {
+    flex-direction: column;
+  }
+
+  .transformation-cards .transformation-cards-text,
+  .transformation-cards .transformation-cards-media {
+    flex: 1 1 100%;
+    padding: 0 20px;
+  }
+}

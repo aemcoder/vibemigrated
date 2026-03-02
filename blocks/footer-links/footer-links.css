@@ -1,0 +1,226 @@
+/* Footer Links Block - AstraZeneca footer navigation */
+.footer-links {
+  --fl-bg: #2d2d2d;
+  --fl-text: #fff;
+  --fl-heading-size: 23px;
+  --fl-heading-weight: 400;
+  --fl-heading-line-height: 30px;
+  --fl-body-size: 16px;
+  --fl-body-line-height: 20px;
+  --fl-meta-size: 10px;
+  --fl-meta-line-height: 13px;
+  --fl-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --fl-link-gap: 8px;
+
+  background-color: var(--fl-bg);
+  color: var(--fl-text);
+  font-family: var(--fl-font-family);
+  font-size: var(--fl-body-size);
+  line-height: var(--fl-body-line-height);
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+/* Row layout — 4 columns */
+.footer-links .footer-links-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0;
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Column base */
+.footer-links .footer-links-col {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Column 1 (sites) takes ~25% */
+.footer-links .footer-links-col--sites {
+  flex: 0 0 25%;
+  padding-right: 40px;
+}
+
+/* Column 2 (resources) takes ~25% */
+.footer-links .footer-links-col--resources {
+  flex: 0 0 25%;
+  padding-right: 20px;
+}
+
+/* Column 3 (quick links) takes ~25% */
+.footer-links .footer-links-col--quick {
+  flex: 0 0 25%;
+  padding-right: 20px;
+}
+
+/* Column 4 (social) takes remaining */
+.footer-links .footer-links-col--social {
+  flex: 1 1 auto;
+}
+
+/* Hide social heading visually (source shows icons only) */
+.footer-links .footer-links-col--social h3 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Override global heading styles */
+.footer-links h1,
+.footer-links h2,
+.footer-links h3,
+.footer-links h4,
+.footer-links h5,
+.footer-links h6 {
+  font-family: var(--fl-font-family);
+  font-size: var(--fl-heading-size);
+  font-weight: var(--fl-heading-weight);
+  line-height: var(--fl-heading-line-height);
+  color: var(--fl-text);
+  margin: 0 0 8px 0;
+  font-style: normal;
+}
+
+/* Heading links inherit heading styles */
+.footer-links h3 a:any-link {
+  font-size: inherit;
+  font-weight: inherit;
+  font-family: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+/* Override global link styles */
+.footer-links a:any-link {
+  color: var(--fl-text);
+  text-decoration: none;
+  font-family: var(--fl-font-family);
+  font-size: var(--fl-body-size);
+  line-height: var(--fl-body-line-height);
+  overflow-wrap: normal;
+}
+
+.footer-links a:hover {
+  color: var(--fl-text);
+  text-decoration: underline;
+}
+
+/* Override global list styles */
+.footer-links ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links li {
+  margin: 0;
+  padding: 2px 0;
+  line-height: var(--fl-body-line-height);
+}
+
+/* Override global paragraph styles */
+.footer-links p {
+  font-size: var(--fl-meta-size);
+  line-height: var(--fl-meta-line-height);
+  color: var(--fl-text);
+  margin: 10px 0;
+}
+
+/* Separator between description and metadata in column 1 */
+.footer-links .footer-links-col--sites p:first-of-type {
+  font-size: 14px;
+  line-height: 19px;
+  margin-top: 6px;
+  margin-bottom: 12px;
+}
+
+.footer-links .footer-links-col--sites hr {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  margin: 16px 0;
+}
+
+/* Social media column */
+.footer-links .footer-links-col--social ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-links .footer-links-col--social li {
+  padding: 0;
+}
+
+.footer-links .social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--fl-text);
+  border-radius: 50%;
+  font-size: 0;
+  transition: background-color 0.2s;
+}
+
+.footer-links .social-link::before {
+  font-size: 18px;
+  color: var(--fl-text);
+}
+
+.footer-links .social-link:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  text-decoration: none;
+}
+
+/* Social icon text labels (positioned for screen readers, visible as icon fallback) */
+.footer-links .social-link {
+  font-size: 13px;
+  text-align: center;
+  line-height: 40px;
+  letter-spacing: -0.5px;
+  overflow: hidden;
+}
+
+/* Responsive */
+@media (max-width: 899px) {
+  .footer-links .footer-links-row {
+    flex-wrap: wrap;
+  }
+
+  .footer-links .footer-links-col {
+    flex: 0 0 50%;
+    padding-right: 0;
+    margin-bottom: 24px;
+  }
+
+  .footer-links .footer-links-col--sites,
+  .footer-links .footer-links-col--resources,
+  .footer-links .footer-links-col--quick {
+    flex: 0 0 50%;
+    padding-right: 20px;
+  }
+
+  .footer-links .footer-links-col--social {
+    flex: 0 0 100%;
+  }
+}
+
+@media (max-width: 599px) {
+  .footer-links .footer-links-col,
+  .footer-links .footer-links-col--sites,
+  .footer-links .footer-links-col--resources,
+  .footer-links .footer-links-col--quick,
+  .footer-links .footer-links-col--social {
+    flex: 0 0 100%;
+    padding-right: 0;
+  }
+}
