@@ -1,47 +1,39 @@
 @font-face {
-  font-family: lexia;
-  src: url('/fonts/lexia-400-normal.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: lexia;
-  src: url('/fonts/lexia-400-italic.woff2') format('woff2');
+  font-family: Roboto;
+  src: url('/fonts/roboto-400-italic.woff2') format('woff2');
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 
 @font-face {
-  font-family: lexia;
-  src: url('/fonts/lexia-700-italic.woff2') format('woff2');
+  font-family: Roboto;
+  src: url('/fonts/roboto-700-italic.woff2') format('woff2');
   font-weight: 700;
   font-style: italic;
   font-display: swap;
 }
 
 @font-face {
-  font-family: lexia;
-  src: url('/fonts/lexia-200-normal.woff2') format('woff2');
-  font-weight: 200;
+  font-family: Roboto;
+  src: url('/fonts/roboto-400-normal.woff2') format('woff2');
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: lexia;
-  src: url('/fonts/lexia-300-normal.woff2') format('woff2');
-  font-weight: 300;
+  font-family: Roboto;
+  src: url('/fonts/roboto-500-normal.woff2') format('woff2');
+  font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: lexia;
-  src: url('/fonts/lexia-300-italic.woff2') format('woff2');
-  font-weight: 300;
-  font-style: italic;
+  font-family: Roboto;
+  src: url('/fonts/roboto-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
   font-display: swap;
 }
