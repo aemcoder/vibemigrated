@@ -16,17 +16,17 @@
   --text-color: #131313;
   --link-color: #3b63fb;
   --link-hover-color: #1d3ecf;
-  --body-font-family: "Roboto","Roboto Fallback","sans-serif";
-  --heading-font-family: "Roboto Slab","serif";
+  --body-font-family: "Arial","Helvetica","sans-serif";
+  --heading-font-family: "lexia","lexia Fallback","Times","Times New Roman","serif";
   --body-font-size-m: 22px;
   --body-font-size-s: 19px;
   --body-font-size-xs: 17px;
-  --heading-font-size-xxl: 30px;
-  --heading-font-size-xl: 24px;
-  --heading-font-size-l: 20px;
-  --heading-font-size-m: 14px;
-  --heading-font-size-s: 10px;
-  --heading-font-size-xs: 14px;
+  --heading-font-size-xxl: 42px;
+  --heading-font-size-xl: 23px;
+  --heading-font-size-l: 23px;
+  --heading-font-size-m: 16px;
+  --heading-font-size-s: 13.28px;
+  --heading-font-size-xs: 10.72px;
   --nav-height: 64px;
 }
 /* fallback fonts */@media (width>=900px) {
@@ -35,11 +35,11 @@
     --body-font-size-s: 16px;
     --body-font-size-xs: 14px;
     --heading-font-size-xxl: 42px;
-    --heading-font-size-xl: 30px;
-    --heading-font-size-l: 26px;
-    --heading-font-size-m: 14px;
-    --heading-font-size-s: 10px;
-    --heading-font-size-xs: 14px;
+    --heading-font-size-xl: 23px;
+    --heading-font-size-l: 23px;
+    --heading-font-size-m: 16px;
+    --heading-font-size-s: 13.28px;
+    --heading-font-size-xs: 10.72px;
   }
 }
 
