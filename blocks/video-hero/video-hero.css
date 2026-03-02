@@ -1,0 +1,121 @@
+/* Video Hero Block
+ * Two-column hero: text content left, video/image right
+ * Based on AstraZeneca homepage hero component
+ */
+
+.video-hero {
+  --video-hero-bg: #ffffff;
+  --video-hero-text: #3c4242;
+  --video-hero-heading-size: 23px;
+  --video-hero-heading-weight: 600;
+  --video-hero-heading-line-height: 1.25;
+  --video-hero-btn-border-color: #3c4242;
+  --video-hero-btn-text-color: #3c4242;
+  --video-hero-btn-padding: 15px 45px 15px 15px;
+  --video-hero-btn-radius: 2px;
+  --video-hero-border-bottom-color: #830051;
+
+  background-color: var(--video-hero-bg);
+  padding: 0;
+  margin: 0;
+  border-bottom: 3px solid var(--video-hero-border-bottom-color);
+}
+
+/* Row container — side by side layout */
+.video-hero > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 32px;
+  gap: 40px;
+}
+
+/* Text content column — left side */
+.video-hero .video-hero-content {
+  flex: 1 1 45%;
+  min-width: 280px;
+  order: -1;
+}
+
+/* Image/video column — right side */
+.video-hero .video-hero-image {
+  flex: 1 1 45%;
+  min-width: 280px;
+}
+
+.video-hero .video-hero-image picture {
+  display: block;
+  line-height: 0;
+}
+
+.video-hero .video-hero-image img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+/* Heading styles — override global serif heading */
+.video-hero h2 {
+  font-family: var(--heading-font-family);
+  font-size: var(--video-hero-heading-size);
+  font-weight: var(--video-hero-heading-weight);
+  line-height: var(--video-hero-heading-line-height);
+  color: var(--video-hero-text);
+  margin-top: 0;
+  margin-bottom: 0.5em;
+  font-style: normal;
+}
+
+/* CTA Button — outlined style with arrow */
+.video-hero a.button:any-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--video-hero-btn-text-color);
+  border: 1px solid var(--video-hero-btn-border-color);
+  border-radius: var(--video-hero-btn-radius);
+  padding: var(--video-hero-btn-padding);
+  background-color: transparent;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 400;
+  text-decoration: none;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+
+.video-hero a.button::after {
+  content: '›';
+  font-size: 1.4em;
+  line-height: 1;
+}
+
+.video-hero a.button:hover {
+  background-color: var(--video-hero-btn-border-color);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* Button wrapper paragraph spacing */
+.video-hero p.button-wrapper {
+  margin-top: 2em;
+  margin-bottom: 0;
+}
+
+/* Responsive: stack on smaller screens */
+@media (max-width: 899px) {
+  .video-hero > div {
+    flex-direction: column;
+    padding: 24px 16px;
+  }
+
+  .video-hero .video-hero-content,
+  .video-hero .video-hero-image {
+    flex: 1 1 100%;
+  }
+}

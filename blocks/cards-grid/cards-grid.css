@@ -1,0 +1,349 @@
+/* Cards Grid Block — AstraZeneca homepage grid migration */
+
+/* Reset section wrapper for full-width grid */
+.cards-grid-wrapper {
+  padding: 0 !important;
+  max-width: 1280px !important;
+  margin: 0 auto;
+}
+
+.cards-grid {
+  --cg-gap: 6px;
+  --cg-navy: #0d1f3c;
+  --cg-white: #ffffff;
+  --cg-text-dark: #3c4242;
+  --cg-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --cg-quote-gold: #d4a843;
+  --cg-overlay-gradient: linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.25) 45%, transparent 100%);
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--cg-gap);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0;
+  font-family: var(--cg-font);
+  font-size: 16px;
+  line-height: 1.25;
+  color: rgb(0, 0, 0);
+}
+
+/* ========== Global overrides ========== */
+
+.cards-grid h2,
+.cards-grid h3 {
+  font-family: var(--cg-font) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.cards-grid a:any-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cards-grid p.button-wrapper {
+  margin: 0;
+}
+
+.cards-grid a.button:any-link {
+  all: unset;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+
+.cards-grid p,
+.cards-grid blockquote {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* ========== Card base ========== */
+
+.cards-grid .card {
+  position: relative;
+  overflow: hidden;
+  min-height: 280px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+}
+
+/* Wide cards: 1st (CEO Quote) and 6th (Sustainability) span 2 columns */
+.cards-grid .card:nth-child(1),
+.cards-grid .card:nth-child(6) {
+  grid-column: span 2;
+}
+
+/* Row 1 cards taller */
+.cards-grid .card:nth-child(1),
+.cards-grid .card:nth-child(2) {
+  min-height: 440px;
+}
+
+/* Row 2 cards */
+.cards-grid .card:nth-child(3),
+.cards-grid .card:nth-child(4),
+.cards-grid .card:nth-child(5) {
+  min-height: 390px;
+}
+
+/* Row 3 cards */
+.cards-grid .card:nth-child(6),
+.cards-grid .card:nth-child(7) {
+  min-height: 330px;
+}
+
+/* ========== QUOTE CARD (CEO) ========== */
+
+.cards-grid .card-quote {
+  display: flex;
+  flex-direction: row;
+  background-color: #d8d8d0;
+  background-image: url(./images/1a70ee7f8f4c6426931ca32bd4d6c814.jpg);
+  background-size: cover;
+  background-position: left center;
+}
+
+.cards-grid .card-quote .card-image {
+  flex: 0 0 38%;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.cards-grid .card-quote .card-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cards-grid .card-quote .card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cards-grid .card-quote .card-content {
+  flex: 1;
+  padding: 30px 28px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  color: var(--cg-text-dark);
+  background-color: transparent;
+  position: relative;
+  z-index: 1;
+}
+
+/* "We have" label above stats */
+.cards-grid .card-stats .card-content > p:first-child {
+  font-size: 16px;
+  margin-bottom: 0;
+}
+
+/* Semi-transparent white backdrop behind quote text */
+.cards-grid .card-quote .card-content::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.88);
+  z-index: -1;
+}
+
+/* Golden quotation marks */
+.cards-grid .card-quote .card-content::before {
+  content: "\201C\201C";
+  display: block;
+  font-size: 40px;
+  color: var(--cg-quote-gold);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1;
+  letter-spacing: -4px;
+  margin-bottom: 4px;
+}
+
+.cards-grid .card-quote .card-content em {
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--cg-text-dark);
+  font-family: var(--cg-font);
+  display: block;
+}
+
+.cards-grid .card-quote .card-content p {
+  font-family: var(--cg-font);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--cg-text-dark);
+  margin: 0;
+  font-style: normal;
+  font-weight: 400;
+}
+
+/* Citation text slightly smaller */
+.cards-grid .card-quote .card-content > p:nth-child(2) {
+  font-size: 11px;
+  color: #666;
+  margin-top: 8px;
+}
+
+/* CTA button */
+.cards-grid .card-quote .card-content > p:last-child {
+  margin-top: 16px;
+}
+
+.cards-grid .card-quote .card-content > p:last-child a,
+.cards-grid .card-quote .card-content > p:last-child a.button {
+  all: unset;
+  cursor: pointer;
+  display: inline-block;
+  padding: 10px 40px 10px 14px;
+  border: 1px solid var(--cg-text-dark);
+  color: var(--cg-text-dark);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: var(--cg-font);
+  position: relative;
+  border-radius: 2px;
+  background: transparent;
+  line-height: 1.3;
+  box-sizing: border-box;
+}
+
+.cards-grid .card-quote .card-content > p:last-child a::after {
+  content: "\203A";
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+}
+
+/* ========== STATS CARD (Pipeline) ========== */
+
+.cards-grid .card-stats {
+  background-color: var(--cg-navy);
+  color: var(--cg-white);
+  display: flex;
+  align-items: flex-start;
+}
+
+.cards-grid .card-stats .card-content {
+  padding: 28px 24px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.cards-grid .card-stats .card-content p {
+  font-family: var(--cg-font);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--cg-white);
+  margin: 0 0 2px;
+}
+
+.cards-grid .card-stats .card-content h2 {
+  font-family: var(--cg-font) !important;
+  font-size: 86px !important;
+  font-weight: 300 !important;
+  font-style: normal !important;
+  line-height: 1;
+  color: var(--cg-white);
+  margin: 4px 0;
+}
+
+/* "View pipeline" link */
+.cards-grid .card-stats .card-content > p:last-child {
+  margin-top: 8px;
+}
+
+.cards-grid .card-stats .card-content > p:last-child a,
+.cards-grid .card-stats .card-content > p:last-child a.button {
+  all: unset;
+  cursor: pointer;
+  color: var(--cg-white);
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  font-family: var(--cg-font);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cards-grid .card-stats .card-content > p:last-child a::after {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--cg-white);
+  border-radius: 50%;
+}
+
+/* ========== OVERLAY CARDS ========== */
+
+.cards-grid .card-overlay {
+  display: flex;
+  align-items: flex-end;
+  background-size: cover;
+  background-position: center;
+}
+
+.cards-grid .card-overlay .card-content {
+  width: 100%;
+  padding: 20px;
+  background: var(--cg-overlay-gradient);
+  color: var(--cg-white);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cards-grid .card-overlay .card-content p {
+  font-family: var(--cg-font);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--cg-white);
+  margin: 0;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.cards-grid .card-overlay .card-content h2 {
+  font-family: var(--cg-font) !important;
+  font-size: 23px !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  color: var(--cg-white);
+  margin: 0 0 4px;
+  line-height: 1.3;
+}
+
+.cards-grid .card-overlay .card-content a,
+.cards-grid .card-overlay .card-content a.button {
+  all: unset;
+  cursor: pointer;
+  color: var(--cg-white);
+  text-decoration: none;
+  font-weight: 400;
+  font-family: var(--cg-font);
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cards-grid .card-overlay .card-content a::after {
+  content: "\203A";
+  font-size: 20px;
+}

@@ -1,37 +1,181 @@
-.hero-container .hero-wrapper {
-  max-width: unset;
-  padding: 0;
+/* Hero Block - AstraZeneca style */
+.hero-wrapper {
+  max-width: unset !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100vw !important;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.hero-container {
+  max-width: unset !important;
+  padding: 0 !important;
+  margin: 0 !important;
 }
 
 .hero {
+  --hero-text-color: #ffffff;
+  --hero-bg-fallback: #1a1a2e;
+  --hero-heading-size: 42px;
+  --hero-heading-weight: 300;
+  --hero-heading-line-height: 48px;
+  --hero-body-size: 16px;
+  --hero-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --hero-min-height: 410px;
+  --hero-cta-border-radius: 2px;
+
   position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
-}
-
-.hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
-}
-
-.hero picture {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  object-fit: cover;
+  display: flex;
+  align-items: flex-start;
+  min-height: var(--hero-min-height);
+  background-color: var(--hero-bg-fallback);
+  color: var(--hero-text-color);
+  font-family: var(--hero-font-family);
+  font-size: var(--hero-body-size);
+  line-height: 20px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
   box-sizing: border-box;
 }
 
-.hero img {
+/* Background image via picture element */
+.hero > picture {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero > picture img {
   object-fit: cover;
   width: 100%;
   height: 100%;
 }
 
-@media (width >= 900px) {
+/* Dark gradient overlay for text readability */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(10, 10, 30, 0.55) 0%,
+    rgba(10, 10, 30, 0.25) 40%,
+    transparent 70%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Content area */
+.hero > div {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 80px 40px 40px;
+  box-sizing: border-box;
+}
+
+.hero .hero-content {
+  max-width: 480px;
+}
+
+/* Heading overrides - override global serif/italic/dark styles */
+.hero h1,
+.hero h2,
+.hero h3,
+.hero h4,
+.hero h5,
+.hero h6 {
+  font-family: var(--hero-font-family);
+  font-style: normal;
+  color: var(--hero-text-color);
+  margin: 0;
+}
+
+.hero h1 {
+  font-size: var(--hero-heading-size);
+  font-weight: var(--hero-heading-weight);
+  line-height: var(--hero-heading-line-height);
+  margin: 0 0 10px;
+  letter-spacing: normal;
+}
+
+/* Body text / strapline */
+.hero p {
+  font-family: var(--hero-font-family);
+  font-size: var(--hero-body-size);
+  color: var(--hero-text-color);
+  margin: 0 0 8px;
+  line-height: 20px;
+}
+
+/* CTA Button */
+.hero .hero-cta-wrapper,
+.hero .button-container {
+  margin-top: 16px;
+  padding: 0;
+}
+
+.hero a.hero-cta {
+  display: inline-block;
+  color: var(--hero-text-color);
+  background: transparent;
+  border: 1px solid var(--hero-text-color);
+  border-radius: var(--hero-cta-border-radius);
+  padding: 13px 45px 13px 15px;
+  font-family: var(--hero-font-family);
+  font-size: 14px;
+  font-style: italic;
+  font-weight: 400;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  position: relative;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.hero a.hero-cta::after {
+  content: '›';
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.hero a.hero-cta:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--hero-text-color);
+  text-decoration: none;
+}
+
+/* Override global link styles within hero */
+.hero a {
+  color: var(--hero-text-color);
+  text-decoration: none;
+}
+
+.hero a:hover {
+  color: rgb(200, 200, 200);
+}
+
+@media (width <= 768px) {
   .hero {
-    padding: 40px 32px;
+    --hero-min-height: 300px;
+    --hero-heading-size: 28px;
+    --hero-heading-line-height: 34px;
+  }
+
+  .hero > div {
+    padding: 32px 20px;
   }
 }
