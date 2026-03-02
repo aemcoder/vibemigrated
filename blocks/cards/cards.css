@@ -1,27 +1,278 @@
+/* Cards Block — AstraZeneca Featured Stories */
+.cards {
+  --cards-text-color: #3c4242;
+  --cards-category-color: #830051;
+  --cards-cta-bg: #830051;
+  --cards-cta-color: #fff;
+  --cards-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  padding: 0;
+  margin: 0 auto;
+  max-width: 1200px;
+  font-family: var(--cards-font-family);
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--cards-text-color);
+}
+
+/* Override EDS global heading/link styles */
+.cards h2,
+.cards h3,
+.cards p,
+.cards span,
+.cards a {
+  font-family: var(--cards-font-family);
+  font-style: normal;
+  color: var(--cards-text-color);
+}
+
+.cards a:hover {
+  text-decoration: none;
+}
+
+/* Prevent EDS button decoration on links */
+.cards a.button,
+.cards .button-container a {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  color: var(--cards-text-color);
+  font-size: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+}
+
+.cards p.button-container {
+  display: contents;
+}
+
+/* Grid Layout */
 .cards > ul {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  grid-template-rows: auto auto auto;
+  gap: 0 40px;
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(257px, 1fr));
-  gap: 24px;
 }
 
+/* Remove default card borders */
 .cards > ul > li {
-  border: 1px solid #dadada;
-  background-color: var(--background-color);
+  border: none;
+  background: none;
 }
 
-.cards .cards-card-body {
-  margin: 16px;
+/* ===========================
+   Featured Card (Left Column)
+   =========================== */
+.cards > ul > li.cards-card-featured {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  display: flex;
+  flex-direction: column;
 }
 
-.cards .cards-card-image {
+.cards > ul > li.cards-card-featured .cards-card-image {
+  width: 100%;
+  margin-bottom: 16px;
   line-height: 0;
 }
 
-.cards > ul > li img {
+.cards > ul > li.cards-card-featured .cards-card-image picture {
+  display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+}
+
+.cards > ul > li.cards-card-featured .cards-card-image img {
+  width: 100%;
+  height: auto;
+  display: block;
   object-fit: cover;
+  aspect-ratio: 16 / 9;
+  min-height: 300px;
+}
+
+.cards > ul > li.cards-card-featured .cards-card-body {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.cards > ul > li.cards-card-featured .cards-card-body .cards-card-label,
+.cards > ul > li.cards-card-featured .cards-card-body .cards-card-label strong {
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.3;
+  margin: 0 0 15px;
+  color: var(--cards-text-color);
+}
+
+.cards > ul > li.cards-card-featured .cards-card-body h2 {
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1.3;
+  margin: 0 0 5px;
+}
+
+.cards > ul > li.cards-card-featured .cards-card-body h2 a {
+  color: var(--cards-text-color);
+  text-decoration: none;
+}
+
+.cards > ul > li.cards-card-featured .cards-card-body h2 a:hover {
+  text-decoration: underline;
+}
+
+.cards > ul > li.cards-card-featured .cards-card-body p:last-child,
+.cards > ul > li.cards-card-featured .cards-card-body p:last-child em,
+.cards > ul > li.cards-card-featured .cards-card-body p:last-child em a,
+.cards > ul > li.cards-card-featured .cards-card-body p:last-child a,
+.cards > ul > li.cards-card-featured .cards-card-body p:last-child a.button {
+  color: var(--cards-category-color);
+  text-decoration: none;
+  font-style: normal;
+  font-size: 16px;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* ===========================
+   Side Cards (Right Column)
+   =========================== */
+.cards > ul > li:not(.cards-card-featured):not(.cards-card-cta) {
+  grid-column: 2;
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  align-items: flex-start;
+  padding-bottom: 20px;
+}
+
+.cards > ul > li:not(.cards-card-featured):not(.cards-card-cta) .cards-card-image {
+  flex: 0 0 40%;
+  max-width: 40%;
+  line-height: 0;
+}
+
+.cards > ul > li:not(.cards-card-featured):not(.cards-card-cta) .cards-card-image picture {
+  display: block;
+  width: 100%;
+}
+
+.cards > ul > li:not(.cards-card-featured):not(.cards-card-cta) .cards-card-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 900 / 500;
+}
+
+.cards > ul > li:not(.cards-card-featured):not(.cards-card-cta) .cards-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.cards > ul > li:not(.cards-card-featured):not(.cards-card-cta) .cards-card-body .cards-card-label,
+.cards > ul > li:not(.cards-card-featured):not(.cards-card-cta) .cards-card-body .cards-card-label strong {
+  font-size: 28px;
+  font-weight: 400 !important;
+  line-height: 1.3;
+  margin: 0 0 12px;
+  color: var(--cards-text-color);
+}
+
+.cards > ul > li:not(.cards-card-featured):not(.cards-card-cta) .cards-card-body h2 {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.4;
+  margin: 0 0 5px;
+}
+
+.cards > ul > li:not(.cards-card-featured):not(.cards-card-cta) .cards-card-body h2 a {
+  color: var(--cards-text-color);
+  text-decoration: none;
+}
+
+.cards > ul > li:not(.cards-card-featured):not(.cards-card-cta) .cards-card-body p:last-child,
+.cards > ul > li:not(.cards-card-featured):not(.cards-card-cta) .cards-card-body p:last-child em,
+.cards > ul > li:not(.cards-card-featured):not(.cards-card-cta) .cards-card-body p:last-child em a,
+.cards > ul > li:not(.cards-card-featured):not(.cards-card-cta) .cards-card-body p:last-child a,
+.cards > ul > li:not(.cards-card-featured):not(.cards-card-cta) .cards-card-body p:last-child a.button {
+  color: var(--cards-category-color);
+  text-decoration: none;
+  font-style: normal;
+  font-size: 14px;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* ===========================
+   CTA Button Row
+   =========================== */
+.cards > ul > li.cards-card-cta {
+  grid-column: 2;
+  margin-top: 4px;
+}
+
+.cards > ul > li.cards-card-cta .cards-card-body {
+  display: flex;
+  margin: 0;
+}
+
+.cards > ul > li.cards-card-cta .cards-card-body p {
+  margin: 0;
+}
+
+.cards > ul > li.cards-card-cta .cards-card-body p strong a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--cards-cta-bg);
+  color: var(--cards-cta-color);
+  padding: 14px 28px;
+  font-size: 16px;
+  font-weight: 400;
+  text-decoration: none;
+  border-radius: 0;
+  font-family: var(--cards-font-family);
+  transition: background-color 0.2s ease;
+}
+
+.cards > ul > li.cards-card-cta .cards-card-body p strong a::after {
+  content: "›";
+  font-size: 20px;
+  line-height: 1;
+}
+
+.cards > ul > li.cards-card-cta .cards-card-body p strong a:hover {
+  background-color: #6a0042;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* ===========================
+   Mobile Responsive
+   =========================== */
+@media (max-width: 768px) {
+  .cards > ul {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .cards > ul > li.cards-card-featured {
+    grid-row: auto;
+  }
+
+  .cards > ul > li:not(.cards-card-featured):not(.cards-card-cta) {
+    flex-direction: row;
+    gap: 16px;
+  }
 }
