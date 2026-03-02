@@ -1,0 +1,150 @@
+/* Competitive Advantage Block */
+.competitive-advantage {
+  --ca-text-color: #000;
+  --ca-bg-color: transparent;
+  --ca-font-family: var(--body-font-family, 'Roboto', sans-serif);
+  --ca-font-size: 14px;
+  --ca-line-height: 1.7;
+  --ca-link-color: #000;
+  --ca-gap: 0;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ca-gap);
+  background-color: var(--ca-bg-color);
+  color: var(--ca-text-color);
+  font-family: var(--ca-font-family);
+  font-size: var(--ca-font-size);
+  line-height: var(--ca-line-height);
+  padding: 0;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* Card row */
+.competitive-advantage .competitive-advantage-card {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 calc(50% - 0px);
+  min-width: 280px;
+  box-sizing: border-box;
+}
+
+/* Image column */
+.competitive-advantage .competitive-advantage-image {
+  width: 100%;
+  overflow: hidden;
+}
+
+.competitive-advantage .competitive-advantage-image picture {
+  display: block;
+  width: 100%;
+  line-height: 0;
+}
+
+.competitive-advantage .competitive-advantage-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 680 / 300;
+}
+
+/* Content column */
+.competitive-advantage .competitive-advantage-content {
+  text-align: center;
+  padding: 20px 30px 10px;
+  box-sizing: border-box;
+}
+
+.competitive-advantage .competitive-advantage-content p {
+  font-family: var(--ca-font-family);
+  font-size: var(--ca-font-size);
+  font-weight: 400;
+  line-height: var(--ca-line-height);
+  color: var(--ca-text-color);
+  margin: 0 0 21px;
+}
+
+.competitive-advantage .competitive-advantage-content p strong {
+  font-weight: 700;
+}
+
+/* CTA link */
+.competitive-advantage .competitive-advantage-cta {
+  margin-top: 10px;
+}
+
+.competitive-advantage .competitive-advantage-cta a:any-link {
+  color: var(--ca-link-color);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: var(--ca-font-size);
+  font-family: var(--ca-font-family);
+}
+
+.competitive-advantage .competitive-advantage-cta a::after {
+  content: " \203A";
+  font-weight: 400;
+  margin-left: 2px;
+}
+
+.competitive-advantage .competitive-advantage-cta a:hover {
+  color: var(--ca-link-color);
+  text-decoration: underline;
+}
+
+/* Override EDS global link styles */
+.competitive-advantage a:any-link {
+  color: var(--ca-link-color);
+  text-decoration: none;
+}
+
+.competitive-advantage a:hover {
+  color: var(--ca-link-color);
+  text-decoration: underline;
+}
+
+/* Override EDS global heading styles (if headings are ever added) */
+.competitive-advantage h1,
+.competitive-advantage h2,
+.competitive-advantage h3,
+.competitive-advantage h4,
+.competitive-advantage h5,
+.competitive-advantage h6 {
+  font-family: var(--ca-font-family);
+  font-style: normal;
+  font-weight: 400;
+}
+
+/* Override EDS button wrapper styles */
+.competitive-advantage p.button-wrapper {
+  margin: 10px 0;
+}
+
+.competitive-advantage p.button-wrapper a.button {
+  all: unset;
+  color: var(--ca-link-color);
+  font-weight: 700;
+  font-size: var(--ca-font-size);
+  font-family: var(--ca-font-family);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.competitive-advantage p.button-wrapper a.button::after {
+  content: " \203A";
+  font-weight: 400;
+  margin-left: 2px;
+}
+
+.competitive-advantage p.button-wrapper a.button:hover {
+  text-decoration: underline;
+}
+
+/* Responsive: stack on smaller screens */
+@media (max-width: 899px) {
+  .competitive-advantage .competitive-advantage-card {
+    flex: 1 1 100%;
+  }
+}

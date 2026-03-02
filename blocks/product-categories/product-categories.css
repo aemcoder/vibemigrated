@@ -1,0 +1,140 @@
+/* Product Categories Block — Grace.com Product Grid */
+
+.product-categories {
+  --pc-bg: transparent;
+  --pc-text: #000;
+  --pc-title-color: #2e7d32;
+  --pc-title-size: 14px;
+  --pc-desc-size: 10px;
+  --pc-font-family: Roboto, var(--body-font-family, sans-serif);
+  --pc-title-weight: 400;
+  --pc-line-height: 1.7;
+  --pc-gap: 16px;
+
+  background: var(--pc-bg);
+  color: var(--pc-text);
+  font-family: var(--pc-font-family);
+  font-size: 14px;
+  padding: 0;
+  margin: 0 auto;
+  max-width: 1200px;
+}
+
+.product-categories ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--pc-gap);
+}
+
+.product-categories ul li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+
+/* Card image */
+.product-categories .product-categories-card-image {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.product-categories .product-categories-card-image picture {
+  display: block;
+  width: 100%;
+  line-height: 0;
+}
+
+.product-categories .product-categories-card-image picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 10 / 7;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+/* Card body */
+.product-categories .product-categories-card-body {
+  padding: 24px 0 0;
+  text-align: center;
+  width: 100%;
+}
+
+/* Title link — green, no underline */
+.product-categories .product-categories-card-body p:first-child {
+  margin: 0 0 8px;
+}
+
+.product-categories .product-categories-card-body p:first-child a {
+  color: var(--pc-title-color);
+  text-decoration: none;
+  font-family: var(--pc-font-family);
+  font-size: var(--pc-title-size);
+  font-weight: var(--pc-title-weight);
+  font-style: normal;
+  line-height: 1.4;
+}
+
+.product-categories .product-categories-card-body p:first-child a:hover {
+  color: var(--pc-title-color);
+  text-decoration: none;
+}
+
+/* Description */
+.product-categories .product-categories-card-body p:last-child {
+  margin: 0;
+  font-family: var(--pc-font-family);
+  font-size: var(--pc-desc-size);
+  font-weight: 400;
+  font-style: normal;
+  line-height: var(--pc-line-height);
+  color: var(--pc-text);
+}
+
+/* Override global heading/link styles */
+.product-categories h1,
+.product-categories h2,
+.product-categories h3,
+.product-categories h4,
+.product-categories h5,
+.product-categories h6 {
+  font-family: var(--pc-font-family);
+  font-weight: 400;
+  font-style: normal;
+  margin: 0;
+}
+
+.product-categories a:any-link {
+  color: var(--pc-title-color);
+  text-decoration: none;
+}
+
+.product-categories a:hover {
+  color: var(--pc-title-color);
+  text-decoration: none;
+}
+
+.product-categories p {
+  margin: 0;
+  font-style: normal;
+}
+
+/* Responsive: 2-column on tablet, 1-column on mobile */
+@media (max-width: 900px) {
+  .product-categories ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .product-categories ul {
+    grid-template-columns: 1fr;
+  }
+}
