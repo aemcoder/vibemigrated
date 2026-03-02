@@ -1,0 +1,155 @@
+/* Insights Cards Block
+ * Layout: 1 featured large card (left) + 3 stacked side cards (right)
+ * Source: grace.com insights section
+ */
+
+.insights-cards {
+  --insights-text-color: #000000;
+  --insights-category-size: var(--heading-font-size-s, 10px);
+  --insights-title-size: 14px;
+  --insights-body-font: var(--body-font-family, 'Roboto', sans-serif);
+  --insights-gap: 0;
+
+  padding: 40px 0 20px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--insights-text-color);
+}
+
+/* Grid: featured left, side cards right */
+.insights-cards .insights-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--insights-gap);
+}
+
+/* Featured card (first/large) */
+.insights-cards .insights-cards-featured {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-right: 30px;
+}
+
+.insights-cards .insights-cards-featured > div:first-child {
+  width: 100%;
+  overflow: hidden;
+}
+
+.insights-cards .insights-cards-featured > div:first-child picture {
+  display: block;
+  width: 100%;
+  line-height: 0;
+}
+
+.insights-cards .insights-cards-featured > div:first-child img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.insights-cards .insights-cards-featured > div:last-child {
+  padding-top: 16px;
+}
+
+/* Side cards container */
+.insights-cards .insights-cards-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Individual side card */
+.insights-cards .insights-cards-side-item {
+  display: grid;
+  grid-template-columns: 1fr 175px;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 28px 0;
+  border-bottom: none;
+}
+
+.insights-cards .insights-cards-side-item:first-child {
+  padding-top: 0;
+}
+
+.insights-cards .insights-cards-side-item:last-child {
+  padding-bottom: 0;
+}
+
+/* Side card: text first, image second (reverse column order) */
+.insights-cards .insights-cards-side-item > div:first-child {
+  order: 2;
+}
+
+.insights-cards .insights-cards-side-item > div:first-child picture {
+  display: block;
+  width: 100%;
+  line-height: 0;
+}
+
+.insights-cards .insights-cards-side-item > div:first-child img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.insights-cards .insights-cards-side-item > div:last-child {
+  order: 1;
+}
+
+/* Typography overrides - fight global styles */
+.insights-cards h5 {
+  font-family: var(--insights-body-font);
+  font-size: var(--insights-category-size);
+  font-weight: 500;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin: 0 0 8px;
+  line-height: 1.4;
+  color: var(--insights-text-color);
+}
+
+.insights-cards p {
+  font-family: var(--insights-body-font);
+  font-size: var(--insights-title-size);
+  line-height: 1.7;
+  margin: 0 0 2px;
+  color: var(--insights-text-color);
+}
+
+.insights-cards a:any-link {
+  color: var(--insights-text-color);
+  text-decoration: none;
+  font-family: var(--insights-body-font);
+}
+
+.insights-cards a:hover {
+  color: var(--insights-text-color);
+  text-decoration: underline;
+}
+
+.insights-cards .read-more a {
+  font-weight: 700;
+  font-size: var(--insights-title-size);
+}
+
+/* Featured card title is larger */
+.insights-cards .insights-cards-featured p {
+  font-size: var(--insights-title-size);
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 899px) {
+  .insights-cards .insights-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .insights-cards .insights-cards-featured {
+    padding-right: 0;
+    margin-bottom: 24px;
+  }
+}

@@ -1,0 +1,126 @@
+/* Footer Links Block */
+.footer-links {
+  --fl-bg: #2b2b2b;
+  --fl-text: #ffffff;
+  --fl-text-light: #e6e7e8;
+  --fl-font: Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --fl-font-size: 14px;
+  --fl-font-size-sm: 12px;
+  --fl-line-height: 1.6;
+  --fl-gap: 18px;
+  --fl-padding-y: 40px;
+  --fl-padding-x: 24px;
+
+  background-color: var(--fl-bg);
+  color: var(--fl-text);
+  font-family: var(--fl-font);
+  font-size: var(--fl-font-size);
+  line-height: var(--fl-line-height);
+  padding: var(--fl-padding-y) var(--fl-padding-x);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--fl-gap);
+}
+
+/* Override global styles */
+.footer-links h1,
+.footer-links h2,
+.footer-links h3,
+.footer-links h4,
+.footer-links h5,
+.footer-links h6 {
+  font-family: var(--fl-font);
+  font-style: normal;
+  font-weight: 400;
+  color: var(--fl-text);
+  margin: 0;
+}
+
+.footer-links p {
+  margin: 0;
+  color: var(--fl-text);
+  font-family: var(--fl-font);
+}
+
+.footer-links a:any-link {
+  color: var(--fl-text);
+  text-decoration: none;
+  font-family: var(--fl-font);
+}
+
+.footer-links a:hover {
+  color: var(--fl-text-light);
+  text-decoration: underline;
+}
+
+/* Row wrappers */
+.footer-links > div {
+  width: 100%;
+  max-width: 1200px;
+}
+
+.footer-links > div > div {
+  display: flex;
+  justify-content: center;
+}
+
+/* Copyright row */
+.footer-links-copyright p {
+  font-size: var(--fl-font-size);
+  font-weight: 400;
+  color: var(--fl-text);
+}
+
+.footer-links-copyright strong {
+  font-weight: 400;
+}
+
+/* Navigation links row */
+.footer-links-nav nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+}
+
+.footer-links-nav nav a {
+  font-size: var(--fl-font-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+/* Trademark row */
+.footer-links-trademark {
+  margin-top: 8px;
+}
+
+.footer-links-trademark p {
+  font-size: var(--fl-font-size-sm);
+  color: var(--fl-text-light);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.footer-links-trademark strong {
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* Logo row */
+.footer-links-logo {
+  margin-top: 8px;
+}
+
+.footer-links-logo img {
+  max-width: 200px;
+  height: auto;
+}
+
+.footer-links-logo p {
+  display: flex;
+  justify-content: center;
+}

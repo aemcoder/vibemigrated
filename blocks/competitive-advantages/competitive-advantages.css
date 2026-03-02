@@ -1,0 +1,147 @@
+/* Allow block to expand beyond default section max-width */
+.competitive-advantages-wrapper {
+  max-width: 1280px;
+  padding: 0;
+}
+
+/* Competitive Advantages Block */
+.competitive-advantages {
+  --card-bg: #ffffff;
+  --card-text: #000000;
+  --card-font-family: var(--body-font-family, Roboto, sans-serif);
+  --card-font-size: 14px;
+  --card-line-height: 1.7;
+  --card-link-color: #000000;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  padding: 0;
+  margin: 0 auto;
+  max-width: 1280px;
+  background: transparent;
+  font-family: var(--card-font-family);
+  font-size: var(--card-font-size);
+  line-height: var(--card-line-height);
+  color: var(--card-text);
+}
+
+/* Card row */
+.competitive-advantages > div.card {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 calc(50% - 40px);
+  min-width: 280px;
+  box-sizing: border-box;
+  padding: 0 20px;
+}
+
+/* Image column */
+.competitive-advantages .card-image {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.competitive-advantages .card-image picture {
+  display: block;
+  width: 100%;
+  line-height: 0;
+}
+
+.competitive-advantages .card-image img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 560 / 247;
+  object-fit: cover;
+  display: block;
+}
+
+/* Body / text column */
+.competitive-advantages .card-body {
+  padding: 0;
+}
+
+/* Override global paragraph styles */
+.competitive-advantages .card-body p {
+  margin-top: 0;
+  margin-bottom: 21px;
+  font-family: var(--card-font-family);
+  font-size: var(--card-font-size);
+  line-height: var(--card-line-height);
+  color: var(--card-text);
+  text-align: center;
+}
+
+/* CTA link styling - override global link/button styles */
+.competitive-advantages .card-body .cta-link {
+  margin-top: 8px;
+  margin-bottom: 0;
+  text-align: center;
+}
+
+
+.competitive-advantages .card-body .cta-link a,
+.competitive-advantages .card-body .cta-link a:any-link {
+  color: var(--card-link-color);
+  text-decoration: none;
+  font-weight: 400;
+  font-size: var(--card-font-size);
+  font-family: var(--card-font-family);
+  display: inline;
+  border: none;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  white-space: normal;
+}
+
+.competitive-advantages .card-body .cta-link a:hover {
+  color: #505050;
+  text-decoration: underline;
+}
+
+/* Override EDS button decoration if applied */
+.competitive-advantages .card-body p.button-wrapper {
+  margin: 8px 0 0;
+}
+
+.competitive-advantages .card-body a.button,
+.competitive-advantages .card-body a.button:any-link {
+  display: inline;
+  border: none;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  color: var(--card-link-color);
+  text-decoration: none;
+  font-weight: 400;
+  font-size: var(--card-font-size);
+  font-family: var(--card-font-family);
+  white-space: normal;
+  text-overflow: unset;
+  overflow: visible;
+}
+
+.competitive-advantages .card-body a.button:hover {
+  color: #505050;
+  text-decoration: underline;
+  background: none;
+  border: none;
+}
+
+/* Override any global heading styles if headings are present */
+.competitive-advantages h2,
+.competitive-advantages h3 {
+  font-family: var(--card-font-family);
+  font-weight: 400;
+  font-style: normal;
+  margin: 0 0 8px;
+}
+
+/* Responsive: stack cards on mobile */
+@media (max-width: 899px) {
+  .competitive-advantages > div.card {
+    flex: 1 1 100%;
+    margin-bottom: 24px;
+  }
+}
