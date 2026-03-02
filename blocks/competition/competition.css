@@ -1,0 +1,113 @@
+/* Competition Section – two-column card layout */
+.competition {
+  --competition-text-color: #000;
+  --competition-bg: #fff;
+  --competition-font-family: Roboto, sans-serif;
+  --competition-font-size: 14px;
+  --competition-line-height: 1.7;
+  --competition-gap: 40px;
+  --competition-img-ratio: 560 / 247;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--competition-gap);
+  background: transparent;
+  color: var(--competition-text-color);
+  font-family: var(--competition-font-family);
+  font-size: var(--competition-font-size);
+  line-height: var(--competition-line-height);
+  padding: 0;
+  max-width: 1280px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Card */
+.competition .competition-card {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Card image */
+.competition .competition-card-image {
+  width: 100%;
+  overflow: hidden;
+}
+
+.competition .competition-card-image picture {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--competition-img-ratio);
+}
+
+.competition .competition-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+/* Card body */
+.competition .competition-card-body {
+  padding: 8px 0 0;
+}
+
+.competition .competition-card-body p {
+  margin-top: 0;
+  margin-bottom: 21px;
+  font-family: var(--competition-font-family);
+  font-size: var(--competition-font-size);
+  line-height: var(--competition-line-height);
+  color: var(--competition-text-color);
+}
+
+.competition .competition-card-body p strong {
+  font-weight: 700;
+}
+
+/* Override EDS button-wrapper styles – keep links as plain text links */
+.competition .competition-card-body p.button-wrapper {
+  margin: 0;
+}
+
+.competition .competition-card-body a.button {
+  display: inline;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  color: var(--competition-text-color);
+  font-family: var(--competition-font-family);
+  font-size: var(--competition-font-size);
+  font-weight: 400;
+  line-height: var(--competition-line-height);
+  text-decoration: underline;
+  white-space: normal;
+  cursor: pointer;
+}
+
+.competition .competition-card-body a.button:hover {
+  color: #333;
+  text-decoration: underline;
+}
+
+/* Plain links (non-button) */
+.competition .competition-card-body a:any-link {
+  color: var(--competition-text-color);
+  text-decoration: underline;
+  font-weight: 400;
+}
+
+.competition .competition-card-body a:any-link:hover {
+  color: #333;
+}
+
+/* Responsive: single column on small screens */
+@media (max-width: 899px) {
+  .competition {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}

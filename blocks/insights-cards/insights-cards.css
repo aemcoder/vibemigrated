@@ -1,0 +1,172 @@
+/* Insights Cards Block — design tokens from grace.com */
+.insights-cards {
+  --insights-text-color: #000;
+  --insights-link-color: #000;
+  --insights-bg: transparent;
+  --insights-font-family: 'Roboto', sans-serif;
+  --insights-category-size: 10px;
+  --insights-category-weight: 500;
+  --insights-title-size: 14px;
+  --insights-title-weight: 400;
+  --insights-line-height: 1.6;
+  --insights-heading-line-height: 1.25;
+  --insights-category-spacing: 1px;
+  --insights-card-gap: 0;
+  --insights-btn-bg: #4a8c2a;
+  --insights-btn-text: #fff;
+
+  background: var(--insights-bg);
+  color: var(--insights-text-color);
+  font-family: var(--insights-font-family);
+  font-size: var(--insights-title-size);
+  line-height: var(--insights-line-height);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Main two-column layout */
+.insights-cards .insights-cards-layout {
+  display: flex;
+  flex-direction: row;
+  gap: 0;
+  align-items: flex-start;
+}
+
+/* Featured card — left column ~50% */
+.insights-cards .insights-card-featured {
+  flex: 0 0 50%;
+  max-width: 50%;
+  display: flex;
+  flex-direction: column;
+}
+
+.insights-cards .insights-card-featured .insights-card-image {
+  width: 100%;
+}
+
+.insights-cards .insights-card-featured .insights-card-image picture {
+  display: block;
+  width: 100%;
+}
+
+.insights-cards .insights-card-featured .insights-card-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.insights-cards .insights-card-featured .insights-card-body {
+  padding: 10px 20px 10px 0;
+}
+
+/* Sidebar — right column ~50% with stacked small cards */
+.insights-cards .insights-cards-sidebar {
+  flex: 0 0 50%;
+  max-width: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-left: 40px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Small cards — horizontal: text left, image right */
+.insights-cards .insights-card-small {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 20px 0;
+  min-height: 140px;
+}
+
+.insights-cards .insights-card-small .insights-card-body {
+  flex: 1;
+  order: 1;
+  padding-right: 20px;
+  min-width: 0;
+}
+
+.insights-cards .insights-card-small .insights-card-image {
+  flex: 0 0 180px;
+  order: 2;
+}
+
+.insights-cards .insights-card-small .insights-card-image picture {
+  display: block;
+}
+
+.insights-cards .insights-card-small .insights-card-image img {
+  width: 180px;
+  height: 101px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Typography — override global heading styles */
+.insights-cards h5 {
+  font-family: var(--insights-font-family) !important;
+  font-style: normal !important;
+  font-weight: var(--insights-category-weight) !important;
+  font-size: var(--insights-category-size);
+  text-transform: uppercase;
+  letter-spacing: var(--insights-category-spacing);
+  color: var(--insights-text-color);
+  margin: 0 0 7.5px 0;
+  line-height: var(--insights-heading-line-height);
+}
+
+.insights-cards p {
+  font-family: var(--insights-font-family);
+  font-size: var(--insights-title-size);
+  font-weight: var(--insights-title-weight);
+  line-height: var(--insights-line-height);
+  color: var(--insights-text-color);
+  margin: 0 0 4px 0;
+}
+
+.insights-cards a {
+  color: var(--insights-link-color) !important;
+  text-decoration: none !important;
+}
+
+.insights-cards a:hover {
+  text-decoration: underline !important;
+}
+
+.insights-cards a strong {
+  font-weight: 700;
+  font-size: var(--insights-title-size);
+}
+
+/* "View all insights" button section below the block */
+.insights-cards ~ .button-container,
+.insights-cards ~ p .button-container {
+  text-align: center;
+  margin: 30px 0 20px;
+}
+
+.insights-cards ~ .button-container a,
+.insights-cards ~ p .button-container a {
+  display: inline-block;
+  background: transparent;
+  color: var(--insights-btn-bg);
+  border: 2px solid var(--insights-btn-bg);
+  padding: 12px 40px;
+  font-family: var(--insights-font-family);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  text-transform: none;
+  letter-spacing: 0.5px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.insights-cards ~ .button-container a:hover,
+.insights-cards ~ p .button-container a:hover {
+  background: var(--insights-btn-bg);
+  color: var(--insights-btn-text);
+}
