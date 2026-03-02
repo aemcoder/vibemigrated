@@ -1,0 +1,217 @@
+/* Footer Links Block - AstraZeneca Footer Top Region */
+
+/* Design tokens extracted from source */
+.footer-links {
+  --fl-bg: #2d2d3c;
+  --fl-text: #ffffff;
+  --fl-link-color: #ffffff;
+  --fl-heading-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --fl-heading-size: 23px;
+  --fl-heading-weight: 400;
+  --fl-heading-line-height: 30px;
+  --fl-body-size: 14px;
+  --fl-body-line-height: 20px;
+  --fl-small-size: 10px;
+  --fl-small-line-height: 13px;
+  --fl-link-size: 14px;
+  --fl-link-line-height: 24px;
+  --fl-separator-color: rgba(255, 255, 255, 0.3);
+
+  background-color: var(--fl-bg);
+  color: var(--fl-text);
+  font-family: var(--fl-heading-family);
+  font-size: 16px;
+  line-height: 20px;
+  padding: 2px 20px;
+  box-sizing: border-box;
+}
+
+/* Row layout - 4 columns */
+.footer-links .footer-links-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0;
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Column base styles */
+.footer-links .footer-links-col {
+  padding: 0 15px;
+  box-sizing: border-box;
+}
+
+/* Column widths matching source proportions */
+.footer-links .footer-links-col-websites {
+  flex: 0 0 24%;
+  max-width: 24%;
+}
+
+.footer-links .footer-links-col-resources {
+  flex: 0 0 28%;
+  max-width: 28%;
+}
+
+.footer-links .footer-links-col-quicklinks {
+  flex: 0 0 26%;
+  max-width: 26%;
+}
+
+.footer-links .footer-links-col-social {
+  flex: 0 0 22%;
+  max-width: 22%;
+}
+
+/* Heading overrides - override global EDS styles */
+.footer-links h3 {
+  font-family: var(--fl-heading-family) !important;
+  font-size: var(--fl-heading-size) !important;
+  font-weight: var(--fl-heading-weight) !important;
+  line-height: var(--fl-heading-line-height) !important;
+  font-style: normal !important;
+  color: var(--fl-text) !important;
+  margin: 0 0 8px 0 !important;
+  padding: 0;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* Link overrides - override global EDS link color */
+.footer-links a,
+.footer-links a:any-link,
+.footer-links a:visited,
+.footer-links a:link {
+  color: var(--fl-link-color) !important;
+  text-decoration: none !important;
+  font-family: var(--fl-heading-family);
+}
+
+.footer-links a:hover {
+  text-decoration: underline !important;
+  color: var(--fl-link-color) !important;
+}
+
+/* Heading links same as heading styles */
+.footer-links h3 a,
+.footer-links h3 a:any-link {
+  color: var(--fl-text) !important;
+  text-decoration: none !important;
+  font-weight: var(--fl-heading-weight);
+}
+
+/* Paragraph styles */
+.footer-links p {
+  color: var(--fl-text) !important;
+  font-family: var(--fl-heading-family);
+  font-size: var(--fl-small-size);
+  line-height: var(--fl-small-line-height);
+  margin: 10px 0;
+}
+
+/* List styles */
+.footer-links ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links li {
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links li a {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  display: inline-block;
+}
+
+/* Separator line in websites column */
+.footer-links hr,
+.footer-links .footer-links-separator {
+  border: none;
+  border-top: 1px solid var(--fl-separator-color);
+  margin: 15px 0;
+}
+
+/* Social media list - circular icon layout */
+.footer-links .footer-links-social-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.footer-links .footer-links-social-list li {
+  padding: 0;
+}
+
+.footer-links .footer-links-social-list li a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 2px solid var(--fl-text);
+  border-radius: 50%;
+  font-size: 0;
+  transition: background-color 0.2s ease;
+}
+
+.footer-links .footer-links-social-list li a::before {
+  font-size: 16px;
+  color: var(--fl-text);
+}
+
+.footer-links .footer-links-social-list li a:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  text-decoration: none !important;
+}
+
+.footer-links .footer-links-social-list li a * {
+  display: none;
+}
+
+/* Social media icon abbreviations - hide text, show icon-like initial */
+.footer-links .footer-links-social-list li a {
+  font-size: 0;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.footer-links .footer-links-social-list li a::after {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--fl-text);
+  line-height: 34px;
+}
+
+/* Icon initials for each social platform */
+.footer-links .footer-links-social-list li:nth-child(1) a::after { content: "in"; }
+.footer-links .footer-links-social-list li:nth-child(2) a::after { content: "\1F4F7"; font-size: 16px; }
+.footer-links .footer-links-social-list li:nth-child(3) a::after { content: "f"; }
+.footer-links .footer-links-social-list li:nth-child(4) a::after { content: "\2715"; }
+.footer-links .footer-links-social-list li:nth-child(5) a::after { content: "\25B6"; }
+.footer-links .footer-links-social-list li:nth-child(6) a::after { content: "G"; }
+
+/* Responsive: Stack on smaller screens */
+@media (max-width: 900px) {
+  .footer-links .footer-links-row {
+    flex-wrap: wrap;
+  }
+
+  .footer-links .footer-links-col {
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+    margin-bottom: 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-links .footer-links-col {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+  }
+}

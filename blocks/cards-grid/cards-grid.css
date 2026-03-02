@@ -1,0 +1,353 @@
+/* Cards Grid Block */
+.cards-grid-wrapper {
+  max-width: 1280px !important;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.cards-grid-wrapper .default-content-wrapper {
+  display: none;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 4px;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Base card styles */
+.cards-grid-card {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  min-height: 310px;
+  grid-column: span 4;
+}
+
+.cards-grid-card.has-image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.2) 50%, transparent 100%);
+  z-index: 1;
+}
+
+.cards-grid-card-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.cards-grid-card-body p,
+.cards-grid-card-body h2 {
+  margin: 0 0 6px;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-style: normal;
+}
+
+.cards-grid-card.has-image .cards-grid-card-body p,
+.cards-grid-card.has-image .cards-grid-card-body h2 {
+  color: #fff;
+}
+
+.cards-grid-card.has-image .cards-grid-card-body a:any-link {
+  color: #fff;
+  text-decoration: none;
+}
+
+.cards-grid-card-body h2 {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 24px;
+  color: #fff;
+}
+
+.cards-grid-card-body p {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: #3c4242;
+}
+
+.cards-grid-card-body a:any-link {
+  color: #3c4242;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+/* ─── Card 1: Investor (spans 8 of 12 cols, split layout) ─── */
+.cards-grid > div:nth-child(1) {
+  grid-column: span 8;
+  min-height: 420px;
+}
+
+.card-investor {
+  display: flex;
+  flex-direction: row;
+  background-color: #3c3c50;
+}
+
+.card-investor::before {
+  display: none !important;
+}
+
+.card-investor-image {
+  width: 50%;
+  min-height: 100%;
+  background-size: cover;
+  background-position: center top;
+  flex-shrink: 0;
+}
+
+.card-investor .cards-grid-card-body {
+  width: 50%;
+  justify-content: center;
+  padding: 30px 30px;
+  background-color: #3c3c50;
+}
+
+.card-investor .cards-grid-card-body p {
+  color: #fff;
+  font-size: 16px;
+  line-height: 24px;
+  margin-bottom: 10px;
+}
+
+.card-investor .cards-grid-card-body p:first-child::before {
+  content: '\201C\201C';
+  display: block;
+  font-size: 36px;
+  color: #c8a951;
+  line-height: 1;
+  margin-bottom: 8px;
+  font-family: Georgia, serif;
+}
+
+.card-investor .cards-grid-card-body em {
+  font-style: normal;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  display: block;
+  margin-bottom: 16px;
+}
+
+.card-investor .cards-grid-card-body strong a:any-link {
+  display: inline-block;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 10px 40px 10px 15px;
+  font-size: 14px;
+  font-weight: 400;
+  text-decoration: none;
+  position: relative;
+  background: transparent;
+}
+
+.card-investor .cards-grid-card-body strong a:any-link::after {
+  content: '›';
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+}
+
+/* ─── Card 2: Inclusion/Diversity ─── */
+.cards-grid > div:nth-child(2) {
+  grid-column: span 4;
+}
+
+/* ─── Card 3: Stats / Pipeline (navy solid bg) ─── */
+.card-stats {
+  background-color: #0d1e42 !important;
+  background-image: none !important;
+}
+
+.card-stats::before {
+  display: none !important;
+}
+
+.card-stats .cards-grid-card-body {
+  justify-content: center;
+  padding: 25px 20px;
+}
+
+.card-stats .cards-grid-card-body p {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 22px;
+  margin: 0;
+}
+
+.card-stats .cards-grid-card-body h2 {
+  color: #fff;
+  font-size: 72px;
+  font-weight: 300;
+  line-height: 1;
+  margin: 4px 0;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.card-stats .cards-grid-card-body a:any-link {
+  color: #fff;
+  font-size: 14px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.card-stats .cards-grid-card-body p:last-child a::after {
+  content: '▸';
+  font-size: 12px;
+}
+
+/* ─── Card 3: Stats ─── */
+.cards-grid > div:nth-child(3) {
+  grid-column: span 3;
+}
+
+/* ─── Card 4: Cell Therapy ─── */
+.cards-grid > div:nth-child(4) {
+  grid-column: span 5;
+}
+
+/* ─── Card 5: Cambridge ─── */
+.cards-grid > div:nth-child(5) {
+  grid-column: span 4;
+}
+
+.cards-grid > div:nth-child(5) .cards-grid-card-body h2 {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 22px;
+}
+
+.cards-grid > div:nth-child(5) .cards-grid-card-body h2 a:any-link {
+  color: #fff;
+  text-decoration: none;
+}
+
+.cards-grid > div:nth-child(5) .cards-grid-card-body p a::after {
+  content: ' ▸';
+  font-size: 10px;
+}
+
+/* ─── Card 6: Sustainability (spans 2 cols) ─── */
+.cards-grid > div:nth-child(6) {
+  grid-column: span 8;
+  min-height: 330px;
+}
+
+.card-wide .cards-grid-card-body {
+  justify-content: flex-end;
+  padding: 30px;
+}
+
+.card-wide .cards-grid-card-body h2 {
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 28px;
+}
+
+.card-wide .cards-grid-card-body h2 a:any-link {
+  color: #fff;
+  text-decoration: none;
+}
+
+.card-wide .cards-grid-card-body h2 a::after {
+  content: ' ›';
+  font-size: 20px;
+}
+
+/* ─── Card 7: Media Centre ─── */
+.cards-grid > div:nth-child(7) {
+  grid-column: span 4;
+}
+
+.cards-grid > div:nth-child(7) .cards-grid-card-body p a:any-link {
+  color: #fff;
+  text-decoration: none;
+}
+
+/* ─── Global EDS overrides ─── */
+.cards-grid h2 {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+}
+
+.cards-grid a:any-link {
+  font-style: normal;
+  background: none !important;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cards-grid p {
+  margin-top: 0;
+}
+
+/* Override EDS button classes on links */
+.cards-grid .button-container,
+.cards-grid .button {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+
+.cards-grid .button-container a,
+.cards-grid a.button,
+.cards-grid a.button:any-link {
+  display: inline;
+  background: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: inherit !important;
+  font-size: inherit;
+  font-weight: inherit;
+  white-space: normal;
+}
+
+/* Re-apply investor CTA button styling after global reset */
+.card-investor .cards-grid-card-body strong a:any-link,
+.card-investor .cards-grid-card-body .button-container a {
+  display: inline-block !important;
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  padding: 10px 40px 10px 15px !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  text-decoration: none;
+  position: relative;
+  background: transparent !important;
+}
+
+.card-stats .cards-grid-card-body p:last-child a:any-link,
+.card-stats .cards-grid-card-body .button-container a {
+  color: #fff !important;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cards-grid-card.has-image .cards-grid-card-body .button-container a,
+.cards-grid-card.has-image .cards-grid-card-body a.button:any-link {
+  color: #fff !important;
+}
