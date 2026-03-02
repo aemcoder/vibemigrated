@@ -1,0 +1,151 @@
+/* Footer Content Block — migrated from grace.com */
+
+/* Design tokens */
+.footer-content {
+  --footer-bg: rgba(0, 0, 0, 0.8);
+  --footer-text: #fff;
+  --footer-text-secondary: #e6e7e8;
+  --footer-font-family: Roboto, var(--body-font-family, sans-serif);
+  --footer-body-size: 12px;
+  --footer-link-size: 14px;
+  --footer-line-height: 18px;
+  --footer-link-line-height: 23.8px;
+  --footer-padding-block: 56px;
+  --footer-padding-inline: 24px;
+  --footer-link-gap: 24px;
+  --footer-section-gap: 28px;
+  --footer-logo-width: 300px;
+  --footer-logo-height: 75px;
+}
+
+/* Block container */
+.footer-content {
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  font-family: var(--footer-font-family);
+  font-size: var(--footer-body-size);
+  line-height: var(--footer-line-height);
+  text-align: center;
+  padding: var(--footer-padding-block) var(--footer-padding-inline);
+  box-sizing: border-box;
+}
+
+/* Reset EDS wrapper div margins */
+.footer-content > div {
+  margin: 0;
+  padding: 0;
+}
+
+.footer-content > div > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--footer-section-gap);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Override global heading styles inside footer */
+.footer-content h1,
+.footer-content h2,
+.footer-content h3,
+.footer-content h4,
+.footer-content h5,
+.footer-content h6 {
+  font-family: var(--footer-font-family);
+  font-style: normal;
+  font-weight: 400;
+  margin: 0;
+  color: var(--footer-text);
+}
+
+/* Override global paragraph styles */
+.footer-content p {
+  margin: 0;
+  color: var(--footer-text);
+  font-family: var(--footer-font-family);
+}
+
+/* Override global link styles */
+.footer-content a:any-link {
+  color: var(--footer-text);
+  text-decoration: none;
+  font-family: var(--footer-font-family);
+}
+
+.footer-content a:hover {
+  color: var(--footer-text);
+  text-decoration: none;
+}
+
+/* Copyright line */
+.footer-content .footer-content-copyright {
+  font-size: var(--footer-body-size);
+  line-height: var(--footer-line-height);
+  color: var(--footer-text);
+  letter-spacing: 0.02em;
+}
+
+/* Navigation links row */
+.footer-content .footer-content-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px var(--footer-link-gap);
+  font-size: var(--footer-link-size);
+  line-height: var(--footer-link-line-height);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.footer-content .footer-content-links a {
+  font-size: var(--footer-link-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* Trademark / supporting copy */
+.footer-content .footer-content-trademark {
+  font-size: var(--footer-body-size);
+  line-height: var(--footer-line-height);
+  color: var(--footer-text-secondary);
+  font-style: italic;
+  max-width: 680px;
+}
+
+.footer-content .footer-content-trademark em {
+  font-style: italic;
+}
+
+.footer-content .footer-content-trademark sup {
+  font-size: 0.7em;
+  vertical-align: super;
+}
+
+/* Logo section */
+.footer-content .footer-content-logo {
+  margin-top: 8px;
+}
+
+.footer-content .footer-content-logo img {
+  width: var(--footer-logo-width);
+  height: auto;
+  max-height: var(--footer-logo-height);
+  object-fit: contain;
+}
+
+/* Remove any default picture element spacing */
+.footer-content picture {
+  display: inline-block;
+  line-height: 0;
+}
+
+/* Override global list styles (if links fallback to list) */
+.footer-content ul,
+.footer-content ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}

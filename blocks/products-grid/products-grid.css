@@ -1,0 +1,115 @@
+/* Products Grid Block – migrated from grace.com */
+.products-grid {
+  --products-grid-bg: transparent;
+  --products-grid-text: #000;
+  --products-grid-title-color: #00843d;
+  --products-grid-font: Roboto, var(--body-font-family, sans-serif);
+  --products-grid-title-size: 18px;
+  --products-grid-body-size: 14px;
+  --products-grid-gap: 24px;
+  --products-grid-img-ratio: 280 / 178;
+
+  background: var(--products-grid-bg);
+  color: var(--products-grid-text);
+  padding: 16px 0 0;
+  max-width: 1200px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  line-height: 1.4;
+}
+
+/* Reset list */
+.products-grid ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--products-grid-gap);
+}
+
+/* Card item */
+.products-grid ul > li {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Card image wrapper */
+.products-grid .products-grid-card-image {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.products-grid .products-grid-card-image picture {
+  display: block;
+  line-height: 0;
+}
+
+.products-grid .products-grid-card-image picture img {
+  width: 100%;
+  aspect-ratio: var(--products-grid-img-ratio);
+  object-fit: cover;
+  display: block;
+}
+
+/* Card body */
+.products-grid .products-grid-card-body {
+  text-align: center;
+  padding: 20px 4px 0;
+}
+
+/* Override global heading styles */
+.products-grid h4,
+.products-grid .products-grid-card-body h4 {
+  font-family: var(--products-grid-font);
+  font-style: normal;
+  font-weight: 400;
+  font-size: var(--products-grid-title-size);
+  line-height: 1.3;
+  margin: 0 0 6px;
+  color: var(--products-grid-title-color);
+}
+
+/* Title links */
+.products-grid .products-grid-card-body h4 a,
+.products-grid .products-grid-card-body h4 a:any-link {
+  color: var(--products-grid-title-color);
+  text-decoration: none;
+}
+
+.products-grid .products-grid-card-body h4 a:hover {
+  color: var(--products-grid-title-color);
+  text-decoration: underline;
+}
+
+/* Description text */
+.products-grid .products-grid-card-body p {
+  font-family: var(--products-grid-font);
+  font-style: normal;
+  font-weight: 400;
+  font-size: var(--products-grid-body-size);
+  line-height: 1.5;
+  color: var(--products-grid-text);
+  margin: 0;
+  padding: 0;
+}
+
+/* Responsive: 2 columns on tablet */
+@media (max-width: 1024px) {
+  .products-grid ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Responsive: 1 column on mobile */
+@media (max-width: 600px) {
+  .products-grid ul {
+    grid-template-columns: 1fr;
+  }
+}

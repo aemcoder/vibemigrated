@@ -1,0 +1,222 @@
+/* Insights Cards Block */
+.insights-cards {
+  --insights-text: #000000;
+  --insights-link: #000000;
+  --insights-font: Roboto, var(--body-font-family, sans-serif);
+  --insights-heading-size: 10px;
+  --insights-body-size: 14px;
+  --insights-heading-weight: 500;
+  --insights-line-height: 1.7;
+
+  color: var(--insights-text);
+  font-family: var(--insights-font);
+  font-size: var(--insights-body-size);
+  line-height: var(--insights-line-height);
+  padding: 10px 0 20px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* Main 2-column layout: featured left, side cards right */
+.insights-cards .insights-cards-layout {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+/* ===== Featured card (left ~50%) ===== */
+.insights-cards .insights-cards-featured {
+  flex: 0 0 48%;
+  max-width: 48%;
+  display: flex;
+  flex-direction: column;
+}
+
+.insights-cards .insights-cards-featured > div:first-child {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.insights-cards .insights-cards-featured > div:first-child picture {
+  display: block;
+}
+
+.insights-cards .insights-cards-featured > div:first-child img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 580 / 326;
+  object-fit: cover;
+  display: block;
+  border-radius: 0;
+}
+
+.insights-cards .insights-cards-featured > div:last-child {
+  padding: 0;
+}
+
+/* ===== Side cards container (right ~50%) ===== */
+.insights-cards .insights-cards-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+  padding-top: 0;
+  justify-content: space-between;
+}
+
+/* Compact card: text left, thumbnail right */
+.insights-cards .insights-cards-compact {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+/* Image column (appears on right because of row-reverse) */
+.insights-cards .insights-cards-compact > div:first-child {
+  flex: 0 0 200px;
+  max-width: 200px;
+}
+
+.insights-cards .insights-cards-compact > div:first-child picture {
+  display: block;
+}
+
+.insights-cards .insights-cards-compact > div:first-child img {
+  width: 200px;
+  height: 112px;
+  object-fit: cover;
+  display: block;
+  border-radius: 0;
+}
+
+/* Text column */
+.insights-cards .insights-cards-compact > div:last-child {
+  flex: 1;
+  padding: 0;
+}
+
+/* ===== Typography overrides ===== */
+
+/* Override ALL global heading styles */
+.insights-cards h1,
+.insights-cards h2,
+.insights-cards h3,
+.insights-cards h4,
+.insights-cards h5,
+.insights-cards h6 {
+  font-family: var(--insights-font) !important;
+  font-style: normal !important;
+  font-weight: var(--insights-heading-weight) !important;
+  margin: 0 0 5px 0 !important;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--insights-text);
+}
+
+.insights-cards h5 {
+  font-size: var(--insights-heading-size) !important;
+  line-height: 1.5;
+}
+
+/* Override global link styles */
+.insights-cards a {
+  color: var(--insights-link) !important;
+  text-decoration: none !important;
+  font-family: var(--insights-font);
+}
+
+.insights-cards a:hover {
+  text-decoration: underline !important;
+}
+
+/* Override global paragraph styles */
+.insights-cards p {
+  margin: 0 0 6px 0 !important;
+  font-family: var(--insights-font);
+  font-size: var(--insights-body-size);
+  line-height: var(--insights-line-height);
+  color: var(--insights-text);
+}
+
+/* Read more link styling */
+.insights-cards p b {
+  font-weight: 700;
+  font-size: var(--insights-body-size);
+}
+
+/* Prevent button-container decoration for any links */
+.insights-cards .button-container {
+  display: inline !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.insights-cards .button-container a {
+  display: inline !important;
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: var(--insights-link) !important;
+  font-size: var(--insights-body-size) !important;
+  font-family: var(--insights-font) !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  text-align: left !important;
+  cursor: pointer;
+  white-space: normal !important;
+}
+
+.insights-cards .button-container a:hover {
+  text-decoration: underline !important;
+  background: none !important;
+}
+
+/* Override global image styles */
+.insights-cards img {
+  border-radius: 0 !important;
+}
+
+.insights-cards picture {
+  display: block;
+}
+
+/* ===== CTA button at bottom ===== */
+.insights-cards .insights-cards-cta {
+  text-align: center;
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+}
+
+.insights-cards .insights-cards-cta > div {
+  text-align: center;
+}
+
+.insights-cards .insights-cards-cta em {
+  font-style: normal;
+}
+
+.insights-cards .insights-cards-cta a,
+.insights-cards .insights-cards-cta em a {
+  display: inline-block !important;
+  padding: 12px 40px !important;
+  border: 2px solid #4a8c3f !important;
+  border-radius: 30px !important;
+  color: #4a8c3f !important;
+  background: transparent !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+  letter-spacing: 0.5px;
+  text-decoration: none !important;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.insights-cards .insights-cards-cta a:hover,
+.insights-cards .insights-cards-cta em a:hover {
+  background-color: #4a8c3f !important;
+  color: #ffffff !important;
+  text-decoration: none !important;
+}

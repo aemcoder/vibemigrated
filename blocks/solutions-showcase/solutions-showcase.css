@@ -1,0 +1,221 @@
+/* Solutions Showcase Block */
+.solutions-showcase {
+  --card-label-bg: #7ab929;
+  --card-label-color: #000;
+  --intro-heading-size: 26px;
+  --intro-heading-weight: 300;
+  --intro-heading-line-height: 29.9px;
+  --card-label-font-size: 14px;
+  --card-label-font-weight: 700;
+  --section-bg-color: #dfe8f0;
+
+  background-color: var(--section-bg-color);
+  background-image: url('/drafts/block-samples/images/99fbf1f3eae27889d719346ca937c439.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 40px 32px;
+  font-family: Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 23.8px;
+  color: #000;
+  position: relative;
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+
+/* Two-column layout */
+.solutions-showcase .solutions-showcase-layout {
+  display: flex;
+  gap: 32px;
+  max-width: 1280px;
+  margin: 0 auto;
+  align-items: flex-start;
+}
+
+/* Left column - intro text */
+.solutions-showcase .solutions-showcase-left {
+  flex: 0 0 30%;
+  max-width: 30%;
+  padding-top: 8px;
+}
+
+/* Right column - cards grid */
+.solutions-showcase .solutions-showcase-right {
+  flex: 0 0 67%;
+  max-width: 67%;
+}
+
+/* Intro heading override */
+.solutions-showcase .solutions-showcase-intro h3,
+.solutions-showcase .solutions-showcase-intro h2,
+.solutions-showcase .solutions-showcase-intro h1,
+.solutions-showcase .solutions-showcase-intro p {
+  font-family: Roboto, sans-serif !important;
+  font-weight: var(--intro-heading-weight) !important;
+  font-style: normal !important;
+  font-size: 24px;
+  line-height: var(--intro-heading-line-height);
+  color: #000;
+  margin: 0 0 20px 0;
+}
+
+/* Cards grid - 3 columns */
+.solutions-showcase .solutions-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* Individual card */
+.solutions-showcase .solutions-showcase-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 0;
+}
+
+/* Card image */
+.solutions-showcase .solutions-showcase-card-image {
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.solutions-showcase .solutions-showcase-card-image picture {
+  display: block;
+  width: 100%;
+}
+
+.solutions-showcase .solutions-showcase-card-image img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 254 / 115;
+  object-fit: cover;
+  display: block;
+}
+
+/* Card label (green bar) */
+.solutions-showcase .solutions-showcase-card-label {
+  background-color: var(--card-label-bg);
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+}
+
+.solutions-showcase .solutions-showcase-card-label a {
+  color: var(--card-label-color) !important;
+  text-decoration: none !important;
+  font-family: Roboto, sans-serif !important;
+  font-size: var(--card-label-font-size);
+  font-weight: var(--card-label-font-weight);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.solutions-showcase .solutions-showcase-card-label a:hover {
+  text-decoration: none !important;
+  color: var(--card-label-color) !important;
+}
+
+/* Chevron */
+.solutions-showcase .solutions-showcase-chevron {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* CTA button row */
+.solutions-showcase .solutions-showcase-cta {
+  max-width: 1280px;
+  margin: 20px auto 0;
+  text-align: left;
+  padding-left: calc(30% + 32px);
+}
+
+.solutions-showcase .solutions-showcase-cta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #000 !important;
+  text-decoration: none !important;
+  font-family: Roboto, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 12px 32px;
+  border: 2px solid #000;
+  border-radius: 0;
+  background: transparent;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.solutions-showcase .solutions-showcase-cta a:hover {
+  background-color: #000;
+  color: #fff !important;
+  text-decoration: none !important;
+}
+
+.solutions-showcase .solutions-showcase-cta .button-wrapper {
+  margin: 0;
+}
+
+/* Override global button styles */
+.solutions-showcase .solutions-showcase-cta a.button {
+  border-radius: 0;
+  border-color: #000;
+  background: transparent;
+  color: #000 !important;
+  font-weight: 700;
+  padding: 12px 32px;
+}
+
+/* Override EDS section wrapper margins */
+.solutions-showcase-wrapper {
+  margin: 0 !important;
+}
+
+.solutions-showcase-wrapper .solutions-showcase {
+  max-width: 100% !important;
+  margin: 0;
+}
+
+/* Override EDS section>div max-width */
+main > .section > div.solutions-showcase-wrapper {
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+
+/* Responsive: tablet and smaller */
+@media (max-width: 900px) {
+  .solutions-showcase .solutions-showcase-layout {
+    flex-direction: column;
+  }
+
+  .solutions-showcase .solutions-showcase-left {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  .solutions-showcase .solutions-showcase-right {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  .solutions-showcase .solutions-showcase-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .solutions-showcase .solutions-showcase-cta {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .solutions-showcase .solutions-showcase-grid {
+    grid-template-columns: 1fr;
+  }
+}
