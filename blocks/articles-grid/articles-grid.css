@@ -1,0 +1,361 @@
+/* Articles Grid — Asymmetric homepage grid layout */
+
+/* === Design Tokens === */
+.articles-grid {
+  --grid-gap: 4px;
+  --navy-bg: #2a1f5e;
+  --gold-accent: #d4a843;
+  --dark-overlay: rgba(0, 0, 0, 0.35);
+  --text-white: #fff;
+  --text-gray: #3c4242;
+  --font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --heading-size: 23px;
+  --body-size: 16px;
+  --quote-size: 18px;
+}
+
+/* === Grid Container === */
+.articles-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: 430px 345px 390px;
+  gap: var(--grid-gap);
+  max-width: 1280px;
+  margin: 0 auto;
+  font-family: var(--font-family);
+  font-size: var(--body-size);
+  line-height: 1.25;
+  color: #000;
+}
+
+/* === Override EDS global section spacing === */
+main .section > .articles-grid-wrapper {
+  max-width: 1280px;
+  padding: 0;
+}
+
+main > div:has(.articles-grid) {
+  margin: 0 auto;
+  padding: 0;
+  max-width: 1280px;
+}
+
+/* === Base Cell Styling === */
+.articles-grid .articles-grid-cell {
+  position: relative;
+  overflow: hidden;
+}
+
+.articles-grid .articles-grid-cell .cell-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.articles-grid .articles-grid-cell .cell-image picture,
+.articles-grid .articles-grid-cell .cell-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.articles-grid .articles-grid-cell .cell-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* === Override EDS Global Styles === */
+.articles-grid h2,
+.articles-grid h3,
+.articles-grid h4 {
+  font-family: var(--font-family);
+  font-weight: 400;
+  font-style: normal;
+  margin: 0;
+  scroll-margin: 0;
+  line-height: 1.3;
+}
+
+.articles-grid p {
+  font-family: var(--font-family);
+  margin: 0 0 8px;
+  line-height: 1.5;
+}
+
+.articles-grid a:any-link {
+  color: var(--text-gray);
+  text-decoration: none;
+}
+
+.articles-grid a:hover {
+  color: var(--text-gray);
+  text-decoration: none;
+}
+
+.articles-grid p.button-wrapper {
+  margin: 0;
+}
+
+.articles-grid a.button:any-link {
+  border-radius: 2px;
+  padding: 12px 40px 12px 15px;
+  font-size: var(--body-size);
+  font-weight: 400;
+  white-space: normal;
+  text-align: left;
+}
+
+/* === Grid Cell Placement === */
+
+/* Row 1 */
+.articles-grid .articles-grid-cell--quote {
+  grid-column: 1 / 8;
+  grid-row: 1;
+}
+
+.articles-grid .articles-grid-cell--inclusion {
+  grid-column: 8 / 13;
+  grid-row: 1;
+}
+
+/* Row 2 */
+.articles-grid .articles-grid-cell--stats {
+  grid-column: 1 / 4;
+  grid-row: 2;
+}
+
+.articles-grid .articles-grid-cell--cell-therapy {
+  grid-column: 4 / 7;
+  grid-row: 2;
+}
+
+.articles-grid .articles-grid-cell--discovery {
+  grid-column: 7 / 13;
+  grid-row: 2;
+}
+
+/* Row 3 */
+.articles-grid .articles-grid-cell--sustainability {
+  grid-column: 1 / 8;
+  grid-row: 3;
+}
+
+.articles-grid .articles-grid-cell--media {
+  grid-column: 8 / 13;
+  grid-row: 3;
+}
+
+/* ===========================
+   CELL TYPE: Quote (CEO)
+   =========================== */
+.articles-grid .articles-grid-cell--quote {
+  background-color: #1a1a3e;
+}
+
+.articles-grid .articles-grid-cell--quote .cell-image {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 42%;
+  z-index: 0;
+}
+
+.articles-grid .articles-grid-cell--quote .cell-image img {
+  object-position: top center;
+}
+
+.articles-grid .articles-grid-cell--quote .cell-content {
+  margin-left: 42%;
+  justify-content: center;
+  padding: 24px 28px 24px 24px;
+  color: var(--text-white);
+  background: transparent;
+}
+
+.articles-grid .articles-grid-cell--quote .cell-content::before {
+  content: "\201C\201C";
+  display: block;
+  font-size: 32px;
+  color: var(--gold-accent);
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.articles-grid .articles-grid-cell--quote h2 {
+  display: none;
+}
+
+.articles-grid .articles-grid-cell--quote p {
+  color: var(--text-white);
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.55;
+  margin-bottom: 10px;
+}
+
+.articles-grid .articles-grid-cell--quote p:nth-of-type(2) {
+  font-size: 12px;
+  font-style: normal;
+  color: #b0b0b0;
+  margin-bottom: 14px;
+}
+
+.articles-grid .articles-grid-cell--quote a.button:any-link {
+  border: 1px solid var(--text-white);
+  background: transparent;
+  color: var(--text-white);
+  font-size: 14px;
+  padding: 10px 35px 10px 12px;
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+}
+
+.articles-grid .articles-grid-cell--quote a.button:any-link::after {
+  content: ">";
+  position: absolute;
+  right: 12px;
+}
+
+/* ===========================
+   CELL TYPE: Image Card with Bottom Overlay
+   (inclusion, cell-therapy, media)
+   =========================== */
+.articles-grid .articles-grid-cell--inclusion .cell-content,
+.articles-grid .articles-grid-cell--cell-therapy .cell-content,
+.articles-grid .articles-grid-cell--media .cell-content {
+  background: linear-gradient(transparent 40%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+.articles-grid .articles-grid-cell--inclusion .cell-content p,
+.articles-grid .articles-grid-cell--cell-therapy .cell-content p,
+.articles-grid .articles-grid-cell--media .cell-content p {
+  color: var(--text-white);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.articles-grid .articles-grid-cell--inclusion .cell-content a:any-link,
+.articles-grid .articles-grid-cell--cell-therapy .cell-content a:any-link,
+.articles-grid .articles-grid-cell--media .cell-content a:any-link {
+  color: var(--text-white);
+}
+
+.articles-grid .articles-grid-cell--inclusion h2,
+.articles-grid .articles-grid-cell--cell-therapy h2,
+.articles-grid .articles-grid-cell--media h2 {
+  display: none;
+}
+
+/* ===========================
+   CELL TYPE: Stats (197 Pipeline)
+   =========================== */
+.articles-grid .articles-grid-cell--stats {
+  background-color: var(--navy-bg);
+}
+
+.articles-grid .articles-grid-cell--stats .cell-image {
+  display: none;
+}
+
+.articles-grid .articles-grid-cell--stats .cell-content {
+  justify-content: center;
+  padding: 25px 20px;
+  color: var(--text-white);
+}
+
+.articles-grid .articles-grid-cell--stats h2 {
+  color: var(--gold-accent);
+  font-size: 14px;
+  font-weight: 400;
+  margin-bottom: 2px;
+}
+
+.articles-grid .articles-grid-cell--stats p:first-of-type {
+  font-size: 64px;
+  font-weight: 700;
+  color: var(--text-white);
+  line-height: 1;
+  margin: 2px 0 6px;
+}
+
+.articles-grid .articles-grid-cell--stats p:nth-of-type(2) {
+  font-size: 20px;
+  font-style: italic;
+  color: var(--text-white);
+  line-height: 1.3;
+  margin-bottom: 14px;
+}
+
+.articles-grid .articles-grid-cell--stats a:any-link {
+  color: var(--gold-accent);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.articles-grid .articles-grid-cell--stats a.button:any-link {
+  background: transparent;
+  border: none;
+  color: var(--gold-accent);
+  padding: 0;
+  font-weight: 700;
+}
+
+/* ===========================
+   CELL TYPE: Discovery Centre
+   =========================== */
+.articles-grid .articles-grid-cell--discovery .cell-content {
+  background: linear-gradient(transparent 20%, rgba(0, 0, 0, 0.45) 100%);
+  justify-content: space-between;
+  padding: 20px;
+}
+
+.articles-grid .articles-grid-cell--discovery h2 {
+  color: var(--text-white);
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 400;
+  align-self: flex-start;
+}
+
+.articles-grid .articles-grid-cell--discovery p {
+  color: var(--text-white);
+  font-size: 14px;
+  align-self: flex-end;
+}
+
+.articles-grid .articles-grid-cell--discovery a:any-link {
+  color: var(--text-white);
+}
+
+/* ===========================
+   CELL TYPE: Sustainability
+   =========================== */
+.articles-grid .articles-grid-cell--sustainability .cell-content {
+  justify-content: flex-end;
+  padding: 30px;
+}
+
+.articles-grid .articles-grid-cell--sustainability h2 {
+  color: var(--gold-accent);
+  font-size: var(--heading-size);
+  font-weight: 700;
+}
+
+.articles-grid .articles-grid-cell--sustainability p {
+  display: none;
+}
+
+.articles-grid .articles-grid-cell--sustainability a:any-link {
+  color: var(--gold-accent);
+}

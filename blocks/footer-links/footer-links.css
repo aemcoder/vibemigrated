@@ -1,0 +1,220 @@
+/* Footer Links Block */
+.footer-links {
+  --fl-bg: #2d2d2d;
+  --fl-text: #ffffff;
+  --fl-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --fl-heading-size: 23px;
+  --fl-heading-weight: 400;
+  --fl-heading-line-height: 30px;
+  --fl-body-size: 10px;
+  --fl-body-line-height: 13px;
+  --fl-link-size: 10px;
+  --fl-link-line-height: 13px;
+  --fl-padding: 0px 20px;
+  --fl-social-icon-size: 40px;
+
+  background-color: var(--fl-bg);
+  color: var(--fl-text);
+  font-family: var(--fl-font-family);
+  font-size: 16px;
+  line-height: 20px;
+  padding: var(--fl-padding);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* Row layout - 4 columns */
+.footer-links .footer-links-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0;
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Column base */
+.footer-links .footer-links-col {
+  box-sizing: border-box;
+  padding: 0 20px;
+}
+
+/* Info column - ~25% */
+.footer-links .footer-links-col-info {
+  flex: 0 0 25%;
+  max-width: 25%;
+}
+
+/* Resources column - ~25% */
+.footer-links .footer-links-col-resources {
+  flex: 0 0 25%;
+  max-width: 25%;
+}
+
+/* Quick links column - ~25% */
+.footer-links .footer-links-col-quicklinks {
+  flex: 0 0 25%;
+  max-width: 25%;
+}
+
+/* Social column - ~25% */
+.footer-links .footer-links-col-social {
+  flex: 0 0 25%;
+  max-width: 25%;
+}
+
+/* Headings override global styles */
+.footer-links h3 {
+  font-family: var(--fl-font-family);
+  font-size: var(--fl-heading-size);
+  font-weight: var(--fl-heading-weight);
+  line-height: var(--fl-heading-line-height);
+  color: var(--fl-text);
+  margin: 0 0 10px;
+  font-style: normal;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* Links override global blue */
+.footer-links a:any-link {
+  color: var(--fl-text);
+  text-decoration: none;
+  font-family: var(--fl-font-family);
+}
+
+.footer-links a:hover {
+  color: var(--fl-text);
+  text-decoration: underline;
+}
+
+/* Paragraphs */
+.footer-links p {
+  font-size: var(--fl-body-size);
+  line-height: var(--fl-body-line-height);
+  color: var(--fl-text);
+  margin: 10px 0;
+  font-family: var(--fl-font-family);
+}
+
+/* HR spacer */
+.footer-links hr,
+.footer-links .footer-links-spacer {
+  border: none;
+  margin: 15px 0;
+}
+
+/* Lists */
+.footer-links ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links li {
+  font-size: var(--fl-link-size);
+  line-height: var(--fl-link-line-height);
+  color: var(--fl-text);
+  margin: 0;
+  padding: 4px 0;
+}
+
+.footer-links li a {
+  font-size: var(--fl-link-size);
+  line-height: var(--fl-link-line-height);
+}
+
+/* Social media list */
+.footer-links .footer-links-social-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.footer-links .footer-links-social-list li {
+  padding: 0;
+}
+
+/* Social icon circles */
+.footer-links .footer-links-social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--fl-social-icon-size);
+  height: var(--fl-social-icon-size);
+  border: 2px solid var(--fl-text);
+  border-radius: 50%;
+  color: var(--fl-text);
+  font-size: 0;
+  transition: background-color 0.2s ease;
+  position: relative;
+}
+
+.footer-links .footer-links-social-icon::before {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.footer-links .footer-links-social-icon:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  text-decoration: none;
+}
+
+/* Social platform SVG icons via inline backgrounds */
+.footer-links .footer-links-social-icon-linkedin::before {
+  content: "in";
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--fl-text);
+}
+
+.footer-links .footer-links-social-icon-instagram::before {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='2' width='20' height='20' rx='5' ry='5'/%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3Ccircle cx='17.5' cy='6.5' r='1.5'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+.footer-links .footer-links-social-icon-facebook::before {
+  content: "f";
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--fl-text);
+}
+
+.footer-links .footer-links-social-icon-twitter::before {
+  content: "𝕏";
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--fl-text);
+}
+
+.footer-links .footer-links-social-icon-youtube::before {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M23.5 6.5a3 3 0 0 0-2.1-2.1C19.5 4 12 4 12 4s-7.5 0-9.4.4a3 3 0 0 0-2.1 2.1C0 8.4 0 12 0 12s0 3.6.5 5.5a3 3 0 0 0 2.1 2.1c1.9.4 9.4.4 9.4.4s7.5 0 9.4-.4a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.5.5-5.5s0-3.6-.5-5.5zM9.5 15.5V8.5l6.5 3.5-6.5 3.5z'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+.footer-links .footer-links-social-icon-glassdoor::before {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M17.14 2H6.86C5.28 2 4 3.28 4 4.86v14.28C4 20.72 5.28 22 6.86 22h10.28c1.58 0 2.86-1.28 2.86-2.86V4.86C20 3.28 18.72 2 17.14 2zM6 6h8v2H6V6zm12 12H8v-2h10v2z'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* Hide the Social Media heading text - icons speak for themselves like the source */
+.footer-links .footer-links-col-social h3 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

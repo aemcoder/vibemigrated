@@ -1,0 +1,122 @@
+/* Content Cards Block */
+.content-cards {
+  --card-text-color: #3c4242;
+  --card-heading-size: 23px;
+  --card-heading-weight: 400;
+  --card-heading-line-height: 30px;
+  --card-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --card-body-size: 16px;
+  --card-body-line-height: 20px;
+  --card-btn-padding: 15px 45px 15px 15px;
+  --card-btn-radius: 2px;
+
+  padding: 0 20px;
+  box-sizing: border-box;
+  max-width: 1280px;
+  margin: 0 auto;
+  font-family: var(--card-font-family);
+  font-size: var(--card-body-size);
+  line-height: var(--card-body-line-height);
+  color: var(--card-text-color);
+}
+
+.content-cards ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.content-cards li {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+/* Text / Body column (left) */
+.content-cards .content-cards-card-body {
+  flex: 1 1 50%;
+  padding-right: 30px;
+  box-sizing: border-box;
+}
+
+/* Image column (right) */
+.content-cards .content-cards-card-image {
+  flex: 1 1 50%;
+}
+
+.content-cards .content-cards-card-image picture {
+  display: block;
+  line-height: 0;
+}
+
+.content-cards .content-cards-card-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* Heading overrides — override global serif/italic/bold */
+.content-cards h2 {
+  font-family: var(--card-font-family);
+  font-size: var(--card-heading-size);
+  font-weight: var(--card-heading-weight);
+  line-height: var(--card-heading-line-height);
+  color: var(--card-text-color);
+  font-style: normal;
+  margin: 10px 0 0;
+  letter-spacing: normal;
+}
+
+/* Paragraph */
+.content-cards p {
+  font-family: var(--card-font-family);
+  font-size: var(--card-body-size);
+  font-weight: 400;
+  line-height: var(--card-body-line-height);
+  color: var(--card-text-color);
+}
+
+/* Link / CTA button */
+.content-cards a:any-link {
+  color: var(--card-text-color);
+  text-decoration: none;
+}
+
+.content-cards .button-container {
+  margin-top: 30px;
+}
+
+.content-cards .button-container a.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--card-text-color);
+  border-radius: var(--card-btn-radius);
+  padding: var(--card-btn-padding);
+  font-family: var(--card-font-family);
+  font-size: var(--card-body-size);
+  font-weight: 700;
+  line-height: var(--card-body-line-height);
+  color: var(--card-text-color);
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.content-cards .button-container a.button::after {
+  content: ">";
+  font-size: 18px;
+  font-weight: 400;
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.content-cards .button-container a.button:hover {
+  background: var(--card-text-color);
+  color: #fff;
+}
