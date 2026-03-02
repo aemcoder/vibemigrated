@@ -1,0 +1,193 @@
+/* Solutions Showcase Block */
+.solutions-showcase {
+  --showcase-bg: #e8edf5;
+  --showcase-card-label-bg: #8cc63f;
+  --showcase-card-label-text: #000;
+  --showcase-heading-font: Roboto, var(--body-font-family, sans-serif);
+  --showcase-heading-weight: 300;
+  --showcase-heading-size: 26px;
+  --showcase-heading-line-height: 1.15;
+  --showcase-cta-border: #000;
+  --showcase-cta-text: #000;
+  --showcase-card-gap: 20px;
+}
+
+/* Full-bleed background: break out of parent max-width container */
+.solutions-showcase-wrapper {
+  background-color: var(--showcase-bg);
+  padding: 56px 0 48px;
+  margin: 0;
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+}
+
+.solutions-showcase-wrapper .solutions-showcase {
+  max-width: 1216px;
+  margin: 0 auto;
+  padding: 0 32px;
+  box-sizing: border-box;
+}
+
+/* Main layout: intro left, cards right */
+.solutions-showcase-layout {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+/* Intro column */
+.solutions-showcase-intro {
+  flex: 0 0 28%;
+  max-width: 28%;
+  padding-top: 8px;
+}
+
+.solutions-showcase-intro h3 {
+  font-family: var(--showcase-heading-font) !important;
+  font-weight: var(--showcase-heading-weight) !important;
+  font-style: normal !important;
+  font-size: var(--showcase-heading-size);
+  line-height: var(--showcase-heading-line-height);
+  color: #000;
+  margin: 0;
+}
+
+/* Cards grid */
+.solutions-showcase-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--showcase-card-gap);
+}
+
+/* Individual card */
+.solutions-showcase-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 0;
+}
+
+/* Card image */
+.solutions-showcase-card-image {
+  width: 100%;
+  aspect-ratio: 254 / 115;
+  overflow: hidden;
+}
+
+.solutions-showcase-card-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.solutions-showcase-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Card label (green bar) */
+.solutions-showcase-card-label {
+  background-color: var(--showcase-card-label-bg);
+  padding: 12px 16px;
+  text-align: center;
+}
+
+.solutions-showcase-card-label a {
+  color: var(--showcase-card-label-text) !important;
+  text-decoration: none !important;
+  font-family: var(--showcase-heading-font);
+  font-size: 14px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.solutions-showcase-card-label a:hover {
+  text-decoration: none !important;
+  color: var(--showcase-card-label-text) !important;
+}
+
+/* Chevron arrow */
+.solutions-showcase-chevron {
+  font-size: 1.2em;
+  line-height: 1;
+}
+
+/* CTA button — aligns under first card column */
+.solutions-showcase-cta {
+  margin-top: 32px;
+  padding-left: calc(28% + 40px);
+}
+
+/* Remove EDS section margin when this block is present */
+.section:has(.solutions-showcase-wrapper) {
+  margin: 0 !important;
+}
+
+.section:has(.solutions-showcase-wrapper) > div {
+  max-width: none !important;
+  padding: 0 !important;
+}
+
+.solutions-showcase-cta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 28px;
+  border: 1.5px solid var(--showcase-cta-border);
+  border-radius: 0;
+  background: transparent;
+  color: var(--showcase-cta-text) !important;
+  text-decoration: none !important;
+  font-family: var(--showcase-heading-font);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.solutions-showcase-cta a:hover {
+  background-color: #000;
+  color: #fff !important;
+  text-decoration: none !important;
+}
+
+/* Override global link color */
+.solutions-showcase a:any-link {
+  color: var(--showcase-card-label-text);
+}
+
+/* Override global paragraph margins */
+.solutions-showcase p {
+  margin: 0;
+}
+
+/* Responsive: stack on smaller screens */
+@media (max-width: 899px) {
+  .solutions-showcase-layout {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .solutions-showcase-intro {
+    flex: 1 1 auto;
+    max-width: 100%;
+  }
+
+  .solutions-showcase-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 599px) {
+  .solutions-showcase-grid {
+    grid-template-columns: 1fr;
+  }
+}

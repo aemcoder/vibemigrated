@@ -1,0 +1,102 @@
+/* Products Grid Block — migrated from grace.com */
+
+/* Override EDS section container to allow full width */
+.products-grid-container {
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+
+.products-grid {
+  --products-grid-bg: transparent;
+  --products-grid-text: #000;
+  --products-grid-title-color: #2b7a3b;
+  --products-grid-title-size: 20px;
+  --products-grid-body-size: 14px;
+  --products-grid-gap: 30px;
+  --products-grid-padding: 10px 40px 55px;
+  --products-grid-font: 'Roboto', sans-serif;
+
+  background: var(--products-grid-bg);
+  color: var(--products-grid-text);
+  padding: var(--products-grid-padding);
+  font-family: var(--products-grid-font);
+  font-size: 14px;
+  line-height: 1.7;
+  box-sizing: border-box;
+}
+
+.products-grid > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--products-grid-gap);
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.products-grid > ul > li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Card image */
+.products-grid .products-grid-card-image {
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.products-grid .products-grid-card-image picture {
+  display: block;
+  width: 100%;
+}
+
+.products-grid .products-grid-card-image picture img,
+.products-grid .products-grid-card-image img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.2 / 1;
+  object-fit: cover;
+  display: block;
+}
+
+/* Card body */
+.products-grid .products-grid-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Override global heading styles */
+.products-grid h2 {
+  font-family: var(--products-grid-font) !important;
+  font-style: normal !important;
+  font-weight: 700;
+  font-size: var(--products-grid-title-size);
+  color: var(--products-grid-title-color);
+  margin: 0 0 6px;
+  line-height: 1.3;
+  letter-spacing: normal;
+}
+
+/* Override global link styles */
+.products-grid a:any-link {
+  color: var(--products-grid-title-color);
+  text-decoration: none;
+}
+
+.products-grid a:hover {
+  color: var(--products-grid-title-color);
+  text-decoration: underline;
+}
+
+/* Body text */
+.products-grid p {
+  font-size: var(--products-grid-body-size);
+  line-height: 1.5;
+  color: var(--products-grid-text);
+  margin: 0;
+}

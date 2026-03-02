@@ -1,0 +1,137 @@
+/* Footer Content Block */
+.footer-content {
+  --footer-bg: #2d2d2d;
+  --footer-text: #e6e7e8;
+  --footer-link: #ffffff;
+  --footer-font: 'Roboto', sans-serif;
+  --footer-font-size: 14px;
+  --footer-caption-size: 12px;
+  --footer-line-height: 23.8px;
+  --footer-caption-line-height: 18px;
+  --footer-padding-v: 40px;
+  --footer-padding-h: 24px;
+  --footer-link-gap: 24px;
+
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  font-family: var(--footer-font);
+  font-size: var(--footer-font-size);
+  line-height: var(--footer-line-height);
+  text-align: center;
+  padding: var(--footer-padding-v) var(--footer-padding-h);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Override global heading styles */
+.footer-content h1,
+.footer-content h2,
+.footer-content h3,
+.footer-content h4,
+.footer-content h5,
+.footer-content h6 {
+  font-family: var(--footer-font) !important;
+  font-style: normal !important;
+}
+
+/* Override global paragraph margins */
+.footer-content p {
+  margin: 0 0 18px;
+  font-size: var(--footer-caption-size);
+  line-height: var(--footer-caption-line-height);
+  color: var(--footer-text);
+}
+
+/* Override global link styles */
+.footer-content a,
+.footer-content a:any-link {
+  color: var(--footer-link);
+  text-decoration: none;
+  font-size: var(--footer-font-size);
+  font-weight: 400;
+}
+
+.footer-content a:hover {
+  text-decoration: none;
+  color: var(--footer-link);
+  opacity: 0.85;
+}
+
+/* Copyright row */
+.footer-content .footer-content-copyright {
+  margin-bottom: 16px;
+}
+
+.footer-content .footer-content-copyright p {
+  font-size: var(--footer-font-size);
+  line-height: var(--footer-line-height);
+  color: var(--footer-text);
+}
+
+/* Links row */
+.footer-content .footer-content-links {
+  margin-bottom: 24px;
+}
+
+.footer-content .footer-content-links p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px var(--footer-link-gap);
+  margin: 0;
+}
+
+.footer-content .footer-content-links a {
+  white-space: nowrap;
+  font-size: var(--footer-font-size);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+/* Trademark row */
+.footer-content .footer-content-trademark {
+  margin-bottom: 24px;
+}
+
+.footer-content .footer-content-trademark p {
+  font-size: var(--footer-caption-size);
+  line-height: var(--footer-caption-line-height);
+  font-style: italic;
+  color: var(--footer-text);
+}
+
+.footer-content .footer-content-trademark em {
+  font-style: italic;
+}
+
+/* Logo row */
+.footer-content .footer-content-logo {
+  margin-bottom: 0;
+}
+
+.footer-content .footer-content-logo p {
+  margin: 0;
+}
+
+.footer-content .footer-content-logo img {
+  width: 300px;
+  height: 75px;
+  object-fit: contain;
+}
+
+/* Wrapper: make block full-width */
+.footer-content-wrapper {
+  background-color: #2d2d2d;
+}
+
+/* Ensure block content has correct max-width and centering */
+.footer-content > div {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.footer-content > div > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}

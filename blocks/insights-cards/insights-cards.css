@@ -1,0 +1,200 @@
+/* Insights Cards Block - Design Tokens */
+.insights-cards {
+  --card-text-color: #000;
+  --card-link-color: #000;
+  --card-bg: transparent;
+  --card-category-size: 10px;
+  --card-category-weight: 500;
+  --card-category-line-height: 17px;
+  --card-title-size: 14px;
+  --card-title-weight: 400;
+  --card-title-line-height: 23.8px;
+  --card-font-family: Roboto, sans-serif;
+  --card-category-spacing: 0 0 7.5px;
+  --card-gap: 0;
+
+  background: var(--card-bg);
+  color: var(--card-text-color);
+  font-family: var(--card-font-family);
+  font-size: var(--card-title-size);
+  line-height: var(--card-title-line-height);
+  max-width: 1280px;
+  margin: 0 -40px;
+  padding: 0 40px;
+  box-sizing: border-box;
+  width: calc(100% + 80px);
+}
+
+/* Grid: featured left, sidebar right */
+.insights-cards .insights-cards-grid {
+  display: flex;
+  gap: 0;
+  width: 100%;
+}
+
+.insights-cards .insights-cards-featured {
+  flex: 0 0 50%;
+  max-width: 50%;
+  padding-right: 20px;
+  box-sizing: border-box;
+}
+
+.insights-cards .insights-cards-sidebar {
+  flex: 0 0 50%;
+  max-width: 50%;
+  padding-left: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0;
+}
+
+/* Ensure sidebar cards align to top of featured image */
+.insights-cards .insights-cards-sidebar .insights-card.side:first-child {
+  padding-top: 0;
+}
+
+/* Featured card */
+.insights-cards .insights-card.featured {
+  display: flex;
+  flex-direction: column;
+}
+
+.insights-cards .insights-card.featured .insights-card-image {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.insights-cards .insights-card.featured .insights-card-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 580 / 326;
+}
+
+.insights-cards .insights-card.featured .insights-card-image picture {
+  display: block;
+  line-height: 0;
+}
+
+/* Side cards: text left, image right */
+.insights-cards .insights-card.side {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 10px 0;
+}
+
+.insights-cards .insights-card.side .insights-card-text {
+  flex: 1;
+  padding-right: 15px;
+  min-width: 0;
+}
+
+.insights-cards .insights-card.side .insights-card-image {
+  flex: 0 0 209px;
+  width: 209px;
+}
+
+.insights-cards .insights-card.side .insights-card-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 209 / 117;
+}
+
+.insights-cards .insights-card.side .insights-card-image picture {
+  display: block;
+  line-height: 0;
+}
+
+/* Typography - Override global styles */
+.insights-cards h5 {
+  font-family: var(--card-font-family) !important;
+  font-style: normal !important;
+  font-size: var(--card-category-size) !important;
+  font-weight: var(--card-category-weight) !important;
+  line-height: var(--card-category-line-height) !important;
+  margin: var(--card-category-spacing) !important;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--card-text-color);
+}
+
+.insights-cards p {
+  font-family: var(--card-font-family);
+  font-size: var(--card-title-size);
+  font-weight: var(--card-title-weight);
+  line-height: var(--card-title-line-height);
+  margin: 0;
+  color: var(--card-text-color);
+}
+
+.insights-cards a:any-link {
+  color: var(--card-link-color);
+  text-decoration: none;
+  font-style: normal;
+}
+
+.insights-cards a:hover {
+  text-decoration: underline;
+}
+
+.insights-cards p strong {
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* Override all global italic/serif on any element inside the block */
+.insights-cards * {
+  font-style: normal;
+}
+
+/* CTA Button row */
+.insights-cards .insights-cards-cta {
+  text-align: center;
+  padding: 30px 0 10px;
+}
+
+.insights-cards .insights-cards-button {
+  display: inline-block;
+  border: 2px solid #4a8c2a;
+  color: #4a8c2a !important;
+  background: transparent;
+  padding: 12px 40px;
+  font-family: var(--card-font-family);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none !important;
+  text-transform: none;
+  letter-spacing: 0.5px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.insights-cards .insights-cards-button:hover {
+  background: #4a8c2a;
+  color: #fff !important;
+  text-decoration: none !important;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .insights-cards .insights-cards-grid {
+    flex-direction: column;
+  }
+
+  .insights-cards .insights-cards-featured,
+  .insights-cards .insights-cards-sidebar {
+    flex: 1 1 100%;
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .insights-cards .insights-card.side .insights-card-image {
+    flex: 0 0 150px;
+    width: 150px;
+  }
+}
