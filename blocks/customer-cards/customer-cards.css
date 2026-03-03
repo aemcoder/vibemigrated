@@ -1,0 +1,168 @@
+/* Customer Cards — Standout Mosaic Block */
+.customer-cards {
+  --cc-bg: #0a0a0f;
+  --cc-text: #fcfcfc;
+  --cc-eyebrow-size: 12px;
+  --cc-heading-size: 48px;
+  --cc-heading-weight: 600;
+  --cc-heading-line-height: 1.02;
+  --cc-gap: 16px;
+  --cc-card-radius: 12px;
+  --cc-padding-top: 62px;
+
+  background: var(--cc-bg);
+  color: var(--cc-text);
+  padding: var(--cc-padding-top) 0 0;
+  margin: 0 0 32px;
+  overflow: hidden;
+  max-width: 100%;
+}
+
+/* Header section */
+.customer-cards .customer-cards-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 32px;
+  padding: 0 24px;
+}
+
+.customer-cards .customer-cards-header p.eyebrow {
+  font-size: var(--cc-eyebrow-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--cc-text);
+  margin: 0 0 12px;
+  opacity: 0.7;
+}
+
+.customer-cards .customer-cards-header h2 {
+  font-size: var(--cc-heading-size) !important;
+  font-weight: var(--cc-heading-weight) !important;
+  line-height: var(--cc-heading-line-height) !important;
+  color: var(--cc-text) !important;
+  font-style: normal !important;
+  margin: 0 0 20px !important;
+  font-family: var(--heading-font-family, sans-serif) !important;
+}
+
+.customer-cards .customer-cards-header p:last-child a,
+.customer-cards .customer-cards-header .button-container a {
+  display: inline-block;
+  color: var(--cc-text);
+  text-decoration: none;
+  border: 1px solid rgba(252, 252, 252, 0.3);
+  border-radius: 100px;
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s, border-color 0.2s;
+  background: transparent;
+}
+
+.customer-cards .customer-cards-header p:last-child a:hover,
+.customer-cards .customer-cards-header .button-container a:hover {
+  background: rgba(252, 252, 252, 0.1);
+  border-color: rgba(252, 252, 252, 0.6);
+}
+
+/* Mosaic layout */
+.customer-cards .customer-cards-mosaic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cc-gap);
+  padding: 0;
+  max-width: 1280px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Side columns container */
+.customer-cards .customer-cards-side {
+  display: flex;
+  gap: var(--cc-gap);
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Individual column within a side (2 stacked cards) */
+.customer-cards .customer-cards-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cc-gap);
+  flex: 1;
+  min-width: 0;
+}
+
+/* Card styling */
+.customer-cards .customer-cards-card {
+  border-radius: var(--cc-card-radius);
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  background: #181828;
+}
+
+.customer-cards .customer-cards-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: var(--cc-card-radius);
+}
+
+/* Phone device center piece */
+.customer-cards .customer-cards-device {
+  flex: 0 0 auto;
+  width: 220px;
+  z-index: 2;
+  position: relative;
+  align-self: stretch;
+}
+
+.customer-cards .customer-cards-device-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 28px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .customer-cards .customer-cards-device {
+    width: 200px;
+  }
+
+  .customer-cards .customer-cards-header h2 {
+    font-size: 36px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .customer-cards .customer-cards-mosaic {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .customer-cards .customer-cards-device {
+    order: -1;
+    width: 180px;
+    flex-basis: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .customer-cards .customer-cards-device-img {
+    width: 180px;
+  }
+
+  .customer-cards .customer-cards-side {
+    flex-basis: calc(50% - 6px);
+  }
+
+  .customer-cards .customer-cards-header h2 {
+    font-size: 28px !important;
+  }
+}

@@ -1,0 +1,162 @@
+/* Section wrapper override for full-bleed dark background */
+.section:has(.footer-legal-wrapper) {
+  margin: 0;
+  padding: 0;
+  background-color: #0d0d1a;
+}
+
+.section:has(.footer-legal-wrapper) > div {
+  max-width: 100%;
+  padding: 0;
+}
+
+/* Footer Legal Block */
+.footer-legal {
+  --footer-legal-bg: #0d0d1a;
+  --footer-legal-text: #fcfcfc;
+  --footer-legal-accent: #81859f;
+  --footer-legal-font-size: 10px;
+  --footer-legal-icon-size: 16px;
+  --footer-legal-gap: 24px;
+
+  background-color: var(--footer-legal-bg);
+  color: var(--footer-legal-text);
+  font-size: var(--footer-legal-font-size);
+  font-family: var(--body-font-family, sans-serif);
+  font-weight: 400;
+  line-height: 1.2;
+  padding: 20px 32px;
+}
+
+/* Override global link styles */
+.footer-legal a:any-link {
+  color: var(--footer-legal-text);
+  text-decoration: none;
+}
+
+.footer-legal a:hover {
+  color: var(--footer-legal-accent);
+  text-decoration: underline;
+}
+
+/* Main row layout: two columns side by side */
+.footer-legal > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--footer-legal-gap);
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Left column: info area */
+.footer-legal .footer-legal-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Copyright area: logo + text inline */
+.footer-legal .footer-legal-copyright {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-legal .footer-legal-copyright p {
+  margin: 0;
+  padding: 0;
+  font-size: var(--footer-legal-font-size);
+  line-height: 1.2;
+  font-family: var(--body-font-family, sans-serif);
+  font-style: normal;
+}
+
+/* Adobe logo image - keep small */
+.footer-legal .footer-legal-copyright img {
+  width: 19px;
+  height: 16px;
+  max-width: 19px;
+  display: block;
+}
+
+/* Legal links list - horizontal */
+.footer-legal .footer-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 4px 16px;
+  font-size: var(--footer-legal-font-size);
+}
+
+.footer-legal .footer-legal-links li {
+  margin: 0;
+  padding: 0;
+  white-space: nowrap;
+}
+
+/* Right column: social icons */
+.footer-legal .footer-legal-socials {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.footer-legal .footer-legal-socials p {
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+}
+
+/* Social icon links */
+.footer-legal .footer-legal-social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--footer-legal-icon-size);
+  height: var(--footer-legal-icon-size);
+}
+
+.footer-legal .footer-legal-social-icon img {
+  width: var(--footer-legal-icon-size);
+  height: var(--footer-legal-icon-size);
+  max-width: var(--footer-legal-icon-size);
+  display: block;
+}
+
+.footer-legal .footer-legal-social-icon:hover img {
+  opacity: 0.8;
+}
+
+/* Override global paragraph/list margins */
+.footer-legal p,
+.footer-legal ul,
+.footer-legal ol,
+.footer-legal dl {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Override global heading font if any headings appear */
+.footer-legal h1,
+.footer-legal h2,
+.footer-legal h3,
+.footer-legal h4,
+.footer-legal h5,
+.footer-legal h6 {
+  font-family: var(--body-font-family, sans-serif);
+  font-style: normal;
+  font-weight: 400;
+}
+
+/* Override global img max-width that makes icons too large */
+.footer-legal img {
+  width: auto;
+  height: auto;
+  max-width: none;
+}

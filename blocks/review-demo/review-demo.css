@@ -1,0 +1,131 @@
+/* Review Demo block — Frame.io pothole hero */
+
+/* Section-level: remove constraints so the block can be full-width */
+main .section > .review-demo-wrapper {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Block container */
+.review-demo {
+  position: relative;
+  min-height: 700px;
+  height: 700px;
+  background-color: #0d0d1a;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: end;
+  overflow: hidden;
+  color: #fcfcfc;
+  padding: 0;
+  margin: 0;
+}
+
+/* Media: right-aligned background */
+.review-demo .review-demo-media {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 60%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.review-demo .review-demo-media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.review-demo .review-demo-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* Glow overlay on media */
+.review-demo .review-demo-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 80%,
+    rgba(80, 100, 200, 0.15) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* Gradient fade from left over media for text readability */
+.review-demo .review-demo-media::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    #0d0d1a 20%,
+    rgba(13, 13, 26, 0.5) 45%,
+    transparent 70%
+  );
+  z-index: 1;
+}
+
+/* Bottom gradient to darken lower area behind text */
+.review-demo .review-demo-media::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(to top, #0d0d1a 10%, transparent 100%);
+  z-index: 1;
+}
+
+/* Text content: bottom-left overlay */
+.review-demo .review-demo-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 40px 40px;
+  max-width: 620px;
+}
+
+/* Heading overrides — must beat global FrameGothic heading styles */
+.review-demo h2 {
+  font-family: "Times New Roman", Times, serif !important;
+  font-size: 48px !important;
+  font-weight: 600 !important;
+  line-height: 1.02 !important;
+  letter-spacing: -0.01em;
+  color: #fcfcfc !important;
+  margin: 0 !important;
+  padding: 0;
+}
+
+/* Attribution paragraph */
+.review-demo p {
+  color: #fcfcfc !important;
+  font-size: 15px;
+  line-height: 21.75px;
+  margin: 24px 0 0 !important;
+  font-family: var(--body-font-family);
+}
+
+/* Em dash decoration before attribution */
+.review-demo p em {
+  font-style: italic;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.review-demo p em::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background-color: #fcfcfc;
+  flex-shrink: 0;
+}

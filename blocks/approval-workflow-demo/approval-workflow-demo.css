@@ -1,0 +1,121 @@
+/* Approval Workflow Demo Block
+ * Source: frame.io testimonial/stat section
+ * Dark-themed quote with decorative background media
+ */
+
+/* Full-width section overrides */
+.section:has(.approval-workflow-demo) {
+  margin: 0;
+  padding: 0;
+}
+
+.section > div:has(.approval-workflow-demo) {
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+.approval-workflow-demo {
+  /* Design tokens from source */
+  --awd-bg: #06060e;
+  --awd-text: #fcfcfc;
+  --awd-text-muted: rgba(252, 252, 252, 0.8);
+  --awd-heading-font: "Times New Roman", "Times", serif;
+  --awd-heading-size: 48px;
+  --awd-heading-weight: 600;
+  --awd-heading-line-height: 1.02;
+  --awd-body-size: 15px;
+  --awd-body-line-height: 1.45;
+  --awd-min-height: 824px;
+  --awd-content-padding-bottom: 144px;
+  --awd-content-padding-left: 64px;
+  --awd-attribution-margin-top: 24px;
+
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: var(--awd-min-height);
+  min-height: var(--awd-min-height);
+  max-height: var(--awd-min-height);
+  background-color: var(--awd-bg);
+  color: var(--awd-text);
+  overflow: hidden;
+  padding: 0;
+}
+
+/* Decorative blue glow rings — approximating source video background */
+.approval-workflow-demo::before {
+  content: '';
+  position: absolute;
+  top: 10%;
+  right: -10%;
+  width: 70%;
+  height: 110%;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 60%, transparent 55%, rgba(40, 80, 200, 0.12) 56%, rgba(40, 80, 200, 0.08) 58%, transparent 60%),
+    radial-gradient(ellipse 50% 42% at 50% 55%, transparent 55%, rgba(30, 70, 180, 0.1) 56%, rgba(30, 70, 180, 0.06) 58%, transparent 60%),
+    radial-gradient(ellipse 70% 58% at 48% 62%, transparent 55%, rgba(50, 100, 220, 0.08) 56%, rgba(50, 100, 220, 0.05) 58%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Row layout — single column, bottom-aligned */
+.approval-workflow-demo > div {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 100%;
+  padding: 0 0 var(--awd-content-padding-bottom);
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* Text content — left side, bottom-aligned */
+.approval-workflow-demo > div > div {
+  flex: 0 0 50%;
+  padding: 0 24px 0 var(--awd-content-padding-left);
+  z-index: 2;
+  box-sizing: border-box;
+}
+
+/* Heading typography overrides — must override global FrameGothic styles */
+.approval-workflow-demo h2 {
+  font-family: var(--awd-heading-font) !important;
+  font-size: var(--awd-heading-size) !important;
+  font-weight: var(--awd-heading-weight) !important;
+  line-height: var(--awd-heading-line-height) !important;
+  color: var(--awd-text) !important;
+  margin: 0 !important;
+  font-style: normal !important;
+  letter-spacing: -0.02em;
+}
+
+/* Body/attribution typography overrides */
+.approval-workflow-demo p {
+  font-family: var(--awd-heading-font) !important;
+  font-size: var(--awd-body-size) !important;
+  font-weight: 400 !important;
+  line-height: var(--awd-body-line-height) !important;
+  color: var(--awd-text) !important;
+  margin: var(--awd-attribution-margin-top) 0 0 !important;
+}
+
+.approval-workflow-demo em {
+  color: var(--awd-text-muted);
+  font-style: italic;
+}
+
+/* Mobile responsive */
+@media (max-width: 899px) {
+  .approval-workflow-demo {
+    --awd-heading-size: 32px;
+    --awd-min-height: 500px;
+    --awd-content-padding-left: 24px;
+    --awd-content-padding-bottom: 64px;
+  }
+
+  .approval-workflow-demo > div > div {
+    flex: none;
+    width: 100%;
+  }
+}

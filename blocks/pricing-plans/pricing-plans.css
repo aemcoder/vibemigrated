@@ -1,0 +1,221 @@
+/* Pricing Plans Block — Frame.io style dark pricing cards */
+
+.pricing-plans {
+  --pricing-bg: #0c0c1e;
+  --card-bg: #16162a;
+  --card-highlight-bg: #1a1a35;
+  --card-text: #fcfcfc;
+  --card-text-muted: #9195ae;
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-divider: rgba(255, 255, 255, 0.15);
+  --card-radius: 16px;
+  --card-padding: 32px 28px;
+  --card-gap: 24px;
+  --price-size: 44px;
+  --title-size: 40px;
+  --eyebrow-size: 11px;
+  --body-size: 15px;
+  --feature-size: 15px;
+  --btn-radius: 100px;
+
+  background-color: var(--pricing-bg);
+  color: var(--card-text);
+  padding: 24px 0 80px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--card-gap);
+  max-width: 1280px;
+  margin: 0 auto;
+  font-family: var(--body-font-family);
+}
+
+/* Remove default section wrapper constraints */
+.pricing-plans-wrapper {
+  padding: 0 24px;
+}
+
+/* Card row */
+.pricing-plans > .pricing-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.pricing-plans > .pricing-card > div {
+  padding: var(--card-padding);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Highlighted card (Most Popular) */
+.pricing-plans > .pricing-card.highlighted {
+  background-color: var(--card-highlight-bg);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Eyebrow */
+.pricing-plans .card-eyebrow {
+  font-size: var(--eyebrow-size);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--card-text-muted);
+  margin: 0 0 8px;
+  font-family: var(--body-font-family);
+  font-style: normal;
+}
+
+/* Card Title (plan name) */
+.pricing-plans .card-title {
+  font-size: var(--title-size);
+  font-weight: 600;
+  margin: 0 0 4px;
+  line-height: 1.15;
+  color: var(--card-text);
+  font-family: var(--heading-font-family);
+  font-style: normal;
+}
+
+/* Price */
+.pricing-plans .card-price {
+  font-size: var(--price-size);
+  font-weight: 600;
+  margin: 0 0 4px;
+  line-height: 1.1;
+  color: var(--card-text);
+  font-family: var(--heading-font-family);
+}
+
+.pricing-plans .card-price .price-context {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--card-text-muted);
+  display: block;
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+/* Description */
+.pricing-plans .card-description {
+  font-size: var(--body-size);
+  line-height: 1.5;
+  color: var(--card-text);
+  margin: 0;
+  padding-top: 24px;
+  padding-bottom: 24px;
+  border-top: 1px solid var(--card-divider);
+  opacity: 0.85;
+}
+
+/* Features Title */
+.pricing-plans .features-title {
+  font-size: var(--eyebrow-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--card-text);
+  margin: 0 0 14px;
+  padding-top: 24px;
+  border-top: 1px solid var(--card-divider);
+  font-family: var(--body-font-family);
+  font-style: normal;
+}
+
+/* Features List */
+.pricing-plans .features-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pricing-plans .features-list li {
+  font-size: var(--feature-size);
+  line-height: 1.45;
+  color: var(--card-text);
+  opacity: 0.85;
+  padding: 0;
+  margin: 0;
+}
+
+/* CTA Button */
+.pricing-plans .card-cta {
+  margin-top: auto;
+  padding-top: 32px;
+}
+
+.pricing-plans .card-cta a.button,
+.pricing-plans .card-cta button.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 14px 24px;
+  border-radius: var(--btn-radius);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s, border-color 0.2s;
+  background-color: rgba(255, 255, 255, 0.95);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  color: #000;
+  font-family: var(--body-font-family);
+  box-sizing: border-box;
+}
+
+.pricing-plans .card-cta a.button:hover,
+.pricing-plans .card-cta button.button:hover {
+  background-color: #fff;
+  border-color: #fff;
+  text-decoration: none;
+}
+
+/* Override global heading styles */
+.pricing-plans h2,
+.pricing-plans h3,
+.pricing-plans h4 {
+  font-style: normal;
+  scroll-margin: unset;
+}
+
+/* Override global link colors inside the block */
+.pricing-plans a:any-link {
+  color: inherit;
+}
+
+/* Override global section margin for dark background continuity */
+.section > .pricing-plans-wrapper {
+  max-width: 100%;
+  padding: 0 32px;
+}
+
+/* Responsive: 2-column on tablet */
+@media (max-width: 1100px) {
+  .pricing-plans {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Responsive: single column on mobile */
+@media (max-width: 600px) {
+  .pricing-plans {
+    grid-template-columns: 1fr;
+    padding: 40px 0 60px;
+  }
+
+  .pricing-plans .card-title {
+    font-size: 28px;
+  }
+
+  .pricing-plans .card-price {
+    font-size: 36px;
+  }
+}

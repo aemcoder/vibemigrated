@@ -1,0 +1,93 @@
+/* Hero Transition - Frame.io Workflow Management Visual */
+.hero-transition.block {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 0;
+  position: relative;
+  overflow: visible;
+  background: transparent;
+  color: rgb(252, 252, 252);
+  font-size: 10px;
+  line-height: 10px;
+}
+
+/* Override global section constraints */
+main > .section:has(.hero-transition) > div {
+  max-width: 1280px;
+  padding: 0;
+}
+
+main > .section:has(.hero-transition) {
+  margin: 0;
+}
+
+main > div:has(.hero-transition) {
+  margin: 0;
+}
+
+/* Media container */
+.hero-transition .hero-transition-media {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Glass wrapper for main screenshot */
+.hero-transition .hero-transition-glass {
+  position: relative;
+  width: 83.28%;
+  z-index: 2;
+  overflow: visible;
+  /* Approximate the decorative shadow glow from the source */
+  box-shadow:
+    30px 30px 60px 20px rgba(0, 0, 0, 0.4),
+    -30px 30px 60px 20px rgba(0, 0, 0, 0.4),
+    30px -15px 50px 10px rgba(0, 0, 0, 0.3),
+    0 40px 80px 30px rgba(0, 0, 0, 0.5);
+}
+
+.hero-transition .hero-transition-glass picture {
+  display: block;
+  width: 100%;
+  line-height: 0;
+}
+
+.hero-transition .hero-transition-glass img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: fill;
+}
+
+/* Hide extra rows (shadow image rows not used by JS) */
+.hero-transition > div:not(.hero-transition-media) {
+  display: none;
+}
+
+/* Override global heading/paragraph styles */
+.hero-transition h1,
+.hero-transition h2,
+.hero-transition h3 {
+  margin: 0;
+  font-family: var(--body-font-family, sans-serif);
+  font-style: normal;
+}
+
+.hero-transition p {
+  margin: 0;
+}
+
+/* Responsive */
+@media (width < 768px) {
+  .hero-transition.block {
+    padding: 16px 0;
+  }
+
+  .hero-transition .hero-transition-glass {
+    width: 92%;
+  }
+}

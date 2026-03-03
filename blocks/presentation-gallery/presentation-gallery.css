@@ -1,0 +1,181 @@
+/* Presentation Gallery Block — Dark carousel with feature touts */
+.presentation-gallery {
+  --pg-bg: #131926;
+  --pg-card-bg: #1a2030;
+  --pg-text: #fcfcfc;
+  --pg-text-secondary: rgba(234, 234, 255, 0.5);
+  --pg-accent: #3b63fb;
+  --pg-heading-size: 15px;
+  --pg-body-size: 15px;
+  --pg-heading-weight: 500;
+  --pg-line-height-heading: 19.5px;
+  --pg-line-height-body: 21.75px;
+  --pg-padding-top: 24px;
+  --pg-padding-bottom: 62px;
+  --pg-arrow-size: 44px;
+
+  background: var(--pg-bg);
+  color: var(--pg-text);
+  padding: var(--pg-padding-top) 0 var(--pg-padding-bottom);
+  position: relative;
+  overflow: hidden;
+  font-family: var(--body-font-family, sans-serif);
+}
+
+/* Override global heading/paragraph styles */
+.presentation-gallery h1,
+.presentation-gallery h2,
+.presentation-gallery h3,
+.presentation-gallery h4,
+.presentation-gallery h5,
+.presentation-gallery h6 {
+  font-family: var(--body-font-family, sans-serif);
+  font-style: normal;
+  font-weight: var(--pg-heading-weight);
+  margin: 0;
+  color: var(--pg-text);
+}
+
+.presentation-gallery p {
+  margin: 4px 0 0;
+  color: var(--pg-text-secondary);
+}
+
+/* Wrapper */
+.presentation-gallery .presentation-gallery-wrapper {
+  max-width: 1280px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Viewport / slides area */
+.presentation-gallery .presentation-gallery-viewport {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--pg-card-bg);
+  margin: 0 60px;
+  box-shadow:
+    0 0 80px rgba(0, 0, 0, 0.4),
+    0 0 30px rgba(0, 0, 0, 0.2);
+}
+
+.presentation-gallery .presentation-gallery-track {
+  display: flex;
+  transition: transform 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+  will-change: transform;
+}
+
+.presentation-gallery .presentation-gallery-slide {
+  flex: 0 0 100%;
+  min-width: 100%;
+}
+
+.presentation-gallery .presentation-gallery-slide picture {
+  display: block;
+  width: 100%;
+}
+
+.presentation-gallery .presentation-gallery-slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+/* Navigation arrows */
+.presentation-gallery .presentation-gallery-arrows {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(100% - 120px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  padding: 0 4px;
+}
+
+.presentation-gallery .presentation-gallery-arrow {
+  width: var(--pg-arrow-size);
+  height: var(--pg-arrow-size);
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  transition: background 0.2s ease, opacity 0.2s ease;
+  padding: 0;
+}
+
+.presentation-gallery .presentation-gallery-arrow:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.presentation-gallery .presentation-gallery-arrow.disabled {
+  opacity: 0.3;
+  cursor: default;
+  pointer-events: none;
+}
+
+.presentation-gallery .presentation-gallery-arrow svg {
+  width: 44px;
+  height: 44px;
+}
+
+/* Descriptions / Touts */
+.presentation-gallery .presentation-gallery-descriptions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding: 20px 60px 0;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.presentation-gallery .presentation-gallery-tout {
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 16px 0;
+  border-top: 2px solid transparent;
+  transition: border-color 0.3s ease, opacity 0.3s ease;
+  opacity: 0.5;
+  font-family: inherit;
+}
+
+.presentation-gallery .presentation-gallery-tout.active {
+  opacity: 1;
+  border-top-color: var(--pg-text);
+}
+
+.presentation-gallery .presentation-gallery-tout h6 {
+  font-size: var(--pg-heading-size);
+  font-weight: var(--pg-heading-weight);
+  line-height: var(--pg-line-height-heading);
+  color: var(--pg-text);
+  margin: 0;
+}
+
+.presentation-gallery .presentation-gallery-tout p {
+  font-size: var(--pg-body-size);
+  line-height: var(--pg-line-height-body);
+  color: var(--pg-text-secondary);
+  margin: 4px 0 0;
+}
+
+.presentation-gallery .presentation-gallery-tout.active h6 {
+  color: var(--pg-text);
+}
+
+.presentation-gallery .presentation-gallery-tout.active p {
+  color: var(--pg-text-secondary);
+}

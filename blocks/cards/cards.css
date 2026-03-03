@@ -1,27 +1,109 @@
+/* Cards block — Frame.io File Management Features bento grid */
+.cards {
+  --cards-section-bg: #0d0d1a;
+  --cards-card-bg: #1a1a2e;
+  --cards-text: rgb(252, 252, 252);
+  --cards-text-secondary: rgba(234, 234, 255, 0.5);
+  --cards-gap: 24px;
+  --cards-radius: 16px;
+  --cards-heading-size: 15px;
+  --cards-body-size: 15px;
+
+  background: var(--cards-section-bg);
+  padding: 24px 32px 80px;
+  margin: 0 -32px;
+  box-sizing: border-box;
+}
+
 .cards > ul {
   list-style: none;
-  margin: 0;
+  margin: 0 auto;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(257px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--cards-gap);
+  max-width: 1200px;
 }
 
+/* Card item */
 .cards > ul > li {
-  border: 1px solid #dadada;
-  background-color: var(--background-color);
+  display: flex;
+  flex-direction: column;
+  background: var(--cards-card-bg);
+  border-radius: var(--cards-radius);
+  border: none;
+  overflow: hidden;
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.4),
+    0 1px 4px rgba(0, 0, 0, 0.2);
 }
 
-.cards .cards-card-body {
-  margin: 16px;
-}
-
+/* Image container */
 .cards .cards-card-image {
+  line-height: 0;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.cards .cards-card-image picture {
+  display: block;
   line-height: 0;
 }
 
 .cards > ul > li img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: auto;
+  aspect-ratio: auto;
+  display: block;
   object-fit: cover;
+}
+
+/* Text body */
+.cards .cards-card-body {
+  padding: 20px 24px 28px;
+  margin: 0;
+  text-align: center;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+/* Heading overrides — source uses h6-level at 15px/500 */
+.cards h2,
+.cards h6 {
+  font-size: var(--cards-heading-size) !important;
+  font-weight: 500 !important;
+  font-family: var(--heading-font-family) !important;
+  color: var(--cards-text) !important;
+  margin: 0 !important;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+/* Paragraph overrides */
+.cards p {
+  font-size: var(--cards-body-size) !important;
+  font-weight: 400;
+  color: var(--cards-text-secondary) !important;
+  margin: 4px 0 0 !important;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 899px) {
+  .cards > ul {
+    grid-template-columns: 1fr;
+  }
+
+  .cards {
+    padding: 16px 16px 40px;
+  }
+}
+
+/* Section wrapper */
+.section > .cards-wrapper {
+  max-width: 100%;
+  padding: 0;
 }
