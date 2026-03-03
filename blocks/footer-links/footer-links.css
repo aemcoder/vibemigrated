@@ -1,0 +1,152 @@
+/* Footer Links Block - Dark inverse footer with 4-column layout */
+
+.footer-links {
+  --footer-bg: #000;
+  --footer-text: #fff;
+  --footer-heading-color: #999;
+  --footer-link-color: #fff;
+  --footer-link-hover-color: #ccc;
+  --footer-padding-v: 80px;
+  --footer-heading-size: 14px;
+  --footer-body-size: 16px;
+  --footer-heading-weight: 700;
+  --footer-line-height: 1.6;
+
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  padding: var(--footer-padding-v) 0;
+  font-family: var(--body-font-family, "Instrument Sans", sans-serif);
+  font-size: var(--footer-body-size);
+  line-height: var(--footer-line-height);
+}
+
+/* 4-column grid layout */
+.footer-links > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* Override global heading styles */
+.footer-links h2 {
+  font-family: var(--body-font-family, "Instrument Sans", sans-serif);
+  font-size: var(--footer-heading-size);
+  font-weight: var(--footer-heading-weight);
+  font-style: normal;
+  color: var(--footer-heading-color);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 16px;
+  line-height: 1.1;
+}
+
+/* Brand heading in logo column */
+.footer-links .footer-links-brand {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--footer-text);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 0 24px;
+}
+
+/* Override global link styles */
+.footer-links a:any-link {
+  color: var(--footer-link-color);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--footer-link-hover-color);
+  text-decoration: underline;
+}
+
+/* Lists reset */
+.footer-links ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links li {
+  margin: 0;
+  padding: 0;
+}
+
+/* Logo column */
+.footer-links .footer-links-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* Social icons row */
+.footer-links .footer-links-social {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.footer-links .footer-links-social li {
+  display: inline-flex;
+}
+
+.footer-links .footer-links-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #333;
+  transition: background-color 0.2s;
+  font-size: 0;
+  overflow: hidden;
+}
+
+.footer-links .footer-links-social a:hover {
+  background-color: #555;
+  text-decoration: none;
+}
+
+/* Navigation columns */
+.footer-links .footer-links-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.footer-links .footer-links-nav-list li {
+  padding: 8px 0;
+}
+
+.footer-links .footer-links-nav-list a {
+  font-size: var(--footer-body-size);
+  line-height: var(--footer-line-height);
+}
+
+/* Responsive: stack on mobile */
+@media (width < 900px) {
+  .footer-links > div {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 32px;
+    padding: 0 24px;
+  }
+
+  .footer-links {
+    padding: 48px 0;
+  }
+}
+
+@media (width < 600px) {
+  .footer-links > div {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 0 16px;
+  }
+}

@@ -1,0 +1,156 @@
+/* Author Tabs Block */
+.author-tabs {
+  --at-bg: #ffffff;
+  --at-text: #000000;
+  --at-font: var(--body-font-family, 'Instrument Sans', sans-serif);
+  --at-name-size: 20px;
+  --at-role-size: 16px;
+  --at-quote-size: 20px;
+  --at-quote-lh: 32px;
+  --at-avatar-size: 48px;
+  --at-nav-text-size: 14px;
+  --at-panel-gap: 32px;
+
+  background: transparent;
+  color: var(--at-text);
+  font-family: var(--at-font);
+  font-size: 16px;
+  line-height: 1.6;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 128px 40px;
+  box-sizing: border-box;
+}
+
+/* Override global heading/paragraph styles */
+.author-tabs h3,
+.author-tabs p,
+.author-tabs div {
+  font-family: var(--at-font);
+  font-style: normal;
+}
+
+/* ── Panels ── */
+.author-tabs .author-tabs-panels {
+  position: relative;
+}
+
+.author-tabs .author-tabs-panel {
+  display: none;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--at-panel-gap);
+  align-items: start;
+}
+
+.author-tabs .author-tabs-panel.active {
+  display: grid;
+}
+
+/* ── Panel Image ── */
+.author-tabs .author-tabs-image {
+  overflow: hidden;
+  border-radius: 0;
+}
+
+.author-tabs .author-tabs-image img {
+  width: 100%;
+  height: 426px;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── Panel Text ── */
+.author-tabs .author-tabs-text {
+  padding: 16px 0 0;
+}
+
+.author-tabs .author-tabs-name {
+  font-size: var(--at-name-size);
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0 0 4px;
+}
+
+.author-tabs .author-tabs-role {
+  font-size: var(--at-role-size);
+  color: var(--at-text);
+  line-height: 1.6;
+  margin: 0 0 32px;
+}
+
+.author-tabs .author-tabs-quote {
+  font-size: var(--at-quote-size);
+  line-height: var(--at-quote-lh);
+  color: var(--at-text);
+  margin: 0;
+}
+
+/* ── Tab Navigation ── */
+.author-tabs .author-tabs-nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-top: 16px;
+}
+
+.author-tabs .author-tabs-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: none;
+  border-top: 2px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--at-font);
+  text-align: left;
+  transition: background-color 0.2s ease;
+  color: var(--at-text);
+  margin: 0;
+  border-radius: 0;
+}
+
+.author-tabs .author-tabs-button.active {
+  background: #f5f5f5;
+  border-top-color: #000;
+}
+
+.author-tabs .author-tabs-button:hover {
+  background: #f5f5f5;
+}
+
+/* ── Avatar ── */
+.author-tabs .author-tabs-avatar {
+  flex-shrink: 0;
+  width: var(--at-avatar-size);
+  height: var(--at-avatar-size);
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.author-tabs .author-tabs-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── Button Info ── */
+.author-tabs .author-tabs-button-info {
+  min-width: 0;
+}
+
+.author-tabs .author-tabs-button-name {
+  font-size: var(--at-nav-text-size);
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.author-tabs .author-tabs-button-role {
+  font-size: var(--at-nav-text-size);
+  font-weight: 400;
+  line-height: 1.4;
+  margin: 0;
+}

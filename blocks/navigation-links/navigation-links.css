@@ -1,0 +1,166 @@
+/* Navigation Links — Featured article card with breadcrumb */
+
+/* ---- Design tokens ---- */
+.navigation-links {
+  --nav-links-bg: transparent;
+  --nav-links-text: #000;
+  --nav-links-text-secondary: rgb(80, 80, 80);
+  --nav-links-heading-family: "Syncopate", sans-serif;
+  --nav-links-body-family: "Instrument Sans", sans-serif;
+  --nav-links-heading-size: 36px;
+  --nav-links-heading-weight: 700;
+  --nav-links-heading-line-height: 40px;
+  --nav-links-body-size: 16px;
+  --nav-links-breadcrumb-size: 16px;
+  --nav-links-meta-size: 14px;
+  --nav-links-img-radius: 20px;
+  --nav-links-gap: 32px;
+  --nav-links-padding-v: 128px;
+  --nav-links-padding-h: 0px;
+  --nav-links-max-width: 1200px;
+}
+
+/* ---- Container ---- */
+.navigation-links {
+  display: grid;
+  grid-template-columns: 1fr;
+  max-width: var(--nav-links-max-width);
+  margin: 0 auto;
+  padding: var(--nav-links-padding-v) var(--nav-links-padding-h);
+  background: var(--nav-links-bg);
+  font-family: var(--nav-links-body-family);
+  font-size: var(--nav-links-body-size);
+  color: var(--nav-links-text);
+  box-sizing: border-box;
+}
+
+/* Row — two-column grid */
+.navigation-links > div {
+  display: grid;
+  grid-template-columns: 45% 1fr;
+  gap: var(--nav-links-gap);
+  align-items: start;
+}
+
+/* ---- Image column ---- */
+.navigation-links .navigation-links-image {
+  overflow: hidden;
+}
+
+.navigation-links .navigation-links-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--nav-links-img-radius);
+}
+
+.navigation-links .navigation-links-image picture {
+  display: block;
+}
+
+.navigation-links .navigation-links-image picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--nav-links-img-radius);
+}
+
+/* ---- Content column ---- */
+.navigation-links .navigation-links-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 0;
+}
+
+/* ---- Breadcrumb ---- */
+.navigation-links .navigation-links-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--nav-links-breadcrumb-size);
+  font-family: var(--nav-links-body-family);
+  color: var(--nav-links-text);
+}
+
+.navigation-links a,
+.navigation-links a:any-link,
+.navigation-links .navigation-links-breadcrumb a {
+  color: var(--nav-links-text) !important;
+  text-decoration: none !important;
+  font-weight: 400;
+}
+
+.navigation-links a:hover,
+.navigation-links .navigation-links-breadcrumb a:hover {
+  text-decoration: underline !important;
+}
+
+/* Chevron separator between breadcrumb links */
+.navigation-links .navigation-links-breadcrumb a:not(:last-child)::after {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: 12px;
+  border-right: 2px solid currentcolor;
+  border-top: 2px solid currentcolor;
+  transform: rotate(45deg);
+  vertical-align: middle;
+}
+
+/* ---- Heading ---- */
+.navigation-links .navigation-links-heading {
+  font-family: var(--nav-links-heading-family) !important;
+  font-size: var(--nav-links-heading-size);
+  font-weight: var(--nav-links-heading-weight);
+  line-height: var(--nav-links-heading-line-height);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 8px 0 0;
+  font-style: normal !important;
+  color: var(--nav-links-text);
+}
+
+/* ---- Meta section ---- */
+.navigation-links .navigation-links-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.navigation-links .navigation-links-meta p {
+  margin: 0;
+  font-size: var(--nav-links-meta-size);
+  font-family: var(--nav-links-body-family);
+  line-height: 1.5;
+  color: var(--nav-links-text-secondary);
+}
+
+/* "By" label in black for author name */
+.navigation-links .navigation-links-meta p:first-child {
+  color: var(--nav-links-text-secondary);
+}
+
+/* ---- Responsive — tablet & mobile ---- */
+@media (max-width: 899px) {
+  .navigation-links > div {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .navigation-links {
+    padding: 64px var(--nav-links-padding-h);
+  }
+
+  .navigation-links .navigation-links-heading {
+    font-size: 32px;
+    line-height: 38px;
+  }
+}

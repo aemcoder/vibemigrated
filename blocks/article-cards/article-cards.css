@@ -1,0 +1,130 @@
+/* Article Cards Block */
+.article-cards {
+  --card-bg: #f4f4f4;
+  --card-text: #000000;
+  --card-date-color: #6b6b6b;
+  --tag-bg: #d4f542;
+  --tag-text: #000000;
+  --card-gap: 16px;
+  --card-radius: 10px;
+  --tag-radius: 20px;
+  --heading-size: 18px;
+  --tag-size: 11px;
+  --date-size: 14px;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--card-gap);
+  padding: 0;
+  margin: 0 auto;
+  max-width: 1152px;
+  font-size: 16px;
+  color: var(--card-text);
+  line-height: 25.6px;
+}
+
+/* Card wrapper */
+.article-cards .article-card {
+  background: var(--card-bg);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Image area */
+.article-cards .article-card-image {
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  overflow: hidden;
+}
+
+.article-cards .article-card-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.article-cards .article-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Card body */
+.article-cards .article-card-body {
+  padding: 16px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Meta row: tag + date */
+.article-cards .article-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Category tag pill */
+.article-cards .article-card-tag {
+  background: var(--tag-bg);
+  color: var(--tag-text);
+  font-size: var(--tag-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 12px;
+  border-radius: var(--tag-radius);
+  margin: 0;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+/* Date text */
+.article-cards .article-card-date {
+  color: var(--card-date-color);
+  font-size: var(--date-size);
+  font-weight: 400;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Heading — override global h3 styles */
+.article-cards h3 {
+  font-family: var(--body-font-family, "Instrument Sans", sans-serif);
+  font-style: normal;
+  font-size: var(--heading-size);
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--card-text);
+  margin: 0;
+  padding: 0;
+}
+
+/* Link color overrides */
+.article-cards a:any-link {
+  color: var(--card-text);
+  text-decoration: none;
+}
+
+.article-cards a:hover {
+  color: var(--card-text);
+  text-decoration: none;
+}
+
+/* Tablet: 2 columns */
+@media (max-width: 1024px) {
+  .article-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile: 1 column */
+@media (max-width: 600px) {
+  .article-cards {
+    grid-template-columns: 1fr;
+  }
+}
