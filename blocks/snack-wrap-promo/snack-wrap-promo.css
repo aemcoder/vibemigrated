@@ -1,0 +1,124 @@
+/* Snack Wrap Promo Block */
+.snack-wrap-promo {
+  --swp-text-color: #292929;
+  --swp-link-color: #006bae;
+  --swp-cta-bg: #ffbc0d;
+  --swp-cta-text: #292929;
+  --swp-heading-size: 36px;
+  --swp-body-size: 16px;
+  --swp-body-line-height: 1.43;
+  --swp-heading-weight: 700;
+  --swp-font-family: Speedee, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --swp-padding-top: 100px;
+  --swp-cta-radius: 8px;
+
+  font-family: var(--swp-font-family);
+  font-size: var(--swp-body-size);
+  line-height: 24px;
+  color: var(--swp-text-color);
+  padding: var(--swp-padding-top) 12px 35px;
+  max-width: 1200px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  letter-spacing: -0.15px;
+}
+
+/* Row layout — two columns side by side */
+.snack-wrap-promo .snack-wrap-promo-row {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+
+/* Image column — takes ~60% */
+.snack-wrap-promo .snack-wrap-promo-image {
+  flex: 0 0 56%;
+  max-width: 56%;
+}
+
+.snack-wrap-promo .snack-wrap-promo-image picture {
+  display: block;
+}
+
+.snack-wrap-promo .snack-wrap-promo-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* Content column — takes remaining space */
+.snack-wrap-promo .snack-wrap-promo-content {
+  flex: 1;
+}
+
+/* Heading */
+.snack-wrap-promo h2 {
+  font-family: var(--swp-font-family) !important;
+  font-style: normal !important;
+  font-size: var(--swp-heading-size);
+  font-weight: var(--swp-heading-weight);
+  line-height: 1.15;
+  letter-spacing: -0.15px;
+  margin: 0 0 18px;
+  color: var(--swp-text-color);
+}
+
+/* Paragraphs */
+.snack-wrap-promo p {
+  font-size: var(--swp-body-size) !important;
+  line-height: var(--swp-body-line-height);
+  margin: 0 0 18px;
+  color: var(--swp-text-color);
+}
+
+/* Links */
+.snack-wrap-promo a:any-link {
+  color: var(--swp-link-color);
+  text-decoration: underline;
+}
+
+.snack-wrap-promo a:hover {
+  text-decoration: none;
+}
+
+/* CTA Button */
+.snack-wrap-promo .snack-wrap-promo-cta {
+  display: inline-block;
+  background-color: var(--swp-cta-bg);
+  color: var(--swp-cta-text);
+  text-decoration: none;
+  font-size: var(--swp-body-size);
+  font-weight: 700;
+  padding: 12px 32px;
+  border-radius: var(--swp-cta-radius);
+  border: 2px solid var(--swp-cta-text);
+  transition: background-color 0.2s ease;
+  margin-top: 8px;
+}
+
+.snack-wrap-promo .snack-wrap-promo-cta:hover {
+  background-color: #e5a800;
+  text-decoration: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .snack-wrap-promo .snack-wrap-promo-row {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .snack-wrap-promo .snack-wrap-promo-image {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .snack-wrap-promo h2 {
+    font-size: 28px;
+  }
+
+  .snack-wrap-promo {
+    padding: 48px 16px 32px;
+  }
+}

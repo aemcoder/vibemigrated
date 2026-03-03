@@ -1,0 +1,148 @@
+/* Shamrock Season Banner — Promotional Teaser */
+.shamrock-season-banner {
+  --banner-text-color: #292929;
+  --banner-link-color: #006bae;
+  --banner-heading-size: 36px;
+  --banner-body-size: 16px;
+  --banner-heading-weight: 700;
+  --banner-line-height: 24px;
+  --banner-btn-bg: #ffbc0d;
+  --banner-btn-text: #292929;
+
+  width: 100%;
+  overflow: hidden;
+  font-size: var(--banner-body-size);
+  color: var(--banner-text-color);
+  line-height: var(--banner-line-height);
+}
+
+/* Row wrapper */
+.shamrock-season-banner > div {
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+/* Cell — flex container for two-column layout */
+.shamrock-season-banner > div > div {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+}
+
+/* Image column */
+.shamrock-season-banner .shamrock-season-banner-image {
+  flex: 0 0 56%;
+  max-width: 56%;
+  line-height: 0;
+}
+
+.shamrock-season-banner .shamrock-season-banner-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.shamrock-season-banner .shamrock-season-banner-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Content column */
+.shamrock-season-banner .shamrock-season-banner-content {
+  flex: 1;
+  padding: 40px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Heading — override global serif/italic */
+.shamrock-season-banner h2,
+.shamrock-season-banner h1 {
+  font-size: var(--banner-heading-size);
+  font-weight: var(--banner-heading-weight);
+  font-family: var(--body-font-family, sans-serif);
+  font-style: normal;
+  color: var(--banner-text-color);
+  margin: 0 0 18px;
+  line-height: 1.2;
+}
+
+/* Body paragraphs — override global p margins */
+.shamrock-season-banner p {
+  font-size: var(--banner-body-size);
+  line-height: var(--banner-line-height);
+  color: var(--banner-text-color);
+  margin: 0 0 18px;
+}
+
+/* Links — override global link color */
+.shamrock-season-banner a:any-link {
+  color: var(--banner-link-color);
+  text-decoration: underline;
+}
+
+.shamrock-season-banner a:hover {
+  color: var(--banner-link-color);
+  text-decoration: underline;
+}
+
+/* Legal disclaimer text */
+.shamrock-season-banner .legal-pub {
+  font-size: 12px;
+  line-height: 1.4;
+  display: block;
+}
+
+/* CTA Button */
+.shamrock-season-banner .button-container {
+  margin: 0;
+  padding: 0;
+}
+
+.shamrock-season-banner .button-container a.button,
+.shamrock-season-banner a.button {
+  background-color: var(--banner-btn-bg);
+  color: var(--banner-btn-text);
+  border: 2px solid var(--banner-btn-bg);
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.shamrock-season-banner .button-container a.button:hover,
+.shamrock-season-banner a.button:hover {
+  background-color: #e5a800;
+  color: var(--banner-btn-text);
+  text-decoration: none;
+}
+
+/* Mobile responsive */
+@media (max-width: 899px) {
+  .shamrock-season-banner > div > div {
+    flex-direction: column;
+  }
+
+  .shamrock-season-banner .shamrock-season-banner-image {
+    flex: none;
+    max-width: 100%;
+  }
+
+  .shamrock-season-banner .shamrock-season-banner-content {
+    padding: 24px 16px;
+  }
+
+  .shamrock-season-banner h2,
+  .shamrock-season-banner h1 {
+    font-size: 28px;
+  }
+}

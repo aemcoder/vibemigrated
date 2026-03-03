@@ -1,0 +1,142 @@
+/* McNuggets Promotion Block */
+.mcnuggets-promo {
+  --promo-bg: #ffffff;
+  --promo-text: #292929;
+  --promo-accent: #ffbc0d;
+  --promo-heading-size: 36px;
+  --promo-heading-weight: 700;
+  --promo-heading-line-height: 40px;
+  --promo-body-size: 16px;
+  --promo-body-line-height: 22.86px;
+  --promo-legal-size: 12px;
+  --promo-legal-line-height: 16px;
+  --promo-btn-radius: 4px;
+  --promo-btn-padding: 13px 25px;
+  --promo-font-family: 'Speedee', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+
+  background: transparent;
+  color: var(--promo-text);
+  font-family: var(--promo-font-family);
+  font-size: var(--promo-body-size);
+  line-height: var(--promo-body-line-height);
+  max-width: 1194px;
+  margin: 0 auto;
+  padding: 100px 12px 60px;
+}
+
+/* Row layout: two columns side by side */
+.mcnuggets-promo .mcnuggets-promo-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 48px;
+}
+
+/* Image column — left side, ~55% */
+.mcnuggets-promo .mcnuggets-promo-image {
+  flex: 0 0 55%;
+  max-width: 55%;
+}
+
+.mcnuggets-promo .mcnuggets-promo-image picture {
+  display: block;
+  width: 100%;
+}
+
+.mcnuggets-promo .mcnuggets-promo-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Content column — right side, ~45% */
+.mcnuggets-promo .mcnuggets-promo-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 12px;
+}
+
+/* Heading overrides (global styles set 600 weight, 1.25 line-height) */
+.mcnuggets-promo h2 {
+  font-family: var(--promo-font-family) !important;
+  font-style: normal !important;
+  font-size: var(--promo-heading-size);
+  font-weight: var(--promo-heading-weight);
+  line-height: var(--promo-heading-line-height);
+  color: var(--promo-text);
+  margin: 0 0 18px;
+  letter-spacing: -0.15px;
+}
+
+/* Body paragraphs */
+.mcnuggets-promo p {
+  font-family: var(--promo-font-family);
+  font-size: var(--promo-body-size);
+  font-weight: 400;
+  line-height: var(--promo-body-line-height);
+  color: var(--promo-text);
+  margin: 0 0 18px;
+}
+
+/* Bold text within paragraphs */
+.mcnuggets-promo p b,
+.mcnuggets-promo p strong {
+  font-weight: 700;
+}
+
+/* Legal/disclaimer text */
+.mcnuggets-promo .legal-text {
+  font-size: var(--promo-legal-size);
+  line-height: var(--promo-legal-line-height);
+  color: var(--promo-text);
+  margin-bottom: 24px;
+}
+
+/* CTA button wrapper */
+.mcnuggets-promo .cta {
+  margin-bottom: 0;
+}
+
+/* CTA button link (override global blue link color) */
+.mcnuggets-promo a:any-link {
+  display: inline-block;
+  background-color: var(--promo-accent);
+  color: var(--promo-text);
+  text-decoration: none;
+  padding: var(--promo-btn-padding);
+  border-radius: var(--promo-btn-radius);
+  font-family: var(--promo-font-family);
+  font-size: var(--promo-body-size);
+  font-weight: 700;
+  letter-spacing: -0.15px;
+  border: 2px solid var(--promo-text);
+  transition: background-color 0.2s ease;
+}
+
+.mcnuggets-promo a:hover {
+  background-color: #e5a80c;
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 768px) {
+  .mcnuggets-promo .mcnuggets-promo-row {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .mcnuggets-promo .mcnuggets-promo-image {
+    flex: none;
+    max-width: 100%;
+  }
+
+  .mcnuggets-promo {
+    padding: 40px 16px 0;
+  }
+
+  .mcnuggets-promo h2 {
+    font-size: 28px;
+    line-height: 34px;
+  }
+}

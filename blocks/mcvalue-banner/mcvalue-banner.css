@@ -1,0 +1,168 @@
+/* McValue Banner Block
+ * Two-column layout: image left, content right
+ * Based on McDonald's McValue promotional banner
+ */
+
+/* ---- Design Tokens ---- */
+.mcvalue-banner {
+  --mcvalue-text-color: #292929;
+  --mcvalue-link-color: #006bae;
+  --mcvalue-heading-size: 36px;
+  --mcvalue-heading-weight: 700;
+  --mcvalue-heading-line-height: 40px;
+  --mcvalue-body-size: 16px;
+  --mcvalue-body-line-height: 22.86px;
+  --mcvalue-letter-spacing: -0.15px;
+  --mcvalue-cta-bg: #ffbc0d;
+  --mcvalue-cta-text: #292929;
+  --mcvalue-cta-border-radius: 8px;
+}
+
+/* ---- Block Container ---- */
+.mcvalue-banner {
+  color: var(--mcvalue-text-color);
+  font-family: var(--body-font-family, 'Speedee', sans-serif);
+  font-size: var(--mcvalue-body-size);
+  line-height: var(--mcvalue-body-line-height);
+  letter-spacing: var(--mcvalue-letter-spacing);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 100px 12px 0;
+}
+
+/* ---- Row: Two-Column Layout ---- */
+.mcvalue-banner > div {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .mcvalue-banner > div {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+/* ---- Image Column ---- */
+.mcvalue-banner .mcvalue-banner-image {
+  flex: 0 0 62%;
+  max-width: 62%;
+}
+
+.mcvalue-banner .mcvalue-banner-image p {
+  margin: 0;
+}
+
+.mcvalue-banner .mcvalue-banner-image picture {
+  display: block;
+}
+
+.mcvalue-banner .mcvalue-banner-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* Mobile: full width image */
+@media (max-width: 899px) {
+  .mcvalue-banner .mcvalue-banner-image {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
+
+/* ---- Content Column ---- */
+.mcvalue-banner .mcvalue-banner-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 24px;
+}
+
+/* ---- Heading ---- */
+.mcvalue-banner h2 {
+  font-size: var(--mcvalue-heading-size);
+  font-weight: var(--mcvalue-heading-weight);
+  line-height: var(--mcvalue-heading-line-height);
+  color: var(--mcvalue-text-color);
+  margin: 0 0 15px;
+  font-style: normal;
+  font-family: var(--body-font-family, 'Speedee', sans-serif);
+}
+
+/* ---- Paragraphs ---- */
+.mcvalue-banner p {
+  color: var(--mcvalue-text-color);
+  font-size: var(--mcvalue-body-size);
+  line-height: var(--mcvalue-body-line-height);
+  margin: 0 0 18px;
+}
+
+/* ---- Links ---- */
+.mcvalue-banner a:any-link {
+  color: var(--mcvalue-link-color);
+  text-decoration: underline;
+}
+
+.mcvalue-banner a:hover {
+  color: var(--mcvalue-link-color);
+  text-decoration: underline;
+}
+
+/* ---- Ordered List ---- */
+.mcvalue-banner ol {
+  margin: 0 0 18px;
+  padding-left: 40px;
+}
+
+.mcvalue-banner ol li {
+  margin-bottom: 4px;
+  font-size: var(--mcvalue-body-size);
+  line-height: var(--mcvalue-body-line-height);
+}
+
+.mcvalue-banner ol li strong {
+  font-weight: 700;
+}
+
+/* ---- Legal Text ---- */
+.mcvalue-banner em {
+  font-size: 11px;
+  line-height: 1.4;
+  font-style: normal;
+  color: var(--mcvalue-text-color);
+  display: block;
+}
+
+/* ---- CTA Button ---- */
+.mcvalue-banner p.button-wrapper {
+  margin: 12px 0 0;
+}
+
+.mcvalue-banner a.button:any-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--mcvalue-cta-bg);
+  color: var(--mcvalue-cta-text);
+  border: 2px solid var(--mcvalue-cta-bg);
+  border-radius: var(--mcvalue-cta-border-radius);
+  padding: 12px 32px;
+  font-size: var(--mcvalue-body-size);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  line-height: 1.25;
+}
+
+.mcvalue-banner a.button:hover {
+  background-color: #e5a800;
+  border-color: #e5a800;
+  color: var(--mcvalue-cta-text);
+  text-decoration: none;
+}

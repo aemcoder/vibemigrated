@@ -1,0 +1,137 @@
+/* Breakfast Banner Block */
+.breakfast-banner {
+  --bb-text-color: #292929;
+  --bb-cta-bg: #ffbc0d;
+  --bb-cta-text: #292929;
+  --bb-heading-size: 36px;
+  --bb-heading-weight: 700;
+  --bb-heading-lh: 40px;
+  --bb-body-size: 16px;
+  --bb-body-lh: 22.86px;
+  --bb-legal-size: 12px;
+  --bb-legal-lh: 16px;
+  --bb-cta-radius: 4px;
+  --bb-cta-padding: 13px 25px;
+}
+
+/* Reset section padding for this block */
+main .section > .breakfast-banner-wrapper {
+  padding: 0;
+  max-width: 100%;
+}
+
+.breakfast-banner {
+  font-size: var(--bb-body-size);
+  line-height: var(--bb-body-lh);
+  color: var(--bb-text-color);
+}
+
+.breakfast-banner > div {
+  display: flex;
+  align-items: center;
+  max-width: 1168px;
+  margin: 0 auto;
+  padding: 100px 12px 0;
+  gap: 40px;
+}
+
+/* Image column - left side ~62% */
+.breakfast-banner .breakfast-banner-image {
+  flex: 0 0 62%;
+  max-width: 62%;
+}
+
+.breakfast-banner .breakfast-banner-image picture {
+  display: block;
+  width: 100%;
+  line-height: 0;
+}
+
+.breakfast-banner .breakfast-banner-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* Content column - right side ~38% */
+.breakfast-banner .breakfast-banner-content {
+  flex: 1;
+  color: var(--bb-text-color);
+}
+
+/* Heading override - prevent global style interference */
+.breakfast-banner h2 {
+  font-family: var(--body-font-family, sans-serif) !important;
+  font-style: normal !important;
+  font-size: var(--bb-heading-size) !important;
+  font-weight: var(--bb-heading-weight) !important;
+  line-height: var(--bb-heading-lh) !important;
+  letter-spacing: -0.15px;
+  color: var(--bb-text-color) !important;
+  margin: 0 0 18px;
+}
+
+/* Body text */
+.breakfast-banner p {
+  font-family: var(--body-font-family, sans-serif) !important;
+  font-style: normal !important;
+  font-size: var(--bb-body-size) !important;
+  font-weight: 400;
+  line-height: var(--bb-body-lh) !important;
+  color: var(--bb-text-color) !important;
+  margin: 0 0 18px;
+}
+
+/* Legal / disclaimer text */
+.breakfast-banner .breakfast-banner-legal {
+  font-size: var(--bb-legal-size) !important;
+  line-height: var(--bb-legal-lh) !important;
+  color: var(--bb-text-color) !important;
+  margin: 0 0 18px;
+}
+
+.breakfast-banner .breakfast-banner-legal em {
+  font-style: normal !important;
+  font-size: var(--bb-legal-size) !important;
+  line-height: var(--bb-legal-lh) !important;
+}
+
+/* CTA Button */
+.breakfast-banner .breakfast-banner-cta-container {
+  margin: 18px 0 0;
+}
+
+.breakfast-banner a.breakfast-banner-cta {
+  display: inline-block;
+  background-color: var(--bb-cta-bg);
+  color: var(--bb-cta-text);
+  padding: var(--bb-cta-padding);
+  border-radius: var(--bb-cta-radius);
+  text-decoration: none;
+  font-family: var(--body-font-family, sans-serif);
+  font-size: var(--bb-body-size);
+  font-weight: 700;
+  line-height: var(--bb-body-lh);
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.breakfast-banner a.breakfast-banner-cta:hover {
+  opacity: 0.9;
+}
+
+/* Responsive: stack on smaller viewports */
+@media (max-width: 899px) {
+  .breakfast-banner > div {
+    flex-direction: column;
+    padding: 32px 16px;
+    gap: 24px;
+  }
+
+  .breakfast-banner .breakfast-banner-image {
+    flex: none;
+    max-width: 100%;
+  }
+}

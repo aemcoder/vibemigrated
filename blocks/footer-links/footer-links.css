@@ -1,0 +1,104 @@
+/* Footer Links Block - McDonald's footer navigation */
+
+/* Design tokens extracted from source */
+.footer-links {
+  --footer-bg: #ffffff;
+  --footer-text: #292929;
+  --footer-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  --footer-heading-size: 16px;
+  --footer-heading-weight: 700;
+  --footer-heading-line-height: 20px;
+  --footer-body-size: 16px;
+  --footer-body-weight: 400;
+  --footer-body-line-height: 24px;
+  --footer-letter-spacing: -0.15px;
+  --footer-heading-margin: 13.28px 0 20px;
+  --footer-container-margin-bottom: 40px;
+}
+
+/* Block container */
+.footer-links {
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  font-family: var(--footer-font-family);
+  font-size: var(--footer-body-size);
+  font-weight: var(--footer-body-weight);
+  line-height: var(--footer-body-line-height);
+  letter-spacing: var(--footer-letter-spacing);
+  margin-bottom: var(--footer-container-margin-bottom);
+  padding: 0;
+  max-width: 1130px;
+  box-sizing: border-box;
+}
+
+/* Row: 4 equal columns in a horizontal layout */
+.footer-links .footer-links-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+/* Each column takes equal width */
+.footer-links .footer-links-column {
+  flex: 1 1 25%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Override global heading styles */
+.footer-links h2 {
+  font-family: var(--footer-font-family) !important;
+  font-style: normal !important;
+  font-size: var(--footer-heading-size) !important;
+  font-weight: var(--footer-heading-weight) !important;
+  line-height: var(--footer-heading-line-height) !important;
+  letter-spacing: var(--footer-letter-spacing);
+  color: var(--footer-text);
+  margin: var(--footer-heading-margin) !important;
+  padding: 0;
+  text-transform: none;
+}
+
+/* List reset */
+.footer-links ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links li {
+  list-style: none;
+  margin: 0 0 4px;
+  padding: 0;
+  line-height: var(--footer-body-line-height);
+}
+
+/* Link styles */
+.footer-links a {
+  color: var(--footer-text);
+  text-decoration: none;
+  font-size: var(--footer-body-size);
+  font-weight: var(--footer-body-weight);
+  line-height: var(--footer-body-line-height);
+  letter-spacing: var(--footer-letter-spacing);
+  display: inline;
+  padding: 0;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 768px) {
+  .footer-links .footer-links-row {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .footer-links .footer-links-column {
+    flex: 1 1 100%;
+  }
+}
