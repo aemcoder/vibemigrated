@@ -1,0 +1,128 @@
+/* Competitive Advantages Block */
+.competitive-advantages {
+  --ca-text-color: #000;
+  --ca-bg-color: #fff;
+  --ca-font-family: var(--body-font-family, "Roboto", sans-serif);
+  --ca-font-size: 14px;
+  --ca-line-height: 1.7;
+  --ca-link-color: #000;
+}
+
+.competitive-advantages > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+.competitive-advantages-card {
+  flex: 1 1 50%;
+  max-width: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 15px;
+  box-sizing: border-box;
+  background-color: var(--ca-bg-color);
+}
+
+.competitive-advantages-image {
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.competitive-advantages-image picture {
+  display: block;
+  width: 100%;
+}
+
+.competitive-advantages-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.competitive-advantages-text {
+  padding: 20px 30px 0;
+}
+
+.competitive-advantages-text p {
+  font-family: var(--ca-font-family);
+  font-size: var(--ca-font-size);
+  font-weight: 400;
+  line-height: var(--ca-line-height);
+  color: var(--ca-text-color);
+  margin: 0 0 12px;
+  text-align: center;
+}
+
+.competitive-advantages-text p strong {
+  font-weight: 700;
+}
+
+/* Override EDS global button decoration on CTA links */
+.competitive-advantages .competitive-advantages-cta {
+  margin: 8px 0 20px;
+}
+
+.competitive-advantages .competitive-advantages-cta.button-wrapper {
+  margin: 8px 0 20px;
+}
+
+.competitive-advantages .competitive-advantages-cta a,
+.competitive-advantages .competitive-advantages-cta a.button,
+.competitive-advantages .competitive-advantages-cta a.button.primary {
+  color: var(--ca-link-color) !important;
+  text-decoration: none !important;
+  font-family: var(--ca-font-family) !important;
+  font-size: var(--ca-font-size) !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  border: none !important;
+  background: none !important;
+  background-color: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  border-color: transparent !important;
+  white-space: normal !important;
+}
+
+.competitive-advantages .competitive-advantages-cta a:hover,
+.competitive-advantages .competitive-advantages-cta a.button:hover,
+.competitive-advantages .competitive-advantages-cta a.button.primary:hover {
+  text-decoration: underline !important;
+  color: var(--ca-link-color) !important;
+  background: none !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+
+.competitive-advantages-chevron {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Override global link colors */
+.competitive-advantages a:any-link {
+  color: var(--ca-link-color);
+}
+
+/* Override global font size */
+.competitive-advantages,
+.competitive-advantages p,
+.competitive-advantages a {
+  font-size: var(--ca-font-size);
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 899px) {
+  .competitive-advantages-card {
+    flex: 1 1 100%;
+    max-width: 100%;
+    margin-bottom: 24px;
+  }
+}

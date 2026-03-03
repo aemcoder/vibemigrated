@@ -1,0 +1,138 @@
+/* Footer Links Block
+ * Dark-background footer with copyright, nav links, trademark notice, and partner logo.
+ * Source: grace.com footer component
+ */
+
+/* ---- Design Tokens ---- */
+.footer-links {
+  --fl-bg: rgb(30, 30, 30);
+  --fl-text: #fff;
+  --fl-text-secondary: rgb(230, 231, 232);
+  --fl-font-family: Roboto, sans-serif;
+  --fl-font-size: 14px;
+  --fl-font-size-sm: 12px;
+  --fl-line-height: 23.8px;
+  --fl-line-height-sm: 18px;
+  --fl-link-spacing: 16px;
+  --fl-section-gap: 28px;
+  --fl-padding-y: 64px;
+  --fl-padding-x: 0px;
+  --fl-max-width: 1280px;
+}
+
+/* ---- Block container ---- */
+.footer-links {
+  background-color: var(--fl-bg);
+  color: var(--fl-text);
+  font-family: var(--fl-font-family);
+  font-size: var(--fl-font-size);
+  line-height: var(--fl-line-height);
+  text-align: center;
+  padding: var(--fl-padding-y) var(--fl-padding-x);
+  max-width: var(--fl-max-width);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--fl-section-gap);
+}
+
+/* ---- Override global link styles ---- */
+.footer-links a:any-link {
+  color: var(--fl-text) !important;
+  text-decoration: none;
+  font-family: var(--fl-font-family);
+  font-size: var(--fl-font-size);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.footer-links a:hover {
+  color: rgba(255, 255, 255, 0.8) !important;
+  text-decoration: underline;
+}
+
+/* ---- Override global paragraph styles ---- */
+.footer-links p {
+  color: var(--fl-text-secondary);
+  font-size: var(--fl-font-size-sm);
+  line-height: var(--fl-line-height-sm);
+  margin: 0;
+}
+
+.footer-links strong {
+  font-weight: 600;
+  color: var(--fl-text);
+}
+
+/* ---- Copyright row ---- */
+.footer-links .footer-links-copyright,
+.footer-links > div:first-child {
+  font-size: var(--fl-font-size);
+  line-height: var(--fl-line-height);
+  color: var(--fl-text);
+  margin: 0;
+}
+
+/* ---- Navigation links row ---- */
+.footer-links .footer-links-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px var(--fl-link-spacing);
+  margin: 0;
+}
+
+.footer-links .footer-links-nav a {
+  white-space: nowrap;
+}
+
+/* ---- Trademark / supporting copy ---- */
+.footer-links .footer-links-notice {
+  font-size: var(--fl-font-size-sm);
+  line-height: var(--fl-line-height-sm);
+  color: var(--fl-text-secondary);
+  font-style: italic;
+}
+
+.footer-links .footer-links-notice p {
+  font-style: italic;
+}
+
+/* ---- Partner logo ---- */
+.footer-links .footer-links-logo {
+  margin-top: 8px;
+}
+
+.footer-links .footer-links-logo img {
+  max-width: 200px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* ---- Full-bleed dark section wrapper ---- */
+.section:has(.footer-links-wrapper) {
+  background-color: var(--fl-bg, rgb(30, 30, 30));
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.section:has(.footer-links-wrapper) > div {
+  max-width: none;
+  padding: 0;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 899px) {
+  .footer-links {
+    padding: 32px 16px;
+  }
+
+  .footer-links .footer-links-nav {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+}
