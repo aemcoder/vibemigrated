@@ -1,0 +1,146 @@
+/* Profile Card Block */
+.profile-card {
+  --profile-card-text: rgb(0, 0, 0);
+  --profile-card-bg: transparent;
+  --profile-card-tab-bg: transparent;
+  --profile-card-tab-active-border: rgb(0, 0, 0);
+  --profile-card-gap: 16px;
+  --profile-card-name-size: 20px;
+  --profile-card-quote-size: 20px;
+  --profile-card-subtitle-size: 16px;
+
+  color: var(--profile-card-text);
+  background: var(--profile-card-bg);
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 1152px;
+}
+
+/* Tab navigation */
+.profile-card .profile-card-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid #e0e0e0;
+  margin-bottom: 24px;
+}
+
+.profile-card .profile-card-tab {
+  background: var(--profile-card-tab-bg);
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 12px 20px;
+  font-family: var(--body-font-family);
+  font-size: var(--profile-card-subtitle-size);
+  font-weight: 600;
+  color: var(--dark-color);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+
+.profile-card .profile-card-tab:hover {
+  color: var(--profile-card-text);
+}
+
+.profile-card .profile-card-tab[aria-selected="true"] {
+  color: var(--profile-card-text);
+  border-bottom-color: var(--profile-card-tab-active-border);
+}
+
+/* Panel layout — 2-column grid */
+.profile-card .profile-card-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--profile-card-gap);
+  align-items: start;
+}
+
+.profile-card .profile-card-panel[hidden] {
+  display: none;
+}
+
+/* Image column */
+.profile-card .profile-card-image {
+  overflow: hidden;
+}
+
+.profile-card .profile-card-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.profile-card .profile-card-image img {
+  display: block;
+  width: 100%;
+  height: 426px;
+  object-fit: cover;
+}
+
+/* Content column */
+.profile-card .profile-card-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 32px;
+  min-height: 426px;
+  box-sizing: border-box;
+}
+
+/* Override global paragraph margins */
+.profile-card .profile-card-content p {
+  margin-top: 0;
+  margin-bottom: 0.25em;
+  font-size: var(--profile-card-subtitle-size);
+  line-height: 1.6;
+}
+
+/* Name */
+.profile-card .profile-card-content p strong {
+  font-size: var(--profile-card-name-size);
+  font-weight: 700;
+  line-height: 1.3;
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* Quote — larger text */
+.profile-card .profile-card-content p:last-child {
+  font-size: var(--profile-card-quote-size);
+  line-height: 1.6;
+  margin-top: 1em;
+}
+
+/* Override global heading styles if used inside block */
+.profile-card h1,
+.profile-card h2,
+.profile-card h3,
+.profile-card h4,
+.profile-card h5,
+.profile-card h6 {
+  font-family: var(--body-font-family);
+  font-style: normal;
+  margin-top: 0;
+  margin-bottom: 0.25em;
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 899px) {
+  .profile-card .profile-card-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-card .profile-card-image img {
+    height: auto;
+    aspect-ratio: 4/3;
+  }
+
+  .profile-card .profile-card-tabs {
+    overflow-x: auto;
+  }
+
+  .profile-card .profile-card-content {
+    padding: 16px 0;
+  }
+}

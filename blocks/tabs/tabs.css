@@ -1,0 +1,152 @@
+/* Tabs block: Tab menu with avatar grid */
+.tabs {
+  --tabs-bg: transparent;
+  --tabs-text: #000;
+  --tabs-font: "Instrument Sans", "Instrument Sans Fallback", sans-serif;
+  --tabs-font-size: 16px;
+  --tabs-font-weight: 400;
+  --tabs-line-height: 1.6;
+  --tabs-gap: 16px;
+  --tabs-avatar-size: 48px;
+  --tabs-name-weight: 600;
+  --tabs-subtitle-size: 14px;
+  --tabs-item-bg: #f3f3f3;
+  --tabs-item-radius: 10px;
+  --tabs-item-padding: 16px;
+
+  background: var(--tabs-bg);
+  color: var(--tabs-text);
+  font-family: var(--tabs-font);
+  font-size: var(--tabs-font-size);
+  font-weight: var(--tabs-font-weight);
+  line-height: var(--tabs-line-height);
+  padding: 0;
+  margin: 0;
+  max-width: 1152px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Override global heading styles */
+.tabs h1,
+.tabs h2,
+.tabs h3,
+.tabs h4,
+.tabs h5,
+.tabs h6 {
+  font-family: var(--tabs-font);
+  font-style: normal;
+  font-weight: var(--tabs-name-weight);
+  margin: 0;
+  line-height: var(--tabs-line-height);
+}
+
+/* Override global paragraph styles */
+.tabs p {
+  margin: 0;
+}
+
+/* Override global button styles */
+.tabs button {
+  font: inherit;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  color: inherit;
+  text-align: left;
+}
+
+/* Override global link styles */
+.tabs a:any-link {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+/* Tab menu grid layout */
+.tabs .tabs-menu {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--tabs-gap);
+  width: 100%;
+}
+
+/* Individual tab item */
+.tabs .tabs-menu-item {
+  display: flex;
+  align-items: center;
+  background: var(--tabs-item-bg);
+  border-radius: var(--tabs-item-radius);
+  padding: 16px;
+  transition: background-color 0.2s ease;
+  min-height: 82px;
+  box-sizing: border-box;
+}
+
+.tabs .tabs-menu-item:hover {
+  background: #eaeaea;
+}
+
+.tabs .tabs-menu-item[aria-selected="true"] {
+  background: #e8e8e8;
+}
+
+/* Inner flex layout for avatar + text */
+.tabs .tabs-menu-item-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Avatar styles */
+.tabs .tabs-avatar {
+  flex-shrink: 0;
+  width: var(--tabs-avatar-size);
+  height: var(--tabs-avatar-size);
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.tabs .tabs-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Text content */
+.tabs .tabs-menu-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.tabs .tabs-name {
+  font-weight: var(--tabs-name-weight);
+  font-size: var(--tabs-font-size);
+  line-height: var(--tabs-line-height);
+  margin: 0;
+}
+
+.tabs .tabs-subtitle {
+  font-weight: var(--tabs-font-weight);
+  font-size: var(--tabs-font-size);
+  line-height: var(--tabs-line-height);
+  margin: 0;
+  color: var(--tabs-text);
+}
+
+/* Responsive: tablet 2 columns */
+@media (max-width: 1024px) {
+  .tabs .tabs-menu {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Responsive: mobile 1 column */
+@media (max-width: 600px) {
+  .tabs .tabs-menu {
+    grid-template-columns: 1fr;
+  }
+}
