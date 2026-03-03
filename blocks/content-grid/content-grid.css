@@ -1,0 +1,292 @@
+/* Content Grid — AstraZeneca homepage grid layout */
+.content-grid {
+  --grid-gap: 4px;
+  --font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --color-navy: #2d2d5e;
+  --color-gold: #d4a843;
+  --color-white: #fff;
+  --color-dark-overlay: rgba(0, 0, 0, 0.35);
+  --color-text-gray: #3c4242;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto auto auto;
+  gap: var(--grid-gap);
+  font-family: var(--font-family);
+  max-width: 1280px;
+  margin: 0 auto;
+  font-size: 16px;
+  line-height: 20px;
+  color: rgb(0, 0, 0);
+}
+
+/* ---- Grid placement ---- */
+
+/* Row 1: CEO quote (3 cols) + Inclusion card (1 col) */
+.content-grid .content-grid-item-0 {
+  grid-column: 1 / 4;
+  grid-row: 1;
+}
+
+.content-grid .content-grid-item-1 {
+  grid-column: 4 / 5;
+  grid-row: 1;
+}
+
+/* Row 2: Stats (1 col) + Cell therapy (1 col) + Discovery Centre (2 cols) */
+.content-grid .content-grid-item-2 {
+  grid-column: 1 / 2;
+  grid-row: 2;
+}
+
+.content-grid .content-grid-item-3 {
+  grid-column: 2 / 3;
+  grid-row: 2;
+}
+
+.content-grid .content-grid-item-4 {
+  grid-column: 3 / 5;
+  grid-row: 2;
+}
+
+/* Row 3: Sustainability (3 cols) + Media Centre (1 col) */
+.content-grid .content-grid-item-5 {
+  grid-column: 1 / 4;
+  grid-row: 3;
+}
+
+.content-grid .content-grid-item-6 {
+  grid-column: 4 / 5;
+  grid-row: 3;
+}
+
+/* ---- Shared card styles (image + overlay) ---- */
+.content-grid .content-grid-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 320px;
+  background: #333;
+}
+
+.content-grid .content-grid-card .content-grid-card-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.content-grid .content-grid-card .content-grid-card-image picture,
+.content-grid .content-grid-card .content-grid-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.content-grid .content-grid-card .content-grid-card-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+  min-height: 320px;
+  background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 60%);
+}
+
+.content-grid .content-grid-card .content-grid-card-body p,
+.content-grid .content-grid-card .content-grid-card-body h2 {
+  color: var(--color-white);
+  font-family: var(--font-family);
+  font-style: normal;
+  font-weight: 400;
+  margin: 0;
+}
+
+.content-grid .content-grid-card .content-grid-card-body p {
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.content-grid .content-grid-card .content-grid-card-body h2 {
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 400;
+  margin-bottom: 4px;
+}
+
+.content-grid .content-grid-card .content-grid-card-body a {
+  color: var(--color-white);
+  text-decoration: none;
+}
+
+/* ---- Item 0: CEO Quote Panel ---- */
+.content-grid .content-grid-item-0.content-grid-quote {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  background: var(--color-white);
+  min-height: 380px;
+}
+
+.content-grid .content-grid-item-0 .content-grid-card-image {
+  position: relative;
+  inset: auto;
+}
+
+.content-grid .content-grid-item-0 .content-grid-card-image picture,
+.content-grid .content-grid-item-0 .content-grid-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.content-grid .content-grid-item-0 .content-grid-card-body {
+  background: none;
+  padding: 30px 30px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: auto;
+}
+
+.content-grid .content-grid-item-0 .content-grid-card-body::before {
+  content: "\201C\201C";
+  display: block;
+  font-size: 32px;
+  color: var(--color-gold);
+  font-weight: 700;
+  margin-bottom: 8px;
+  line-height: 1;
+}
+
+.content-grid .content-grid-item-0 .content-grid-card-body p {
+  color: #000;
+  font-size: 15px;
+  line-height: 22px;
+  margin-bottom: 6px;
+  font-style: italic;
+}
+
+.content-grid .content-grid-item-0 .content-grid-card-body p em {
+  font-size: 12px;
+  line-height: 16px;
+  font-style: normal;
+  color: var(--color-text-gray);
+}
+
+.content-grid .content-grid-item-0 .content-grid-card-body p:has(em) {
+  font-style: normal;
+  margin-top: 8px;
+}
+
+.content-grid .content-grid-item-0 .content-grid-card-body p:last-child {
+  margin-top: 10px;
+}
+
+.content-grid .content-grid-item-0 .content-grid-card-body p strong a {
+  display: inline-block;
+  background: var(--color-white);
+  border: 2px solid #000;
+  color: #000;
+  padding: 12px 40px 12px 15px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  position: relative;
+  font-style: normal;
+}
+
+.content-grid .content-grid-item-0 .content-grid-card-body p strong a::after {
+  content: "›";
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+}
+
+/* ---- Item 2: Stats block (navy) ---- */
+.content-grid .content-grid-item-2.content-grid-stats {
+  background: var(--color-navy);
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 320px;
+}
+
+.content-grid .content-grid-stats .content-grid-stats-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.content-grid .content-grid-stats .content-grid-stats-body p {
+  color: var(--color-white);
+  font-family: var(--font-family);
+  font-style: normal;
+  font-size: 18px;
+  line-height: 24px;
+  margin: 0;
+}
+
+.content-grid .content-grid-stats .content-grid-stats-body h2 {
+  color: var(--color-white);
+  font-family: var(--font-family);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 64px;
+  line-height: 1;
+  margin: 6px 0;
+}
+
+.content-grid .content-grid-stats .content-grid-stats-body p:last-child {
+  margin-top: 16px;
+}
+
+.content-grid .content-grid-stats .content-grid-stats-body p:last-child a {
+  color: var(--color-white);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid var(--color-white);
+  border-radius: 20px;
+  padding: 8px 18px;
+}
+
+/* ---- Item 5: Sustainability (wide panel with title overlay) ---- */
+.content-grid .content-grid-item-5 {
+  min-height: 280px;
+}
+
+.content-grid .content-grid-item-5 .content-grid-card-body {
+  min-height: 280px;
+  justify-content: flex-end;
+  padding-bottom: 30px;
+}
+
+.content-grid .content-grid-item-5 .content-grid-card-body h2 {
+  font-size: 23px;
+  line-height: 30px;
+  font-weight: 700;
+  background: var(--color-gold);
+  color: #000;
+  display: inline-block;
+  padding: 10px 24px;
+  margin: 0;
+  width: fit-content;
+}
+
+/* ---- Link hover styles ---- */
+.content-grid .content-grid-card .content-grid-card-body a:hover,
+.content-grid .content-grid-stats .content-grid-stats-body a:hover {
+  opacity: 0.85;
+}
+
+/* Item 4 overlay link styling */
+.content-grid .content-grid-item-4 .content-grid-card-body p:last-child a {
+  display: inline-block;
+  padding: 10px 0 0;
+  font-size: 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.5);
+}
