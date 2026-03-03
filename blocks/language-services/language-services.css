@@ -1,0 +1,78 @@
+/* Language Services Block */
+.language-services {
+  --ls-bg: var(--light-color, #f8f8f8);
+  --ls-text: var(--text-color, #131313);
+  --ls-link: var(--link-color, #3b63fb);
+  --ls-link-hover: var(--link-hover-color, #1d3ecf);
+  --ls-border: #ddd;
+  --ls-font-size: var(--body-font-size-s, 16px);
+  --ls-heading-size: var(--heading-font-size-m, 16px);
+  --ls-padding: 20px 0;
+
+  background-color: var(--ls-bg);
+  color: var(--ls-text);
+  padding: var(--ls-padding);
+  font-size: var(--ls-font-size);
+  line-height: 1.5;
+  border-top: 1px solid var(--ls-border);
+}
+
+.language-services .language-services-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.language-services h3 {
+  font-family: var(--heading-font-family, sans-serif);
+  font-size: var(--ls-heading-size);
+  font-weight: 600;
+  font-style: normal;
+  margin-top: 0;
+  margin-bottom: 8px;
+  line-height: 1.25;
+  color: var(--ls-text);
+}
+
+.language-services p {
+  margin-top: 0;
+  margin-bottom: 8px;
+  font-size: var(--ls-font-size);
+  line-height: 1.5;
+  color: var(--ls-text);
+}
+
+.language-services .language-links {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.language-services .language-links li {
+  margin: 0;
+  padding: 0;
+}
+
+.language-services .language-links a {
+  color: var(--ls-link);
+  text-decoration: none;
+  font-size: var(--ls-font-size);
+}
+
+.language-services .language-links a:hover {
+  color: var(--ls-link-hover);
+  text-decoration: underline;
+}
+
+@media (width >= 900px) {
+  .language-services .language-services-wrapper {
+    padding: 0 32px;
+  }
+
+  .language-services {
+    --ls-font-size: var(--body-font-size-xs, 14px);
+  }
+}

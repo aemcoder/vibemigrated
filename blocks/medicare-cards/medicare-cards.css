@@ -1,0 +1,148 @@
+/* Medicare Cards Block – Aetna Medicare Plan Cards */
+.medicare-cards {
+  --medicare-purple: #7D3F98;
+  --medicare-purple-dark: #5C2D72;
+  --medicare-purple-light: #F5EEF8;
+  --medicare-card-bg: #ffffff;
+  --medicare-card-border: #E0D4E8;
+  --medicare-card-shadow: 0 2px 8px rgba(125, 63, 152, 0.1);
+  --medicare-card-shadow-hover: 0 6px 20px rgba(125, 63, 152, 0.18);
+  --medicare-card-radius: 12px;
+  --medicare-text-color: #2D2D2D;
+  --medicare-text-secondary: #555;
+  --medicare-card-padding: 24px;
+  --medicare-grid-gap: 24px;
+}
+
+/* Section heading above the cards */
+.medicare-cards-wrapper h2 {
+  font-family: var(--heading-font-family, sans-serif);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--medicare-purple);
+  text-align: center;
+  margin-bottom: 32px;
+  font-style: normal;
+}
+
+/* Card grid */
+.medicare-cards > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--medicare-grid-gap);
+}
+
+@media (width >= 900px) {
+  .medicare-cards > ul {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Individual card */
+.medicare-cards > ul > li {
+  background-color: var(--medicare-card-bg);
+  border: 1px solid var(--medicare-card-border);
+  border-radius: var(--medicare-card-radius);
+  box-shadow: var(--medicare-card-shadow);
+  overflow: hidden;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.medicare-cards > ul > li:hover {
+  box-shadow: var(--medicare-card-shadow-hover);
+  transform: translateY(-3px);
+}
+
+/* Card image area */
+.medicare-cards .medicare-cards-card-image {
+  line-height: 0;
+  background-color: var(--medicare-purple-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 24px 20px;
+  min-height: 100px;
+}
+
+.medicare-cards > ul > li img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+/* Card body */
+.medicare-cards .medicare-cards-card-body {
+  padding: 16px var(--medicare-card-padding) var(--medicare-card-padding);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.medicare-cards .medicare-cards-card-body h2,
+.medicare-cards .medicare-cards-card-body h3 {
+  font-family: var(--heading-font-family, sans-serif);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--medicare-text-color);
+  margin: 0 0 8px;
+  line-height: 1.3;
+  font-style: normal;
+}
+
+.medicare-cards .medicare-cards-card-body p {
+  font-family: var(--body-font-family, sans-serif);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--medicare-text-secondary);
+  margin: 0 0 12px;
+}
+
+.medicare-cards .medicare-cards-card-body p:last-child {
+  margin-top: auto;
+  margin-bottom: 0;
+}
+
+/* CTA link in card */
+.medicare-cards .medicare-cards-card-body a:any-link {
+  color: var(--medicare-purple);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.2s ease;
+}
+
+.medicare-cards .medicare-cards-card-body a:hover {
+  color: var(--medicare-purple-dark);
+  text-decoration: underline;
+}
+
+/* Button style links */
+.medicare-cards .medicare-cards-card-body .button-wrapper a.button:any-link {
+  background-color: var(--medicare-purple);
+  border-color: var(--medicare-purple);
+  color: #fff;
+  border-radius: 24px;
+  padding: 8px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+.medicare-cards .medicare-cards-card-body .button-wrapper a.button:hover {
+  background-color: var(--medicare-purple-dark);
+  border-color: var(--medicare-purple-dark);
+  text-decoration: none;
+}

@@ -1,0 +1,117 @@
+/* Section container override for wider layout */
+.section > .footer-navigation-links-wrapper {
+  max-width: 1280px;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+/* Footer Navigation Links Block */
+.footer-navigation-links {
+  --footer-nav-text: #262626;
+  --footer-nav-bg: transparent;
+  --footer-nav-font: "CVS Health Sans Regular", sans-serif;
+  --footer-nav-heading-size-large: 41.6px;
+  --footer-nav-heading-size-small: 18px;
+  --footer-nav-body-size: 16px;
+  --footer-nav-line-height: 25.6px;
+  --footer-nav-heading-line-height: 49.92px;
+
+  background: var(--footer-nav-bg);
+  color: var(--footer-nav-text);
+  font-family: var(--footer-nav-font);
+  font-size: var(--footer-nav-body-size);
+  line-height: var(--footer-nav-line-height);
+  padding: 0;
+  margin: 0;
+  max-width: 100%;
+}
+
+
+/* Multi-column wrapper */
+.footer-navigation-links .footer-navigation-links-wrapper {
+  display: flex;
+  flex-direction: row;
+  gap: 0;
+  width: 100%;
+}
+
+/* Individual columns */
+.footer-navigation-links .footer-navigation-links-column {
+  flex: 1 1 0;
+  padding: 0 15px;
+  box-sizing: border-box;
+}
+
+/* Contact us column takes more space (like Bootstrap col-lg-4 = ~33%) */
+.footer-navigation-links .footer-navigation-links-column--contact {
+  flex: 0 0 33.333%;
+  max-width: 33.333%;
+}
+
+/* Headings override */
+.footer-navigation-links h2 {
+  font-family: var(--footer-nav-font);
+  font-size: var(--footer-nav-heading-size-small);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--footer-nav-text);
+  margin: 0 0 12px 0;
+  padding: 0;
+  font-style: normal;
+}
+
+/* Large heading for "Contact us" */
+.footer-navigation-links .footer-navigation-links-column--contact h2 {
+  font-size: var(--footer-nav-heading-size-large);
+  font-weight: 400;
+  line-height: var(--footer-nav-heading-line-height);
+  margin: 0 0 16px 0;
+}
+
+/* Links styling */
+.footer-navigation-links a:any-link {
+  color: var(--footer-nav-text);
+  text-decoration: none;
+  font-size: var(--footer-nav-body-size);
+  font-weight: 400;
+  line-height: var(--footer-nav-line-height);
+}
+
+.footer-navigation-links a:hover {
+  color: var(--footer-nav-text);
+  text-decoration: underline;
+}
+
+/* Lists - remove bullets and reset spacing */
+.footer-navigation-links ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-navigation-links li {
+  margin: 0 0 8px 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Separator between stacked sections within a column */
+.footer-navigation-links .footer-navigation-links-column > h2:not(:first-child) {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #d6d6d6;
+}
+
+/* Responsive: stack columns on small screens */
+@media (max-width: 899px) {
+  .footer-navigation-links .footer-navigation-links-wrapper {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .footer-navigation-links .footer-navigation-links-column,
+  .footer-navigation-links .footer-navigation-links-column--contact {
+    flex: 1 1 auto;
+    max-width: 100%;
+  }
+}
