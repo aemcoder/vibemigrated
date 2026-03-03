@@ -1,0 +1,250 @@
+/* Pricing Cards Block — Frame.io Migration */
+
+/* Section-level dark background — override EDS section wrapper constraints */
+.pricing-cards-container,
+.pricing-cards-wrapper {
+  background-color: #1a1a2e;
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+
+.pricing-cards {
+  --pricing-bg: #1a1a2e;
+  --pricing-card-bg: transparent;
+  --pricing-text: #fcfcfc;
+  --pricing-text-muted: rgba(252, 252, 252, 0.7);
+  --pricing-eyebrow-color: rgba(252, 252, 252, 0.55);
+  --pricing-border-color: rgba(255, 255, 255, 0.12);
+  --pricing-btn-bg: #ffffff;
+  --pricing-btn-text: #000000;
+  --pricing-btn-radius: 100px;
+  --pricing-highlight-border: rgba(255, 255, 255, 0.3);
+  --pricing-font-family: var(--body-font-family, "FrameGothic", sans-serif);
+  --pricing-card-gap: 24px;
+  --pricing-card-padding: 32px 24px;
+
+  background-color: var(--pricing-bg);
+  color: var(--pricing-text);
+  font-family: var(--pricing-font-family);
+  padding: 24px 0 80px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Grid layout */
+.pricing-cards .pricing-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--pricing-card-gap);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+/* Individual card */
+.pricing-cards .pricing-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--pricing-card-bg);
+  border-right: 1px solid var(--pricing-border-color);
+  padding: 32px 28px;
+  position: relative;
+  min-height: 620px;
+}
+
+.pricing-cards .pricing-card:last-child {
+  border-right: none;
+}
+
+/* Highlighted card (Most popular) */
+.pricing-cards .pricing-card-highlighted {
+  border-right: 1px solid var(--pricing-highlight-border);
+  border-left: 1px solid var(--pricing-highlight-border);
+}
+
+/* Card header */
+.pricing-cards .pricing-card-header {
+  margin-bottom: 16px;
+}
+
+/* Eyebrow */
+.pricing-cards .pricing-card-eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--pricing-eyebrow-color);
+  margin: 0 0 12px;
+  line-height: 1.4;
+}
+
+/* Plan title */
+.pricing-cards h2.pricing-card-title {
+  font-family: var(--pricing-font-family);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0 0 12px;
+  color: var(--pricing-text);
+  font-style: normal;
+}
+
+/* Price */
+.pricing-cards .pricing-card-price {
+  font-family: var(--pricing-font-family);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0 0 4px;
+  color: var(--pricing-text);
+}
+
+/* Price context */
+.pricing-cards .pricing-card-price-context {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--pricing-text-muted);
+  margin: 0 0 12px;
+}
+
+/* Description */
+.pricing-cards .pricing-card-description {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--pricing-text-muted);
+  margin: 0 0 20px;
+}
+
+/* Card body */
+.pricing-cards .pricing-card-body {
+  flex: 1;
+  margin-bottom: 24px;
+}
+
+/* Features title */
+.pricing-cards .pricing-card-features-title {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--pricing-eyebrow-color);
+  margin: 0 0 16px;
+  line-height: 1.4;
+}
+
+/* Features list */
+.pricing-cards ul.pricing-card-features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pricing-cards ul.pricing-card-features li {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--pricing-text);
+  padding: 5px 0;
+  border: none;
+  position: relative;
+}
+
+/* Card footer */
+.pricing-cards .pricing-card-footer {
+  margin-top: auto;
+}
+
+/* CTA Button */
+.pricing-cards .pricing-card-cta {
+  margin-top: 16px;
+}
+
+.pricing-cards .pricing-card-cta a.button,
+.pricing-cards .pricing-card-cta button.button {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background-color: var(--pricing-btn-bg);
+  color: var(--pricing-btn-text);
+  border: 2px solid var(--pricing-btn-bg);
+  border-radius: var(--pricing-btn-radius);
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--pricing-font-family);
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  line-height: 1.25;
+  box-sizing: border-box;
+}
+
+.pricing-cards .pricing-card-cta a.button:hover,
+.pricing-cards .pricing-card-cta button.button:hover {
+  opacity: 0.85;
+  color: var(--pricing-btn-text);
+  text-decoration: none;
+  background-color: var(--pricing-btn-bg);
+  border-color: var(--pricing-btn-bg);
+}
+
+/* Override global styles */
+.pricing-cards h1,
+.pricing-cards h2,
+.pricing-cards h3,
+.pricing-cards h4,
+.pricing-cards h5,
+.pricing-cards h6 {
+  font-family: var(--pricing-font-family);
+  font-style: normal;
+  color: var(--pricing-text);
+}
+
+.pricing-cards p,
+.pricing-cards ul,
+.pricing-cards ol {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.pricing-cards a:any-link {
+  color: var(--pricing-text);
+}
+
+/* Responsive — 2 columns on tablet */
+@media (max-width: 1024px) {
+  .pricing-cards .pricing-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .pricing-cards .pricing-card {
+    border-right: none;
+    border-bottom: 1px solid var(--pricing-border-color);
+    padding-bottom: 32px;
+  }
+
+  .pricing-cards .pricing-card:last-child {
+    border-bottom: none;
+  }
+
+  .pricing-cards .pricing-card-highlighted {
+    border-left: none;
+    border-right: none;
+  }
+}
+
+/* Responsive — 1 column on mobile */
+@media (max-width: 600px) {
+  .pricing-cards .pricing-cards-grid {
+    grid-template-columns: 1fr;
+    padding: 0 16px;
+  }
+
+  .pricing-cards {
+    padding: 24px 0 48px;
+  }
+}

@@ -1,0 +1,71 @@
+/* Client Logos Block — logo wall strip */
+
+/* Section-level: full-bleed dark background */
+.client-logos-wrapper {
+  padding: 0;
+  margin: 0;
+  max-width: 100%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0d0d1a 0%, #1a1a3a 40%, #2a1a3a 70%, #1a1a2e 100%);
+}
+
+.client-logos-container {
+  max-width: 100%;
+  padding: 0;
+}
+
+.client-logos {
+  --logo-gap: 40px;
+  --logo-width: 98px;
+  --logo-height: 39px;
+  --logo-padding-v: 62px;
+
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--logo-gap);
+  padding: var(--logo-padding-v) 0;
+  margin: 0 auto;
+  max-width: 1280px;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: transparent;
+}
+
+.client-logos .client-logos-strip {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--logo-gap);
+  width: 100%;
+}
+
+.client-logos .client-logos-item {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.client-logos .client-logos-item img {
+  display: block;
+  width: var(--logo-width);
+  height: var(--logo-height);
+  object-fit: contain;
+  opacity: 0.6;
+}
+
+/* Override any global heading/text styles */
+.client-logos h1,
+.client-logos h2,
+.client-logos h3,
+.client-logos h4,
+.client-logos h5,
+.client-logos h6,
+.client-logos p {
+  font-family: var(--body-font-family, sans-serif) !important;
+  font-style: normal !important;
+}

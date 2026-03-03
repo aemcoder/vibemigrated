@@ -1,27 +1,76 @@
+/* Cards – Workflow Features variant (text-only, dark theme) */
+
+/* Dark section background for the cards block */
+.section.cards-container > div {
+  max-width: 1280px;
+  padding: 0;
+}
+
+.cards-wrapper {
+  background-color: #0d0d1a;
+}
+
+.cards {
+  --cards-heading-color: rgb(252, 252, 252);
+  --cards-body-color: rgba(234, 234, 255, 0.5);
+  --cards-heading-size: 15px;
+  --cards-body-size: 15px;
+  --cards-heading-weight: 500;
+  --cards-heading-lh: 1.3;
+  --cards-body-lh: 1.45;
+
+  padding: 24px 0 0;
+  background-color: #0d0d1a;
+  max-width: 1280px;
+  box-sizing: border-box;
+}
+
 .cards > ul {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(257px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
 }
 
 .cards > ul > li {
-  border: 1px solid #dadada;
-  background-color: var(--background-color);
+  display: flex;
+  flex-direction: column;
+  border: none;
+  background-color: transparent;
 }
 
 .cards .cards-card-body {
-  margin: 16px;
+  margin: 0;
+  padding: 0;
 }
 
-.cards .cards-card-image {
-  line-height: 0;
+/* Heading overrides – global sets font-weight:600, font-size:48px, margin-top:0.8em */
+.cards h2 {
+  font-family: var(--heading-font-family, sans-serif);
+  font-size: var(--cards-heading-size);
+  font-weight: var(--cards-heading-weight);
+  font-style: normal;
+  line-height: var(--cards-heading-lh);
+  color: var(--cards-heading-color);
+  margin: 0;
+  letter-spacing: normal;
 }
 
-.cards > ul > li img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+/* Body text overrides – global sets margin-top:0.8em */
+.cards p {
+  font-size: var(--cards-body-size);
+  font-weight: 400;
+  line-height: var(--cards-body-lh);
+  color: var(--cards-body-color);
+  margin: 4px 0 0;
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 899px) {
+  .cards > ul {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
 }

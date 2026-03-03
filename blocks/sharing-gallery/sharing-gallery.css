@@ -1,0 +1,136 @@
+/* Sharing Gallery Block – Frame.io "Sharing" feature showcase */
+.sharing-gallery {
+  --sg-bg: #141422;
+  --sg-card-bg: #1a1a2e;
+  --sg-text-primary: #fcfcfc;
+  --sg-text-secondary: rgba(234, 234, 255, 0.5);
+  --sg-heading-size: 15px;
+  --sg-body-size: 15px;
+  --sg-heading-weight: 500;
+  --sg-body-weight: 400;
+  --sg-line-height: 1.45;
+  --sg-card-radius: 16px;
+  --sg-card-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 120px rgba(60, 60, 120, 0.15);
+
+  background-color: var(--sg-bg);
+  color: var(--sg-text-primary);
+  padding: 24px 0 62px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* === Showcase (image row) === */
+.sharing-gallery .sharing-gallery-showcase {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.sharing-gallery .sharing-gallery-showcase > div {
+  width: 100%;
+}
+
+.sharing-gallery .sharing-gallery-glass {
+  position: relative;
+  border-radius: var(--sg-card-radius);
+  overflow: hidden;
+  background: var(--sg-card-bg);
+  box-shadow: var(--sg-card-shadow);
+}
+
+.sharing-gallery .sharing-gallery-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--sg-card-radius);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sharing-gallery .sharing-gallery-showcase picture {
+  display: block;
+  width: 100%;
+  line-height: 0;
+}
+
+.sharing-gallery .sharing-gallery-showcase img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--sg-card-radius);
+  object-fit: cover;
+}
+
+/* === Touts (text descriptions row) === */
+.sharing-gallery .sharing-gallery-touts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px 20px 0;
+  box-sizing: border-box;
+}
+
+.sharing-gallery .sharing-gallery-tout {
+  padding: 0;
+}
+
+/* Active tout has full-opacity text */
+.sharing-gallery .sharing-gallery-tout-active h6 {
+  color: var(--sg-text-primary);
+}
+
+.sharing-gallery .sharing-gallery-tout-active p {
+  color: var(--sg-text-secondary);
+}
+
+/* Inactive touts have dimmer text */
+.sharing-gallery .sharing-gallery-tout:not(.sharing-gallery-tout-active) h6 {
+  color: var(--sg-text-secondary);
+}
+
+.sharing-gallery .sharing-gallery-tout:not(.sharing-gallery-tout-active) p {
+  color: rgba(234, 234, 255, 0.3);
+}
+
+/* Heading overrides (global styles set h6 to 600 weight and margin) */
+.sharing-gallery h6 {
+  font-family: var(--body-font-family, sans-serif) !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+  margin: 0 !important;
+  font-style: normal !important;
+}
+
+/* Paragraph overrides */
+.sharing-gallery p {
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  line-height: 1.45 !important;
+  margin: 4px 0 0 !important;
+}
+
+/* Responsive */
+@media (max-width: 899px) {
+  .sharing-gallery .sharing-gallery-touts {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 24px 16px 0;
+  }
+
+  .sharing-gallery .sharing-gallery-showcase {
+    padding: 0 16px;
+  }
+}

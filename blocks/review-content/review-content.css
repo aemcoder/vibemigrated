@@ -1,0 +1,125 @@
+/* Review Content Block - Frame.io "Pothole" style component */
+.review-content-container .review-content-wrapper {
+  max-width: unset;
+  padding: 0;
+}
+
+.review-content {
+  --rc-bg: #0a0a14;
+  --rc-text: rgb(252, 252, 252);
+  --rc-heading-size: 48px;
+  --rc-heading-weight: 600;
+  --rc-heading-line-height: 1.02;
+  --rc-body-size: 15px;
+  --rc-body-line-height: 21.75px;
+  --rc-gap: 24px;
+  --rc-min-height: 700px;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: end;
+  justify-items: start;
+  gap: var(--rc-gap);
+  min-height: var(--rc-min-height);
+  background: var(--rc-bg);
+  color: var(--rc-text);
+  overflow: hidden;
+  padding: 0;
+}
+
+@media (width >= 900px) {
+  .review-content {
+    grid-template-columns: 5fr 7fr;
+  }
+}
+
+/* Text content column */
+.review-content .review-content-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 40px 24px 48px;
+  z-index: 2;
+}
+
+@media (width >= 900px) {
+  .review-content .review-content-text {
+    padding: 48px 0 56px 48px;
+  }
+}
+
+/* Heading overrides - override global styles */
+.review-content h1,
+.review-content h2 {
+  font-family: var(--heading-font-family);
+  font-size: var(--rc-heading-size);
+  font-weight: var(--rc-heading-weight);
+  line-height: var(--rc-heading-line-height);
+  color: var(--rc-text);
+  margin: 0;
+  font-style: normal;
+}
+
+/* Paragraph / attribution */
+.review-content p {
+  font-size: var(--rc-body-size);
+  line-height: var(--rc-body-line-height);
+  color: var(--rc-text);
+  margin: 24px 0 0;
+}
+
+.review-content em {
+  font-style: italic;
+  opacity: 0.8;
+}
+
+/* Dash before em text like source */
+.review-content em::before {
+  content: "— ";
+}
+
+/* Media column */
+.review-content .review-content-media {
+  position: relative;
+  overflow: hidden;
+  min-height: 300px;
+}
+
+@media (width >= 900px) {
+  .review-content .review-content-media {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 60%;
+    min-height: unset;
+  }
+}
+
+.review-content .review-content-media picture {
+  display: block;
+  height: 100%;
+}
+
+.review-content .review-content-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Glow/gradient overlay on the media for text readability */
+.review-content .review-content-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, var(--rc-bg) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+@media (width < 900px) {
+  .review-content .review-content-media::after {
+    background: linear-gradient(to top, var(--rc-bg) 0%, transparent 60%);
+  }
+}

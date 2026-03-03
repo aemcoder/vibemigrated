@@ -1,0 +1,165 @@
+/* Footer Legal Block - frame.io footer secondary row */
+.footer-legal {
+  --footer-legal-bg: #0d0e17;
+  --footer-legal-text: #fcfcfc;
+  --footer-legal-link: #fcfcfc;
+  --footer-legal-icon-color: #81859f;
+  --footer-legal-font-size: 10px;
+  --footer-legal-gap: 24px;
+  --footer-legal-icon-size: 16px;
+
+  background-color: var(--footer-legal-bg);
+  color: var(--footer-legal-text);
+  font-family: var(--body-font-family, sans-serif);
+  font-size: var(--footer-legal-font-size);
+  line-height: 10px;
+  padding: 16px 0;
+}
+
+/* Row layout: two columns */
+.footer-legal .footer-legal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--footer-legal-gap);
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* Left column: logo + copyright + links */
+.footer-legal .footer-legal-info {
+  display: flex;
+  align-items: center;
+  gap: var(--footer-legal-gap);
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.footer-legal .footer-legal-info p {
+  margin: 0;
+  padding: 0;
+  line-height: 10px;
+}
+
+/* Adobe logo SVG */
+.footer-legal .footer-legal-info > p:first-child svg {
+  display: block;
+  width: 24px;
+  height: 19px;
+}
+
+/* Copyright text */
+.footer-legal .footer-legal-info > p:nth-child(2) {
+  white-space: nowrap;
+}
+
+/* Legal links row */
+.footer-legal .footer-legal-info > p:nth-child(3) {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-wrap: wrap;
+}
+
+/* Override global link styles */
+.footer-legal a:any-link {
+  color: var(--footer-legal-link);
+  text-decoration: none;
+  font-size: var(--footer-legal-font-size);
+  line-height: 10px;
+}
+
+.footer-legal a:hover {
+  color: var(--footer-legal-link);
+  text-decoration: underline;
+}
+
+/* Cookie preferences link styled as link (not button) */
+.footer-legal .cookie-preferences {
+  color: var(--footer-legal-link);
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.footer-legal .cookie-preferences:hover {
+  text-decoration: underline;
+}
+
+/* Right column: social icons */
+.footer-legal .footer-legal-socials {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.footer-legal .footer-legal-socials p {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-legal .footer-legal-socials a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--footer-legal-icon-size);
+  height: var(--footer-legal-icon-size);
+}
+
+.footer-legal .footer-legal-socials svg {
+  width: var(--footer-legal-icon-size);
+  height: var(--footer-legal-icon-size);
+  display: block;
+}
+
+/* Override global section/main styles that conflict */
+main > .section > div .footer-legal {
+  max-width: none;
+}
+
+/* Override global heading/paragraph margins */
+.footer-legal h1,
+.footer-legal h2,
+.footer-legal h3,
+.footer-legal h4,
+.footer-legal h5,
+.footer-legal h6,
+.footer-legal p {
+  margin: 0;
+  padding: 0;
+  font-family: var(--body-font-family, sans-serif);
+  font-style: normal;
+  font-weight: 400;
+}
+
+/* Mobile responsive */
+@media (width < 900px) {
+  .footer-legal .footer-legal-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 0 16px;
+  }
+
+  .footer-legal .footer-legal-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .footer-legal .footer-legal-info > p:nth-child(3) {
+    flex-wrap: wrap;
+  }
+
+  .footer-legal .footer-legal-socials {
+    align-self: flex-start;
+  }
+}

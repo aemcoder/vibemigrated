@@ -1,0 +1,113 @@
+/* Features Grid Block — dark theme, 4-column icon grid */
+.features-grid {
+  --fg-bg: #0d0d1a;
+  --fg-text: #fcfcfc;
+  --fg-text-muted: rgba(234, 234, 255, 0.5);
+  --fg-accent: #8952fd;
+  --fg-heading-size: 15px;
+  --fg-body-size: 15px;
+  --fg-icon-size: 20px;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  padding: 32px 0;
+  background-color: var(--fg-bg);
+  color: var(--fg-text);
+  max-width: 1280px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Override section background for dark theme */
+.features-grid-container,
+.features-grid.block {
+  background-color: var(--fg-bg);
+}
+
+/* Reset container font size that may be inherited */
+.features-grid,
+.features-grid * {
+  box-sizing: border-box;
+}
+
+/* Each card row */
+.features-grid > div {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Inner cell */
+.features-grid > div > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Icon wrapper */
+.features-grid-icon {
+  width: var(--fg-icon-size);
+  height: var(--fg-icon-size);
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+
+.features-grid-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Heading overrides */
+.features-grid h6,
+.features-grid .features-grid-title {
+  font-family: var(--heading-font-family);
+  font-size: 15px !important;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--fg-text);
+  margin: 0 !important;
+  padding: 0;
+}
+
+/* Body text overrides */
+.features-grid p,
+.features-grid .features-grid-body {
+  font-family: var(--body-font-family);
+  font-size: 15px !important;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--fg-text-muted);
+  margin: 4px 0 0 !important;
+  padding: 0;
+}
+
+/* Ensure the parent section has dark background */
+.section:has(.features-grid) {
+  background-color: #0d0d1a;
+  margin: 0 !important;
+  padding: 0;
+}
+
+.section:has(.features-grid) > div {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* Responsive: stack on small screens */
+@media (max-width: 899px) {
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    padding: 24px 0;
+  }
+}
+
+@media (max-width: 599px) {
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px 0;
+  }
+}
