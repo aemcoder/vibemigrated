@@ -1,0 +1,155 @@
+/* Footer Links Block */
+.footer-links {
+  --footer-bg: #282829;
+  --footer-text: #ffffff;
+  --footer-text-secondary: #e6e7e8;
+  --footer-font-family: Roboto, var(--body-font-family, sans-serif);
+  --footer-font-size: 14px;
+  --footer-font-size-small: 12px;
+  --footer-line-height: 23.8px;
+  --footer-line-height-small: 18px;
+  --footer-link-gap: 24px;
+  --footer-section-gap: 24px;
+  --footer-padding: 48px 24px 60px;
+
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  font-family: var(--footer-font-family);
+  font-size: var(--footer-font-size);
+  line-height: var(--footer-line-height);
+  padding: var(--footer-padding);
+  text-align: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Override global heading styles */
+.footer-links h1,
+.footer-links h2,
+.footer-links h3,
+.footer-links h4,
+.footer-links h5,
+.footer-links h6 {
+  font-family: var(--footer-font-family);
+  font-style: normal;
+  font-weight: 400;
+  color: var(--footer-text);
+  margin: 0 0 18px;
+}
+
+/* Override global link styles */
+.footer-links a:any-link {
+  color: var(--footer-text);
+  text-decoration: none;
+  font-size: var(--footer-font-size);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.footer-links a:hover {
+  color: var(--footer-text);
+  text-decoration: underline;
+}
+
+/* Override global paragraph styles */
+.footer-links p {
+  margin: 0;
+  color: var(--footer-text);
+  font-size: var(--footer-font-size);
+  line-height: var(--footer-line-height);
+  font-style: normal;
+}
+
+/* Row styling - common */
+.footer-links > div {
+  margin-bottom: var(--footer-section-gap);
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.footer-links > div:last-child {
+  margin-bottom: 0;
+}
+
+/* Copyright row */
+.footer-links .footer-links-copyright {
+  font-size: var(--footer-font-size);
+  line-height: var(--footer-line-height);
+}
+
+/* Navigation links row */
+.footer-links .footer-links-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px var(--footer-link-gap);
+  padding: 0;
+  max-width: 960px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.footer-links .footer-links-nav p {
+  display: contents;
+}
+
+.footer-links .footer-links-nav a {
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: var(--footer-font-size);
+  line-height: var(--footer-line-height);
+}
+
+/* Trademark / supporting copy row */
+.footer-links .footer-links-trademark {
+  font-size: var(--footer-font-size-small);
+  line-height: var(--footer-line-height-small);
+  color: var(--footer-text-secondary);
+  font-style: italic;
+}
+
+.footer-links .footer-links-trademark p {
+  font-size: var(--footer-font-size-small);
+  line-height: var(--footer-line-height-small);
+  color: var(--footer-text-secondary);
+  font-style: italic;
+}
+
+.footer-links .footer-links-trademark strong {
+  font-weight: 400;
+}
+
+/* Logo row */
+.footer-links .footer-links-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.footer-links .footer-links-logo picture,
+.footer-links .footer-links-logo img {
+  width: auto;
+  height: auto;
+  max-width: 300px;
+  max-height: 75px;
+}
+
+/* Section wrapper override - ensure dark bg fills full width */
+.footer-links-wrapper .section {
+  background-color: var(--footer-bg);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-links {
+    padding: 32px 16px 40px;
+    --footer-link-gap: 16px;
+    --footer-section-gap: 20px;
+  }
+
+  .footer-links .footer-links-nav {
+    gap: 8px 16px;
+  }
+}

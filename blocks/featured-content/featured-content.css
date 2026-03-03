@@ -1,0 +1,166 @@
+/* Featured Content Section Layout */
+main > .section.featured-content-section {
+  margin: 0;
+  padding: 0;
+}
+
+main > .section.featured-content-section > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 32px;
+}
+
+/* Section-level heading (left column, side-by-side with cards) */
+main > .section.featured-content-section > div > h3 {
+  flex: 0 0 30%;
+  max-width: 30%;
+  box-sizing: border-box;
+  padding-right: 30px;
+  padding-top: 8px;
+  font-family: var(--body-font-family, "Roboto", sans-serif) !important;
+  font-weight: 300 !important;
+  font-size: 26px !important;
+  line-height: 1.15 !important;
+  color: #000 !important;
+  margin: 0 !important;
+  font-style: normal !important;
+}
+
+/* The block wrapper takes right 70% */
+main > .section.featured-content-section > div > .featured-content-wrapper {
+  flex: 0 0 70%;
+  max-width: 70%;
+}
+
+/* The block: 3-column card grid */
+.featured-content {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* Individual card */
+.featured-content > div {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Image container */
+.featured-content .featured-content-image {
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.featured-content .featured-content-image picture {
+  display: block;
+  width: 100%;
+}
+
+.featured-content .featured-content-image img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 254 / 115;
+  object-fit: cover;
+  display: block;
+}
+
+/* Green label/CTA bar */
+.featured-content .featured-content-label {
+  background-color: #8bc53f;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.featured-content .featured-content-label p {
+  margin: 0;
+  width: 100%;
+  text-align: center;
+}
+
+.featured-content .featured-content-label a,
+.featured-content .featured-content-label a:any-link {
+  color: #000 !important;
+  text-decoration: none !important;
+  font-family: var(--body-font-family, "Roboto", sans-serif);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.featured-content .featured-content-label a:hover {
+  color: #000 !important;
+  text-decoration: none !important;
+}
+
+/* Chevron arrow */
+.featured-content .featured-content-chevron {
+  margin-left: 6px;
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* "View all Industries" button */
+main > .section.featured-content-section > div > p.button-wrapper {
+  flex-basis: 100%;
+  margin-top: 24px;
+  margin-bottom: 0;
+  padding-left: 30%;
+}
+
+main > .section.featured-content-section > div > p.button-wrapper a.button,
+main > .section.featured-content-section > div > p.button-wrapper a.button:any-link {
+  border: 2px solid #000 !important;
+  background-color: transparent !important;
+  color: #000 !important;
+  font-family: var(--body-font-family, "Roboto", sans-serif);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 28px;
+  border-radius: 0 !important;
+  text-decoration: none !important;
+}
+
+main > .section.featured-content-section > div > p.button-wrapper a.button:hover {
+  background-color: #f0f0f0 !important;
+  color: #000 !important;
+}
+
+/* Override global link color inside cards */
+.featured-content a:any-link {
+  color: #000 !important;
+  text-decoration: none !important;
+}
+
+@media (max-width: 899px) {
+  main > .section.featured-content-section > div > h3 {
+    flex: 0 0 100%;
+    max-width: 100%;
+    padding-right: 0;
+    margin-bottom: 24px !important;
+  }
+
+  main > .section.featured-content-section > div > .featured-content-wrapper {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .featured-content {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  main > .section.featured-content-section > div > p.button-wrapper {
+    padding-left: 0;
+  }
+}

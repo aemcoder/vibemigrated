@@ -1,27 +1,113 @@
+/* Products Grid - Cards Block */
+.cards {
+  --cards-columns: 4;
+  --cards-gap: 24px;
+  --cards-img-aspect: 1.65 / 1;
+  --cards-title-color: #2e7d32;
+  --cards-label-size: 10px;
+  --cards-title-size: 14px;
+  --cards-desc-size: 10px;
+  --cards-text-color: #000;
+  color: #000;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
 .cards > ul {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(257px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(var(--cards-columns), 1fr);
+  gap: var(--cards-gap);
 }
 
 .cards > ul > li {
-  border: 1px solid #dadada;
-  background-color: var(--background-color);
+  background-color: transparent;
+  border: none;
+  text-align: center;
+  position: relative;
 }
 
-.cards .cards-card-body {
-  margin: 16px;
-}
-
+/* Image container */
 .cards .cards-card-image {
   line-height: 0;
+  overflow: hidden;
 }
 
 .cards > ul > li img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: var(--cards-img-aspect);
   object-fit: cover;
+  display: block;
+}
+
+/* Body / text area */
+.cards .cards-card-body {
+  margin: 0;
+  padding: 20px 8px 40px;
+}
+
+/* PROMOTION label */
+.cards .cards-card-body p:first-child {
+  font-family: var(--body-font-family, 'Roboto', sans-serif);
+  font-size: var(--cards-label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--cards-text-color);
+  margin: 0 0 2px;
+  line-height: 1.4;
+  letter-spacing: 0.5px;
+}
+
+/* Title heading */
+.cards .cards-card-body h2 {
+  font-family: var(--heading-font-family, 'Roboto Slab', serif);
+  font-size: var(--cards-title-size);
+  font-weight: 600;
+  color: var(--cards-title-color);
+  margin: 0 0 2px;
+  line-height: 1.3;
+  margin-top: 0;
+}
+
+/* Override global link color for card titles */
+.cards .cards-card-body h2 a:any-link {
+  color: var(--cards-title-color);
+  text-decoration: none;
+}
+
+.cards .cards-card-body h2 a:hover {
+  color: var(--cards-title-color);
+  text-decoration: underline;
+}
+
+/* Description text */
+.cards .cards-card-body p:last-child {
+  font-family: var(--body-font-family, 'Roboto', sans-serif);
+  font-size: var(--cards-desc-size);
+  font-weight: 400;
+  color: var(--cards-text-color);
+  margin: 4px 0 0;
+  line-height: 1.5;
+}
+
+/* Override global link styles inside cards */
+.cards a:any-link {
+  color: var(--cards-text-color);
+  text-decoration: none;
+}
+
+/* Responsive: stack to 2 columns on tablet */
+@media (width < 900px) {
+  .cards {
+    --cards-columns: 2;
+  }
+}
+
+/* Responsive: stack to 1 column on mobile */
+@media (width < 600px) {
+  .cards {
+    --cards-columns: 1;
+  }
 }

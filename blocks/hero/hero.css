@@ -1,37 +1,168 @@
-.hero-container .hero-wrapper {
-  max-width: unset;
-  padding: 0;
+/* Hero Block - Grace.com Migration */
+
+/* Break out of section container constraints for full-bleed */
+main .section:has(.hero-wrapper) {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+main .section > div:has(.hero-wrapper) {
+  max-width: unset !important;
+  padding: 0 !important;
+}
+
+.hero-wrapper {
+  padding: 0 !important;
+}
+
+.hero-wrapper .hero-container,
+.hero-container {
+  max-width: unset !important;
+  padding: 0 !important;
 }
 
 .hero {
   position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 637px;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  overflow: hidden;
+  color: #fff;
+  text-align: center;
+  box-sizing: border-box;
 }
 
-.hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
-}
-
+/* Background image via picture element */
 .hero picture {
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   inset: 0;
-  object-fit: cover;
-  box-sizing: border-box;
+  display: block;
 }
 
 .hero img {
   object-fit: cover;
   width: 100%;
   height: 100%;
+  display: block;
 }
 
-@media (width >= 900px) {
-  .hero {
-    padding: 40px 32px;
+/* Dark overlay for text readability */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Row container - content layer above overlay */
+.hero > div {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 637px;
+}
+
+/* Column container */
+.hero > div > div {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+/* Content wrapper created by JS */
+.hero .hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 3;
+}
+
+/* Heading styles - override global Roboto Slab serif */
+.hero h1,
+.hero h2,
+.hero h3 {
+  font-family: Roboto, sans-serif !important;
+  font-weight: 100 !important;
+  font-style: normal !important;
+  font-size: 42px !important;
+  line-height: 57px !important;
+  color: #fff !important;
+  margin: 0 0 31.5px !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  text-align: center !important;
+}
+
+/* CTA Button - override global button styles */
+.hero .hero-content p {
+  margin: 0;
+}
+
+.hero p a,
+.hero a.button,
+.hero a.button.primary,
+.hero .button-container a {
+  display: inline-block;
+  background-color: rgb(122, 193, 67) !important;
+  color: rgb(0, 0, 0) !important;
+  padding: 18px 30px !important;
+  border-radius: 0 !important;
+  font-family: Roboto, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  text-decoration: none !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  line-height: 1 !important;
+  border: none !important;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  white-space: nowrap;
+  margin: 0 !important;
+}
+
+.hero p a:hover,
+.hero a.button:hover,
+.hero a.button.primary:hover,
+.hero .button-container a:hover {
+  background-color: rgb(100, 170, 50) !important;
+  color: rgb(0, 0, 0) !important;
+  text-decoration: none !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero,
+  .hero > div {
+    min-height: 400px;
+  }
+
+  .hero h1 {
+    font-size: 28px !important;
+    line-height: 38px !important;
+  }
+
+  .hero .hero-content {
+    padding: 40px 16px;
+  }
+
+  .hero p a,
+  .hero a.button,
+  .hero a.button.primary {
+    padding: 14px 24px !important;
   }
 }

@@ -1,0 +1,110 @@
+/* Competitive Advantage Block — two-column card layout */
+.competitive-advantage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 24px;
+  padding: 0;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-size: 14px;
+  line-height: 23.8px;
+  color: #000;
+}
+
+/* Card row */
+.competitive-advantage .competitive-advantage-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Image column */
+.competitive-advantage .competitive-advantage-image {
+  width: 100%;
+  overflow: hidden;
+}
+
+.competitive-advantage .competitive-advantage-image picture {
+  display: block;
+  width: 100%;
+  line-height: 0;
+}
+
+.competitive-advantage .competitive-advantage-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 10 / 7;
+}
+
+/* Body / text column */
+.competitive-advantage .competitive-advantage-body {
+  padding: 16px 32px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.competitive-advantage .competitive-advantage-body p {
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 23.8px;
+  color: #000;
+  margin: 0 0 21px;
+}
+
+.competitive-advantage .competitive-advantage-body p strong {
+  font-weight: 700;
+}
+
+/* Link / CTA styling — bold black text with chevron */
+.competitive-advantage .competitive-advantage-body p.button-wrapper {
+  margin-top: auto;
+}
+
+.competitive-advantage .competitive-advantage-body a.button:any-link {
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  color: #000;
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: normal;
+  line-height: 23.8px;
+}
+
+.competitive-advantage .competitive-advantage-body a.button:hover {
+  color: var(--dark-color);
+  text-decoration: none;
+  background: none;
+  border: none;
+}
+
+/* Override global link color for plain links */
+.competitive-advantage .competitive-advantage-body a:any-link {
+  color: #000;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 23.8px;
+  text-decoration: none;
+}
+
+.competitive-advantage .competitive-advantage-body a:hover {
+  color: var(--dark-color);
+  text-decoration: none;
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 899px) {
+  .competitive-advantage {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
