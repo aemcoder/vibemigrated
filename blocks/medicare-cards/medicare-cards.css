@@ -1,110 +1,119 @@
 /* Medicare Cards Block — Aetna icon cards */
+
+/* Widen the section container to match source (1280px) */
+.section > .medicare-cards-wrapper {
+  max-width: 1280px;
+}
+
 .medicare-cards {
   --mc-text: rgb(38, 38, 38);
   --mc-link: rgb(137, 50, 175);
   --mc-link-hover: rgb(110, 30, 148);
-  --mc-card-bg: #fff;
-  --mc-card-radius: 12px;
-  --mc-card-shadow: 0 1px 6px 0 rgba(0, 0, 0, 0.1);
+  --mc-card-bg: #ffffff;
+  --mc-section-bg: #f5f5f5;
+  --mc-card-radius: 16px;
+  --mc-card-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   --mc-icon-size: 64px;
   --mc-heading-size: 20px;
   --mc-body-size: 16px;
   --mc-heading-weight: 400;
-  --mc-line-height: 1.6;
+  --mc-heading-line-height: 30px;
+  --mc-body-line-height: 25.6px;
 
-  display: flex;
-  gap: 24px;
   padding: 0;
   margin: 0;
   color: var(--mc-text);
   font-family: var(--body-font-family, sans-serif);
   font-size: var(--mc-body-size);
-  line-height: var(--mc-line-height);
-  max-width: 1280px;
+}
+
+.medicare-cards ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
 }
 
 /* Each card */
-.medicare-cards > div {
-  flex: 1 1 0;
-  display: flex;
-  flex-direction: column;
+.medicare-cards ul li {
   background: var(--mc-card-bg);
   border-radius: var(--mc-card-radius);
   box-shadow: var(--mc-card-shadow);
   padding: 36px 28px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 /* Icon image container */
-.medicare-cards .medicare-cards-image {
+.medicare-cards .medicare-cards-card-image {
   margin-bottom: 16px;
 }
 
-.medicare-cards .medicare-cards-image picture {
+.medicare-cards .medicare-cards-card-image picture {
   display: block;
   width: var(--mc-icon-size);
   height: var(--mc-icon-size);
 }
 
-.medicare-cards .medicare-cards-image img {
+.medicare-cards .medicare-cards-card-image img {
   width: var(--mc-icon-size);
   height: var(--mc-icon-size);
   object-fit: contain;
 }
 
 /* Body content */
-.medicare-cards .medicare-cards-body {
+.medicare-cards .medicare-cards-card-body {
   display: flex;
   flex-direction: column;
+  gap: 8px;
 }
 
-/* Heading overrides — override global h3 styles */
-.medicare-cards h3 {
+/* Heading overrides — override global h2 styles */
+.medicare-cards h2 {
   font-family: var(--body-font-family, sans-serif);
   font-size: var(--mc-heading-size);
   font-weight: var(--mc-heading-weight);
   font-style: normal;
-  line-height: 1.5;
-  margin: 0 0 8px;
+  line-height: var(--mc-heading-line-height);
+  margin: 0;
+  padding: 0;
 }
 
-/* Link styles — override global blue link color */
-.medicare-cards h3 a {
+/* Link styles — override global blue link color with Aetna purple */
+.medicare-cards h2 a {
   color: var(--mc-link);
   text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
 }
 
-.medicare-cards h3 a:hover {
+.medicare-cards h2 a::after {
+  content: " \203A";
+  font-size: 1.2em;
+  font-weight: 700;
+  margin-left: 4px;
+}
+
+.medicare-cards h2 a:hover {
   color: var(--mc-link-hover);
   text-decoration: underline;
-}
-
-/* Chevron arrow after link */
-.medicare-cards .medicare-cards-chevron {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-right: 2px solid currentcolor;
-  border-bottom: 2px solid currentcolor;
-  transform: rotate(-45deg);
-  flex-shrink: 0;
-  margin-left: 2px;
 }
 
 /* Paragraph overrides — remove global margins */
 .medicare-cards p {
   font-size: var(--mc-body-size);
   font-weight: 400;
-  line-height: var(--mc-line-height);
+  line-height: var(--mc-body-line-height);
   margin: 0;
+  padding: 0;
   color: var(--mc-text);
 }
 
 /* Responsive: stack on mobile */
 @media (max-width: 899px) {
-  .medicare-cards {
-    flex-direction: column;
+  .medicare-cards ul {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 }

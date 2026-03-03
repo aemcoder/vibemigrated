@@ -1,15 +1,17 @@
-/* Section wrapper override for wider layout */
-.section > .agents-and-brokers-cards-wrapper {
+/* Section wrapper override — global sets max-width: 1200px on section>div */
+main > .section > .agents-and-brokers-cards-wrapper {
   max-width: 1280px;
   margin-inline: auto;
+  padding: 0;
 }
 
 /* Agents and Brokers Cards Block */
 .agents-and-brokers-cards {
-  --card-bg: #fff;
-  --card-text: #262626;
-  --card-accent: #8932af;
-  --card-radius: 12px;
+  /* Design tokens extracted from source */
+  --card-bg: #ffffff;
+  --card-text: rgb(38, 38, 38);
+  --card-accent: rgb(137, 50, 175);
+  --card-radius: 16px;
   --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   --card-padding: 32px;
   --card-gap: 24px;
@@ -21,33 +23,34 @@
   display: flex;
   gap: var(--card-gap);
   padding: 0;
-  margin: 0;
+  margin: 0 auto;
   max-width: 1280px;
-  margin-inline: auto;
   font-size: var(--card-body-size);
   color: var(--card-text);
   line-height: 1.6;
 }
 
 /* Individual card */
-.agents-and-brokers-cards .agents-and-brokers-card {
+.agents-and-brokers-cards > div {
   flex: 1 1 0;
   background: var(--card-bg);
   border-radius: var(--card-radius);
   box-shadow: var(--card-shadow);
-  overflow: hidden;
-}
-
-.agents-and-brokers-cards .agents-and-brokers-card-body {
   padding: var(--card-padding);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
 }
 
-/* Icon */
+/* Icon column */
 .agents-and-brokers-cards .agents-and-brokers-card-icon {
-  margin-bottom: 20px;
+  margin-bottom: 16px;
+}
+
+.agents-and-brokers-cards .agents-and-brokers-card-icon picture {
+  display: block;
+  width: var(--card-icon-size);
+  height: var(--card-icon-size);
 }
 
 .agents-and-brokers-cards .agents-and-brokers-card-icon img {
@@ -57,18 +60,26 @@
   border-radius: 0;
 }
 
-/* Heading overrides (global style conflicts) */
+/* Text content column */
+.agents-and-brokers-cards .agents-and-brokers-card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Heading overrides - global styles conflict: weight 600, margins */
 .agents-and-brokers-cards h3 {
   font-family: var(--card-font-family);
   font-size: var(--card-heading-size);
   font-weight: 400;
   font-style: normal;
   line-height: 1.5;
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   color: var(--card-text);
 }
 
-.agents-and-brokers-cards h3 a {
+/* Link styling - global default is blue #3b63fb, component uses purple */
+.agents-and-brokers-cards h3 a,
+.agents-and-brokers-cards h3 a:any-link {
   color: var(--card-accent);
   text-decoration: none;
   display: inline-flex;
@@ -77,10 +88,11 @@
 }
 
 .agents-and-brokers-cards h3 a:hover {
+  color: var(--card-accent);
   text-decoration: underline;
 }
 
-/* Arrow indicator */
+/* Arrow chevron indicator */
 .agents-and-brokers-cards .agents-and-brokers-card-arrow {
   font-size: 1.3em;
   font-weight: 700;
@@ -88,7 +100,7 @@
   color: var(--card-accent);
 }
 
-/* Paragraph overrides */
+/* Paragraph overrides - global sets 0.8em top / 0.25em bottom margins */
 .agents-and-brokers-cards p {
   font-family: var(--card-font-family);
   font-size: var(--card-body-size);
@@ -99,7 +111,7 @@
   margin: 0;
 }
 
-/* Responsive: stack cards on mobile */
+/* Responsive: stack on small screens */
 @media (max-width: 768px) {
   .agents-and-brokers-cards {
     flex-direction: column;

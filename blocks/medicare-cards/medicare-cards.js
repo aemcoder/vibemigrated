@@ -1,21 +1,24 @@
 export default function decorate(block) {
-  /* process each card row */
-  const rows = [...block.children];
-  rows.forEach((row) => {
-    row.classList.add('medicare-cards-card');
+  /* build card list from block rows */
+  const ul = document.createElement('ul');
+
+  [...block.children].forEach((row) => {
+    const li = document.createElement('li');
     const cols = [...row.children];
-    if (cols.length >= 2) {
-      cols[0].classList.add('medicare-cards-image');
-      cols[1].classList.add('medicare-cards-body');
+
+    if (cols[0]) {
+      cols[0].classList.add('medicare-cards-card-image');
+      li.append(cols[0]);
     }
 
-    /* Add chevron arrow to heading links */
-    const link = row.querySelector('h3 a');
-    if (link) {
-      const chevron = document.createElement('span');
-      chevron.classList.add('medicare-cards-chevron');
-      chevron.setAttribute('aria-hidden', 'true');
-      link.append(chevron);
+    if (cols[1]) {
+      cols[1].classList.add('medicare-cards-card-body');
+      li.append(cols[1]);
     }
+
+    ul.append(li);
   });
+
+  block.textContent = '';
+  block.append(ul);
 }
