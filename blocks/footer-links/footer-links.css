@@ -1,0 +1,152 @@
+/* Footer Links Block */
+.footer-links {
+  --fl-bg: #2d2d3c;
+  --fl-text: #fff;
+  --fl-heading-size: 23px;
+  --fl-body-size: 16px;
+  --fl-heading-weight: 400;
+  --fl-line-height: 20px;
+  --fl-heading-line-height: 30px;
+  --fl-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  background-color: var(--fl-bg);
+  color: var(--fl-text);
+  font-family: var(--fl-font-family);
+  font-size: var(--fl-body-size);
+  line-height: var(--fl-line-height);
+  padding: 0 20px;
+}
+
+/* Row layout: 4 columns */
+.footer-links .footer-links-row {
+  display: flex;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Column base */
+.footer-links .footer-links-col {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Info column takes slightly more space */
+.footer-links .footer-links-col-info {
+  flex: 1.2;
+}
+
+/* Social column takes less space */
+.footer-links .footer-links-col-social {
+  flex: 0.8;
+}
+
+/* Heading overrides — override global serif/lexia styles */
+.footer-links h3 {
+  font-family: var(--fl-font-family);
+  font-size: var(--fl-heading-size);
+  font-weight: var(--fl-heading-weight);
+  font-style: normal;
+  line-height: var(--fl-heading-line-height);
+  color: var(--fl-text);
+  margin: 0 0 10px;
+  padding: 0;
+}
+
+/* Link overrides — override global blue link color */
+.footer-links a:any-link {
+  color: var(--fl-text);
+  text-decoration: none;
+  font-family: var(--fl-font-family);
+  font-size: var(--fl-body-size);
+  line-height: var(--fl-line-height);
+}
+
+.footer-links a:hover {
+  color: var(--fl-text);
+  text-decoration: underline;
+}
+
+/* Paragraph overrides */
+.footer-links p {
+  margin: 0 0 10px;
+  font-size: var(--fl-body-size);
+  line-height: var(--fl-line-height);
+  color: var(--fl-text);
+}
+
+/* Compact info text at bottom of first col */
+.footer-links .footer-links-col-info p:last-child {
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 18px;
+  color: #ccc;
+}
+
+/* List overrides */
+.footer-links ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links li {
+  margin: 0;
+  padding: 2px 0;
+}
+
+/* Social icons grid */
+.footer-links .footer-links-col-social ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 220px;
+}
+
+.footer-links .footer-links-col-social li {
+  padding: 0;
+}
+
+.footer-links .social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  color: var(--fl-text);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.footer-links .social-icon:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+}
+
+.footer-links .social-icon-svg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-links .social-icon-svg svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 899px) {
+  .footer-links .footer-links-row {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .footer-links .footer-links-col,
+  .footer-links .footer-links-col-info,
+  .footer-links .footer-links-col-social {
+    flex: 1;
+  }
+}

@@ -1,37 +1,144 @@
-.hero-container .hero-wrapper {
-  max-width: unset;
+/* Hero Block — AstraZeneca style hero with background image and text overlay */
+
+/* Reset section constraints for full-width hero */
+main > .section:has(.hero-wrapper) {
+  margin: 0;
   padding: 0;
 }
 
+main > .section > div:has(> .hero-wrapper) {
+  max-width: none;
+  padding: 0;
+  margin: 0;
+}
+
+main > div:has(> .hero-wrapper) {
+  max-width: none;
+  padding: 0;
+  margin: 0;
+}
+
+.hero-wrapper {
+  max-width: none;
+  overflow: hidden;
+}
+
 .hero {
+  --hero-min-height: 410px;
+  --hero-heading-size: 42px;
+  --hero-heading-weight: 300;
+  --hero-heading-line-height: 48px;
+  --hero-heading-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --hero-body-size: 16px;
+  --hero-text-color: #fff;
+  --hero-cta-padding: 15px 45px 15px 15px;
+  --hero-cta-border-radius: 2px;
+  --hero-content-padding: 45px 40px;
+
   position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
+  min-height: var(--hero-min-height);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background-color: #1a1a2e;
+  font-size: 16px;
+  line-height: 20px;
 }
 
-.hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
-}
-
-.hero picture {
+/* Background image layer */
+.hero picture.hero-bg {
   position: absolute;
-  z-index: -1;
   inset: 0;
+  z-index: 0;
+}
+
+.hero picture.hero-bg img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Text content overlay */
+.hero .hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--hero-content-padding);
   box-sizing: border-box;
 }
 
-.hero img {
-  object-fit: cover;
-  width: 100%;
-  height: 100%;
+/* Heading — override global lexia serif styles */
+.hero h1 {
+  font-family: var(--hero-heading-font);
+  font-size: var(--hero-heading-size);
+  font-weight: var(--hero-heading-weight);
+  line-height: var(--hero-heading-line-height);
+  font-style: italic;
+  color: var(--hero-text-color);
+  margin: 0 0 10px;
+  max-width: 500px;
 }
 
-@media (width >= 900px) {
+/* Strapline / subtitle */
+.hero .hero-content p {
+  font-family: var(--hero-heading-font);
+  font-size: var(--hero-body-size);
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--hero-text-color);
+  margin: 0 0 20px;
+}
+
+/* CTA wrapper */
+.hero .hero-cta-wrapper {
+  margin: 20px 0 0;
+}
+
+/* CTA button — inverse outlined style with arrow */
+.hero a.hero-cta,
+.hero a.hero-cta:any-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--hero-text-color);
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: var(--hero-cta-border-radius);
+  padding: var(--hero-cta-padding);
+  font-family: var(--hero-heading-font);
+  font-size: 14px;
+  font-weight: 400;
+  font-style: italic;
+  text-decoration: none;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.hero a.hero-cta::after {
+  content: ">";
+  font-style: normal;
+  font-weight: 300;
+  margin-left: 4px;
+}
+
+.hero a.hero-cta:hover {
+  border-color: rgba(255, 255, 255, 0.9);
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--hero-text-color);
+  text-decoration: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 899px) {
   .hero {
-    padding: 40px 32px;
+    --hero-min-height: 300px;
+    --hero-heading-size: 32px;
+    --hero-heading-line-height: 38px;
+    --hero-content-padding: 40px 24px;
   }
 }
