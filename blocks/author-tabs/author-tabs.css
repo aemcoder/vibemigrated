@@ -1,0 +1,207 @@
+/* Author Tabs Block - Testimonials with Avatar Tab Cards */
+.author-tabs {
+  --tabs-gap: 16px;
+  --tabs-avatar-size: 48px;
+  --tabs-bg: #f8f8f8;
+  --tabs-bg-active: #fff;
+  --tabs-text: #000;
+  --tabs-font-family: var(--body-font-family, "Instrument Sans", sans-serif);
+  --tabs-font-size: 16px;
+  --tabs-border-color: #ccc;
+  --tabs-border-radius: 8px;
+  --tabs-panel-img-width: 50%;
+
+  font-family: var(--tabs-font-family);
+  font-size: var(--tabs-font-size);
+  line-height: 1.6;
+  color: var(--tabs-text);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ====================== */
+/* Tab Panels              */
+/* ====================== */
+.author-tabs .tabs-panel {
+  display: none;
+  padding: 0;
+  margin: 0;
+  border: none;
+}
+
+.author-tabs .tabs-panel[aria-hidden='false'] {
+  display: block;
+}
+
+/* Panel content: two-column grid (image left, text right) */
+.author-tabs .panel-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+  margin-bottom: 8px;
+}
+
+/* Panel image column */
+.author-tabs .panel-image {
+  width: 100%;
+  overflow: hidden;
+}
+
+.author-tabs .panel-image img {
+  width: 100%;
+  height: 426px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Panel text column */
+.author-tabs .panel-text {
+  padding-top: 40px;
+}
+
+.author-tabs .panel-author-name {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 4px;
+  font-family: var(--tabs-font-family);
+  font-style: normal;
+}
+
+.author-tabs .panel-author-role {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  margin-bottom: 32px;
+  color: var(--tabs-text);
+  font-family: var(--tabs-font-family);
+  font-style: normal;
+}
+
+.author-tabs .panel-quote {
+  font-size: 20px;
+  line-height: 1.6;
+  font-weight: 400;
+  margin: 0;
+  color: var(--tabs-text);
+  font-family: var(--tabs-font-family);
+  font-style: normal;
+}
+
+/* ====================== */
+/* Tab List (Bottom Bar)   */
+/* ====================== */
+.author-tabs .tabs-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--tabs-gap);
+  padding: 0;
+  margin: 0;
+}
+
+/* Tab button styling */
+.author-tabs .tabs-list button {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: var(--tabs-border-radius);
+  padding: 16px;
+  background-color: var(--tabs-bg);
+  color: var(--tabs-text);
+  font-family: var(--tabs-font-family);
+  font-size: var(--tabs-font-size);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  white-space: normal;
+  overflow: visible;
+}
+
+.author-tabs .tabs-list button:hover {
+  background-color: #ececec;
+}
+
+.author-tabs .tabs-list button[aria-selected='true'] {
+  background-color: var(--tabs-bg-active);
+  border: 1px solid var(--tabs-border-color);
+}
+
+/* Avatar image */
+.author-tabs .tabs-list .tab-avatar {
+  flex: 0 0 var(--tabs-avatar-size);
+  width: var(--tabs-avatar-size);
+  height: var(--tabs-avatar-size);
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.author-tabs .tabs-list .tab-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Tab info text */
+.author-tabs .tabs-list .tab-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+.author-tabs .tabs-list .tab-name {
+  font-weight: 700;
+  font-size: var(--tabs-font-size);
+  font-family: var(--tabs-font-family);
+  font-style: normal;
+  line-height: 1.4;
+  margin: 0;
+  color: var(--tabs-text);
+}
+
+.author-tabs .tabs-list .tab-subtitle {
+  font-weight: 400;
+  font-size: var(--tabs-font-size);
+  font-family: var(--tabs-font-family);
+  font-style: normal;
+  line-height: 1.4;
+  margin: 0;
+  color: var(--tabs-text);
+}
+
+/* ====================== */
+/* Responsive              */
+/* ====================== */
+@media (width < 900px) {
+  .author-tabs .tabs-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .author-tabs .panel-content {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .author-tabs .panel-text {
+    padding-top: 0;
+  }
+
+  .author-tabs .panel-image img {
+    height: auto;
+  }
+}
+
+@media (width < 600px) {
+  .author-tabs .tabs-list {
+    grid-template-columns: 1fr;
+  }
+}

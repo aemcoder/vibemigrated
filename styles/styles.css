@@ -2,3 +2,7 @@
 .section.gallery-section {
   background: rgb(245, 245, 245);
 }
+
+.section.cta-section {
+  background: rgb(0, 0, 0);
+}

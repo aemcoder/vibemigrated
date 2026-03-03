@@ -1,0 +1,163 @@
+/* Section-level overrides: full-bleed dark section */
+main > .section:has(.fresh-looks) > div {
+  max-width: 100%;
+  padding: 0;
+}
+
+main > .section:has(.fresh-looks) {
+  margin: 0;
+}
+
+/* Fresh Looks Block - Hero with background image overlay */
+.fresh-looks {
+  --fl-bg: #000000;
+  --fl-text: #ffffff;
+  --fl-heading-size: 56px;
+  --fl-body-size: 18px;
+  --fl-heading-weight: 700;
+  --fl-line-height: 1.6;
+  --fl-heading-line-height: 1.1;
+  --fl-padding: 128px 64px;
+  --fl-button-padding: 12px 24px;
+  --fl-button-radius: 9999px;
+  --fl-card-radius: 16px;
+
+  background: var(--fl-bg);
+  color: var(--fl-text);
+  padding: var(--fl-padding);
+  font-size: 16px;
+}
+
+/* Card row - position relative for overlay */
+.fresh-looks > div {
+  position: relative;
+  border-radius: var(--fl-card-radius);
+  overflow: hidden;
+  min-height: 560px;
+  max-width: 1152px;
+  margin: 0 auto;
+  display: flex;
+  align-items: stretch;
+}
+
+/* Image column - absolute positioned background */
+.fresh-looks .fresh-looks-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.fresh-looks .fresh-looks-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fresh-looks .fresh-looks-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  display: block;
+}
+
+/* Dark overlay on image */
+.fresh-looks .fresh-looks-image::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0.35) 50%,
+    rgba(0, 0, 0, 0.1) 100%
+  );
+  z-index: 1;
+}
+
+/* Text content column - overlaid on image */
+.fresh-looks .fresh-looks-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 64px;
+  max-width: 50%;
+  width: 50%;
+}
+
+/* Heading overrides - override global Syncopate font */
+.fresh-looks h2 {
+  font-family: var(--body-font-family, 'Instrument Sans', sans-serif) !important;
+  font-size: var(--fl-heading-size) !important;
+  font-weight: var(--fl-heading-weight) !important;
+  font-style: normal !important;
+  line-height: var(--fl-heading-line-height) !important;
+  color: var(--fl-text);
+  margin: 0 !important;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+/* Paragraph overrides */
+.fresh-looks p {
+  font-size: var(--fl-body-size);
+  line-height: var(--fl-line-height);
+  color: var(--fl-text);
+  margin: 16px 0 0 !important;
+  font-family: var(--body-font-family, 'Instrument Sans', sans-serif);
+}
+
+/* Button wrapper */
+.fresh-looks .button-wrapper {
+  margin-top: 24px !important;
+}
+
+/* Button / CTA overrides */
+.fresh-looks a.button:any-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--fl-text) !important;
+  color: var(--fl-bg) !important;
+  border: none !important;
+  border-color: transparent !important;
+  border-radius: var(--fl-button-radius) !important;
+  padding: var(--fl-button-padding) !important;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+}
+
+.fresh-looks a.button:hover {
+  opacity: 0.85;
+  text-decoration: none !important;
+  color: var(--fl-bg) !important;
+}
+
+/* Responsive */
+@media (max-width: 899px) {
+  .fresh-looks {
+    --fl-heading-size: 36px;
+    --fl-padding: 64px 0;
+  }
+
+  .fresh-looks .fresh-looks-content {
+    max-width: 100%;
+    padding: 32px;
+  }
+
+  .fresh-looks > div {
+    min-height: 400px;
+  }
+}
