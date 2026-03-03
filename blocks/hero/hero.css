@@ -1,27 +1,29 @@
+/* Hero block - full-width image banner with text overlay */
+
+/* Remove section constraints for hero */
 .hero-container .hero-wrapper {
   max-width: unset;
   padding: 0;
 }
 
+.hero-container {
+  margin: 0;
+}
+
 .hero {
   position: relative;
-  padding: 40px 24px;
   min-height: 300px;
+  display: flex;
+  align-items: center;
+  padding: 40px 24px;
+  box-sizing: border-box;
 }
 
-.hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
-}
-
+/* Background image - absolutely positioned behind content */
 .hero picture {
   position: absolute;
   z-index: -1;
   inset: 0;
-  object-fit: cover;
-  box-sizing: border-box;
 }
 
 .hero img {
@@ -30,8 +32,36 @@
   height: 100%;
 }
 
+/* Override global heading margins for hero */
+.hero h1,
+.hero h2,
+.hero h3,
+.hero h4,
+.hero h5,
+.hero h6 {
+  margin: 0;
+  color: var(--background-color);
+  font-family: var(--heading-font-family);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.hero h1 {
+  font-size: var(--heading-font-size-xxl);
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Override global paragraph margins */
+.hero p {
+  margin: 0;
+  color: var(--background-color);
+}
+
 @media (width >= 900px) {
   .hero {
     padding: 40px 32px;
+    min-height: 380px;
   }
 }

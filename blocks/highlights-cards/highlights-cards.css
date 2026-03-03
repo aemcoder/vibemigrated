@@ -1,0 +1,92 @@
+/* Highlights Cards Block */
+.highlights-cards {
+  --card-col-gap: 16px;
+  --card-row-gap: 36px;
+  --card-title-size: 20px;
+  --card-body-size: 18px;
+  --card-text-color: rgb(19, 19, 19);
+
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.highlights-cards ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: var(--card-col-gap);
+  row-gap: var(--card-row-gap);
+}
+
+.highlights-cards ul > li {
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+}
+
+/* Card image */
+.highlights-cards .highlights-cards-card-image {
+  line-height: 0;
+}
+
+.highlights-cards .highlights-cards-card-image picture {
+  display: block;
+}
+
+.highlights-cards .highlights-cards-card-image picture img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+/* Card body */
+.highlights-cards .highlights-cards-card-body {
+  padding: 10px 0 0;
+}
+
+.highlights-cards .highlights-cards-card-body p {
+  margin: 0 0 0.15em;
+  font-family: var(--body-font-family, "roboto", sans-serif);
+  font-size: var(--card-body-size);
+  line-height: 1.6;
+  color: var(--card-text-color);
+}
+
+.highlights-cards .highlights-cards-card-body p:first-child {
+  margin-top: 0;
+}
+
+.highlights-cards .highlights-cards-card-body p strong {
+  font-family: var(--heading-font-family, "roboto-condensed", sans-serif);
+  font-size: var(--card-title-size);
+  font-weight: 600;
+  line-height: 1.25;
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* Override global heading styles if h2 used */
+.highlights-cards h2 {
+  font-family: var(--heading-font-family, "roboto-condensed", sans-serif);
+  font-size: var(--card-title-size);
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0 0 0.15em;
+}
+
+/* Responsive: stack to 2 columns on medium, 1 on small */
+@media (max-width: 899px) {
+  .highlights-cards ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 599px) {
+  .highlights-cards ul {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,41 @@
+/* Cols block — migrated from AEM Boilerplate columns */
+
+.cols {
+  padding: 0 32px;
+  margin: 0 8px;
+  max-width: 1200px;
+}
+
+.cols > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.cols img {
+  width: 100%;
+}
+
+.cols > div > div {
+  order: 1;
+}
+
+.cols > div > .cols-img-col {
+  order: 0;
+}
+
+.cols > div > .cols-img-col img {
+  display: block;
+}
+
+@media (width >= 900px) {
+  .cols > div {
+    align-items: center;
+    flex-direction: unset;
+    gap: 24px;
+  }
+
+  .cols > div > div {
+    flex: 1;
+    order: unset;
+  }
+}
