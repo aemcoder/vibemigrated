@@ -1,0 +1,106 @@
+/* Video Hero Block */
+.video-hero {
+  --video-hero-text-color: rgb(60, 66, 66);
+  --video-hero-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --video-hero-heading-size: 23px;
+  --video-hero-heading-weight: 400;
+  --video-hero-heading-line-height: 30px;
+  --video-hero-body-size: 16px;
+  --video-hero-body-line-height: 20px;
+  --video-hero-btn-padding: 15px 45px 15px 15px;
+  --video-hero-btn-radius: 2px;
+
+  display: flex;
+  flex-direction: column;
+  font-family: var(--video-hero-font-family);
+  color: var(--video-hero-text-color);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 0 20px;
+  border-bottom: 3px solid #830051;
+}
+
+/* Row layout - two columns side by side */
+.video-hero > div {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+}
+
+/* Left column - content */
+.video-hero .video-hero-content {
+  flex: 1 1 50%;
+  padding: 40px 40px 50px 0;
+  box-sizing: border-box;
+}
+
+/* Right column - media/video thumbnail */
+.video-hero .video-hero-media {
+  flex: 1 1 50%;
+  box-sizing: border-box;
+  padding: 10px 0;
+}
+
+/* Heading */
+.video-hero h2 {
+  font-family: var(--video-hero-font-family);
+  font-size: var(--video-hero-heading-size);
+  font-weight: var(--video-hero-heading-weight);
+  line-height: var(--video-hero-heading-line-height);
+  color: var(--video-hero-text-color);
+  margin: 10px 0;
+  font-style: normal;
+}
+
+/* Paragraphs */
+.video-hero p {
+  font-size: var(--video-hero-body-size);
+  line-height: var(--video-hero-body-line-height);
+  margin: 0;
+}
+
+/* CTA button */
+.video-hero a {
+  display: inline-block;
+  color: var(--video-hero-text-color);
+  text-decoration: none;
+  padding: var(--video-hero-btn-padding);
+  border: 1px solid var(--video-hero-text-color);
+  border-radius: var(--video-hero-btn-radius);
+  font-family: var(--video-hero-font-family);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: none;
+  position: relative;
+  margin-top: 40px;
+  transition: background-color 0.2s ease;
+}
+
+.video-hero a::after {
+  content: "›";
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.video-hero a:hover {
+  background-color: rgba(60, 66, 66, 0.05);
+}
+
+/* Image */
+.video-hero .video-hero-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.video-hero .video-hero-media picture {
+  display: block;
+  width: 100%;
+}

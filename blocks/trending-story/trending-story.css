@@ -1,0 +1,205 @@
+/* Trending Story Block — migrated from AstraZeneca homepage-hero */
+
+.trending-story {
+  --ts-bg: #ffffff;
+  --ts-text: #3c4242;
+  --ts-accent: #800080;
+  --ts-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ts-heading-size: 28px;
+  --ts-heading-weight: 400;
+  --ts-heading-lh: 1.3;
+  --ts-body-size: 23px;
+  --ts-body-lh: 30px;
+  --ts-small-size: 16px;
+  --ts-padding-y: 60px;
+  --ts-gap: 40px;
+
+  background: var(--ts-bg);
+  color: var(--ts-text);
+  font-family: var(--ts-font);
+  padding: var(--ts-padding-y) 0;
+  max-width: 1280px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Override global heading styles */
+.trending-story h2,
+.trending-story h3,
+.trending-story p,
+.trending-story a {
+  font-family: var(--ts-font);
+  font-style: normal;
+  color: var(--ts-text);
+}
+
+/* Two-column master layout */
+.trending-story-layout {
+  display: flex;
+  gap: var(--ts-gap);
+  align-items: flex-start;
+}
+
+/* === Left column: Featured story === */
+.trending-story-featured {
+  flex: 0 0 42%;
+  min-width: 0;
+}
+
+.trending-story-label {
+  font-size: 26px;
+  font-weight: var(--ts-heading-weight);
+  line-height: var(--ts-heading-lh);
+  margin: 0 0 10px;
+}
+
+.trending-story-featured-image {
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.trending-story-featured-image picture {
+  display: block;
+  width: 100%;
+}
+
+.trending-story-featured-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.trending-story-featured-text p {
+  margin: 0 0 5px;
+}
+
+.trending-story-featured-text p:first-child a {
+  font-size: 22px;
+  font-weight: var(--ts-heading-weight);
+  line-height: 28px;
+  text-decoration: none;
+  color: var(--ts-text);
+}
+
+.trending-story-featured-text p:first-child a:hover {
+  text-decoration: underline;
+}
+
+/* Category tag (em > a) */
+.trending-story-featured-text em a,
+.trending-story-article-text em a {
+  font-size: var(--ts-small-size);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ts-accent);
+  text-decoration: none;
+}
+
+.trending-story-featured-text em a:hover,
+.trending-story-article-text em a:hover {
+  text-decoration: underline;
+}
+
+/* === Right column: Sidebar === */
+.trending-story-sidebar {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.trending-story-sidebar-title {
+  font-size: 26px;
+  font-weight: var(--ts-heading-weight);
+  line-height: var(--ts-heading-lh);
+  margin: 0 0 10px;
+}
+
+/* Article cards container */
+.trending-story-articles {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Individual article card: horizontal layout */
+.trending-story-article {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.trending-story-article-image {
+  flex: 0 0 34%;
+  min-width: 0;
+}
+
+.trending-story-article-image picture {
+  display: block;
+  width: 100%;
+}
+
+.trending-story-article-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.trending-story-article-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.trending-story-article-text p {
+  margin: 0 0 5px;
+}
+
+.trending-story-article-text p:first-child a {
+  font-size: 22px;
+  font-weight: var(--ts-heading-weight);
+  line-height: 1.3;
+  text-decoration: none;
+  color: var(--ts-text);
+}
+
+.trending-story-article-text p:first-child {
+  margin: 0 0 8px;
+}
+
+.trending-story-article-text p:first-child a:hover {
+  text-decoration: underline;
+}
+
+/* CTA Button */
+.trending-story-cta {
+  margin-top: 24px;
+}
+
+.trending-story-cta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ts-accent);
+  color: #fff !important;
+  font-size: var(--ts-small-size);
+  font-weight: 400;
+  padding: 14px 28px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.trending-story-cta-button::after {
+  content: "›";
+  font-size: 20px;
+  line-height: 1;
+}
+
+.trending-story-cta-button:hover {
+  background: #660066;
+  text-decoration: none !important;
+  color: #fff !important;
+}
