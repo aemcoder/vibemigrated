@@ -1,0 +1,133 @@
+/* Tabs Block - Tab Menu with Avatar Cards */
+.tabs {
+  --tabs-gap: 16px;
+  --tabs-avatar-size: 48px;
+  --tabs-bg: var(--light-color, #f8f8f8);
+  --tabs-bg-active: var(--background-color, #fff);
+  --tabs-text: #000;
+  --tabs-font-family: var(--body-font-family, "Instrument Sans", sans-serif);
+  --tabs-font-size: 16px;
+  --tabs-border-color: #ccc;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #000;
+}
+
+/* Tab list: horizontal 4-column grid */
+.tabs .tabs-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--tabs-gap);
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+/* Tab button styling */
+.tabs .tabs-list button {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 16px;
+  background-color: var(--tabs-bg);
+  color: var(--tabs-text);
+  font-family: var(--tabs-font-family);
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  white-space: normal;
+  overflow: visible;
+  flex: none;
+}
+
+.tabs .tabs-list button p {
+  margin: 0;
+}
+
+.tabs .tabs-list button:hover {
+  background-color: #ececec;
+}
+
+.tabs .tabs-list button[aria-selected='true'] {
+  background-color: var(--tabs-bg-active);
+  border: 1px solid #ccc;
+}
+
+/* Avatar image */
+.tabs .tabs-list .tab-avatar {
+  flex: 0 0 var(--tabs-avatar-size);
+  width: var(--tabs-avatar-size);
+  height: var(--tabs-avatar-size);
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.tabs .tabs-list .tab-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Tab info text */
+.tabs .tabs-list .tab-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+.tabs .tabs-list .tab-name {
+  font-weight: 700;
+  font-size: var(--tabs-font-size);
+  font-family: var(--tabs-font-family);
+  font-style: normal;
+  line-height: 1.4;
+  margin: 0;
+  color: var(--tabs-text);
+}
+
+.tabs .tabs-list .tab-subtitle {
+  font-weight: 400;
+  font-size: var(--tabs-font-size);
+  font-family: var(--tabs-font-family);
+  font-style: normal;
+  line-height: 1.4;
+  margin: 0;
+  color: var(--tabs-text);
+}
+
+/* Tab panels */
+.tabs .tabs-panel {
+  margin-top: 0;
+  padding: 0;
+  border: none;
+  overflow: hidden;
+  display: none;
+}
+
+.tabs .tabs-panel[aria-hidden='false'] {
+  display: none;
+}
+
+/* Responsive: tablet 2 columns */
+@media (width < 900px) {
+  .tabs .tabs-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Responsive: mobile 1 column */
+@media (width < 600px) {
+  .tabs .tabs-list {
+    grid-template-columns: 1fr;
+  }
+}

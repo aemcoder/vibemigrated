@@ -1,0 +1,138 @@
+/* Articles Carousel Block */
+.articles-carousel {
+  --ac-gap: 16px;
+  --ac-text-color: #000;
+  --ac-text-secondary: rgba(0, 0, 0, 0.6);
+  --ac-tag-bg: #d4f54e;
+  --ac-tag-text: #000;
+  --ac-card-bg: #fff;
+  --ac-card-radius: 20px;
+  --ac-heading-size: 18px;
+  --ac-heading-weight: 700;
+  --ac-tag-size: 12px;
+  --ac-date-size: 14px;
+  --ac-body-font: "Instrument Sans", var(--body-font-family, sans-serif);
+
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ac-text-color);
+}
+
+.articles-carousel > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--ac-gap);
+}
+
+@media (max-width: 1024px) {
+  .articles-carousel > ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .articles-carousel > ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+.articles-carousel > ul > li {
+  list-style: none;
+  background-color: var(--ac-card-bg);
+  border-radius: var(--ac-card-radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: none;
+}
+
+/* Images */
+.articles-carousel .articles-carousel-card-image {
+  line-height: 0;
+}
+
+.articles-carousel .articles-carousel-card-image picture {
+  display: block;
+  line-height: 0;
+}
+
+.articles-carousel .articles-carousel-card-image img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+
+/* Card body */
+.articles-carousel .articles-carousel-card-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Meta row: tag + date */
+.articles-carousel .articles-carousel-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Date */
+.articles-carousel .articles-carousel-date {
+  font-family: var(--ac-body-font);
+  font-size: var(--ac-date-size);
+  font-weight: 400;
+  color: var(--ac-text-secondary);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Heading overrides (global h3 uses Syncopate 14px with margins) */
+.articles-carousel h3 {
+  font-family: var(--ac-body-font) !important;
+  font-size: var(--ac-heading-size) !important;
+  font-weight: var(--ac-heading-weight) !important;
+  font-style: normal !important;
+  line-height: 1.1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--ac-text-color);
+  text-transform: uppercase;
+}
+
+/* Tag pill adjustments */
+.articles-carousel .articles-carousel-tag {
+  font-family: var(--ac-body-font);
+  font-size: var(--ac-tag-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ac-tag-text);
+  background-color: var(--ac-tag-bg);
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin: 0;
+  line-height: 1.4;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+/* Link overrides (global uses blue) */
+.articles-carousel a:any-link {
+  color: var(--ac-text-color);
+  text-decoration: none;
+}
+
+.articles-carousel a:hover {
+  color: var(--ac-text-color);
+  text-decoration: none;
+}
+
+/* Paragraph resets (global p has margin-top: 0.8em) */
+.articles-carousel p {
+  margin: 0;
+}
