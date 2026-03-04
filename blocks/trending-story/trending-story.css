@@ -1,0 +1,242 @@
+/* Trending Story Block – Design Tokens */
+.trending-story {
+  --ts-text-color: rgb(60, 66, 66);
+  --ts-heading-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ts-body-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ts-heading-size: 28px;
+  --ts-body-size: 23px;
+  --ts-heading-weight: 400;
+  --ts-line-height: 30px;
+  --ts-heading-line-height: 36px;
+  --ts-category-color: #830051;
+  --ts-cta-bg: #830051;
+  --ts-cta-text: #fff;
+  --ts-gap: 40px;
+  --ts-card-gap: 28px;
+
+  display: flex;
+  gap: var(--ts-gap);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 0;
+  font-family: var(--ts-body-font);
+  color: var(--ts-text-color);
+}
+
+/* Override global heading styles */
+.trending-story h2,
+.trending-story h3,
+.trending-story p,
+.trending-story em,
+.trending-story strong {
+  font-family: var(--ts-body-font) !important;
+  font-style: normal !important;
+  color: var(--ts-text-color);
+}
+
+/* Reset global button styles on links EXCEPT the CTA */
+.trending-story a:not(.trending-story-cta-button) {
+  all: unset !important;
+  font-family: var(--ts-body-font) !important;
+  font-style: normal !important;
+  color: var(--ts-text-color) !important;
+  cursor: pointer !important;
+}
+
+/* --- Section headings --- */
+.trending-story .trending-story-section-heading {
+  font-size: var(--ts-heading-size);
+  font-weight: var(--ts-heading-weight);
+  line-height: var(--ts-heading-line-height);
+  margin: 0 0 15px;
+}
+
+/* --- Hero (left column) --- */
+.trending-story-hero {
+  flex: 1 1 50%;
+  min-width: 0;
+}
+
+.trending-story-hero-image {
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.trending-story-hero-image picture {
+  display: block !important;
+  width: 100%;
+}
+
+.trending-story-hero-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  aspect-ratio: 589 / 329;
+}
+
+.trending-story-hero-content .trending-story-title {
+  font-size: var(--ts-body-size);
+  font-weight: var(--ts-heading-weight);
+  line-height: var(--ts-line-height);
+  margin: 25px 0 5px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.trending-story-hero-content .trending-story-title a {
+  font-size: var(--ts-body-size) !important;
+  font-weight: var(--ts-heading-weight) !important;
+  line-height: var(--ts-line-height) !important;
+  color: var(--ts-text-color) !important;
+  text-decoration: none !important;
+}
+
+.trending-story-hero-content .trending-story-title a:hover {
+  text-decoration: underline !important;
+}
+
+.trending-story-hero-content .trending-story-category {
+  margin: 10px 0 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.trending-story-hero-content .trending-story-category a {
+  font-size: 16px !important;
+  color: var(--ts-category-color) !important;
+  text-decoration: none !important;
+  font-style: normal !important;
+}
+
+/* --- Featured (right column) --- */
+.trending-story-featured {
+  flex: 1 1 50%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Cards container --- */
+.trending-story-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ts-card-gap);
+}
+
+/* --- Individual card --- */
+.trending-story-card {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.trending-story-card-image {
+  flex: 0 0 230px;
+  min-width: 0;
+}
+
+.trending-story-card-image picture {
+  display: block !important;
+  width: 100%;
+}
+
+.trending-story-card-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  aspect-ratio: 265 / 150;
+}
+
+.trending-story-card-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.trending-story-card-content .trending-story-title {
+  font-size: 20px;
+  font-weight: var(--ts-heading-weight);
+  line-height: 28px;
+  margin: 0 0 5px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.trending-story-card-content .trending-story-title a {
+  font-size: 20px !important;
+  font-weight: var(--ts-heading-weight) !important;
+  line-height: 28px !important;
+  color: var(--ts-text-color) !important;
+  text-decoration: none !important;
+}
+
+.trending-story-card-content .trending-story-title a:hover {
+  text-decoration: underline !important;
+}
+
+.trending-story-card-content .trending-story-category {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.trending-story-card-content .trending-story-category a {
+  font-size: 14px !important;
+  color: var(--ts-category-color) !important;
+  text-decoration: none !important;
+  font-style: normal !important;
+}
+
+/* --- CTA Button --- */
+.trending-story-cta {
+  margin-top: 28px;
+}
+
+.trending-story-cta .trending-story-cta-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 14px 28px !important;
+  background: var(--ts-cta-bg) !important;
+  background-color: var(--ts-cta-bg) !important;
+  color: var(--ts-cta-text) !important;
+  text-decoration: none !important;
+  font-size: 18px !important;
+  font-weight: 400 !important;
+  font-family: var(--ts-body-font) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  cursor: pointer !important;
+  transition: background-color 0.2s ease !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+}
+
+.trending-story-cta .trending-story-cta-button::after {
+  content: "›" !important;
+  font-size: 24px !important;
+  line-height: 1 !important;
+  color: var(--ts-cta-text) !important;
+}
+
+.trending-story-cta .trending-story-cta-button:hover {
+  background-color: #6a0042 !important;
+}
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+  .trending-story {
+    flex-direction: column;
+  }
+
+  .trending-story-hero,
+  .trending-story-featured {
+    flex: 1 1 100%;
+  }
+
+  .trending-story-card-image {
+    flex: 0 0 180px;
+  }
+}

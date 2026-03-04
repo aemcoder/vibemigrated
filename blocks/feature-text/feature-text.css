@@ -1,0 +1,128 @@
+/* Feature Text Block - Two-column text + media layout */
+
+/* Design tokens extracted from source */
+.feature-text {
+  --ft-text-color: #3c4242;
+  --ft-bg-color: #ffffff;
+  --ft-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ft-heading-size: 23px;
+  --ft-heading-weight: 400;
+  --ft-heading-line-height: 30px;
+  --ft-body-size: 16px;
+  --ft-body-line-height: 20px;
+  --ft-link-color: #3c4242;
+  --ft-link-border-color: #3c4242;
+  --ft-container-max-width: 1280px;
+  --ft-container-padding: 0 20px;
+
+  max-width: var(--ft-container-max-width);
+  margin: 0 auto;
+  padding: 0;
+  background: transparent;
+  color: var(--ft-text-color);
+  font-family: var(--ft-font-family);
+  font-size: var(--ft-body-size);
+  line-height: var(--ft-body-line-height);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* Row layout - two columns side by side */
+.feature-text .feature-text-row {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+/* Left column - text content */
+.feature-text .feature-text-content {
+  flex: 0 0 50%;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+/* Right column - media */
+.feature-text .feature-text-media {
+  flex: 0 0 50%;
+}
+
+/* Heading overrides - override global serif/bold styles */
+.feature-text h1,
+.feature-text h2,
+.feature-text h3,
+.feature-text h4,
+.feature-text h5,
+.feature-text h6 {
+  font-family: var(--ft-font-family);
+  font-style: normal;
+  font-weight: var(--ft-heading-weight);
+  color: var(--ft-text-color);
+  margin: 10px 0;
+}
+
+.feature-text h2 {
+  font-size: var(--ft-heading-size);
+  line-height: var(--ft-heading-line-height);
+}
+
+/* CTA button - outlined style with arrow */
+.feature-text .feature-text-cta {
+  margin-top: 30px;
+}
+
+.feature-text .feature-text-cta a {
+  display: inline-block;
+  color: var(--ft-link-color);
+  text-decoration: none;
+  font-family: var(--ft-font-family);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 15px 45px 15px 15px;
+  border: 1px solid var(--ft-link-border-color);
+  border-radius: 2px;
+  background: transparent;
+  position: relative;
+  transition: background 0.2s ease;
+}
+
+.feature-text .feature-text-cta a::after {
+  content: "›";
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.feature-text .feature-text-cta a:hover {
+  background: rgba(60, 66, 66, 0.05);
+}
+
+/* Image styling */
+.feature-text .feature-text-media picture {
+  display: block;
+  line-height: 0;
+}
+
+.feature-text .feature-text-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: fill;
+}
+
+/* Override global link styles */
+.feature-text a:any-link {
+  color: var(--ft-link-color);
+  text-decoration: none;
+}
+
+/* Paragraph reset */
+.feature-text p {
+  font-family: var(--ft-font-family);
+  font-size: var(--ft-body-size);
+  line-height: var(--ft-body-line-height);
+  color: var(--ft-text-color);
+  margin: 0;
+}
