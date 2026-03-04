@@ -1,37 +1,136 @@
-.hero-container .hero-wrapper {
-  max-width: unset;
-  padding: 0;
+/* Hero block — full-width background image with text overlay */
+
+/* Remove section constraints for full-bleed hero */
+.hero-wrapper {
+  max-width: unset !important;
+  padding: 0 !important;
 }
 
+/* Hero container */
 .hero {
   position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
+  min-height: 410px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  color: #fff;
 }
 
-.hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
-}
-
-.hero picture {
+/* Background image — positioned absolutely behind content */
+.hero > picture {
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   inset: 0;
-  object-fit: cover;
-  box-sizing: border-box;
 }
 
-.hero img {
+.hero > picture img {
   object-fit: cover;
   width: 100%;
   height: 100%;
+  display: block;
 }
 
-@media (width >= 900px) {
+/* Content row */
+.hero > div {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+  box-sizing: border-box;
+}
+
+/* Content cell */
+.hero .hero-content {
+  max-width: 50%;
+  padding: 40px 0 50px;
+}
+
+/* Heading */
+.hero h1 {
+  font-family: var(--heading-font-family, "lexia", serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 42px;
+  line-height: 48px;
+  color: #fff;
+  margin: 0 0 10px;
+}
+
+/* Subtext / strapline */
+.hero p {
+  color: #fff;
+  font-family: var(--body-font-family, "Helvetica Neue", sans-serif);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+  margin: 0 0 10px;
+}
+
+/* Button container spacing */
+.hero p.button-container {
+  margin-top: 18px;
+  margin-bottom: 0;
+}
+
+/* CTA button — outlined / inverse style */
+.hero a.button:any-link,
+.hero a.button.secondary:any-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: transparent;
+  border: 1px solid #fff;
+  border-radius: 2px;
+  color: #fff;
+  padding: 12px 40px 12px 15px;
+  font-family: var(--body-font-family, "Helvetica Neue", sans-serif);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.hero a.button:hover,
+.hero a.button.secondary:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Arrow indicator after button text */
+.hero a.button::after,
+.hero a.button.secondary::after {
+  content: '\203A';
+  position: absolute;
+  right: 15px;
+  font-size: 20px;
+  line-height: 1;
+  font-weight: 300;
+}
+
+/* Responsive — mobile */
+@media (max-width: 899px) {
   .hero {
-    padding: 40px 32px;
+    min-height: 300px;
+  }
+
+  .hero .hero-content {
+    max-width: 100%;
+    padding: 30px 0 40px;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+    line-height: 42px;
+  }
+
+  .hero > div {
+    padding: 0 24px;
   }
 }
