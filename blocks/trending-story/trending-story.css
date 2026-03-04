@@ -1,0 +1,185 @@
+/* Trending Story Block */
+.trending-story {
+  --ts-text: #3c4242;
+  --ts-category: #830051;
+  --ts-cta-bg: #830051;
+  --ts-cta-text: #fff;
+  --ts-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ts-heading-size: 28px;
+  --ts-title-size: 23px;
+  --ts-article-title-size: 18px;
+  --ts-category-size: 14px;
+
+  display: flex;
+  gap: 30px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 0;
+  color: var(--ts-text);
+  font-family: var(--ts-font);
+}
+
+/* Override EDS global heading styles */
+.trending-story h2 {
+  font-family: var(--ts-font) !important;
+  font-style: normal !important;
+  font-weight: 400;
+  font-size: var(--ts-heading-size);
+  line-height: 1.3;
+  color: var(--ts-text);
+  margin: 0 0 15px;
+}
+
+/* Override EDS global link styles */
+.trending-story a:any-link {
+  color: var(--ts-text);
+  text-decoration: none;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  font-weight: 400;
+}
+
+/* Two-column layout */
+.trending-story-featured {
+  flex: 1 1 46%;
+  min-width: 0;
+}
+
+.trending-story-articles {
+  flex: 1 1 46%;
+  min-width: 0;
+}
+
+/* Featured story card (stacked: image on top, text below) */
+.trending-story-card--featured {
+  display: block !important;
+}
+
+.trending-story-card--featured .trending-story-card-image {
+  width: 100%;
+}
+
+.trending-story-card--featured .trending-story-card-image picture,
+.trending-story-card--featured .trending-story-card-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.trending-story-card--featured .trending-story-card-body p:first-child {
+  font-size: var(--ts-title-size);
+  line-height: 30px;
+  margin: 20px 0 5px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.trending-story-card--featured .trending-story-card-body p:first-child a {
+  color: var(--ts-text);
+}
+
+.trending-story-card--featured .trending-story-card-body p:last-child {
+  margin: 5px 0 0;
+}
+
+.trending-story-card--featured .trending-story-card-body p:last-child a {
+  color: var(--ts-category);
+  font-size: var(--ts-category-size);
+}
+
+/* Article cards (horizontal: image left, text right) */
+.trending-story-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.trending-story-card--article {
+  display: flex !important;
+  flex-direction: row;
+  gap: 15px;
+  padding-bottom: 15px;
+}
+
+.trending-story-card--article .trending-story-card-image {
+  flex: 0 0 30%;
+  min-width: 0;
+}
+
+.trending-story-card--article .trending-story-card-image picture,
+.trending-story-card--article .trending-story-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.trending-story-card--article .trending-story-card-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.trending-story-card--article .trending-story-card-body p:first-child {
+  font-size: var(--ts-article-title-size);
+  line-height: 24px;
+  margin: 0 0 5px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.trending-story-card--article .trending-story-card-body p:first-child a {
+  color: var(--ts-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.trending-story-card--article .trending-story-card-body p:last-child {
+  margin: 5px 0 0;
+}
+
+.trending-story-card--article .trending-story-card-body p:last-child a {
+  color: var(--ts-category);
+  font-size: var(--ts-category-size);
+}
+
+/* CTA Button */
+.trending-story-cta {
+  margin-top: 15px;
+}
+
+.trending-story-cta > div {
+  display: inline;
+}
+
+.trending-story-cta p {
+  margin: 0;
+  display: inline;
+}
+
+.trending-story-cta-button {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 10px;
+  background: var(--ts-cta-bg) !important;
+  color: var(--ts-cta-text) !important;
+  padding: 15px 25px !important;
+  font-size: 16px;
+  font-weight: 400;
+  border: none;
+  cursor: pointer;
+  text-decoration: none !important;
+  line-height: 1.2;
+}
+
+.trending-story-cta-button::after {
+  content: '›';
+  font-size: 24px;
+  line-height: 1;
+}

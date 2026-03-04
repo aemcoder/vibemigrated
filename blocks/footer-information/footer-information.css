@@ -1,0 +1,195 @@
+/* Footer Information Block */
+.footer-information {
+  --footer-bg: #2d2d3c;
+  --footer-text: #ffffff;
+  --footer-link: #ffffff;
+  --footer-link-hover: #cccccc;
+  --footer-heading-size: 23px;
+  --footer-heading-weight: 400;
+  --footer-body-size: 16px;
+  --footer-meta-size: 10px;
+  --footer-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  font-family: var(--footer-font-family);
+  font-size: var(--footer-body-size);
+  line-height: 1.25;
+  padding: 5px 20px 10px;
+}
+
+/* Override global section margins/padding */
+.footer-information-wrapper {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Row layout - 4 columns */
+.footer-information .footer-information-row {
+  display: flex;
+  flex-direction: row;
+  gap: 40px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Column base styles */
+.footer-information .footer-information-col {
+  flex: 1;
+  min-width: 0;
+}
+
+/* First column (info) takes more space */
+.footer-information .footer-information-col-info {
+  flex: 1.2;
+}
+
+/* Social media column takes less space */
+.footer-information .footer-information-col-social {
+  flex: 0.8;
+}
+
+/* Override global heading styles */
+.footer-information h3 {
+  font-family: var(--footer-font-family) !important;
+  font-style: normal !important;
+  font-size: var(--footer-heading-size) !important;
+  font-weight: var(--footer-heading-weight) !important;
+  line-height: 30px;
+  color: var(--footer-text);
+  margin: 0 0 8px;
+  padding: 0;
+}
+
+/* Override global paragraph styles */
+.footer-information p {
+  font-family: var(--footer-font-family);
+  font-size: var(--footer-body-size);
+  line-height: 20px;
+  color: var(--footer-text);
+  margin: 0 0 10px;
+}
+
+/* Meta text (Veeva ID, review date) */
+.footer-information .footer-information-col-info p:last-child {
+  font-size: var(--footer-meta-size);
+  line-height: 13px;
+  color: var(--footer-text);
+  margin-top: 0;
+}
+
+/* Description text in info column */
+.footer-information .footer-information-col-info p:first-of-type {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* Separator line */
+.footer-information hr,
+.footer-information hr.footer-separator {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  margin: 15px 0;
+}
+
+/* Override global link styles */
+.footer-information a:any-link {
+  color: var(--footer-link) !important;
+  text-decoration: none;
+  font-family: var(--footer-font-family);
+}
+
+.footer-information a:hover {
+  color: var(--footer-link-hover) !important;
+  text-decoration: underline;
+}
+
+/* First column heading link */
+.footer-information .footer-information-col-info h3 a:any-link {
+  color: var(--footer-text) !important;
+  text-decoration: none;
+}
+
+.footer-information .footer-information-col-info h3 a:hover {
+  color: var(--footer-link-hover) !important;
+  text-decoration: underline;
+}
+
+/* Override global list styles */
+.footer-information ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-information li {
+  margin: 0;
+  padding: 1px 0;
+}
+
+.footer-information li a {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* Social media icons */
+.footer-information .footer-information-col-social ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-information .footer-information-col-social li {
+  padding: 0;
+}
+
+.footer-information .footer-information-col-social a.social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  transition: border-color 0.2s;
+  position: relative;
+}
+
+.footer-information .footer-information-col-social a.social-icon::after {
+  font-size: 16px;
+  color: var(--footer-text);
+  font-family: var(--footer-font-family);
+}
+
+.footer-information .footer-information-col-social a.social-icon:hover {
+  border-color: var(--footer-link-hover);
+  text-decoration: none;
+}
+
+/* Social icon labels - show abbreviation only */
+.footer-information .footer-information-col-social a.social-icon {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--footer-text) !important;
+  text-decoration: none !important;
+  overflow: hidden;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+/* Hide the "Social Media" heading to match source */
+.footer-information .footer-information-col-social > h3 {
+  display: none;
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 899px) {
+  .footer-information .footer-information-row {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .footer-information .footer-information-col {
+    flex: none;
+  }
+}
