@@ -1,0 +1,132 @@
+/* CTA Columns Block - Dark gradient endcap section */
+
+/* Full-bleed dark background: override section constraints */
+main .section.cta-columns-container {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(180deg, #0b1a2c 0%, #081525 50%, #060d18 100%);
+}
+
+main .section.cta-columns-container > div {
+  max-width: 100%;
+  padding: 0;
+}
+
+.cta-columns {
+  --cta-text: #ffffff;
+  --cta-heading-size: 40px;
+  --cta-heading-weight: 500;
+  --cta-heading-line-height: 48px;
+  --cta-padding-vertical: 120px;
+  --cta-padding-horizontal: 40px;
+  --cta-button-radius: 48px;
+  --cta-button-padding: 10px 24px;
+  --cta-gap: 24px;
+
+  color: var(--cta-text);
+  padding: var(--cta-padding-vertical) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Remove default wrapper margins/padding */
+.cta-columns > div {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.cta-columns > div > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* Heading overrides */
+.cta-columns h2 {
+  font-size: var(--cta-heading-size);
+  font-weight: var(--cta-heading-weight);
+  line-height: var(--cta-heading-line-height);
+  color: var(--cta-text);
+  margin: 0 0 var(--cta-gap) 0;
+  text-align: center;
+  font-family: var(--heading-font-family);
+  font-style: normal;
+}
+
+/* Button row */
+.cta-columns .cta-columns-buttons {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cta-gap);
+  flex-wrap: wrap;
+}
+
+/* Button container overrides */
+.cta-columns .button-container {
+  margin: 0;
+}
+
+.cta-columns p.button-wrapper {
+  margin: 0;
+}
+
+/* Primary button (solid white) - from <strong><a> */
+.cta-columns a.button.primary:any-link {
+  background-color: #ffffff;
+  color: #07182d;
+  border-color: #ffffff;
+  border-radius: var(--cta-button-radius);
+  padding: var(--cta-button-padding);
+  font-size: 16px;
+  font-weight: 500;
+  font-family: var(--body-font-family);
+  text-decoration: none;
+  line-height: 1.5;
+}
+
+.cta-columns a.button.primary:hover {
+  background-color: #e0e0e0;
+  border-color: #e0e0e0;
+  color: #07182d;
+  text-decoration: none;
+}
+
+/* Secondary button (outlined white) - from <em><a> */
+.cta-columns a.button.secondary:any-link {
+  background-color: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--cta-button-radius);
+  padding: var(--cta-button-padding);
+  font-size: 16px;
+  font-weight: 500;
+  font-family: var(--body-font-family);
+  text-decoration: none;
+  line-height: 1.5;
+}
+
+.cta-columns a.button.secondary:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border-color: #ffffff;
+  text-decoration: none;
+}
+
+/* Remove any paragraph margins that wrap buttons */
+.cta-columns p {
+  margin: 0;
+}

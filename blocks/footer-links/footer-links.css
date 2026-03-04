@@ -1,0 +1,158 @@
+/* Footer Links Block - Cisco Footer */
+.footer-links {
+  --footer-text-color: #07182d;
+  --footer-link-color: #536070;
+  --footer-link-hover-color: #07182d;
+  --footer-separator-color: #b8bfc7;
+  --footer-font-size: 14px;
+  --footer-heading-size: 14px;
+  --footer-heading-weight: 700;
+  --footer-icon-color: #8e8e8e;
+  --footer-padding-x: 24px;
+
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--footer-text-color);
+  font-size: var(--footer-font-size);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 40px;
+  line-height: 1;
+  box-sizing: border-box;
+}
+
+/* Reset all block row/col default styles */
+.footer-links > div {
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links > div > div {
+  padding: 0;
+  margin: 0;
+}
+
+/* Override global heading styles */
+.footer-links h3 {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-style: normal;
+  font-weight: var(--footer-heading-weight);
+  font-size: var(--footer-heading-size);
+  color: var(--footer-text-color);
+  margin: 0;
+  padding: 0;
+  line-height: 1.2;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* Override global link styles */
+.footer-links a:any-link {
+  color: var(--footer-link-color);
+  text-decoration: none;
+  font-size: var(--footer-font-size);
+  line-height: 1.4;
+}
+
+.footer-links a:hover {
+  color: var(--footer-link-hover-color);
+  text-decoration: underline;
+}
+
+/* Reset list styles */
+.footer-links ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links li {
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links p {
+  margin: 0;
+  padding: 0;
+}
+
+/* Row 1: Quick Links + Social Icons */
+.footer-links > div.footer-links-primary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32px 0 28px;
+  border-bottom: 1px solid var(--footer-separator-color);
+  gap: 20px;
+}
+
+.footer-links .footer-links-quick ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  align-items: center;
+}
+
+.footer-links .footer-links-quick a:any-link {
+  font-size: var(--footer-font-size);
+  color: var(--footer-text-color);
+  font-weight: 400;
+}
+
+/* Social icons */
+.footer-links .footer-links-social {
+  flex-shrink: 0;
+}
+
+.footer-links .footer-links-social ul {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.footer-links .footer-links-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+
+.footer-links .footer-links-social a svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+/* Row 2: Resources and Legal */
+.footer-links > div.footer-links-secondary {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--footer-separator-color);
+}
+
+.footer-links .footer-links-resources ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  align-items: center;
+}
+
+.footer-links .footer-links-resources a:any-link {
+  font-size: 12px;
+  color: var(--footer-link-color);
+}
+
+/* Row 3: Copyright */
+.footer-links > div.footer-links-copyright-row {
+  padding: 22px 0 26px;
+}
+
+.footer-links .footer-links-copyright {
+  font-size: 12px;
+  color: var(--footer-text-color);
+  line-height: 1.4;
+}
+
+.footer-links .footer-links-copyright p {
+  font-size: 12px;
+  margin: 0;
+}
