@@ -1,0 +1,219 @@
+/* Video Hero Block */
+.video-hero {
+  --video-hero-text-color: #3c4242;
+  --video-hero-bg: transparent;
+  --video-hero-heading-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --video-hero-heading-size: 23px;
+  --video-hero-heading-weight: 400;
+  --video-hero-line-height: 1.6;
+  --video-hero-body-size: 16px;
+  --video-hero-gap: 40px;
+  --video-hero-border-color: #830051;
+  --video-hero-play-bg: rgba(0, 0, 0, 0.6);
+  --video-hero-play-size: 60px;
+
+  background: var(--video-hero-bg);
+  color: var(--video-hero-text-color);
+  font-size: var(--video-hero-body-size);
+  line-height: 1.25;
+  padding: 32px 0 24px;
+  border-bottom: 3px solid var(--video-hero-border-color);
+  max-width: 1280px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Two-column layout */
+.video-hero > div {
+  display: flex;
+  align-items: center;
+  gap: var(--video-hero-gap);
+}
+
+.video-hero > div > div {
+  flex: 1 1 50%;
+  min-width: 0;
+}
+
+/* Text column */
+.video-hero .video-hero-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 32px 0 16px;
+}
+
+/* Override global heading styles */
+.video-hero h2 {
+  font-family: var(--video-hero-heading-font) !important;
+  font-size: var(--video-hero-heading-size);
+  font-weight: var(--video-hero-heading-weight) !important;
+  font-style: normal !important;
+  line-height: 1.6;
+  color: var(--video-hero-text-color);
+  margin: 0 0 10px;
+  scroll-margin: 0;
+}
+
+/* Override global link styles */
+.video-hero a {
+  color: var(--video-hero-text-color);
+  text-decoration: none;
+}
+
+.video-hero a:hover {
+  color: var(--video-hero-text-color);
+  text-decoration: underline;
+}
+
+/* CTA Button - ghost/outline style */
+.video-hero .video-hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 15px;
+  border: 1px solid var(--video-hero-text-color);
+  background: transparent;
+  color: var(--video-hero-text-color);
+  font-family: var(--video-hero-heading-font);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: none;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+  margin-top: 40px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.video-hero .video-hero-cta:hover {
+  background: var(--video-hero-text-color);
+  color: #fff;
+  text-decoration: none;
+}
+
+.video-hero .video-hero-cta-arrow {
+  font-size: 20px;
+  line-height: 1;
+  margin-left: 8px;
+}
+
+/* Remove default button styles from parent p */
+.video-hero .video-hero-text p {
+  margin: 0;
+}
+
+/* Override any EDS button wrapper styles */
+.video-hero .button-container {
+  margin: 0;
+}
+
+.video-hero .button-container a {
+  margin: 0;
+  padding: 15px 15px;
+  border: 1px solid var(--video-hero-text-color);
+  background: transparent;
+  color: var(--video-hero-text-color);
+  border-radius: 0;
+  white-space: nowrap;
+}
+
+/* Video / Media column */
+.video-hero .video-hero-media {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 8px;
+}
+
+.video-hero .video-hero-player {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.video-hero .video-hero-poster {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.video-hero .video-hero-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Play button overlay */
+.video-hero .video-hero-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: var(--video-hero-play-size);
+  height: var(--video-hero-play-size);
+  border-radius: 50%;
+  background: var(--video-hero-play-bg);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+  z-index: 1;
+  padding: 0;
+}
+
+.video-hero .video-hero-play:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.video-hero .video-hero-play-icon {
+  display: block;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 12px 0 12px 22px;
+  border-color: transparent transparent transparent #fff;
+  margin-left: 4px;
+}
+
+/* Embedded iframe */
+.video-hero .video-hero-player iframe {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
+}
+
+/* Remove picture element default spacing */
+.video-hero picture {
+  display: block;
+  line-height: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .video-hero > div {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .video-hero > div > div {
+    flex: 1 1 100%;
+  }
+
+  .video-hero .video-hero-text {
+    padding: 16px 0 0;
+  }
+
+  .video-hero h2 {
+    font-size: 20px;
+  }
+}

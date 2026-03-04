@@ -1,0 +1,197 @@
+/* Footer Top Block */
+.footer-top {
+  --ft-bg: #2d2d3c;
+  --ft-text: #fff;
+  --ft-heading-size: 23px;
+  --ft-heading-weight: 400;
+  --ft-body-size: 14px;
+  --ft-small-size: 10px;
+  --ft-link-size: 14px;
+  --ft-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ft-social-icon-size: 40px;
+
+  background-color: var(--ft-bg);
+  color: var(--ft-text);
+  font-family: var(--ft-font-family);
+  font-size: 16px;
+  line-height: 1.25;
+  padding: 10px 20px 8px;
+}
+
+/* Row layout: 4 columns */
+.footer-top > div {
+  display: flex;
+  gap: 40px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Column base styles */
+.footer-top .footer-top-column {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Info column is slightly wider */
+.footer-top .footer-top-column--info {
+  flex: 1.2;
+}
+
+/* Social column is narrower */
+.footer-top .footer-top-column--social {
+  flex: 0.7;
+}
+
+/* Override global heading styles */
+.footer-top h3 {
+  font-family: var(--ft-font-family);
+  font-style: normal;
+  font-weight: var(--ft-heading-weight);
+  font-size: var(--ft-heading-size);
+  line-height: 1.3;
+  color: var(--ft-text);
+  margin: 0 0 8px;
+}
+
+/* Heading links */
+.footer-top h3 a {
+  color: var(--ft-text);
+  text-decoration: none;
+}
+
+.footer-top h3 a:hover {
+  text-decoration: underline;
+  color: var(--ft-text);
+}
+
+/* Paragraph styles - override globals */
+.footer-top p {
+  font-family: var(--ft-font-family);
+  font-size: var(--ft-small-size);
+  line-height: 1.3;
+  color: var(--ft-text);
+  margin: 6px 0;
+}
+
+/* List styles */
+.footer-top ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0 0;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.footer-top ul li {
+  margin: 0;
+  padding: 1px 0;
+  line-height: 1.4;
+}
+
+.footer-top ul li a {
+  font-family: var(--ft-font-family);
+  font-size: var(--ft-link-size);
+  line-height: 1.3;
+  color: var(--ft-text);
+  text-decoration: none;
+}
+
+.footer-top ul li a:hover {
+  text-decoration: underline;
+  color: #ccc;
+}
+
+/* Hide social media heading visually (source only shows icons) */
+.footer-top .footer-top-column--social h3 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Social media section */
+.footer-top .footer-top-social-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-top .footer-top-social-list li {
+  padding: 0;
+}
+
+.footer-top .footer-top-social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ft-social-icon-size);
+  height: var(--ft-social-icon-size);
+  border: 1px solid var(--ft-text);
+  border-radius: 50%;
+  font-size: 0;
+  transition: background-color 0.2s, border-color 0.2s;
+  position: relative;
+}
+
+.footer-top .footer-top-social-link::before {
+  font-size: 16px;
+  color: var(--ft-text);
+}
+
+.footer-top .footer-top-social-link:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  text-decoration: none;
+}
+
+/* Social platform icons via Unicode / text abbreviations */
+.footer-top .footer-top-social-link[data-platform="linkedin"]::before {
+  content: "in";
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.footer-top .footer-top-social-link[data-platform="instagram"]::before {
+  content: "\f16d";
+  font-family: inherit;
+  /* fallback text */
+}
+
+.footer-top .footer-top-social-link[data-platform="facebook"]::before {
+  content: "f";
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.footer-top .footer-top-social-link[data-platform="twitter"]::before {
+  content: "𝕏";
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.footer-top .footer-top-social-link[data-platform="youtube"]::before {
+  content: "▶";
+  font-size: 14px;
+}
+
+.footer-top .footer-top-social-link[data-platform="glassdoor"]::before {
+  content: "G";
+  font-weight: 700;
+  font-size: 18px;
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 899px) {
+  .footer-top > div {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .footer-top .footer-top-column {
+    flex: none;
+  }
+}
