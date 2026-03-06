@@ -1,0 +1,184 @@
+/* Footer Links Block */
+.footer-links {
+  --footer-bg: #000000;
+  --footer-text: #ffffff;
+  --footer-heading-color: #999999;
+  --footer-heading-size: 14px;
+  --footer-heading-weight: 700;
+  --footer-body-size: 16px;
+  --footer-padding-y: 80px;
+  --footer-col-gap: 32px;
+  --footer-link-spacing: 16px;
+
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  padding: var(--footer-padding-y) 0;
+  font-family: "Instrument Sans", var(--body-font-family, sans-serif);
+  font-size: var(--footer-body-size);
+  line-height: 1.6;
+}
+
+/* Row layout: 4-column grid */
+.footer-links .footer-links-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: var(--footer-col-gap);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Column base */
+.footer-links .footer-links-col {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Brand column (logo + social) */
+.footer-links .footer-links-brand p {
+  margin: 0;
+}
+
+.footer-links .footer-links-brand strong {
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--footer-text);
+}
+
+/* Social links row */
+.footer-links .footer-social-links {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px !important;
+}
+
+.footer-links .footer-social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #333333;
+  color: var(--footer-text);
+  text-decoration: none;
+  font-size: 0;
+  transition: background-color 0.2s;
+}
+
+.footer-links .footer-social-links a::before {
+  font-size: 14px;
+  color: var(--footer-text);
+}
+
+/* Facebook */
+.footer-links .footer-social-links a:nth-child(1)::after {
+  content: "f";
+  font-size: 14px;
+  font-weight: 700;
+  font-family: Arial, sans-serif;
+}
+
+/* Instagram */
+.footer-links .footer-social-links a:nth-child(2)::after {
+  content: "\1F4F7";
+  font-size: 14px;
+}
+
+/* X (Twitter) */
+.footer-links .footer-social-links a:nth-child(3)::after {
+  content: "X";
+  font-size: 13px;
+  font-weight: 700;
+  font-family: Arial, sans-serif;
+}
+
+/* LinkedIn */
+.footer-links .footer-social-links a:nth-child(4)::after {
+  content: "in";
+  font-size: 12px;
+  font-weight: 700;
+  font-family: Arial, sans-serif;
+}
+
+/* YouTube */
+.footer-links .footer-social-links a:nth-child(5)::after {
+  content: "\25B6";
+  font-size: 12px;
+}
+
+.footer-links .footer-social-links a:hover {
+  background-color: #555555;
+  text-decoration: none;
+}
+
+/* Navigation columns */
+.footer-links .footer-links-nav h2 {
+  font-family: "Syncopate", var(--body-font-family, sans-serif) !important;
+  font-size: var(--footer-heading-size) !important;
+  font-weight: var(--footer-heading-weight) !important;
+  font-style: normal !important;
+  color: var(--footer-heading-color) !important;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin: 0 0 16px 0 !important;
+  line-height: 1.1;
+}
+
+/* Link lists */
+.footer-links .footer-links-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links .footer-links-nav li {
+  margin-bottom: var(--footer-link-spacing);
+}
+
+.footer-links .footer-links-nav li:last-child {
+  margin-bottom: 0;
+}
+
+.footer-links .footer-links-nav a {
+  color: var(--footer-text);
+  text-decoration: none;
+  font-size: var(--footer-body-size);
+  line-height: 1.6;
+  transition: opacity 0.2s;
+}
+
+.footer-links .footer-links-nav a:hover {
+  text-decoration: none;
+  opacity: 0.7;
+}
+
+/* All links in footer — override global */
+.footer-links a {
+  color: var(--footer-text);
+}
+
+.footer-links a:hover {
+  text-decoration: none;
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 768px) {
+  .footer-links .footer-links-row {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .footer-links {
+    padding: 48px 24px;
+  }
+}
+
+/* Responsive: 2-column on tablet */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .footer-links .footer-links-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+}

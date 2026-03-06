@@ -1,17 +1,28 @@
-import { createOptimizedPicture } from '../../scripts/aem.js';
-
 export default function decorate(block) {
-  /* change to ul, li */
-  const ul = document.createElement('ul');
   [...block.children].forEach((row) => {
-    const li = document.createElement('li');
-    while (row.firstElementChild) li.append(row.firstElementChild);
-    [...li.children].forEach((div) => {
-      if (div.children.length === 1 && div.querySelector('picture')) div.className = 'cards-card-image';
-      else div.className = 'cards-card-body';
-    });
-    ul.append(li);
+    row.classList.add('cards-card');
+    const columns = [...row.children];
+    if (columns[0]) {
+      columns[0].classList.add('cards-card-image');
+    }
+    if (columns[1]) {
+      columns[1].classList.add('cards-card-body');
+      // Mark first paragraph (before heading) as breadcrumb
+      const h2 = columns[1].querySelector('h2');
+      if (h2) {
+        const prev = h2.previousElementSibling;
+        if (prev && prev.tagName === 'P') {
+          prev.classList.add('cards-breadcrumb');
+        }
+        // Mark paragraphs after heading as metadata
+        let next = h2.nextElementSibling;
+        while (next) {
+          if (next.tagName === 'P') {
+            next.classList.add('cards-meta');
+          }
+          next = next.nextElementSibling;
+        }
+      }
+    }
   });
-  ul.querySelectorAll('picture > img').forEach((img) => img.closest('picture').replaceWith(createOptimizedPicture(img.src, img.alt, false, [{ width: '750' }])));
-  block.replaceChildren(ul);
 }

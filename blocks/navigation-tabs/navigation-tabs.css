@@ -1,0 +1,123 @@
+/* Navigation Tabs — avatar + name tab menu */
+.navigation-tabs {
+  --nav-tabs-gap: 16px;
+  --nav-tabs-avatar-size: 48px;
+  --nav-tabs-font-family: "Instrument Sans", sans-serif;
+  --nav-tabs-text-color: #000;
+  --nav-tabs-bg: transparent;
+  --nav-tabs-item-bg: #f5f5f5;
+  --nav-tabs-item-radius: 8px;
+  --nav-tabs-item-padding: 16px 18px;
+  --nav-tabs-name-size: 16px;
+  --nav-tabs-subtitle-size: 14px;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--nav-tabs-gap);
+  background: var(--nav-tabs-bg);
+  padding: 0;
+  margin: 0;
+  font-family: var(--nav-tabs-font-family);
+  font-size: 16px;
+  line-height: 1.6;
+  width: 100%;
+  max-width: 1152px;
+  box-sizing: border-box;
+}
+
+/* Tab button items */
+.navigation-tabs .navigation-tabs-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: var(--nav-tabs-item-padding);
+  background: var(--nav-tabs-item-bg);
+  border: 1px solid #e0e0e0;
+  border-radius: var(--nav-tabs-item-radius);
+  cursor: pointer;
+  font-family: var(--nav-tabs-font-family);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--nav-tabs-text-color);
+  text-align: left;
+  transition: background-color 0.2s ease;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.navigation-tabs .navigation-tabs-item:hover {
+  background-color: #ebebeb;
+}
+
+.navigation-tabs .navigation-tabs-item[aria-selected="true"] {
+  background-color: #e8e8e8;
+  border-color: #ccc;
+}
+
+/* Avatar */
+.navigation-tabs .navigation-tabs-avatar {
+  flex-shrink: 0;
+  width: var(--nav-tabs-avatar-size);
+  height: var(--nav-tabs-avatar-size);
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.navigation-tabs .navigation-tabs-avatar img,
+.navigation-tabs .navigation-tabs-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 50%;
+}
+
+/* Text content */
+.navigation-tabs .navigation-tabs-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+.navigation-tabs .navigation-tabs-text p {
+  margin: 0;
+  padding: 0;
+  font-family: var(--nav-tabs-font-family);
+  font-style: normal;
+  line-height: 1.4;
+}
+
+.navigation-tabs .navigation-tabs-text p:first-child {
+  font-size: var(--nav-tabs-name-size);
+  font-weight: 600;
+  color: var(--nav-tabs-text-color);
+}
+
+.navigation-tabs .navigation-tabs-text p:last-child {
+  font-size: var(--nav-tabs-subtitle-size);
+  font-weight: 400;
+  color: var(--nav-tabs-text-color);
+}
+
+.navigation-tabs .navigation-tabs-text strong {
+  font-weight: 600;
+  font-family: var(--nav-tabs-font-family);
+  font-style: normal;
+}
+
+/* Global overrides for EDS styling conflicts */
+.navigation-tabs h1,
+.navigation-tabs h2,
+.navigation-tabs h3,
+.navigation-tabs h4,
+.navigation-tabs h5,
+.navigation-tabs h6 {
+  font-family: var(--nav-tabs-font-family) !important;
+  font-style: normal !important;
+}
+
+.navigation-tabs a {
+  color: var(--nav-tabs-text-color);
+  text-decoration: none;
+}

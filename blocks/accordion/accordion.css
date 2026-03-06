@@ -1,0 +1,167 @@
+/*
+ * Accordion Block - FAQ Section Style
+ * Two-column layout: heading on left, accordion items on right
+ * Source: https://www.wknd-trendsetters.site/ FAQ Section
+ */
+
+/* ---- Section-level two-column grid layout ---- */
+/* The section containing this accordion uses a grid with heading on left, accordion on right */
+.section:has(.accordion) > div {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 48px;
+  align-items: start;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 128px 32px;
+}
+
+/* ---- Heading area (default-content-wrapper) ---- */
+/* Force all default-content-wrappers into grid column 1 */
+.section:has(.accordion) > div > .default-content-wrapper {
+  grid-column: 1;
+}
+
+/* ---- Accordion wrapper: always column 2, span all rows ---- */
+.section:has(.accordion) > div > .accordion-wrapper {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  align-self: center;
+}
+
+.section:has(.accordion) > div > .default-content-wrapper h2 {
+  font-family: var(--body-font-family, "Instrument Sans", sans-serif);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 44px;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: rgb(0, 0, 0);
+  margin: 0;
+}
+
+.section:has(.accordion) > div > .default-content-wrapper p {
+  font-family: var(--body-font-family, "Instrument Sans", sans-serif);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 28.8px;
+  color: rgb(0, 0, 0);
+  margin: 16px 0 0;
+}
+
+/* ---- Accordion wrapper ---- */
+.accordion-wrapper {
+  padding: 0;
+}
+
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---- Accordion items ---- */
+.accordion details.accordion-item {
+  background-color: var(--light-color, #f5f5f5);
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 0;
+}
+
+.accordion details.accordion-item + details.accordion-item {
+  margin-top: 0;
+}
+
+.accordion details.accordion-item summary.accordion-item-label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 28px;
+  padding-right: 56px;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--body-font-family, "Instrument Sans", sans-serif);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: rgb(0, 0, 0);
+}
+
+.accordion details.accordion-item summary.accordion-item-label::-webkit-details-marker {
+  display: none;
+}
+
+/* Plus icon */
+.accordion details.accordion-item summary.accordion-item-label::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 24px;
+  width: 20px;
+  height: 20px;
+  transform: translateY(-50%);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='12' y1='5' x2='12' y2='19'%3E%3C/line%3E%3Cline x1='5' y1='12' x2='19' y2='12'%3E%3C/line%3E%3C/svg%3E");
+  background-size: 20px 20px;
+  background-repeat: no-repeat;
+  transition: transform 0.3s ease;
+}
+
+/* Rotate to X when open */
+.accordion details[open].accordion-item summary.accordion-item-label::after {
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* Hover state */
+.accordion details.accordion-item summary.accordion-item-label:hover {
+  background-color: #ebebeb;
+}
+
+.accordion details[open].accordion-item summary.accordion-item-label {
+  background-color: transparent;
+}
+
+/* ---- Accordion item body ---- */
+.accordion details.accordion-item .accordion-item-body {
+  padding: 0 28px 24px;
+  border-top: none;
+  background-color: transparent;
+}
+
+.accordion details[open].accordion-item .accordion-item-body {
+  border-top: none;
+  background-color: transparent;
+}
+
+.accordion details.accordion-item .accordion-item-body p {
+  font-family: var(--body-font-family, "Instrument Sans", sans-serif);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 25.6px;
+  color: rgb(0, 0, 0);
+  margin: 0;
+}
+
+/* ---- Remove section default margin ---- */
+main > .section:has(.accordion) {
+  margin: 0;
+}
+
+/* ---- Responsive: stack on mobile ---- */
+@media (max-width: 899px) {
+  .section:has(.accordion) > div {
+    grid-template-columns: 1fr;
+    padding: 64px 16px;
+    gap: 32px;
+  }
+
+  .section:has(.accordion) > div > .default-content-wrapper {
+    position: static;
+  }
+
+  .section:has(.accordion) > div > .default-content-wrapper h2 {
+    font-size: 28px;
+    line-height: 32px;
+  }
+}

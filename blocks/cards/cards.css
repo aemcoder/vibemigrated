@@ -1,27 +1,136 @@
-.cards > ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+/* Featured Content Cards Block */
+.cards {
+  --cards-bg: #ffffff;
+  --cards-text: #000000;
+  --cards-text-secondary: #646464;
+  --cards-heading-font: "Syncopate", sans-serif;
+  --cards-body-font: "Instrument Sans", sans-serif;
+  --cards-heading-size: 40px;
+  --cards-heading-weight: 700;
+  --cards-heading-line-height: 44px;
+  --cards-body-size: 14px;
+  --cards-img-radius: 20px;
+  --cards-gap: 48px;
+  --cards-section-padding: 128px;
+
+  padding: 128px 0;
+  margin: 0 auto;
+  max-width: 1280px;
+  width: 100%;
+  font-size: 16px;
+  line-height: 25.6px;
+}
+
+/* Card row - 2-column grid layout */
+.cards .cards-card {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(257px, 1fr));
+  grid-template-columns: 47% 1fr;
+  gap: var(--cards-gap);
+  align-items: center;
+  background: var(--cards-bg);
+}
+
+/* Image column */
+.cards .cards-card-image {
+  overflow: hidden;
+}
+
+.cards .cards-card-image picture {
+  display: block;
+  width: 100%;
+  border-radius: var(--cards-img-radius);
+  overflow: hidden;
+}
+
+.cards .cards-card-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--cards-img-radius);
+}
+
+/* Body column */
+.cards .cards-card-body {
+  font-family: var(--cards-body-font);
+  color: var(--cards-text);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Breadcrumb paragraph */
+.cards .cards-card-body .cards-breadcrumb {
+  font-family: var(--cards-body-font);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--cards-text);
+  margin: 0 0 16px;
+  display: flex;
   gap: 24px;
 }
 
-.cards > ul > li {
-  border: 1px solid #dadada;
-  background-color: var(--background-color);
+.cards .cards-card-body .cards-breadcrumb a {
+  color: var(--cards-text);
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 400;
 }
 
-.cards .cards-card-body {
-  margin: 16px;
+.cards .cards-card-body .cards-breadcrumb a:hover {
+  text-decoration: underline;
 }
 
-.cards .cards-card-image {
-  line-height: 0;
+/* Heading */
+.cards .cards-card-body h2 {
+  font-family: var(--cards-heading-font) !important;
+  font-size: var(--cards-heading-size);
+  font-weight: var(--cards-heading-weight);
+  line-height: var(--cards-heading-line-height);
+  text-transform: uppercase;
+  letter-spacing: 0;
+  margin: 0 0 20px;
+  padding: 0;
+  font-style: normal !important;
+  color: var(--cards-text);
 }
 
-.cards > ul > li img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+/* Meta paragraphs (author, date) */
+.cards .cards-card-body .cards-meta {
+  font-family: var(--cards-body-font);
+  font-size: var(--cards-body-size);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--cards-text-secondary);
+  margin: 0 0 4px;
+}
+
+.cards .cards-card-body .cards-meta strong {
+  color: var(--cards-text);
+  font-weight: 500;
+}
+
+/* Generic paragraph override */
+.cards .cards-card-body p {
+  font-family: var(--cards-body-font);
+  margin: 0 0 4px;
+}
+
+/* Link overrides - global links are white, need dark here */
+.cards .cards-card-body a {
+  color: var(--cards-text);
+  text-decoration: none;
+}
+
+.cards .cards-card-body a:hover {
+  text-decoration: underline;
+}
+
+/* Section wrapper - maximize width, block handles its own spacing */
+.section:has(.cards-wrapper) > div {
+  max-width: 1280px;
+  padding: 0 40px;
+  box-sizing: border-box;
 }

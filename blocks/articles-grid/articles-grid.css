@@ -1,0 +1,146 @@
+/* Articles Grid Block */
+.articles-grid {
+  --articles-grid-card-bg: #ffffff;
+  --articles-grid-text: #000000;
+  --articles-grid-text-secondary: #808080;
+  --articles-grid-tag-bg: #d2eb34;
+  --articles-grid-tag-text: #000000;
+  --articles-grid-gap: 16px;
+  --articles-grid-card-radius: 12px;
+  --articles-grid-image-radius: 8px;
+  --articles-grid-heading-size: 18px;
+  --articles-grid-body-size: 14px;
+  --articles-grid-tag-size: 12px;
+  --articles-grid-font: "Instrument Sans", var(--body-font-family, sans-serif);
+
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--articles-grid-gap);
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 0;
+  background: transparent;
+}
+
+/* Each card (row) */
+.articles-grid > div {
+  display: flex;
+  flex-direction: column;
+  background: var(--articles-grid-card-bg);
+  border-radius: var(--articles-grid-card-radius);
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+}
+
+.articles-grid > div:hover {
+  box-shadow: 0 4px 16px rgb(0 0 0 / 10%);
+}
+
+/* Image column */
+.articles-grid .articles-grid-card-image {
+  width: 100%;
+  aspect-ratio: 274 / 171;
+  overflow: hidden;
+  border-radius: var(--articles-grid-image-radius);
+}
+
+.articles-grid .articles-grid-card-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.articles-grid .articles-grid-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Body column */
+.articles-grid .articles-grid-card-body {
+  padding: 12px 4px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Meta row: tag + date */
+.articles-grid .articles-grid-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Category tag badge */
+.articles-grid .articles-grid-tag {
+  display: inline-block;
+  background: var(--articles-grid-tag-bg);
+  color: var(--articles-grid-tag-text);
+  font-family: var(--articles-grid-font);
+  font-size: var(--articles-grid-tag-size);
+  font-weight: 600;
+  line-height: 1;
+  padding: 6px 12px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+/* Date text */
+.articles-grid .articles-grid-date {
+  font-family: var(--articles-grid-font);
+  font-size: var(--articles-grid-body-size);
+  font-weight: 400;
+  color: var(--articles-grid-text-secondary);
+  line-height: 1;
+}
+
+/* Card heading — override global Syncopate italic */
+.articles-grid h3 {
+  font-family: var(--articles-grid-font) !important;
+  font-size: var(--articles-grid-heading-size) !important;
+  font-weight: 700 !important;
+  font-style: normal !important;
+  line-height: 1.2 !important;
+  color: var(--articles-grid-text);
+  margin: 0 !important;
+  padding: 0;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+/* Fallback: unstyled paragraphs (tag/date before JS runs) */
+.articles-grid .articles-grid-card-body > p {
+  font-family: var(--articles-grid-font);
+  font-size: var(--articles-grid-body-size);
+  color: var(--articles-grid-text-secondary);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Override global link styles */
+.articles-grid a:any-link {
+  color: var(--articles-grid-text);
+  text-decoration: none;
+}
+
+.articles-grid a:hover {
+  color: var(--articles-grid-text);
+  text-decoration: none;
+}
+
+/* Responsive: Tablet - 2 columns */
+@media (max-width: 1024px) {
+  .articles-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Responsive: Mobile - 1 column */
+@media (max-width: 600px) {
+  .articles-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,37 +1,149 @@
-.hero-container .hero-wrapper {
+/* Hero Block – design tokens from source */
+.hero-wrapper {
   max-width: unset;
   padding: 0;
 }
 
 .hero {
-  position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
+  --hero-text-color: var(--text-color, rgb(0, 0, 0));
+  --hero-heading-size: 56px;
+  --hero-heading-weight: 700;
+  --hero-heading-line-height: 1.1;
+  --hero-body-size: 18px;
+  --hero-body-line-height: 1.6;
+  --hero-image-radius: 20px;
+  --hero-gap: 48px;
+  --hero-image-gap: 12px;
+
+  padding: 96px 0;
 }
 
+/* Section-level overrides: larger padding + light bg */
+.hero-container {
+  background-color: var(--light-color, rgb(245, 245, 245));
+  padding: 32px 0 !important;
+  margin: 0 !important;
+}
+
+.hero-container > div {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* Two-column layout */
+.hero-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--hero-gap);
+}
+
+/* Left column: text content */
+.hero-text {
+  flex: 1 1 45%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Heading overrides – source uses Instrument Sans, NOT global Syncopate */
 .hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
+  font-family: var(--body-font-family, 'Instrument Sans', sans-serif);
+  font-size: var(--hero-heading-size);
+  font-weight: var(--hero-heading-weight);
+  font-style: normal;
+  line-height: var(--hero-heading-line-height);
+  text-transform: uppercase;
+  margin: 0;
+  color: var(--hero-text-color);
 }
 
-.hero picture {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  object-fit: cover;
-  box-sizing: border-box;
+/* Paragraph */
+.hero p {
+  font-size: var(--hero-body-size);
+  line-height: var(--hero-body-line-height);
+  margin: 24px 0 0;
+  color: var(--hero-text-color);
 }
 
-.hero img {
-  object-fit: cover;
+/* Button group */
+.hero-button-group {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.hero-button-group a.button {
+  font-size: 16px;
+}
+
+/* Ensure button wrappers display side-by-side */
+.hero-text p.button-wrapper {
+  display: inline-block;
+  margin: 0 12px 0 0;
+}
+
+.hero-text p.button-wrapper:first-of-type {
+  margin-top: 32px;
+}
+
+/* Remove italic from secondary button (from <em> wrapper) */
+.hero .button.secondary {
+  font-style: normal;
+}
+
+/* Right column: image grid */
+.hero-images {
+  flex: 1 1 50%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--hero-image-gap);
+}
+
+/* Image cards */
+.hero-image-card {
+  overflow: hidden;
+  border-radius: var(--hero-image-radius);
+}
+
+.hero-image-card picture {
+  display: block;
+  line-height: 0;
+}
+
+.hero-image-card img {
   width: 100%;
-  height: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+  aspect-ratio: 3 / 2;
 }
 
-@media (width >= 900px) {
-  .hero {
-    padding: 40px 32px;
+/* Third image spans only first column */
+.hero-image-card:nth-child(3) {
+  grid-column: 1;
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 899px) {
+  .hero-layout {
+    flex-direction: column;
+  }
+
+  .hero-text,
+  .hero-images {
+    flex: 1 1 100%;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .hero-container {
+    padding: 64px 0 !important;
   }
 }
