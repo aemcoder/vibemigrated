@@ -1,0 +1,113 @@
+/* Profile Card Block */
+.profile-card {
+  --profile-card-bg: transparent;
+  --profile-card-text: #000000;
+  --profile-card-name-size: 20px;
+  --profile-card-name-weight: 700;
+  --profile-card-subtitle-size: 16px;
+  --profile-card-quote-size: 20px;
+  --profile-card-line-height: 1.6;
+  --profile-card-font-family: "Instrument Sans", sans-serif;
+  --profile-card-gap: 0;
+
+  display: block;
+  background: var(--profile-card-bg);
+  color: var(--profile-card-text);
+  font-family: var(--profile-card-font-family);
+  font-size: 16px;
+  line-height: 25.6px;
+  max-width: 1152px;
+  margin: 0 auto;
+}
+
+.profile-card .profile-card-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--profile-card-gap);
+  align-items: center;
+  min-height: 426px;
+}
+
+.profile-card .profile-card-image {
+  overflow: hidden;
+  height: 100%;
+}
+
+.profile-card .profile-card-image picture {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.profile-card .profile-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-card .profile-card-content {
+  padding: 32px 48px 32px 72px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Override global heading styles */
+.profile-card h1,
+.profile-card h2,
+.profile-card h3,
+.profile-card h4,
+.profile-card h5,
+.profile-card h6 {
+  font-family: var(--profile-card-font-family) !important;
+  font-style: normal !important;
+  font-weight: var(--profile-card-name-weight);
+  font-size: var(--profile-card-name-size);
+  line-height: 1.3;
+  margin: 0 0 4px 0;
+}
+
+.profile-card .profile-card-content p {
+  font-family: var(--profile-card-font-family);
+  margin: 0;
+  line-height: var(--profile-card-line-height);
+}
+
+.profile-card .profile-card-content p:first-child,
+.profile-card .profile-card-content p strong {
+  font-size: var(--profile-card-name-size);
+  font-weight: var(--profile-card-name-weight);
+  line-height: 1.3;
+  font-family: var(--profile-card-font-family) !important;
+  font-style: normal !important;
+}
+
+.profile-card .profile-card-content p:nth-child(2) {
+  font-size: var(--profile-card-subtitle-size);
+  font-weight: 400;
+  color: var(--profile-card-text);
+  margin-bottom: 28px;
+}
+
+.profile-card .profile-card-content p:nth-child(3) {
+  font-size: var(--profile-card-quote-size);
+  font-weight: 400;
+  line-height: 32px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .profile-card .profile-card-row {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .profile-card .profile-card-image {
+    height: 300px;
+  }
+
+  .profile-card .profile-card-content {
+    padding: 24px 16px;
+  }
+}

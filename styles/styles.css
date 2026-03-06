@@ -312,3 +312,13 @@ main .section.highlight {
   margin: 0;
   padding: 40px 0;
 }
+
+
+/* Section styles from migration */
+.section.gallery-section {
+  background: rgb(245, 245, 245);
+}
+
+.section.call-to-action-section {
+  background: rgb(0, 0, 0);
+}

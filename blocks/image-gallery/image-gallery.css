@@ -1,0 +1,63 @@
+/* Image Gallery Block
+ * 4-column responsive grid of square images with rounded corners
+ * Source: wknd-trendsetters.site image gallery component
+ */
+
+/* Block-level design tokens */
+.image-gallery {
+  --gallery-gap: 12px;
+  --gallery-columns: 4;
+  --gallery-border-radius: 16px;
+
+  display: grid;
+  grid-template-columns: repeat(var(--gallery-columns), 1fr);
+  gap: var(--gallery-gap);
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Each gallery item (row) */
+.image-gallery > div {
+  margin: 0;
+  padding: 0;
+}
+
+/* Card wrapper (cell) */
+.image-gallery .image-gallery-card {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: var(--gallery-border-radius);
+}
+
+/* Image styling - override global `main img` auto sizing */
+.image-gallery .image-gallery-card picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.image-gallery .image-gallery-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--gallery-border-radius);
+}
+
+/* Responsive: 2 columns on tablet */
+@media (max-width: 899px) {
+  .image-gallery {
+    --gallery-columns: 2;
+  }
+}
+
+/* Responsive: 1 column on mobile */
+@media (max-width: 599px) {
+  .image-gallery {
+    --gallery-columns: 1;
+  }
+}

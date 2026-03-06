@@ -8,7 +8,7 @@
   --footer-body-size: 16px;
   --footer-padding-y: 80px;
   --footer-col-gap: 32px;
-  --footer-link-spacing: 16px;
+  --footer-link-spacing: 12px;
 
   background-color: var(--footer-bg);
   color: var(--footer-text);
@@ -21,10 +21,11 @@
 /* Row layout: 4-column grid */
 .footer-links .footer-links-row {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr;
   gap: var(--footer-col-gap);
   max-width: 1200px;
   margin: 0 auto;
+  padding: 0 48px;
 }
 
 /* Column base */
@@ -48,12 +49,18 @@
 
 /* Social links row */
 .footer-links .footer-social-links {
+  list-style: none;
   display: flex;
-  gap: 12px;
-  margin-top: 24px !important;
+  gap: 10px;
+  padding: 0;
+  margin-top: 24px;
 }
 
-.footer-links .footer-social-links a {
+.footer-links .footer-social-links li {
+  margin: 0;
+}
+
+.footer-links .footer-social-links li a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -67,55 +74,50 @@
   transition: background-color 0.2s;
 }
 
-.footer-links .footer-social-links a::before {
-  font-size: 14px;
-  color: var(--footer-text);
-}
-
-/* Facebook */
-.footer-links .footer-social-links a:nth-child(1)::after {
+.footer-links .footer-social-links li:nth-child(1) a::after {
   content: "f";
   font-size: 14px;
   font-weight: 700;
   font-family: Arial, sans-serif;
+  color: var(--footer-text);
 }
 
-/* Instagram */
-.footer-links .footer-social-links a:nth-child(2)::after {
+.footer-links .footer-social-links li:nth-child(2) a::after {
   content: "\1F4F7";
   font-size: 14px;
+  color: var(--footer-text);
 }
 
-/* X (Twitter) */
-.footer-links .footer-social-links a:nth-child(3)::after {
+.footer-links .footer-social-links li:nth-child(3) a::after {
   content: "X";
   font-size: 13px;
   font-weight: 700;
   font-family: Arial, sans-serif;
+  color: var(--footer-text);
 }
 
-/* LinkedIn */
-.footer-links .footer-social-links a:nth-child(4)::after {
+.footer-links .footer-social-links li:nth-child(4) a::after {
   content: "in";
   font-size: 12px;
   font-weight: 700;
   font-family: Arial, sans-serif;
+  color: var(--footer-text);
 }
 
-/* YouTube */
-.footer-links .footer-social-links a:nth-child(5)::after {
+.footer-links .footer-social-links li:nth-child(5) a::after {
   content: "\25B6";
   font-size: 12px;
+  color: var(--footer-text);
 }
 
-.footer-links .footer-social-links a:hover {
+.footer-links .footer-social-links li a:hover {
   background-color: #555555;
   text-decoration: none;
 }
 
-/* Navigation columns */
+/* Navigation columns — override global heading styles */
 .footer-links .footer-links-nav h2 {
-  font-family: "Syncopate", var(--body-font-family, sans-serif) !important;
+  font-family: var(--heading-font-family, "Syncopate", sans-serif) !important;
   font-size: var(--footer-heading-size) !important;
   font-weight: var(--footer-heading-weight) !important;
   font-style: normal !important;
@@ -146,7 +148,6 @@
   text-decoration: none;
   font-size: var(--footer-body-size);
   line-height: 1.6;
-  transition: opacity 0.2s;
 }
 
 .footer-links .footer-links-nav a:hover {
@@ -155,7 +156,7 @@
 }
 
 /* All links in footer — override global */
-.footer-links a {
+.footer-links a:any-link {
   color: var(--footer-text);
 }
 

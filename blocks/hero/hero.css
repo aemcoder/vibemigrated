@@ -1,149 +1,172 @@
-/* Hero Block – design tokens from source */
+/* Hero Block – design tokens extracted from source */
 .hero-wrapper {
   max-width: unset;
   padding: 0;
 }
 
 .hero {
-  --hero-text-color: var(--text-color, rgb(0, 0, 0));
+  --hero-text-color: rgb(0, 0, 0);
   --hero-heading-size: 56px;
   --hero-heading-weight: 700;
-  --hero-heading-line-height: 1.1;
   --hero-body-size: 18px;
-  --hero-body-line-height: 1.6;
   --hero-image-radius: 20px;
-  --hero-gap: 48px;
-  --hero-image-gap: 12px;
+  --hero-button-radius: 9999px;
+  --hero-button-padding: 12px 24px;
+  --hero-font: "Instrument Sans", var(--body-font-family, sans-serif);
 
-  padding: 96px 0;
+  padding: 128px 0;
+  width: 100%;
 }
 
-/* Section-level overrides: larger padding + light bg */
-.hero-container {
-  background-color: var(--light-color, rgb(245, 245, 245));
-  padding: 32px 0 !important;
-  margin: 0 !important;
-}
-
-.hero-container > div {
+/* Row: two-column layout */
+.hero > div {
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+  width: 100%;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 0 32px;
-}
-
-/* Two-column layout */
-.hero-layout {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--hero-gap);
+  padding: 0 48px;
+  box-sizing: border-box;
 }
 
 /* Left column: text content */
-.hero-text {
-  flex: 1 1 45%;
-  min-width: 0;
+.hero .hero-content {
+  flex: 0 0 38%;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  padding-top: 8px;
 }
 
-/* Heading overrides – source uses Instrument Sans, NOT global Syncopate */
-.hero h1 {
-  font-family: var(--body-font-family, 'Instrument Sans', sans-serif);
+/* Heading – override global Syncopate/italic with Instrument Sans */
+.hero .hero-content h1,
+.hero .hero-content h2,
+.hero .hero-content h3 {
+  font-family: var(--hero-font) !important;
   font-size: var(--hero-heading-size);
   font-weight: var(--hero-heading-weight);
-  font-style: normal;
-  line-height: var(--hero-heading-line-height);
+  font-style: normal !important;
+  line-height: 1.0;
   text-transform: uppercase;
+  letter-spacing: -0.01em;
   margin: 0;
   color: var(--hero-text-color);
 }
 
-/* Paragraph */
-.hero p {
-  font-size: var(--hero-body-size);
-  line-height: var(--hero-body-line-height);
+/* Body text */
+.hero .hero-content p {
+  font-family: var(--hero-font);
+  font-size: 16px;
+  font-style: normal;
+  line-height: 1.6;
   margin: 24px 0 0;
   color: var(--hero-text-color);
 }
 
-/* Button group */
-.hero-button-group {
+/* Button group wrapper */
+.hero .hero-button-group {
   display: flex;
   gap: 12px;
   margin-top: 32px;
-  flex-wrap: wrap;
   align-items: center;
+  flex-wrap: wrap;
 }
 
-.hero-button-group a.button {
+.hero .hero-button-group .button-container {
+  margin: 0;
+}
+
+/* Primary button (from <strong><a>) */
+.hero .hero-button-group a.button {
+  background-color: rgb(0, 0, 0);
+  color: rgb(255, 255, 255);
+  border-radius: var(--hero-button-radius);
+  padding: var(--hero-button-padding);
+  font-family: var(--hero-font);
   font-size: 16px;
-}
-
-/* Ensure button wrappers display side-by-side */
-.hero-text p.button-wrapper {
+  font-weight: 500;
+  font-style: normal;
+  text-decoration: none;
+  border: 2px solid rgb(0, 0, 0);
   display: inline-block;
-  margin: 0 12px 0 0;
+  white-space: nowrap;
+  cursor: pointer;
+  margin: 0;
 }
 
-.hero-text p.button-wrapper:first-of-type {
-  margin-top: 32px;
+.hero .hero-button-group a.button:hover {
+  background-color: rgb(30, 30, 30);
 }
 
-/* Remove italic from secondary button (from <em> wrapper) */
-.hero .button.secondary {
+/* Secondary button (from <em><a>) */
+.hero .hero-button-group a.button.secondary {
+  background-color: transparent;
+  color: rgb(0, 0, 0);
+  border: 2px solid rgb(0, 0, 0);
   font-style: normal;
 }
 
-/* Right column: image grid */
-.hero-images {
-  flex: 1 1 50%;
-  min-width: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--hero-image-gap);
+.hero .hero-button-group a.button.secondary:hover {
+  background-color: rgba(0, 0, 0, 0.05);
 }
 
-/* Image cards */
-.hero-image-card {
+/* Right column: images */
+.hero .hero-images {
+  flex: 0 0 55%;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Image grid container */
+.hero .hero-image-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Top row: two images side by side */
+.hero .hero-image-row {
+  display: flex;
+  gap: 12px;
+}
+
+/* Individual image wrapper */
+.hero .hero-image-item {
   overflow: hidden;
   border-radius: var(--hero-image-radius);
+  flex: 0 0 auto;
 }
 
-.hero-image-card picture {
+.hero .hero-image-item picture {
   display: block;
   line-height: 0;
 }
 
-.hero-image-card img {
-  width: 100%;
-  height: auto;
+.hero .hero-image-item img {
+  width: 268px;
+  height: 179px;
   object-fit: cover;
   display: block;
-  aspect-ratio: 3 / 2;
+  border-radius: var(--hero-image-radius);
 }
 
-/* Third image spans only first column */
-.hero-image-card:nth-child(3) {
-  grid-column: 1;
-}
-
-/* Responsive: stack on mobile */
+/* Responsive */
 @media (max-width: 899px) {
-  .hero-layout {
+  .hero > div {
     flex-direction: column;
   }
 
-  .hero-text,
-  .hero-images {
+  .hero .hero-content,
+  .hero .hero-images {
     flex: 1 1 100%;
   }
 
-  .hero h1 {
+  .hero .hero-content h1 {
     font-size: 36px;
   }
 
-  .hero-container {
-    padding: 64px 0 !important;
+  .hero {
+    padding: 64px 0;
   }
 }

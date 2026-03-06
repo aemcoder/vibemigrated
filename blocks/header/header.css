@@ -5,14 +5,14 @@
    ========================================================================== */
 .header.block {
   /* Layout */
-  --header-section-padding: 0.5rem 1rem;
+  --header-section-padding: 1rem 2rem;
   --header-background: #fff;
   --header-max-width: 1400px;
 
   /* Navigation */
   --header-nav-gap: 2rem;
   --header-nav-font-size: 1rem;
-  --header-nav-font-weight: 500;
+  --header-nav-font-weight: 400;
 
   /* Dropdowns */
   --header-dropdown-background: #fff;
@@ -29,6 +29,8 @@
   /* Block-level styles */
   background: var(--header-background);
   position: relative;
+  font-family: "Instrument Sans", sans-serif;
+  border-bottom: 1px solid #eee;
 }
 
 /* ==========================================================================
@@ -575,129 +577,136 @@ header:has(.header.block) {
 
 /* ==========================================================================
    WKND Trendsetters - Custom Brand Styles
+   Global --link-color is white, so all links in the header must be
+   explicitly overridden. Using [data-block-name="header"] for extra
+   specificity to beat global a:any-link rules.
    ========================================================================== */
 
-/* Override global header height constraint */
-header:has(.header.block) {
+/* Force all header links to be black (override global white --link-color) */
+[data-block-name="header"].header.block a:any-link {
+  color: #000;
+  text-decoration: none;
+}
+
+/* Logo area: icon + FASHION BLOG text */
+[data-block-name="header"] .header-brand-inline a:any-link {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.625rem !important;
+  text-decoration: none !important;
+  color: #000 !important;
+}
+
+[data-block-name="header"] .header-brand-inline img {
+  max-height: 32px !important;
+  width: 32px !important;
   height: auto !important;
 }
 
-/* Brand font and sizing */
-.header.block {
-  --header-background: #fff;
-  --header-nav-font-size: 16px;
-  --header-nav-font-weight: 400;
-  --header-nav-gap: 2rem;
-  --header-section-padding: 1rem 2rem;
-  --header-max-width: 1400px;
-  font-family: "Instrument Sans", sans-serif;
-}
-
-/* Override global white link color inside header - must use !important
-   because global styles.css sets a:any-link { color: white } */
-.header.block a,
-.header.block a:any-link {
-  color: #000 !important;
-  text-decoration: none !important;
-}
-
-.header.block a:hover {
-  color: #333 !important;
-}
-
-/* Inline brand styling - logo icon + text */
-.header.block .header-brand-inline a,
-.header.block .header-brand-inline a:any-link {
-  display: flex !important;
-  align-items: center !important;
-  gap: 0.5rem !important;
-  text-decoration: none !important;
-  color: #000 !important;
-}
-
-.header.block .header-brand-inline img {
-  max-height: 32px !important;
-  width: 32px !important;
-}
-
-.header.block .header-brand-inline strong {
-  font-size: 16px;
+[data-block-name="header"] .header-brand-inline strong {
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
-/* Nav links color */
-.header.block .header-nav-item > a,
-.header.block .header-nav-item > a:any-link,
-.header.block .header-nav-item > p > a,
-.header.block .header-nav-item > p > a:any-link {
-  color: #000 !important;
-  font-weight: 400 !important;
-  font-size: 16px !important;
-}
-
-/* Subscribe button styling - dark pill */
-.header.block .header-tools-inline a,
-.header.block .header-tools-inline a:any-link {
+/* Subscribe button - black pill */
+[data-block-name="header"] .header-tools-inline a,
+[data-block-name="header"] .header-tools-inline a:any-link {
   background: #000 !important;
   color: #fff !important;
-  padding: 0.5rem 1.25rem !important;
+  padding: 0.625rem 1.5rem !important;
   border-radius: 9999px !important;
-  border-color: #000 !important;
   font-size: 14px !important;
   font-weight: 500 !important;
-  line-height: 1.25 !important;
   text-decoration: none !important;
-  white-space: nowrap !important;
-  display: inline-flex !important;
-  align-items: center !important;
+  white-space: nowrap;
   transition: background 0.2s;
+  display: inline-block !important;
 }
 
-.header.block .header-tools-inline a:hover,
-.header.block .header-tools-inline a:any-link:hover {
+[data-block-name="header"] .header-tools-inline a:hover {
   background: #333 !important;
-  border-color: #333 !important;
-  color: #fff !important;
   text-decoration: none !important;
 }
 
-/* Mega menu heading style */
-.header.block .header-dropdown--mega h3 {
-  font-size: 14px !important;
-  font-weight: 700 !important;
-  color: #666 !important;
+/* Nav link styling to match source */
+[data-block-name="header"] .header-nav-item > a,
+[data-block-name="header"] .header-nav-item > a:any-link {
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  color: #000 !important;
+}
+
+/* Mega menu heading styling */
+[data-block-name="header"] .header-dropdown--mega h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #666;
   text-transform: uppercase;
-  letter-spacing: 0.03em;
-  margin: 0 0 0.75rem !important;
+  letter-spacing: 0.02em;
+  margin: 0 0 12px;
 }
 
-/* Mega menu description text */
-.header.block .header-dropdown--mega p {
-  font-size: 14px !important;
-  color: #666 !important;
-  margin: 0 0 0.5rem !important;
-  line-height: 1.4;
+/* Mega menu link descriptions */
+[data-block-name="header"] .header-dropdown--mega p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #333;
+  margin: 0 0 0.5rem;
 }
 
-/* Mega menu links */
-.header.block .header-dropdown--mega a,
-.header.block .header-dropdown--mega a:any-link {
+[data-block-name="header"] .header-dropdown--mega p a,
+[data-block-name="header"] .header-dropdown--mega p a:any-link {
   color: #000 !important;
   text-decoration: none !important;
-  font-weight: 600;
 }
 
-/* Bottom border */
-.header.block::after {
-  content: '';
-  display: block;
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: #e5e5e5;
+[data-block-name="header"] .header-dropdown--mega p a:hover {
+  text-decoration: underline !important;
+}
+
+/* Mega menu CTA card (last column) */
+[data-block-name="header"] .header-dropdown--mega > ul > li:last-child {
+  background: #000;
+  color: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+[data-block-name="header"] .header-dropdown--mega > ul > li:last-child h3 {
+  color: #fff !important;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  margin-bottom: 0.5rem;
+}
+
+[data-block-name="header"] .header-dropdown--mega > ul > li:last-child p {
+  color: rgba(255, 255, 255, 0.7) !important;
+  font-size: 14px;
+  margin-bottom: 1rem;
+}
+
+[data-block-name="header"] .header-dropdown--mega > ul > li:last-child > a,
+[data-block-name="header"] .header-dropdown--mega > ul > li:last-child > a:any-link {
+  color: #fff !important;
+  text-decoration: none !important;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+[data-block-name="header"] .header-dropdown--mega > ul > li:last-child > a::after {
+  content: '\2192';
+}
+
+[data-block-name="header"] .header-dropdown--mega > ul > li:last-child > a:hover {
+  text-decoration: underline !important;
 }

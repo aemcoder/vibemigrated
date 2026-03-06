@@ -1,0 +1,146 @@
+/* Articles Carousel Block */
+.articles-carousel {
+  --ac-grid-gap: 16px;
+  --ac-text-color: #000;
+  --ac-meta-color: #808080;
+  --ac-tag-bg: #d4ed30;
+  --ac-tag-color: #000;
+  --ac-card-bg: #fff;
+  --ac-card-radius: 12px;
+  --ac-img-radius: 8px;
+  --ac-heading-size: 18px;
+  --ac-tag-size: 11px;
+  --ac-meta-size: 14px;
+  --ac-body-padding: 16px 14px 24px;
+
+  padding: 0;
+  margin: 0;
+  max-width: 1152px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Card grid */
+.articles-carousel ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--ac-grid-gap);
+}
+
+/* Individual card */
+.articles-carousel ul li {
+  margin: 0;
+  padding: 0;
+  background: var(--ac-card-bg);
+  border-radius: var(--ac-card-radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Card image container */
+.articles-carousel .articles-carousel-card-image {
+  width: 100%;
+  overflow: hidden;
+}
+
+.articles-carousel .articles-carousel-card-image picture {
+  display: block;
+  width: 100%;
+  line-height: 0;
+}
+
+.articles-carousel .articles-carousel-card-image img {
+  width: 100%;
+  aspect-ratio: 274 / 171;
+  object-fit: cover;
+  display: block;
+  height: auto;
+}
+
+/* Card body */
+.articles-carousel .articles-carousel-card-body {
+  padding: var(--ac-body-padding);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Metadata row: tag + date */
+.articles-carousel .articles-carousel-card-body p {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.4;
+}
+
+/* Tag badge */
+.articles-carousel .articles-carousel-card-body p strong {
+  display: inline-block;
+  background: var(--ac-tag-bg);
+  color: var(--ac-tag-color);
+  font-size: var(--ac-tag-size);
+  font-weight: 600;
+  font-family: var(--body-font-family, 'Instrument Sans', sans-serif);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* Date text */
+.articles-carousel .articles-carousel-card-body p em {
+  font-style: normal;
+  font-size: var(--ac-meta-size);
+  color: var(--ac-meta-color);
+  font-family: var(--body-font-family, 'Instrument Sans', sans-serif);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/* Heading - override global h3 styles */
+.articles-carousel h3 {
+  font-family: var(--body-font-family, 'Instrument Sans', sans-serif) !important;
+  font-style: normal !important;
+  font-size: var(--ac-heading-size) !important;
+  font-weight: 700 !important;
+  line-height: 1.1 !important;
+  color: var(--ac-text-color);
+  margin: 0 !important;
+  padding: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+}
+
+/* Link overrides - global link color is white, we need black */
+.articles-carousel a:any-link {
+  color: var(--ac-text-color);
+  text-decoration: none;
+}
+
+.articles-carousel a:hover {
+  color: var(--ac-text-color);
+  text-decoration: none;
+  opacity: 0.8;
+}
+
+/* Responsive: Tablet 2 columns */
+@media (max-width: 1024px) {
+  .articles-carousel ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Responsive: Mobile 1 column */
+@media (max-width: 600px) {
+  .articles-carousel ul {
+    grid-template-columns: 1fr;
+  }
+}

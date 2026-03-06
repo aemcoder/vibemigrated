@@ -1,12 +1,39 @@
+/* Featured Content - Columns Block */
+
+/* --- Design tokens from source --- */
+.columns {
+  --columns-heading-font: "Instrument Sans", sans-serif;
+  --columns-heading-size: 40px;
+  --columns-heading-weight: 700;
+  --columns-heading-line-height: 44px;
+  --columns-body-font: "Instrument Sans", sans-serif;
+  --columns-body-size: 16px;
+  --columns-text-color: rgb(0, 0, 0);
+  --columns-secondary-text: rgb(102, 102, 102);
+  --columns-img-radius: 20px;
+
+  /* Block-level padding to match source 128px vertical */
+  padding: 128px 0;
+  font-family: var(--columns-body-font);
+  font-size: var(--columns-body-size);
+  line-height: 1.6;
+}
+
+/* Container row */
 .columns > div {
   display: flex;
   flex-direction: column;
 }
 
+/* Image */
 .columns img {
   width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: var(--columns-img-radius);
 }
 
+/* Column ordering on mobile */
 .columns > div > div {
   order: 1;
 }
@@ -19,15 +46,99 @@
   display: block;
 }
 
+/* --- Global style overrides --- */
+
+/* Override global heading font (Syncopate → Instrument Sans) and margins */
+.columns h2 {
+  font-family: var(--columns-heading-font) !important;
+  font-size: var(--columns-heading-size) !important;
+  font-weight: var(--columns-heading-weight) !important;
+  line-height: var(--columns-heading-line-height) !important;
+  text-transform: uppercase;
+  letter-spacing: normal;
+  margin: 0 !important;
+  color: var(--columns-text-color);
+}
+
+/* Override global link color (white → black) */
+.columns a:any-link {
+  color: var(--columns-text-color) !important;
+  text-decoration: none !important;
+}
+
+.columns a:hover {
+  color: var(--columns-text-color) !important;
+  text-decoration: none !important;
+}
+
+/* Override global paragraph margins */
+.columns p {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  font-family: var(--columns-body-font);
+  font-size: var(--columns-body-size);
+  line-height: 1.6;
+  color: var(--columns-text-color);
+}
+
+/* Breadcrumb row styling */
+.columns > div > div:not(.columns-img-col) > p:first-child {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px !important;
+  font-size: 14px;
+  color: var(--columns-text-color);
+}
+
+/* Breadcrumb separator arrow via CSS */
+.columns > div > div:not(.columns-img-col) > p:first-child a:first-child::after {
+  content: "›";
+  margin-left: 16px;
+  color: var(--columns-text-color);
+  font-size: 14px;
+  pointer-events: none;
+}
+
+/* Author line - "By Taylor Brooks" */
+.columns > div > div:not(.columns-img-col) > p:nth-child(3) {
+  margin-top: 20px !important;
+  font-size: 14px;
+  color: var(--columns-secondary-text);
+}
+
+/* Date/read time line */
+.columns > div > div:not(.columns-img-col) > p:nth-child(4) {
+  margin-top: 6px !important;
+  font-size: 14px;
+  color: var(--columns-secondary-text);
+}
+
+/* Desktop layout */
 @media (width >= 900px) {
   .columns > div {
-    align-items: center;
-    flex-direction: unset;
-    gap: 24px;
+    align-items: flex-start;
+    flex-direction: row;
+    gap: 64px;
   }
 
   .columns > div > div {
     flex: 1;
     order: unset;
+  }
+
+  .columns > div > .columns-img-col {
+    flex: 0 0 50%;
+  }
+
+  .columns > div > .columns-img-col img {
+    aspect-ratio: 3 / 2;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Vertically position the content column to align with image top */
+  .columns > div > div:not(.columns-img-col) {
+    padding-top: 16px;
   }
 }

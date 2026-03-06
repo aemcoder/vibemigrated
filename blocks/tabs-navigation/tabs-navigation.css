@@ -1,0 +1,156 @@
+/* Tabs Navigation Block */
+.tabs-navigation {
+  --tabs-nav-gap: 16px;
+  --tabs-nav-avatar-size: 48px;
+  --tabs-nav-font-family: var(--body-font-family, "Instrument Sans", sans-serif);
+  --tabs-nav-name-size: 16px;
+  --tabs-nav-role-size: 16px;
+  --tabs-nav-name-weight: 700;
+  --tabs-nav-role-weight: 400;
+  --tabs-nav-text-color: rgb(0, 0, 0);
+  --tabs-nav-tab-bg: rgb(245, 245, 245);
+  --tabs-nav-tab-border: 1px solid rgb(220, 220, 220);
+  --tabs-nav-tab-radius: 100px;
+  --tabs-nav-tab-padding: 16px 24px 16px 16px;
+  --tabs-nav-inner-gap: 12px;
+
+  font-size: 16px;
+  line-height: 25.6px;
+}
+
+/* Tab list container — 4-column grid */
+.tabs-navigation .tabs-navigation-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--tabs-nav-gap);
+  width: 100%;
+}
+
+/* Individual tab button */
+.tabs-navigation .tabs-navigation-tab {
+  display: flex;
+  align-items: center;
+  background: var(--tabs-nav-tab-bg);
+  border: var(--tabs-nav-tab-border);
+  border-radius: var(--tabs-nav-tab-radius);
+  padding: var(--tabs-nav-tab-padding);
+  cursor: pointer;
+  font-family: var(--tabs-nav-font-family);
+  color: var(--tabs-nav-text-color);
+  text-align: left;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  outline: none;
+  margin: 0;
+  box-sizing: border-box;
+  line-height: 1.4;
+}
+
+.tabs-navigation .tabs-navigation-tab:hover {
+  background: rgb(235, 235, 235);
+  border-color: rgb(200, 200, 200);
+}
+
+.tabs-navigation .tabs-navigation-tab:focus-visible {
+  outline: 2px solid rgb(0, 0, 0);
+  outline-offset: 2px;
+}
+
+.tabs-navigation .tabs-navigation-tab[aria-selected="true"] {
+  background: rgb(235, 235, 235);
+  border-color: rgb(180, 180, 180);
+}
+
+/* Inner layout — avatar + text horizontally */
+.tabs-navigation .tabs-navigation-tab-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--tabs-nav-inner-gap);
+  width: 100%;
+}
+
+/* Avatar */
+.tabs-navigation .tabs-navigation-avatar {
+  flex-shrink: 0;
+  width: var(--tabs-nav-avatar-size);
+  height: var(--tabs-nav-avatar-size);
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.tabs-navigation .tabs-navigation-avatar img {
+  width: var(--tabs-nav-avatar-size);
+  height: var(--tabs-nav-avatar-size);
+  object-fit: cover;
+  display: block;
+  border-radius: 50%;
+}
+
+/* Text area */
+.tabs-navigation .tabs-navigation-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+/* Name */
+.tabs-navigation .tabs-navigation-name {
+  font-family: var(--tabs-nav-font-family);
+  font-size: var(--tabs-nav-name-size);
+  font-weight: var(--tabs-nav-name-weight);
+  line-height: 1.4;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--tabs-nav-text-color);
+}
+
+/* Override any inherited strong styling */
+.tabs-navigation .tabs-navigation-name strong {
+  font-weight: var(--tabs-nav-name-weight);
+}
+
+/* Role/descriptor */
+.tabs-navigation .tabs-navigation-role {
+  font-family: var(--tabs-nav-font-family);
+  font-size: var(--tabs-nav-role-size);
+  font-weight: var(--tabs-nav-role-weight);
+  line-height: 1.4;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--tabs-nav-text-color);
+}
+
+/* Override EDS global p margins within tabs */
+.tabs-navigation p {
+  margin: 0;
+}
+
+/* Override EDS global heading font on any accidental heading usage */
+.tabs-navigation h1,
+.tabs-navigation h2,
+.tabs-navigation h3,
+.tabs-navigation h4,
+.tabs-navigation h5,
+.tabs-navigation h6 {
+  font-family: var(--tabs-nav-font-family);
+  font-style: normal;
+  margin: 0;
+}
+
+/* Responsive: 2 columns on tablet */
+@media (max-width: 899px) {
+  .tabs-navigation .tabs-navigation-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Responsive: 1 column on mobile */
+@media (max-width: 599px) {
+  .tabs-navigation .tabs-navigation-list {
+    grid-template-columns: 1fr;
+  }
+}

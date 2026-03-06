@@ -1,0 +1,87 @@
+/* CTA Content Block */
+.cta-content {
+  --cta-bg: #000000;
+  --cta-text: #ffffff;
+  --cta-heading-size: var(--heading-font-size-xxl, 56px);
+  --cta-body-size: 16px;
+  --cta-padding: 56px 0 84px;
+  --cta-content-max-width: 50%;
+  --cta-gap: 0;
+
+  background-color: var(--cta-bg);
+  color: var(--cta-text);
+  padding: var(--cta-padding);
+  width: 100%;
+  box-sizing: border-box;
+  font-size: var(--cta-body-size);
+  line-height: 1.6;
+}
+
+/* Remove default section margins when inside a section */
+.section > div > .cta-content {
+  margin: 0;
+}
+
+/* Content container - single row, single column */
+.cta-content > div {
+  max-width: var(--cta-content-max-width);
+  padding: 0;
+}
+
+/* Heading styles */
+.cta-content h1,
+.cta-content h2,
+.cta-content h3 {
+  font-family: var(--heading-font-family, "Syncopate", sans-serif);
+  font-weight: 600;
+  font-size: var(--cta-heading-size);
+  line-height: 1.25;
+  color: var(--cta-text);
+  text-transform: uppercase;
+  margin-top: 0;
+  margin-bottom: 0.25em;
+}
+
+/* Body text */
+.cta-content p {
+  font-family: var(--body-font-family, "Instrument Sans", sans-serif);
+  font-size: var(--cta-body-size);
+  line-height: 1.6;
+  color: var(--cta-text);
+  margin-top: 0.8em;
+  margin-bottom: 0.25em;
+}
+
+/* Button wrapper */
+.cta-content p.button-wrapper {
+  margin-top: 24px;
+}
+
+/* Button styling - white pill on black background */
+.cta-content a.button.accent:any-link {
+  background-color: var(--cta-text);
+  border-color: var(--cta-text);
+  color: var(--cta-bg);
+  border-radius: 2.4em;
+  padding: 0.5em 1.2em;
+  font-weight: 500;
+  font-size: var(--cta-body-size);
+  text-decoration: none;
+}
+
+.cta-content a.button.accent:hover,
+.cta-content a.button.accent:focus-visible {
+  background-color: var(--link-hover-color, #cccccc);
+  border-color: var(--link-hover-color, #cccccc);
+  color: var(--cta-bg);
+}
+
+/* Responsive adjustments */
+@media (width < 900px) {
+  .cta-content {
+    --cta-heading-size: 36px;
+    --cta-body-size: 19px;
+    --cta-padding: 40px 0;
+    --cta-content-max-width: 100%;
+  }
+}
