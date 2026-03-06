@@ -1,0 +1,149 @@
+/* Hero Block – AstraZeneca style */
+.hero-container .hero-wrapper {
+  max-width: unset;
+  padding: 0;
+}
+
+.hero-container {
+  margin: 0 !important;
+}
+
+.hero {
+  /* Design tokens extracted from source */
+  --hero-bg: #1b1b1b;
+  --hero-text: #ffffff;
+  --hero-heading-size: 42px;
+  --hero-heading-weight: 300;
+  --hero-heading-line-height: 48px;
+  --hero-heading-letter-spacing: 1.1px;
+  --hero-strapline-size: 18px;
+  --hero-strapline-weight: 200;
+  --hero-strapline-line-height: 22px;
+  --hero-cta-size: 16px;
+  --hero-cta-weight: 700;
+  --hero-cta-letter-spacing: 1.4px;
+  --hero-cta-padding: 15px 45px 15px 15px;
+  --hero-cta-border-radius: 2px;
+  --hero-content-max-width: 1280px;
+  --hero-font-family: lexia, Times, "Times New Roman", serif;
+  --hero-height: 410px;
+
+  position: relative;
+  background: var(--hero-bg);
+  color: var(--hero-text);
+  min-height: var(--hero-height);
+  display: block;
+  overflow: hidden;
+  font-family: var(--hero-font-family);
+}
+
+/* Background image */
+.hero .hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero .hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Gradient overlay – left-to-right dark fade for text readability */
+.hero .hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to right, rgba(27, 27, 27, 0.7), rgba(27, 27, 27, 0) 60%);
+}
+
+/* Content container – vertically centered */
+.hero .hero-content-wrapper {
+  position: relative;
+  z-index: 2;
+  max-width: var(--hero-content-max-width);
+  margin: 0 auto;
+  height: var(--hero-height);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.hero .hero-content {
+  max-width: 560px;
+}
+
+/* Heading */
+.hero .hero-content h1 {
+  font-family: var(--hero-font-family);
+  font-size: var(--hero-heading-size);
+  font-weight: var(--hero-heading-weight);
+  line-height: var(--hero-heading-line-height);
+  letter-spacing: var(--hero-heading-letter-spacing);
+  color: var(--hero-text);
+  margin: 0 0 10px;
+}
+
+/* Strapline / subtext */
+.hero .hero-content .hero-strapline {
+  font-family: var(--hero-font-family);
+  font-size: var(--hero-strapline-size);
+  font-weight: var(--hero-strapline-weight);
+  line-height: var(--hero-strapline-line-height);
+  color: var(--hero-text);
+  margin: 14px 0;
+}
+
+/* CTA button – inverse/outlined style (also override EDS .button auto-decoration) */
+.hero .hero-content .hero-cta a,
+.hero .hero-content .hero-cta a.button {
+  display: inline-block;
+  font-family: var(--hero-font-family);
+  font-size: var(--hero-cta-size);
+  font-weight: var(--hero-cta-weight);
+  letter-spacing: var(--hero-cta-letter-spacing);
+  color: var(--hero-text);
+  background-color: transparent;
+  border: 1px solid var(--hero-text);
+  border-radius: var(--hero-cta-border-radius);
+  padding: var(--hero-cta-padding);
+  text-decoration: none;
+  position: relative;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  line-height: 1.25;
+}
+
+/* Arrow indicator on button */
+.hero .hero-content .hero-cta a::after {
+  content: "›";
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 22px;
+  font-weight: 300;
+}
+
+.hero .hero-content .hero-cta a:hover {
+  background-color: var(--hero-text);
+  color: var(--hero-bg);
+}
+
+/* Responsive – mobile */
+@media (width < 900px) {
+  .hero {
+    --hero-height: 320px;
+    --hero-heading-size: 32px;
+    --hero-heading-line-height: 38px;
+  }
+
+  .hero .hero-content-wrapper {
+    padding: 0 16px;
+  }
+
+  .hero .hero-content {
+    max-width: 100%;
+  }
+}

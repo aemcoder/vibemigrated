@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Featured Story Block Preview</title>
+  <style>
+/* stylelint-disable max-line-length */
+/* AstraZeneca uses Lexia serif font family */
+/* Note: In production, Lexia font files would be self-hosted */
+/* For now, using system serif fallbacks */
+
+@font-face {
+  font-family: lexia;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Georgia'), local('Times New Roman');
+}
+
+@font-face {
+  font-family: lexia;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local('Georgia'), local('Times New Roman');
+}
+
+@font-face {
+  font-family: lexia;
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Georgia'), local('Times New Roman');
+}
+
+  </style>
+  <style>
+/* featured-story block */
+:root {
+  --featured-story-font-family: lexia, Times, "Times New Roman", serif;
+  --featured-story-bg: #fff;
+  --featured-story-text: #fff;
+  --featured-story-overlay: rgba(0, 0, 0, 0.35);
+  --featured-story-overlay-hover: rgba(0, 0, 0, 0.5);
+  --featured-story-tag-bg: rgba(255, 255, 255, 0.2);
+  --featured-story-tag-text: #fff;
+  --featured-story-label-color: #3c4242;
+  --featured-story-max-width: 1280px;
+  --featured-story-gap: 16px;
+  --featured-story-card-radius: 4px;
+}
+
+.featured-story {
+  background: var(--featured-story-bg);
+  padding: 40px 24px;
+  font-family: var(--featured-story-font-family);
+}
+
+.featured-story .section-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--featured-story-label-color);
+  margin: 0 auto 20px;
+  max-width: var(--featured-story-max-width);
+}
+
+.featured-story .stories-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--featured-story-gap);
+  max-width: var(--featured-story-max-width);
+  margin: 0 auto;
+}
+
+.featured-story .story-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--featured-story-card-radius);
+  display: block;
+  text-decoration: none;
+  color: var(--featured-story-text);
+}
+
+.featured-story .story-card picture,
+.featured-story .story-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.featured-story .story-card .card-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--featured-story-overlay);
+  transition: background 0.3s ease;
+}
+
+.featured-story .story-card:hover .card-overlay {
+  background: var(--featured-story-overlay-hover);
+}
+
+.featured-story .story-card .card-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24px;
+  z-index: 1;
+}
+
+.featured-story .story-card .card-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  background: var(--featured-story-tag-bg);
+  color: var(--featured-story-tag-text);
+  padding: 5px 12px;
+  border-radius: 2px;
+  margin-bottom: 12px;
+}
+
+.featured-story .story-card .card-title {
+  margin: 0;
+  font-family: var(--featured-story-font-family);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--featured-story-text);
+}
+
+/* Featured (large) card */
+.featured-story .story-card.card-featured {
+  min-height: 400px;
+}
+
+.featured-story .story-card.card-featured .card-title {
+  font-size: 24px;
+}
+
+/* Side (small) cards */
+.featured-story .story-card.card-side {
+  min-height: 180px;
+}
+
+.featured-story .story-card.card-side .card-title {
+  font-size: 18px;
+}
+
+/* Desktop layout */
+@media (min-width: 900px) {
+  .featured-story {
+    padding: 50px 24px;
+  }
+
+  .featured-story .stories-grid {
+    grid-template-columns: 3fr 2fr;
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .featured-story .story-card.card-featured {
+    grid-row: 1 / 3;
+    min-height: 520px;
+  }
+
+  .featured-story .story-card.card-featured .card-title {
+    font-size: 28px;
+  }
+
+  .featured-story .story-card.card-side {
+    min-height: 0;
+  }
+
+  .featured-story .story-card.card-side .card-title {
+    font-size: 18px;
+  }
+
+  .featured-story .story-card .card-content {
+    padding: 28px;
+  }
+}
+
+  </style>
+  <style>
+    body { margin: 0; background: #fff; font-family: lexia, Times, "Times New Roman", serif; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="featured-story block" data-block-name="featured-story" data-block-status="loaded">
+      <div>
+        <div>Trending story</div>
+      </div>
+      <div>
+        <div><img src="https://www.astrazeneca.com/content/dam/az/wscd/next-generation-therapeutics/AZ2686_Therapeutic_Protein_RGB_Magenta_900x500.jpg/jcr:content/renditions/cq5dam.web.1200.AZ2686_Therapeutic_Protein_RGB_Magenta_900x500.jpg" alt="Therapeutic proteins"></div>
+        <div>
+          <h3>Turning nature’s messengers into medicines through innovation in peptide discovery and development</h3>
+          <p><a href="/what-science-can-do/topics/next-generation-therapeutics/turning-natures-messengers-medicines-innovation-peptide-discovery-development.html">Read more</a></p>
+          <p>Next generation therapeutics</p>
+        </div>
+      </div>
+      <div>
+        <div><img src="https://www.astrazeneca.com/content/dam/az/wscd/clinical-innovation/AZ3146--Female-Adult-11_900x500.jpg/jcr:content/renditions/cq5dam.web.480.AZ3146--Female-Adult-11_900x500.jpg" alt="Rare disease community"></div>
+        <div>
+          <h3>Pioneering new possibilities for the rare disease community</h3>
+          <p><a href="/media-centre/articles/pioneering-new-possibilities-for-the-rare-disease-community.html">Read more</a></p>
+        </div>
+      </div>
+      <div>
+        <div><img src="https://www.astrazeneca.com/content/dam/az/media-centre-docs/article_files/2025/AZ3051-AA-Patient-1-900x500.jpg/jcr:content/renditions/cq5dam.web.480.AZ3051-AA-Patient-1-900x500.jpg" alt="Patient care"></div>
+        <div>
+          <h3></h3>
+          <p><a href="#">Read more</a></p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script>
+async function decorate(block) {
+  const rows = [...block.children];
+
+  // Row 0: section label
+  // Row 1+: story cards (first is featured, rest are side)
+  const labelRow = rows[0];
+  const cardRows = rows.slice(1);
+
+  // Build section label
+  const labelText = labelRow?.textContent?.trim() || 'Trending story';
+  const labelEl = document.createElement('div');
+  labelEl.className = 'section-label';
+  labelEl.textContent = labelText;
+
+  // Build stories grid
+  const grid = document.createElement('div');
+  grid.className = 'stories-grid';
+
+  cardRows.forEach((row, index) => {
+    const cells = [...row.children];
+    const imageCell = cells[0];
+    const contentCell = cells[1];
+
+    // Extract image
+    const img = imageCell?.querySelector('img') || imageCell?.querySelector('picture');
+    const picture = imageCell?.querySelector('picture') || null;
+
+    // Extract content
+    const titleEl = contentCell?.querySelector('h3, h2, h4');
+    const linkEl = contentCell?.querySelector('a');
+    // Tag is the last <p> that doesn't contain a link
+    const paragraphs = contentCell ? [...contentCell.querySelectorAll('p')] : [];
+    const tagP = paragraphs.find((p) => !p.querySelector('a') && p.textContent.trim());
+    const tagText = tagP?.textContent?.trim() || '';
+
+    const href = linkEl?.getAttribute('href') || '#';
+
+    // Build card
+    const card = document.createElement('a');
+    card.className = `story-card ${index === 0 ? 'card-featured' : 'card-side'}`;
+    card.href = href;
+
+    // Image
+    if (picture) {
+      card.appendChild(picture.cloneNode(true));
+    } else if (img) {
+      const clonedImg = img.cloneNode(true);
+      card.appendChild(clonedImg);
+    }
+
+    // Overlay
+    const overlay = document.createElement('div');
+    overlay.className = 'card-overlay';
+    card.appendChild(overlay);
+
+    // Content area
+    const content = document.createElement('div');
+    content.className = 'card-content';
+
+    if (tagText) {
+      const tag = document.createElement('span');
+      tag.className = 'card-tag';
+      tag.textContent = tagText;
+      content.appendChild(tag);
+    }
+
+    if (titleEl) {
+      const title = document.createElement('h3');
+      title.className = 'card-title';
+      title.textContent = titleEl.textContent;
+      content.appendChild(title);
+    }
+
+    card.appendChild(content);
+    grid.appendChild(card);
+  });
+
+  // Clear block and rebuild
+  block.textContent = '';
+  block.appendChild(labelEl);
+  block.appendChild(grid);
+}
+
+const block = document.querySelector('.featured-story');
+decorate(block);
+  </script>
+</body>
+</html>

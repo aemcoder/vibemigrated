@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Featured Story Block Preview</title>
+  <link rel="stylesheet" href="../styles/styles.css">
+  <link rel="stylesheet" href="../styles/fonts.css">
+  <link rel="stylesheet" href="../blocks/featured-story/featured-story.css">
+  <style>
+    /* Override body display:none from styles.css */
+    body { display: block !important; margin: 0; background: #fff; }
+    header { display: none; }
+    main > div { margin: 0; }
+    main > .section { margin: 0; }
+    main > .section > div { max-width: unset; padding: 0; }
+  </style>
+</head>
+<body class="appear">
+  <header></header>
+  <main>
+    <div class="section">
+      <div class="featured-story-wrapper">
+        <div class="featured-story block" data-block-name="featured-story" data-block-status="loaded">
+          <div>
+            <div>Trending story</div>
+          </div>
+          <div>
+            <div><img src="images/featured-peptide.jpg" alt="Therapeutic proteins"></div>
+            <div>
+              <h3>Turning nature's messengers into medicines through innovation in peptide discovery and development</h3>
+              <p><a href="/what-science-can-do/topics/next-generation-therapeutics/turning-natures-messengers-medicines-innovation-peptide-discovery-development.html">Read more</a></p>
+              <p>Next generation therapeutics</p>
+            </div>
+          </div>
+          <div>
+            <div><img src="images/featured-rare-disease.jpg" alt="Rare disease community"></div>
+            <div>
+              <h3>Pioneering new possibilities for the rare disease community</h3>
+              <p><a href="/media-centre/articles/pioneering-new-possibilities-for-the-rare-disease-community.html">Read more</a></p>
+            </div>
+          </div>
+          <div>
+            <div><img src="images/featured-patient.jpg" alt="Patient care"></div>
+            <div>
+              <h3></h3>
+              <p><a href="#">Read more</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import decorate from '../blocks/featured-story/featured-story.js';
+    const block = document.querySelector('.featured-story');
+    await decorate(block);
+  </script>
+</body>
+</html>

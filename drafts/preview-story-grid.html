@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Story Grid Preview</title>
+  <link rel="stylesheet" href="../styles/styles.css">
+  <link rel="stylesheet" href="../blocks/story-grid/story-grid.css">
+  <style>
+    /* Override body display:none from styles.css */
+    body { display: block !important; margin: 0; }
+    header { display: none; }
+    main > div { margin: 0; }
+    main > .section { margin: 0; }
+    main > .section > div { max-width: unset; padding: 0; }
+    /* Prevent global button styles from affecting story-grid links */
+    .story-grid a.button:any-link { all: unset; cursor: pointer; }
+  </style>
+</head>
+<body class="appear">
+  <header></header>
+  <main>
+    <div class="section">
+      <div>
+        <div class="story-grid block" data-block-name="story-grid" data-block-status="loaded">
+          <div data-size="wide">
+            <div><img src="images/grid-ceo.jpg" alt="CEO Review"></div>
+            <div>
+              <blockquote>
+                <p>In 2025 we saw strong commercial performance across our therapy areas and excellent pipeline delivery. We announced the results of 16 positive Phase 3 studies during the year and now have 16 blockbuster medicines.</p>
+                <cite>Pascal Soriot, Executive Director and Chief Executive Officer, AstraZeneca</cite>
+              </blockquote>
+              <p><a href="/investor-relations/full-year-and-q4-2025-results-event.html">Investor information and webcast</a></p>
+            </div>
+          </div>
+          <div data-size="small">
+            <div><img src="images/grid-careers.jpg" alt="Inclusion and diversity"></div>
+            <div>
+              <p><a href="#">Discover how we champion inclusion and diversity at AstraZeneca</a></p>
+            </div>
+          </div>
+          <div class="story-grid--stat" data-size="narrow">
+            <div></div>
+            <div>
+              <p>We have</p>
+              <p><span class="stat-number">197</span></p>
+              <p>projects in our pipeline</p>
+              <p><a href="/our-therapy-areas/pipeline.html">View pipeline</a></p>
+            </div>
+          </div>
+          <div data-size="medium">
+            <div><img src="images/grid-cell-therapy.webp" alt="Cell therapy"></div>
+            <div>
+              <p><a href="#">Learn about our cell therapy ambition</a></p>
+            </div>
+          </div>
+          <div data-size="narrow">
+            <div><img src="images/grid-discovery.webp" alt="Discovery Centre"></div>
+            <div>
+              <p><a href="#">The Discovery Centre in Cambridge (UK)</a></p>
+              <p><a href="#">Explore all our science centres</a></p>
+            </div>
+          </div>
+          <div class="story-grid--divider">
+            <div><hr></div>
+            <div></div>
+          </div>
+          <div data-size="large">
+            <div><img src="images/grid-sustainability.jpg" alt="Sustainability"></div>
+            <div>
+              <p><a href="#">Sustainability at AstraZeneca</a></p>
+            </div>
+          </div>
+          <div data-size="small">
+            <div><img src="images/grid-media.jpg" alt="Media Centre"></div>
+            <div>
+              <p><a href="#">Explore our Media Centre for more news</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import decorate from '../blocks/story-grid/story-grid.js';
+    const block = document.querySelector('.story-grid');
+    if (block) decorate(block);
+  </script>
+</body>
+</html>

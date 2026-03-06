@@ -1,0 +1,93 @@
+/* AstraZeneca Brand Tokens */
+:root {
+  /* Typography */
+  --heading-font-family: lexia, Times, "Times New Roman", serif;
+  --body-font-family: lexia, Times, "Times New Roman", serif;
+  --fixed-font-family: "Roboto Mono", monospace;
+
+  /* Heading Sizes */
+  --heading-font-size-xxl: 42px;
+  --heading-font-size-xl: 23px;
+  --heading-font-size-l: 23px;
+  --heading-font-size-m: 16px;
+  --heading-font-size-s: 18px;
+  --heading-font-size-xs: 16px;
+
+  /* Colors */
+  --background-color: #ffffff;
+  --text-color: #000000;
+  --link-color: #830051;
+  --link-hover-color: #5a0037;
+
+  /* Brand Colors */
+  --brand-purple: #830051;
+  --brand-dark: #3c4242;
+  --brand-white: #ffffff;
+  --brand-black: #1b1b1b;
+  --brand-gray: #b0b0b0;
+
+  /* Spacing */
+  --section-padding: 0px;
+  --nav-height: 94px;
+  --content-max-width: 1280px;
+}
+
+/* Base body styles */
+body {
+  font-family: var(--body-font-family);
+  color: var(--text-color);
+  background: var(--background-color);
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--heading-font-family);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: var(--heading-font-size-xxl);
+}
+
+h2 {
+  font-size: var(--heading-font-size-xl);
+}
+
+h3 {
+  font-size: var(--heading-font-size-l);
+}
+
+a {
+  color: var(--link-color);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--link-hover-color);
+  text-decoration: underline;
+}
+
+/* Content constraint */
+main .section {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Section dividers */
+main .section + .section {
+  margin-top: 40px;
+}
+
+@media (width < 900px) {
+  h1 {
+    font-size: 36px;
+  }
+
+  h2 {
+    font-size: 28px;
+  }
+}

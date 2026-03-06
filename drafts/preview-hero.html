@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hero Block Preview</title>
+  <link rel="stylesheet" href="../styles/styles.css">
+  <link rel="stylesheet" href="../blocks/hero/hero.css">
+  <style>
+    /* Override body display:none from styles.css */
+    body { display: block !important; margin: 0; }
+    header { display: none; }
+    main > div { margin: 0; }
+    main > .section { margin: 0; }
+    main > .section > div { max-width: unset; padding: 0; }
+  </style>
+</head>
+<body class="appear">
+  <header></header>
+  <main>
+    <div class="section hero-container">
+      <div class="hero-wrapper">
+        <div class="hero block" data-block-name="hero" data-block-status="loaded">
+          <div>
+            <div><img src="images/hero-bg.webp" alt="Annual Report 2025"></div>
+          </div>
+          <div>
+            <div>
+              <h1>What science can do</h1>
+              <p>Annual Report 2025</p>
+              <p><a href="/investor-relations/annual-reports/annual-report-2025.html">Explore our online summary</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import decorate from '../blocks/hero/hero.js';
+    const block = document.querySelector('.hero');
+    await decorate(block);
+  </script>
+</body>
+</html>

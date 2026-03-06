@@ -1,0 +1,28 @@
+/* stylelint-disable max-line-length */
+/* AstraZeneca uses Lexia serif font family */
+/* Note: In production, Lexia font files would be self-hosted */
+/* For now, using system serif fallbacks */
+
+@font-face {
+  font-family: lexia;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Georgia'), local('Times New Roman');
+}
+
+@font-face {
+  font-family: lexia;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local('Georgia'), local('Times New Roman');
+}
+
+@font-face {
+  font-family: lexia;
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Georgia'), local('Times New Roman');
+}

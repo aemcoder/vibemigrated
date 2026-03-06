@@ -1,0 +1,377 @@
+/*
+ * Story Grid Block
+ * A homepage content grid with mixed card types:
+ * quote panels, image cards, stat cards, and image-link cards.
+ * Based on AstraZeneca homepage grid layout.
+ */
+
+/* Custom properties */
+.story-grid {
+  --story-grid-gap: 30px;
+  --story-grid-max-width: 1280px;
+  --story-grid-text-color: #3c4242;
+  --story-grid-light-bg: #f8f8f8;
+  --story-grid-navy: #003865;
+  --story-grid-white: #fff;
+  --story-grid-quote-bg: rgba(255, 255, 255, 0.95);
+  --story-grid-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --story-grid-border-gold: #c8a951;
+}
+
+/* Container */
+.story-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  max-width: var(--story-grid-max-width);
+  margin: 0 auto;
+  padding: 30px 20px 0;
+  font-family: var(--story-grid-font);
+  color: var(--story-grid-text-color);
+  justify-content: space-between;
+}
+
+/* Each row/card in the grid */
+.story-grid > div {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: var(--story-grid-gap);
+  box-sizing: border-box;
+}
+
+/* Hide the original EDS cell structure */
+.story-grid > div > div {
+  display: contents;
+}
+
+/* =====================
+   CARD ITEM STYLING
+   ===================== */
+
+/* Card item - the visual card element */
+.story-grid .story-grid-item {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Background image layer */
+.story-grid .story-grid-item__bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+/* Content overlay */
+.story-grid .story-grid-item__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* =====================
+   QUOTE CARD (wide)
+   ===================== */
+.story-grid > div.story-grid--wide {
+  flex: 0 1 100%;
+  height: 450px;
+}
+
+.story-grid > div.story-grid--wide .story-grid-item__bg {
+  background-position: 50% 25%;
+}
+
+.story-grid > div.story-grid--wide .story-grid-item__content {
+  background-color: var(--story-grid-quote-bg);
+  padding: 20px;
+  width: 350px;
+  height: 100%;
+  box-sizing: border-box;
+  justify-content: center;
+  margin-left: auto;
+}
+
+.story-grid > div.story-grid--wide blockquote {
+  margin: 0 0 25px;
+  padding: 0;
+  font-size: 16px;
+  line-height: 1.25;
+  color: var(--story-grid-text-color);
+  border: none;
+}
+
+.story-grid > div.story-grid--wide blockquote p {
+  margin: 0 0 12px;
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.story-grid > div.story-grid--wide cite,
+.story-grid > div.story-grid--wide em {
+  display: block;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--story-grid-text-color);
+  margin-top: 8px;
+}
+
+.story-grid > div.story-grid--wide .story-grid-item__content a {
+  display: inline-block;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--story-grid-text-color);
+  text-decoration: none;
+  border-bottom: 1px solid var(--story-grid-text-color);
+  padding: 15px 45px 15px 15px;
+  position: relative;
+  background: none;
+  border-radius: 0;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  margin: 0;
+  white-space: normal;
+  text-align: left;
+}
+
+.story-grid > div.story-grid--wide .story-grid-item__content a::after {
+  content: "→";
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* =====================
+   IMAGE CARD (standard)
+   ===================== */
+.story-grid > div.story-grid--image {
+  flex: 0 1 100%;
+  background: var(--story-grid-white);
+}
+
+.story-grid > div.story-grid--image .story-grid-item {
+  background: var(--story-grid-white);
+}
+
+.story-grid > div.story-grid--image .story-grid-item__bg {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 200px;
+}
+
+.story-grid > div.story-grid--image .story-grid-item__content {
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  background-color: var(--story-grid-light-bg);
+  height: auto;
+}
+
+.story-grid > div.story-grid--image .story-grid-item__content p {
+  margin: 0;
+}
+
+.story-grid > div.story-grid--image .story-grid-item__content a {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--story-grid-text-color);
+  text-decoration: none;
+  padding-right: 42px;
+  position: relative;
+  display: inline-block;
+  line-height: 1.4;
+  background: none;
+  border-radius: 0;
+  border: none;
+  margin: 0;
+  white-space: normal;
+  text-align: left;
+}
+
+.story-grid > div.story-grid--image .story-grid-item__content a::after {
+  content: "→";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+}
+
+/* =====================
+   STAT CARD (navy)
+   ===================== */
+.story-grid > div.story-grid--stat {
+  flex: 0 1 100%;
+  background-color: var(--story-grid-navy);
+  color: var(--story-grid-white);
+}
+
+.story-grid > div.story-grid--stat .story-grid-item {
+  background-color: var(--story-grid-navy);
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.story-grid > div.story-grid--stat .story-grid-item__content {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.story-grid > div.story-grid--stat p {
+  margin: 0 0 4px;
+  color: var(--story-grid-white);
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.story-grid > div.story-grid--stat .stat-number {
+  font-size: 90px;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--story-grid-white);
+  margin: 8px 0;
+  display: block;
+}
+
+.story-grid > div.story-grid--stat a {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--story-grid-white);
+  text-decoration: none;
+  border-bottom: 1px solid var(--story-grid-white);
+  padding: 15px 45px 15px 15px;
+  position: relative;
+  display: inline-block;
+  margin-top: 16px;
+  background: none;
+  border-radius: 0;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  white-space: normal;
+  text-align: left;
+}
+
+.story-grid > div.story-grid--stat a::after {
+  content: "→";
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* =====================
+   DIVIDER
+   ===================== */
+.story-grid > div.story-grid--divider {
+  flex: 0 1 100%;
+  height: 4px;
+  background-color: var(--story-grid-light-bg);
+  margin-bottom: var(--story-grid-gap);
+}
+
+/* =====================
+   DESKTOP LAYOUT (900px+)
+   ===================== */
+@media (min-width: 900px) {
+  .story-grid > div.story-grid--wide {
+    flex: 0 1 calc(66% - 15px);
+  }
+
+  /* Small image card (beside wide cards) */
+  .story-grid > div.story-grid--image.story-grid--small {
+    flex: 0 1 calc(34% - 15px);
+  }
+
+  /* Medium image card (middle row) */
+  .story-grid > div.story-grid--image.story-grid--medium {
+    flex: 0 1 calc(49% - 15px);
+  }
+
+  /* Narrow cards (pipeline, discovery) */
+  .story-grid > div.story-grid--stat,
+  .story-grid > div.story-grid--image.story-grid--narrow {
+    flex: 0 1 calc(23.5% - 10px);
+  }
+
+  /* Large cards (sustainability row) */
+  .story-grid > div.story-grid--image.story-grid--large {
+    flex: 0 1 calc(66% - 15px);
+  }
+
+  .story-grid > div.story-grid--image.story-grid--small .story-grid-item__bg {
+    min-height: 0;
+    flex: 1;
+  }
+
+  .story-grid > div.story-grid--image.story-grid--medium .story-grid-item__bg,
+  .story-grid > div.story-grid--image.story-grid--narrow .story-grid-item__bg,
+  .story-grid > div.story-grid--image.story-grid--large .story-grid-item__bg {
+    min-height: 0;
+    flex: 1;
+  }
+
+  /* Row heights */
+  .story-grid > div.story-grid--wide {
+    height: 450px;
+  }
+
+  /* First row small card */
+  .story-grid > div.story-grid--wide + .story-grid--image.story-grid--small {
+    height: 450px;
+  }
+
+  .story-grid > div.story-grid--stat,
+  .story-grid > div.story-grid--image.story-grid--medium,
+  .story-grid > div.story-grid--image.story-grid--narrow {
+    height: 301px;
+  }
+
+  /* Last row cards */
+  .story-grid > div.story-grid--image.story-grid--large,
+  .story-grid > div.story-grid--image.story-grid--large + .story-grid--image.story-grid--small {
+    height: 263px;
+  }
+}
+
+/* =====================
+   MOBILE LAYOUT
+   ===================== */
+@media (max-width: 899px) {
+  .story-grid {
+    padding: 20px 16px 0;
+  }
+
+  .story-grid > div.story-grid--wide {
+    height: auto;
+    min-height: 300px;
+  }
+
+  .story-grid > div.story-grid--wide .story-grid-item__content {
+    width: 100%;
+    position: relative;
+  }
+
+  .story-grid > div.story-grid--image {
+    height: 300px;
+  }
+
+  .story-grid > div.story-grid--stat {
+    height: 250px;
+  }
+}
