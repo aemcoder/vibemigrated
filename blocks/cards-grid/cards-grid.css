@@ -1,0 +1,434 @@
+/* Cards Grid Block - AstraZeneca Homepage Grid */
+:root {
+  --cards-grid-navy: #0d1e3d;
+  --cards-grid-dark-overlay: rgba(0, 0, 0, 0.35);
+  --cards-grid-text-white: #ffffff;
+  --cards-grid-text-dark: #3c4242;
+  --cards-grid-gap: 4px;
+  --cards-grid-link-color: #3c4242;
+  --cards-grid-accent: #3b63fb;
+  --cards-grid-font-body: Arial, Helvetica, sans-serif;
+  --cards-grid-font-heading: "lexia", "lexia Fallback", Times, "Times New Roman", serif;
+  --cards-grid-quote-gold: #d4a843;
+}
+
+/* Container - full width, remove default section constraints */
+.cards-grid-wrapper {
+  padding: 0 !important;
+  max-width: 100% !important;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: 430px 350px 380px;
+  gap: var(--cards-grid-gap);
+  max-width: 1400px;
+  margin: 0 auto;
+  font-family: var(--cards-grid-font-body);
+  font-size: 16px;
+  line-height: 1.25;
+  color: #000;
+}
+
+/* ==================== */
+/* Base Card Styles     */
+/* ==================== */
+.cards-grid-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 280px;
+}
+
+.cards-grid-card .cards-grid-card-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.cards-grid-card .cards-grid-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cards-grid-card .cards-grid-card-body {
+  position: relative;
+  z-index: 1;
+}
+
+/* Override global heading styles within block */
+.cards-grid h1,
+.cards-grid h2,
+.cards-grid h3,
+.cards-grid h4,
+.cards-grid h5,
+.cards-grid h6 {
+  font-family: var(--cards-grid-font-heading);
+  font-style: normal;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.cards-grid p {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Override global link styles */
+.cards-grid a:any-link {
+  text-decoration: none;
+}
+
+/* Override global button styles */
+.cards-grid p.button-wrapper {
+  margin: 0;
+}
+
+.cards-grid a.button:any-link {
+  border-radius: 2px;
+  font-weight: 500;
+  padding: 12px 40px 12px 16px;
+  font-size: 15px;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.3;
+}
+
+/* ======================== */
+/* Grid Placement           */
+/* ======================== */
+
+/* Row 1: CEO Quote (7 cols) + Inclusion (5 cols) */
+.cards-grid .cards-grid-card-1 {
+  grid-column: 1 / 8;
+  grid-row: 1;
+}
+
+.cards-grid .cards-grid-card-2 {
+  grid-column: 8 / 13;
+  grid-row: 1;
+}
+
+/* Row 2: Stats (4 cols) + Cell Therapy (5 cols) + Science Centres (3 cols) */
+.cards-grid .cards-grid-card-3 {
+  grid-column: 1 / 5;
+  grid-row: 2;
+}
+
+.cards-grid .cards-grid-card-4 {
+  grid-column: 5 / 10;
+  grid-row: 2;
+}
+
+.cards-grid .cards-grid-card-5 {
+  grid-column: 10 / 13;
+  grid-row: 2;
+}
+
+/* Row 3: Sustainability (8 cols) + Media Centre (4 cols) */
+.cards-grid .cards-grid-card-6 {
+  grid-column: 1 / 9;
+  grid-row: 3;
+}
+
+.cards-grid .cards-grid-card-7 {
+  grid-column: 9 / 13;
+  grid-row: 3;
+}
+
+/* ======================== */
+/* Card 1: CEO Quote Card   */
+/* ======================== */
+.cards-grid .cards-grid-quote {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: #f0f0f0;
+}
+
+.cards-grid .cards-grid-quote .cards-grid-card-image {
+  position: relative;
+  inset: auto;
+}
+
+.cards-grid .cards-grid-quote .cards-grid-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.cards-grid .cards-grid-quote .cards-grid-card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 30px;
+  background-color: #f0f0f0;
+}
+
+/* Gold quote icon */
+.cards-grid .cards-grid-quote .cards-grid-card-body::before {
+  content: "\201C\201C";
+  display: block;
+  font-size: 40px;
+  color: var(--cards-grid-quote-gold);
+  font-family: Georgia, serif;
+  line-height: 1;
+  margin-bottom: 8px;
+  letter-spacing: -4px;
+}
+
+.cards-grid .cards-grid-quote blockquote {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.cards-grid .cards-grid-quote blockquote p {
+  font-family: var(--cards-grid-font-body);
+  font-size: 14.5px;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--cards-grid-text-dark);
+  margin-bottom: 10px;
+}
+
+.cards-grid .cards-grid-quote blockquote cite {
+  font-family: var(--cards-grid-font-body);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 700;
+  color: #000;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.cards-grid .cards-grid-quote .cards-grid-card-body a.button:any-link {
+  display: inline-flex;
+  align-items: center;
+  background-color: transparent;
+  border: 2px solid #000;
+  color: #000;
+  padding: 10px 40px 10px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 2px;
+  position: relative;
+  max-width: fit-content;
+}
+
+.cards-grid .cards-grid-quote .cards-grid-card-body a.button:any-link::after {
+  content: "\203A";
+  position: absolute;
+  right: 14px;
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* ======================== */
+/* Card 3: Stats Card       */
+/* ======================== */
+.cards-grid .cards-grid-stats {
+  background-color: var(--cards-grid-navy);
+  color: var(--cards-grid-text-white);
+  display: flex;
+  align-items: stretch;
+}
+
+.cards-grid .cards-grid-stats .cards-grid-card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 30px 24px;
+  width: 100%;
+}
+
+.cards-grid .cards-grid-stats p {
+  color: var(--cards-grid-text-white);
+  font-family: var(--cards-grid-font-body);
+  font-size: 16px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.cards-grid .cards-grid-stats h2 {
+  color: var(--cards-grid-text-white);
+  font-family: var(--cards-grid-font-heading);
+  font-size: 65px;
+  font-weight: 600;
+  line-height: 1;
+  margin: 6px 0;
+}
+
+.cards-grid .cards-grid-stats a:any-link {
+  color: var(--cards-grid-text-white) !important;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  border: none;
+  padding: 0;
+  background: none;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.cards-grid .cards-grid-stats a.button:any-link {
+  border: none !important;
+  background: transparent !important;
+  color: var(--cards-grid-text-white) !important;
+  padding: 0 !important;
+  font-size: 16px;
+  text-decoration: underline;
+  border-radius: 0;
+}
+
+.cards-grid .cards-grid-stats p.button-wrapper {
+  margin: 0;
+}
+
+/* ======================== */
+/* Image Overlay Cards      */
+/* ======================== */
+.cards-grid .cards-grid-image-card {
+  background-color: #333;
+}
+
+.cards-grid .cards-grid-image-card .cards-grid-card-body {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.3) 60%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 50%;
+  z-index: 1;
+}
+
+.cards-grid .cards-grid-image-card h2 {
+  color: var(--cards-grid-text-white);
+  font-family: var(--cards-grid-font-heading);
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+
+.cards-grid .cards-grid-image-card p {
+  color: var(--cards-grid-text-white);
+  font-family: var(--cards-grid-font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.cards-grid .cards-grid-image-card a:any-link {
+  color: var(--cards-grid-text-white);
+  font-size: 16px;
+}
+
+.cards-grid .cards-grid-image-card a.button:any-link {
+  background: transparent !important;
+  border: none !important;
+  color: var(--cards-grid-text-white) !important;
+  padding: 4px 24px 4px 0 !important;
+  position: relative;
+  font-size: 16px;
+  border-radius: 0;
+  font-weight: 400;
+  max-width: fit-content;
+}
+
+.cards-grid .cards-grid-image-card a.button:any-link::after {
+  content: "\203A";
+  position: absolute;
+  right: 6px;
+  font-size: 18px;
+}
+
+.cards-grid .cards-grid-image-card p.button-wrapper {
+  margin: 0;
+}
+
+/* Card 2: inclusion overlay */
+.cards-grid .cards-grid-card-2 .cards-grid-card-body {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.15) 50%, transparent 100%);
+  padding: 16px 20px;
+}
+
+/* Card 4: cell therapy caption card */
+.cards-grid .cards-grid-card-4 .cards-grid-card-body {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, transparent 80%);
+  padding: 16px 20px;
+}
+
+/* Card 5: overlay text on image + secondary link below */
+.cards-grid .cards-grid-card-5 .cards-grid-card-body {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.3) 70%, transparent 100%);
+  padding: 16px 14px;
+}
+
+.cards-grid .cards-grid-card-5 h2 {
+  font-size: 18px;
+  font-family: var(--cards-grid-font-body);
+  font-weight: 700;
+}
+
+/* Card 6: Sustainability - wide card with bold title */
+.cards-grid .cards-grid-card-6 .cards-grid-card-body {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.15) 50%, transparent 100%);
+  padding: 24px 30px;
+}
+
+.cards-grid .cards-grid-card-6 h2 {
+  font-size: 28px;
+}
+
+/* Card 7: Media Centre */
+.cards-grid .cards-grid-card-7 .cards-grid-card-body {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.2) 60%, transparent 100%);
+  padding: 16px 20px;
+}
+
+/* ======================== */
+/* Responsive (tablet)      */
+/* ======================== */
+@media (max-width: 1024px) {
+  .cards-grid {
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .cards-grid .cards-grid-card-1 { grid-column: 1 / 7; grid-row: 1; }
+  .cards-grid .cards-grid-card-2 { grid-column: 1 / 4; grid-row: 2; }
+  .cards-grid .cards-grid-card-3 { grid-column: 4 / 7; grid-row: 2; }
+  .cards-grid .cards-grid-card-4 { grid-column: 1 / 4; grid-row: 3; }
+  .cards-grid .cards-grid-card-5 { grid-column: 4 / 7; grid-row: 3; }
+  .cards-grid .cards-grid-card-6 { grid-column: 1 / 7; grid-row: 4; }
+  .cards-grid .cards-grid-card-7 { grid-column: 1 / 7; grid-row: 5; }
+}
+
+@media (max-width: 600px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cards-grid .cards-grid-card {
+    grid-column: 1 / -1 !important;
+    grid-row: auto !important;
+    min-height: 250px;
+  }
+
+  .cards-grid .cards-grid-quote {
+    grid-template-columns: 1fr;
+  }
+
+  .cards-grid .cards-grid-quote .cards-grid-card-image {
+    max-height: 300px;
+  }
+}

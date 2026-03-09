@@ -1,0 +1,142 @@
+/* Content Columns - Two-column layout: text + media */
+.content-columns {
+  --cc-text-color: #3c4242;
+  --cc-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --cc-heading-size: 23px;
+  --cc-heading-weight: 400;
+  --cc-heading-line-height: 30px;
+  --cc-body-size: 16px;
+  --cc-body-line-height: 20px;
+  --cc-btn-padding: 15px 45px 15px 15px;
+  --cc-btn-radius: 2px;
+  --cc-container-padding: 0 20px;
+
+  padding: var(--cc-container-padding);
+  font-family: var(--cc-font-family);
+  color: var(--cc-text-color);
+  font-size: var(--cc-body-size);
+  line-height: var(--cc-body-line-height);
+  box-sizing: border-box;
+}
+
+/* Break out of section max-width to match source full-width layout */
+.content-columns-wrapper {
+  max-width: 1280px;
+  padding: 0;
+  margin: 0 auto;
+}
+
+/* Row layout */
+.content-columns > div {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.content-columns > div > div {
+  order: 1;
+}
+
+.content-columns > div > .content-columns-img-col {
+  order: 0;
+}
+
+.content-columns img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Override global heading styles */
+.content-columns h2 {
+  font-family: var(--cc-font-family);
+  font-size: var(--cc-heading-size);
+  font-weight: var(--cc-heading-weight);
+  line-height: var(--cc-heading-line-height);
+  color: var(--cc-text-color);
+  font-style: normal;
+  margin: 40px 0 0;
+}
+
+/* Override global paragraph styles */
+.content-columns p {
+  margin: 0;
+}
+
+/* Override global link styles */
+.content-columns a:any-link {
+  color: var(--cc-text-color);
+  text-decoration: none;
+  font-family: var(--cc-font-family);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+/* CTA button override - source uses outlined box style, not rounded pill */
+.content-columns a.button:any-link {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--cc-btn-padding);
+  border: 1px solid var(--cc-text-color);
+  border-radius: var(--cc-btn-radius);
+  background-color: transparent;
+  color: var(--cc-text-color);
+  font-family: var(--cc-font-family);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  text-transform: none;
+  text-decoration: none;
+  white-space: nowrap;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.content-columns a.button:any-link:hover {
+  background-color: var(--cc-text-color);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Arrow after button text */
+.content-columns a.button:any-link::after {
+  content: "\203A";
+  margin-left: 12px;
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+/* Button wrapper spacing */
+.content-columns p.button-wrapper {
+  margin-top: 50px;
+  margin-bottom: 20px;
+}
+
+@media (width >= 900px) {
+  .content-columns > div {
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+  }
+
+  .content-columns > div > div {
+    flex: 1;
+    order: unset;
+  }
+
+  .content-columns > div > div:first-child {
+    flex: 1 1 50%;
+    padding-right: 40px;
+  }
+
+  .content-columns > div > .content-columns-img-col {
+    flex: 1 1 50%;
+  }
+
+  .content-columns > div > .content-columns-img-col {
+    order: unset;
+  }
+}
