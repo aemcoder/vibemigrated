@@ -1,3 +1,4 @@
+/* Cards block — default grid */
 .cards > ul {
   list-style: none;
   margin: 0;
@@ -24,4 +25,258 @@
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+}
+
+/* Cards block — featured/trending layout */
+.cards.featured {
+  --cards-text-color: #3c4242;
+  --cards-accent-color: #830051;
+  --cards-heading-size: 28px;
+  --cards-body-size: 23px;
+  --cards-category-size: 14px;
+  --cards-section-padding: 60px 0;
+  --cards-max-width: 1280px;
+  padding: var(--cards-section-padding);
+  color: var(--cards-text-color);
+}
+
+.cards.featured > ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: var(--cards-max-width);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  border: none;
+}
+
+.cards.featured > ul > li {
+  border: none;
+  background: none;
+}
+
+.cards.featured > ul > li img {
+  aspect-ratio: auto;
+}
+
+/* Feature card (first item) */
+.cards.featured > ul > li.cards-featured {
+  margin-bottom: 0;
+}
+
+.cards.featured > ul > li.cards-featured .cards-card-image {
+  line-height: 0;
+}
+
+.cards.featured > ul > li.cards-featured .cards-card-image img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 900 / 500;
+  object-fit: cover;
+}
+
+.cards.featured > ul > li.cards-featured .cards-card-body {
+  margin: 0;
+  padding: 0;
+}
+
+.cards.featured .cards-label {
+  font-size: var(--cards-heading-size);
+  font-weight: 400;
+  font-family: var(--heading-font-family, serif);
+  color: var(--cards-text-color);
+  letter-spacing: 1.05px;
+  margin: 0 0 15px;
+  line-height: 1.3;
+}
+
+.cards.featured .cards-label strong {
+  font-weight: 400;
+}
+
+.cards.featured > ul > li.cards-featured .cards-card-body .cards-heading {
+  font-size: var(--cards-heading-size);
+  font-weight: 400;
+  font-family: var(--heading-font-family, serif);
+  color: var(--cards-text-color);
+  line-height: 1.3;
+  margin: 0.8em 0 15px;
+}
+
+.cards.featured > ul > li.cards-featured .cards-card-body h2.cards-heading {
+  font-size: var(--cards-heading-size);
+  font-weight: 400;
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.cards.featured > ul > li.cards-featured .cards-card-body .cards-heading a {
+  color: var(--cards-text-color);
+  text-decoration: none;
+}
+
+.cards.featured > ul > li.cards-featured .cards-card-body .cards-heading a:hover {
+  text-decoration: underline;
+}
+
+.cards.featured .cards-category {
+  font-size: var(--cards-category-size);
+  color: var(--cards-accent-color);
+  text-decoration: none;
+  margin: 0.8em 0 0;
+}
+
+.cards.featured .cards-category a {
+  color: var(--cards-accent-color);
+  text-decoration: none;
+}
+
+.cards.featured .cards-category a:hover {
+  text-decoration: underline;
+}
+
+/* Trending cards (smaller cards in right column) */
+.cards.featured > ul > li.cards-trending {
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.cards.featured > ul > li.cards-trending .cards-card-image {
+  flex: 0 0 265px;
+  line-height: 0;
+}
+
+.cards.featured > ul > li.cards-trending .cards-card-image img {
+  width: 265px;
+  height: 150px;
+  object-fit: cover;
+}
+
+.cards.featured > ul > li.cards-trending .cards-card-body {
+  flex: 1;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.cards.featured > ul > li.cards-trending .cards-heading {
+  font-size: var(--cards-body-size);
+  font-weight: 400;
+  font-family: var(--heading-font-family, serif);
+  color: var(--cards-text-color);
+  line-height: 1.3;
+  margin: 0 0 10px;
+}
+
+.cards.featured > ul > li.cards-trending .cards-heading a {
+  color: var(--cards-text-color);
+  text-decoration: none;
+}
+
+.cards.featured > ul > li.cards-trending .cards-heading a:hover {
+  text-decoration: underline;
+}
+
+/* CTA card */
+.cards.featured > ul > li.cards-cta {
+  margin-top: 10px;
+}
+
+.cards.featured > ul > li.cards-cta .cards-card-body {
+  margin: 0;
+}
+
+.cards.featured .cards-cta-link {
+  display: inline-block;
+  background-color: var(--cards-accent-color);
+  color: #fff;
+  border: 1px solid var(--cards-text-color);
+  border-radius: 2px;
+  padding: 15px 45px 15px 15px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: left;
+  position: relative;
+  font-family: var(--body-font-family, serif);
+}
+
+.cards.featured .cards-cta-link::after {
+  content: "→";
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.cards.featured .cards-cta-link:hover {
+  text-decoration: underline;
+}
+
+/* Reset EDS button styles inside featured cards */
+.cards.featured .button-container {
+  display: inline;
+}
+
+.cards.featured a.button {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  padding: 0;
+  margin: 0;
+  text-decoration: none;
+  white-space: normal;
+  border-radius: 0;
+  display: inline;
+}
+
+/* Desktop: two-column layout */
+@media (width >= 900px) {
+  .cards.featured > ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+    gap: 0 26px;
+  }
+
+  .cards.featured > ul > li.cards-featured {
+    grid-column: 1;
+    grid-row: 1 / -1;
+  }
+
+  .cards.featured > ul > li.cards-trending,
+  .cards.featured > ul > li.cards-cta {
+    grid-column: 2;
+  }
+
+  /* Override section constraints for featured cards */
+  .section > .cards-wrapper {
+    max-width: 1280px;
+  }
+}
+
+/* Mobile adjustments */
+@media (width < 900px) {
+  .cards.featured > ul > li.cards-featured {
+    margin-bottom: 30px;
+  }
+
+  .cards.featured > ul > li.cards-trending .cards-card-image {
+    flex: 0 0 120px;
+  }
+
+  .cards.featured > ul > li.cards-trending .cards-card-image img {
+    width: 120px;
+    height: 68px;
+  }
+
+  .cards.featured .cards-heading {
+    font-size: 18px;
+  }
 }

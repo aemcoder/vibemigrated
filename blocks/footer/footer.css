@@ -1,20 +1,214 @@
+/* Footer block */
 footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
+  background-color: var(--dark-color, rgb(27, 27, 27));
+  color: #fff;
+  padding: 40px 0 10px;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+}
+
+footer .footer {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
 }
 
 footer .footer > div {
-  margin: auto;
-  max-width: 1200px;
-  padding: 40px 24px 24px;
+  padding: 0;
+  max-width: 1280px;
+  margin: 0 auto;
 }
 
-footer .footer p {
+/* Section resets */
+footer .footer .section {
+  margin: 0;
+  padding: 0;
+}
+
+/* ---- Top region (section 1) ---- */
+/* The 3-column row in first section: div > div > div has the 3 columns */
+footer .footer .section:first-child > div > div > div {
+  display: flex;
+  gap: 0;
+}
+
+footer .footer .section:first-child > div > div > div > div {
+  box-sizing: border-box;
+}
+
+/* Column 1: AZ Websites info (~23%) */
+footer .footer .section:first-child > div > div > div > div:nth-child(1) {
+  flex: 0 0 23%;
+  padding-right: 20px;
+}
+
+/* Column 2: Resources (~48%) */
+footer .footer .section:first-child > div > div > div > div:nth-child(2) {
+  flex: 0 0 48%;
+  padding-right: 20px;
+}
+
+/* Column 3: Quick links (~29%) */
+footer .footer .section:first-child > div > div > div > div:nth-child(3) {
+  flex: 0 0 29%;
+}
+
+/* Headings */
+footer .footer h3 {
+  color: #fff;
+  font-family: var(--heading-font-family, "lexia", serif);
+  font-size: 23px;
+  font-weight: 400;
+  margin: 0 0 15px;
+  line-height: 1.3;
+}
+
+footer .footer h3 a {
+  color: #fff;
+  text-decoration: none;
+}
+
+footer .footer h3 a:hover {
+  text-decoration: underline;
+}
+
+/* Description text in col1 */
+footer .footer .section:first-child > div > div > div > div:first-child p {
+  color: #fff;
+  font-size: 10px;
+  line-height: 13px;
+  margin: 8px 0;
+}
+
+/* Lists */
+footer .footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+footer .footer li {
+  margin: 10px 0;
+  font-size: 11px;
+  line-height: 20px;
+}
+
+footer .footer li a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 11px;
+}
+
+footer .footer li a:hover {
+  text-decoration: underline;
+}
+
+/* ---- Bottom region (section 2) ---- */
+footer .footer .section:last-child > div > div > div {
+  display: flex;
+  align-items: center;
+  padding-top: 30px;
+}
+
+footer .footer .section:last-child > div > div > div > div {
+  box-sizing: border-box;
+}
+
+/* Column 1: Logo (~23%) */
+footer .footer .section:last-child > div > div > div > div:nth-child(1) {
+  flex: 0 0 23%;
+}
+
+footer .footer .section:last-child img {
+  max-width: 100px;
+  height: auto;
+}
+
+/* Column 2: Utility links (~48%) */
+footer .footer .section:last-child > div > div > div > div:nth-child(2) {
+  flex: 0 0 48%;
+}
+
+footer .footer .section:last-child > div > div > div > div:nth-child(2) ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+footer .footer .section:last-child > div > div > div > div:nth-child(2) li {
+  margin: 0;
+  padding-right: 10px;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+footer .footer .section:last-child > div > div > div > div:nth-child(2) li a {
+  color: rgb(210, 210, 210);
+  font-size: 10px;
+}
+
+/* Column 3: Copyright (~29%) */
+footer .footer .section:last-child > div > div > div > div:nth-child(3) {
+  flex: 0 0 29%;
+  text-align: right;
+}
+
+footer .footer .section:last-child > div > div > div > div:nth-child(3) p {
+  color: #fff;
+  font-size: 10px;
   margin: 0;
 }
 
-@media (width >= 900px) {
-  footer .footer > div {
-    padding: 40px 32px 24px;
+/* Reset EDS button decoration in footer */
+footer .button-container {
+  display: inline;
+}
+
+footer a.button:any-link {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: inherit;
+  font-weight: inherit;
+  padding: 0;
+  margin: 0;
+  text-decoration: none;
+  white-space: normal;
+}
+
+footer a.button:hover {
+  background: none;
+  text-decoration: underline;
+}
+
+/* picture wrapper for logo */
+footer .footer picture {
+  display: inline-block;
+}
+
+/* Mobile responsive */
+@media (width < 900px) {
+  footer .footer .section:first-child > div > div > div {
+    flex-direction: column;
+  }
+
+  footer .footer .section:first-child > div > div > div > div {
+    flex: 1 1 100% !important;
+    padding-right: 0;
+    margin-bottom: 20px;
+  }
+
+  footer .footer .section:last-child > div > div > div {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  footer .footer .section:last-child > div > div > div > div {
+    flex: 1 1 100% !important;
+    margin-bottom: 10px;
+  }
+
+  footer .footer .section:last-child > div > div > div > div:nth-child(3) {
+    text-align: left;
   }
 }

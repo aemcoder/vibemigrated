@@ -1,37 +1,187 @@
-.hero-container .hero-wrapper {
-  max-width: unset;
-  padding: 0;
+/* Hero Block — AstraZeneca-style full-width banner */
+
+/* Break out of the section max-width constraint */
+.hero-wrapper {
+  max-width: unset !important;
+  padding: 0 !important;
+}
+
+.hero-container {
+  max-width: unset !important;
+  padding: 0 !important;
+}
+
+/* Remove section margin for hero */
+.section:has(.hero-wrapper) {
+  margin: 0 !important;
 }
 
 .hero {
+  --hero-height: 410px;
+  --hero-text-color: #fff;
+  --hero-overlay: linear-gradient(to right, rgba(27, 27, 27, 0.7), rgba(27, 27, 27, 0) 60%);
+  --hero-content-max-width: 1280px;
+  --hero-heading-size: 42px;
+  --hero-heading-weight: 300;
+  --hero-heading-line-height: 48px;
+  --hero-heading-letter-spacing: 1.1px;
+  --hero-strapline-size: 18px;
+  --hero-strapline-weight: 200;
+  --hero-strapline-line-height: 22px;
+  --hero-strapline-letter-spacing: 1.12px;
+  --hero-cta-size: 16px;
+  --hero-cta-weight: 700;
+  --hero-cta-letter-spacing: 1.4px;
+  --hero-font-family: Georgia, "Times New Roman", serif;
+
   position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
+  width: 100%;
+  height: var(--hero-height);
+  overflow: hidden;
+  color: var(--hero-text-color);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
-.hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
-}
-
-.hero picture {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  object-fit: cover;
-  box-sizing: border-box;
-}
-
-.hero img {
-  object-fit: cover;
+/* Single row — becomes the layout container */
+.hero > div {
+  position: relative;
   width: 100%;
   height: 100%;
 }
 
-@media (width >= 900px) {
+/* First cell: background image */
+.hero > div > div:first-child {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.hero > div > div:first-child picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero > div > div:first-child picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* Second cell: text overlay content */
+.hero > div > div:last-child {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  max-width: var(--hero-content-max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+/* Gradient overlay — applied via pseudo-element on the row */
+.hero > div::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--hero-overlay);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Heading */
+.hero h1 {
+  font-family: var(--hero-font-family);
+  font-size: var(--hero-heading-size);
+  font-weight: var(--hero-heading-weight);
+  line-height: var(--hero-heading-line-height);
+  letter-spacing: var(--hero-heading-letter-spacing);
+  margin: 0 0 10px;
+  padding: 0;
+  color: var(--hero-text-color);
+}
+
+/* Strapline / subtitle paragraph */
+.hero p {
+  font-family: var(--hero-font-family);
+  font-size: var(--hero-strapline-size);
+  font-weight: var(--hero-strapline-weight);
+  line-height: var(--hero-strapline-line-height);
+  letter-spacing: var(--hero-strapline-letter-spacing);
+  margin: 14px 0 20px;
+  color: var(--hero-text-color);
+}
+
+/* CTA container — reset EDS button-container */
+.hero p.button-container {
+  display: block;
+  margin: 0;
+}
+
+/* CTA link — override EDS button styles with high specificity */
+.hero a.button:any-link {
+  display: inline-block;
+  background: none;
+  background-color: transparent;
+  color: var(--hero-text-color);
+  font-family: var(--hero-font-family);
+  font-size: var(--hero-cta-size);
+  font-weight: var(--hero-cta-weight);
+  letter-spacing: var(--hero-cta-letter-spacing);
+  line-height: 20px;
+  padding: 15px 45px 15px 15px;
+  border: 1px solid #fff;
+  border-radius: 2px;
+  text-decoration: none;
+  text-align: left;
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  white-space: normal;
+  max-width: none;
+  margin: 0;
+  text-overflow: unset;
+  overflow: visible;
+}
+
+.hero a.button:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  text-decoration: none;
+}
+
+/* Arrow icon after CTA */
+.hero a.button::after {
+  content: "\203A";
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  font-weight: 300;
+}
+
+/* Mobile responsive */
+@media (max-width: 899px) {
   .hero {
-    padding: 40px 32px;
+    --hero-height: 300px;
+    --hero-heading-size: 28px;
+    --hero-heading-line-height: 34px;
+    --hero-strapline-size: 15px;
+    --hero-cta-size: 14px;
+  }
+
+  .hero > div > div:last-child {
+    padding: 0 16px;
   }
 }

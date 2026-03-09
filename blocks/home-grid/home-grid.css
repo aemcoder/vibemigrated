@@ -1,0 +1,338 @@
+/* home-grid block — Homepage grid layout */
+.home-grid {
+  --grid-gap: 30px;
+  --grid-max-width: 1280px;
+  --grid-padding: 30px 20px 0;
+  --card-text-color: #3c4242;
+  --card-navy: #003865;
+  --card-white: #ffffff;
+  --card-overlay-bg: rgba(255, 255, 255, 0.95);
+  --cta-font-weight: 700;
+  --stat-number-size: 90px;
+  --stat-title-size: 30px;
+
+  max-width: var(--grid-max-width);
+  margin: 0 auto;
+  padding: var(--grid-padding);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--grid-gap);
+}
+
+/* ── Individual card base ── */
+.home-grid .card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0;
+  flex: 0 1 100%;
+  min-height: 200px;
+}
+
+.home-grid .card a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ── Row heights ── */
+.home-grid .card-row1 { min-height: 450px; }
+.home-grid .card-row2 { min-height: 301px; }
+.home-grid .card-row3 { min-height: 263px; }
+
+/* ── Card type: quote (c0) ── */
+.home-grid .card-quote {
+  display: flex;
+  align-items: stretch;
+}
+
+.home-grid .card-quote .card-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.home-grid .card-quote .card-image picture,
+.home-grid .card-quote .card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.home-grid .card-quote .card-content {
+  position: relative;
+  z-index: 1;
+  background: var(--card-overlay-bg);
+  color: var(--card-text-color);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 55%;
+  margin-left: auto;
+}
+
+.home-grid .card-quote blockquote {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0 0 25px;
+  padding: 0;
+  border: none;
+  color: var(--card-text-color);
+  font-style: normal;
+}
+
+.home-grid .card-quote .quote-cite {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  font-style: normal;
+  color: var(--card-text-color);
+  margin-bottom: 15px;
+  display: block;
+}
+
+.home-grid .card-quote .card-cta {
+  font-weight: var(--cta-font-weight);
+  font-size: 16px;
+  color: var(--card-text-color);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  position: relative;
+  border: 2px solid var(--card-text-color);
+  margin-top: auto;
+}
+
+.home-grid .card-quote .card-cta::after {
+  content: "→";
+  font-size: 16px;
+}
+
+/* ── Card type: image-link (c1, c3, c4, c6) ── */
+.home-grid .card-image-link,
+.home-grid .card-image-link-titled {
+  display: flex;
+  align-items: flex-end;
+}
+
+.home-grid .card-image-link .card-bg,
+.home-grid .card-image-link-titled .card-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.home-grid .card-image-link .card-bg picture,
+.home-grid .card-image-link .card-bg img,
+.home-grid .card-image-link-titled .card-bg picture,
+.home-grid .card-image-link-titled .card-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.home-grid .card-image-link .card-overlay,
+.home-grid .card-image-link-titled .card-overlay {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 40px 20px 20px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.35) 50%, transparent 100%);
+}
+
+.home-grid .card-image-link .card-cta,
+.home-grid .card-image-link-titled .card-cta {
+  color: var(--card-white);
+  font-weight: var(--cta-font-weight);
+  font-size: 14px;
+  text-decoration: none;
+  display: inline-block;
+  border-bottom: 2px solid var(--card-white);
+  padding-bottom: 3px;
+  line-height: 1.4;
+}
+
+.home-grid .card-image-link-titled .card-title {
+  color: var(--card-white);
+  font-size: 16px;
+  font-weight: 400;
+  margin: 0 0 10px;
+  line-height: 1.4;
+}
+
+/* ── Card type: stats (c2) ── */
+.home-grid .card-stats {
+  background: var(--card-navy);
+  color: var(--card-white);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.home-grid .card-stats .stat-label {
+  font-size: var(--stat-title-size);
+  font-weight: 300;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.home-grid .card-stats .stat-number {
+  font-size: var(--stat-number-size);
+  font-weight: 400;
+  margin: 15px 0 0;
+  line-height: 1;
+}
+
+.home-grid .card-stats .stat-desc {
+  font-size: var(--stat-title-size);
+  font-weight: 300;
+  margin: 15px 0 0;
+  line-height: 1.2;
+}
+
+.home-grid .card-stats .card-cta {
+  color: var(--card-white);
+  font-weight: var(--cta-font-weight);
+  font-size: 14px;
+  text-decoration: none;
+  margin-top: auto;
+  display: inline-block;
+  padding: 3px 45px 3px 0;
+  position: relative;
+  border-bottom: 2px solid var(--card-white);
+  align-self: flex-start;
+}
+
+.home-grid .card-stats .card-cta::after {
+  content: "→";
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+}
+
+/* ── Card type: image-panel (c5) ── */
+.home-grid .card-image-panel {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.home-grid .card-image-panel .card-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.home-grid .card-image-panel .card-bg picture,
+.home-grid .card-image-panel .card-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.home-grid .card-image-panel .card-overlay {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 30px 40px;
+  text-decoration: none;
+}
+
+.home-grid .card-image-panel h2 {
+  color: var(--card-white);
+  font-size: 28px;
+  font-weight: 400;
+  margin: 0;
+  border-bottom: 3px solid var(--card-white);
+  padding-bottom: 10px;
+  display: inline-block;
+}
+
+/* ── Card type: divider ── */
+.home-grid .card-divider {
+  width: 100%;
+  height: 2px;
+  background: #e0e0e0;
+  flex-basis: 100% !important;
+  min-height: auto !important;
+}
+
+/* ── EDS button reset within this block ── */
+.home-grid .button-container {
+  display: inline;
+}
+
+.home-grid a.button {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  padding: 0;
+  margin: 0;
+  text-decoration: none;
+}
+
+/* ── Desktop layout ── */
+@media (width >= 900px) {
+  .home-grid .card-wide {
+    flex: 0 1 calc(65.96% - var(--grid-gap) / 2);
+  }
+
+  .home-grid .card-narrow {
+    flex: 0 1 calc(31.91% - var(--grid-gap) / 2);
+  }
+
+  .home-grid .card-medium {
+    flex: 0 1 calc(48.94% - var(--grid-gap));
+  }
+
+  .home-grid .card-small {
+    flex: 0 1 calc(23.40% - var(--grid-gap) / 2);
+  }
+
+  .home-grid .card-divider {
+    flex: 0 1 100%;
+    margin: 0 10px;
+  }
+}
+
+/* ── Mobile layout ── */
+@media (width < 900px) {
+  .home-grid {
+    padding: 20px 15px;
+    gap: 15px;
+  }
+
+  .home-grid .card {
+    min-height: 250px;
+  }
+
+  .home-grid .card-divider {
+    min-height: auto;
+  }
+
+  .home-grid .card-quote .card-content {
+    width: 100%;
+  }
+
+  .home-grid .card-stats .stat-number {
+    font-size: 60px;
+  }
+
+  .home-grid .card-stats .stat-label,
+  .home-grid .card-stats .stat-desc {
+    font-size: 22px;
+  }
+}
