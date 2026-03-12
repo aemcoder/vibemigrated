@@ -1,0 +1,85 @@
+/* Announcement Banner Block */
+.announcement-banner {
+  --banner-text-color: #07182d;
+  --banner-link-color: #0a60ff;
+  --banner-border-color: #dde1e6;
+  --banner-font-size: 14px;
+  --banner-font-weight: 500;
+  --banner-line-height: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 16px 24px;
+  border-top: 1px solid var(--banner-border-color);
+  border-bottom: 1px solid var(--banner-border-color);
+  box-sizing: border-box;
+  background-color: transparent;
+  text-align: center;
+  color: var(--banner-text-color);
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 24px;
+}
+
+/* Row wrapper */
+.announcement-banner > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Column wrapper */
+.announcement-banner > div > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* Override global h2 styles */
+.announcement-banner h2 {
+  font-family: var(--body-font-family, 'CiscoSans', sans-serif);
+  font-size: var(--banner-font-size);
+  font-weight: var(--banner-font-weight);
+  line-height: var(--banner-line-height);
+  color: var(--banner-text-color);
+  margin: 0;
+  margin-right: 16px;
+  font-style: normal;
+}
+
+/* CTA link styling */
+.announcement-banner a.announcement-banner-cta {
+  color: var(--banner-link-color);
+  font-size: var(--banner-font-size);
+  font-weight: var(--banner-font-weight);
+  line-height: var(--banner-line-height);
+  text-decoration: none;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.announcement-banner a.announcement-banner-cta:hover {
+  text-decoration: underline;
+}
+
+/* Chevron arrow */
+.announcement-banner .announcement-banner-chevron {
+  font-size: 18px;
+  line-height: 1;
+  margin-left: 2px;
+}
+
+/* Remove default section/wrapper margins that EDS adds */
+.announcement-banner p {
+  margin: 0;
+}

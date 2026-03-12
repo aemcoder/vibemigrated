@@ -1,0 +1,161 @@
+/* Hero Banner Block */
+.hero-banner {
+  --hero-text-color: #07182d;
+  --hero-cta-bg: #07182d;
+  --hero-cta-text: #fff;
+  --hero-heading-size: 48px;
+  --hero-heading-weight: 300;
+  --hero-heading-line-height: 60px;
+  --hero-body-size: 16px;
+  --hero-body-weight: 300;
+  --hero-body-line-height: 24px;
+  --hero-cta-radius: 48px;
+  --hero-cta-padding: 10px 20px;
+
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  color: var(--hero-text-color);
+  font-weight: var(--hero-body-weight);
+  font-size: var(--hero-body-size);
+  line-height: var(--hero-body-line-height);
+}
+
+/* Row container */
+.hero-banner > div {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+/* Image column — full bleed background */
+.hero-banner .hero-banner-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-banner .hero-banner-image p {
+  margin: 0;
+  height: 100%;
+}
+
+.hero-banner .hero-banner-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-banner .hero-banner-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Content column — overlays image on the left */
+.hero-banner .hero-banner-content {
+  position: relative;
+  z-index: 1;
+  max-width: 50%;
+  padding: 120px 40px 120px 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 500px;
+}
+
+/* Heading overrides (global h1 uses font-weight 600, source uses 300) */
+.hero-banner h1 {
+  font-size: var(--hero-heading-size);
+  font-weight: var(--hero-heading-weight);
+  line-height: var(--hero-heading-line-height);
+  color: var(--hero-text-color);
+  margin: 0 0 12px;
+  font-style: normal;
+  font-family: var(--body-font-family, sans-serif);
+}
+
+/* Paragraph overrides (global p has margins, source has none) */
+.hero-banner p {
+  font-size: var(--hero-body-size);
+  font-weight: var(--hero-body-weight);
+  line-height: var(--hero-body-line-height);
+  color: var(--hero-text-color);
+  margin: 0 0 12px;
+}
+
+/* CTA container */
+.hero-banner .hero-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+/* Override global link styles inside actions */
+.hero-banner .hero-banner-actions a {
+  text-decoration: none;
+}
+
+/* Primary CTA — dark pill button */
+.hero-banner .hero-banner-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--hero-cta-bg);
+  color: var(--hero-cta-text);
+  padding: var(--hero-cta-padding);
+  border-radius: var(--hero-cta-radius);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+
+.hero-banner .hero-banner-cta-primary:hover {
+  opacity: 0.85;
+}
+
+/* Secondary CTA — text link with chevron */
+.hero-banner .hero-banner-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  color: var(--hero-text-color);
+  background: none;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.hero-banner .hero-banner-cta-secondary::after {
+  content: '\203A';
+  margin-left: 6px;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.hero-banner .hero-banner-cta-secondary:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-banner .hero-banner-content {
+    max-width: 100%;
+    padding: 40px 24px;
+  }
+
+  .hero-banner h1 {
+    font-size: 32px;
+    line-height: 40px;
+  }
+}

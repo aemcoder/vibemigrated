@@ -1,0 +1,121 @@
+/* Footer Copyright Block */
+.footer-copyright {
+  --fc-bg: #f2f5f7;
+  --fc-text: #071829;
+  --fc-link: #536070;
+  --fc-link-hover: #3b63fb;
+  --fc-font-size: 14px;
+  --fc-line-height: 1.15;
+  --fc-padding: 20px 60px 130px 60px;
+  --fc-separator-color: #c6ced6;
+
+  background-color: var(--fc-bg);
+  color: var(--fc-text);
+  font-family: var(--body-font-family, 'CiscoSans', 'CiscoSansTT', -apple-system, BlinkMacSystemFont, sans-serif);
+  font-size: var(--fc-font-size);
+  line-height: var(--fc-line-height);
+  padding: var(--fc-padding);
+  box-sizing: border-box;
+}
+
+/* Override EDS section margins and max-width */
+main .section > .footer-copyright-wrapper {
+  max-width: 100%;
+  padding: 0;
+}
+
+main > .section:has(.footer-copyright) {
+  margin: 0;
+  padding: 0;
+}
+
+main > .section:has(.footer-copyright) > div {
+  max-width: 100%;
+  padding: 0;
+}
+
+/* Links row */
+.footer-copyright .footer-copyright-links {
+  border-top: 1px solid var(--fc-separator-color);
+  padding-top: 16px;
+}
+
+/* Link list - inline with separators */
+.footer-copyright .footer-copyright-link-list {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  align-items: center;
+}
+
+.footer-copyright .footer-copyright-link-list li {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  line-height: var(--fc-line-height);
+}
+
+.footer-copyright .footer-copyright-link-list li::after {
+  content: '';
+  display: inline-block;
+  width: 1px;
+  height: 12px;
+  background-color: var(--fc-link);
+  margin: 0 12px;
+  flex-shrink: 0;
+}
+
+.footer-copyright .footer-copyright-link-list li:last-child::after {
+  display: none;
+}
+
+/* Link styles - override globals */
+.footer-copyright a:any-link {
+  color: var(--fc-link);
+  text-decoration: none;
+  font-size: var(--fc-font-size);
+  font-weight: 400;
+}
+
+.footer-copyright a:hover {
+  color: var(--fc-link-hover);
+  text-decoration: none;
+}
+
+/* Copyright notice row */
+.footer-copyright .footer-copyright-notice {
+  margin-top: 12px;
+  padding: 0;
+  color: var(--fc-text);
+  font-size: var(--fc-font-size);
+}
+
+.footer-copyright .footer-copyright-notice p {
+  margin: 0;
+  padding: 0;
+}
+
+/* Override global heading styles if any headings sneak in */
+.footer-copyright h1,
+.footer-copyright h2,
+.footer-copyright h3,
+.footer-copyright h4,
+.footer-copyright h5,
+.footer-copyright h6 {
+  font-weight: 300;
+  font-style: normal;
+  font-family: var(--body-font-family, sans-serif);
+  margin: 0;
+}
+
+/* Override global paragraph/list spacing */
+.footer-copyright p,
+.footer-copyright ul,
+.footer-copyright ol {
+  margin-top: 0;
+  margin-bottom: 0;
+}

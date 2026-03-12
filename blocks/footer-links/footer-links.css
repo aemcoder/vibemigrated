@@ -1,0 +1,43 @@
+/* Footer Links Separator Block
+ * Source: Cisco footer primary separator
+ * A simple horizontal rule used as a visual divider
+ */
+
+.footer-links {
+  --separator-color: #ddd;
+  --separator-height: 1px;
+  --separator-max-width: 1120px;
+  --separator-vertical-spacing: 0;
+
+  display: block;
+  width: 100%;
+  max-width: var(--separator-max-width);
+  margin: 0 auto;
+  padding: var(--separator-vertical-spacing) 0;
+  box-sizing: border-box;
+  background-color: transparent;
+  font-size: 16px;
+  line-height: 16px;
+  color: rgb(7, 24, 45);
+}
+
+.footer-links div {
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links hr,
+.footer-links .footer-links-separator {
+  border: none;
+  border-top: var(--separator-height) solid var(--separator-color);
+  margin: 0;
+  padding: 0;
+  height: 0;
+  width: 100%;
+}
+
+/* Override any global hr styling */
+.footer-links hr {
+  background-color: transparent;
+  box-shadow: none;
+}
