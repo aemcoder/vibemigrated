@@ -1,0 +1,107 @@
+/* Company Info Block - Dell Footer Navigation */
+.company-info {
+  --ci-bg: #1a1a1a;
+  --ci-text: #ffffff;
+  --ci-link: #e0e0e0;
+  --ci-link-hover: #ffffff;
+  --ci-heading-size: 16px;
+  --ci-heading-weight: 600;
+  --ci-link-size: 13px;
+  --ci-padding: 40px 24px;
+  --ci-gap: 32px;
+  --ci-heading-margin: 0 0 16px 0;
+  --ci-item-margin: 0 0 8px 0;
+  --ci-max-width: 1200px;
+
+  background-color: var(--ci-bg);
+  color: var(--ci-text);
+  padding: var(--ci-padding);
+  width: 100%;
+  font-family: Roboto, Arial, Helvetica, sans-serif;
+}
+
+/* Override global section margin for full-width dark background */
+main > .section > div:has(.company-info) {
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+main > .section:has(.company-info) {
+  margin: 0;
+  padding: 0;
+}
+
+.company-info-wrapper,
+.company-info.block {
+  width: 100%;
+}
+
+.company-info .company-info-columns {
+  display: flex;
+  gap: var(--ci-gap);
+  max-width: var(--ci-max-width);
+  margin: 0 auto;
+  justify-content: space-between;
+}
+
+.company-info .company-info-column {
+  flex: 1;
+}
+
+/* Override global heading styles */
+.company-info h3,
+.company-info .company-info-heading {
+  font-size: var(--ci-heading-size);
+  font-weight: var(--ci-heading-weight);
+  font-family: Roboto, Arial, Helvetica, sans-serif;
+  font-style: normal;
+  color: var(--ci-text);
+  margin: var(--ci-heading-margin);
+  line-height: 1.25;
+}
+
+/* Override global list styles */
+.company-info ul,
+.company-info .company-info-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.company-info li {
+  margin: var(--ci-item-margin);
+  padding: 0;
+}
+
+/* Override global link styles */
+.company-info a:any-link {
+  color: var(--ci-link);
+  font-size: var(--ci-link-size);
+  line-height: 1.6;
+  text-decoration: none;
+  font-family: Roboto, Arial, Helvetica, sans-serif;
+}
+
+.company-info a:hover {
+  color: var(--ci-link-hover);
+  text-decoration: underline;
+}
+
+/* Responsive: stack columns on smaller screens */
+@media (max-width: 899px) {
+  .company-info .company-info-columns {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .company-info {
+    padding: 32px 16px;
+  }
+}
+
+@media (min-width: 900px) {
+  .company-info {
+    padding: 40px 32px;
+  }
+}

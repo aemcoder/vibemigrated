@@ -1,0 +1,134 @@
+/* Powering Innovation Card Block
+ * Migrated from: https://www.dell.com/en-us/lp/dell-financing-details
+ * Dark navy background, 3-column card layout with top images
+ */
+
+/* Section container - navy blue background */
+.section.powering-innovation-card-container {
+  background-color: rgb(0, 42, 88);
+  color: #fff;
+  padding: 50px 0 60px;
+  margin: 0;
+}
+
+.section.powering-innovation-card-container > div {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 30px;
+}
+
+/* Section title - override global heading styles */
+.section.powering-innovation-card-container .default-content-wrapper h2 {
+  font-family: var(--body-font-family, Roboto, sans-serif);
+  font-size: 40px;
+  font-weight: 300;
+  line-height: 48px;
+  color: #fff;
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+/* Section subtitle */
+.section.powering-innovation-card-container .default-content-wrapper p {
+  font-family: var(--body-font-family, Roboto, sans-serif);
+  font-size: 16px;
+  font-weight: 400;
+  color: #fff;
+  text-align: center;
+  margin-bottom: 36px;
+  margin-top: 0;
+}
+
+/* Card grid container */
+.powering-innovation-card .powering-innovation-card-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0;
+}
+
+/* Individual card */
+.powering-innovation-card .powering-innovation-card-item {
+  flex: 1 1 0;
+  min-width: 280px;
+  max-width: 460px;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* Card image container */
+.powering-innovation-card .powering-innovation-card-image {
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.powering-innovation-card .powering-innovation-card-image picture {
+  display: block;
+  width: 100%;
+  line-height: 0;
+}
+
+.powering-innovation-card .powering-innovation-card-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 850 / 480;
+}
+
+/* Card content area */
+.powering-innovation-card .powering-innovation-card-content {
+  padding: 0;
+  margin-top: 0;
+}
+
+/* Card heading - override global h3 styles */
+.powering-innovation-card .powering-innovation-card-content h3 {
+  font-family: var(--body-font-family, Roboto, sans-serif);
+  font-size: 32px;
+  font-weight: 300;
+  line-height: 40px;
+  color: #fff;
+  margin-top: 16px;
+  margin-bottom: 0;
+  font-style: normal;
+}
+
+/* Card body text */
+.powering-innovation-card .powering-innovation-card-content p {
+  font-family: var(--body-font-family, Roboto, sans-serif);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: #fff;
+  margin-top: 8px;
+  margin-bottom: 0;
+  text-align: left;
+}
+
+/* Card links - override global link styles */
+.powering-innovation-card .powering-innovation-card-content a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.powering-innovation-card .powering-innovation-card-content a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* Responsive: stack on small screens */
+@media (max-width: 899px) {
+  .powering-innovation-card .powering-innovation-card-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .powering-innovation-card .powering-innovation-card-item {
+    max-width: 100%;
+    margin-bottom: 32px;
+  }
+}

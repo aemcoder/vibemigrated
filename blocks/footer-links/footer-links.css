@@ -1,0 +1,105 @@
+/* Footer Links Section - Dell-style footer navigation */
+.footer-links {
+  --footer-bg: #f8f8f8;
+  --footer-text: #636363;
+  --footer-heading-weight: 700;
+  --footer-font-size: 14px;
+  --footer-line-height: 20px;
+  --footer-item-spacing: 16px;
+  --footer-section-padding: 44px 40px;
+  --footer-column-width: 25%;
+  --footer-font-family: Roboto, Arial, Helvetica, sans-serif;
+
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  font-family: var(--footer-font-family);
+  font-size: var(--footer-font-size);
+  line-height: var(--footer-line-height);
+  padding: var(--footer-section-padding);
+}
+
+/* Row layout */
+.footer-links .footer-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  padding-bottom: 44px;
+}
+
+.footer-links .footer-links-row:last-child {
+  padding-bottom: 0;
+}
+
+/* Column layout */
+.footer-links .footer-links-column {
+  box-sizing: border-box;
+  width: var(--footer-column-width);
+  padding-right: 5px;
+}
+
+/* Headings - override global styles */
+.footer-links p {
+  font-family: var(--footer-font-family);
+  font-size: var(--footer-font-size);
+  font-weight: var(--footer-heading-weight);
+  color: var(--footer-text);
+  line-height: var(--footer-line-height);
+  margin: 0 0 2px;
+  padding: 0;
+}
+
+.footer-links p strong {
+  font-weight: var(--footer-heading-weight);
+}
+
+/* Site map column - first column in first row has no heading, just a link */
+.footer-links .footer-links-row:first-child .footer-links-column:first-child p {
+  font-weight: 400;
+  padding-top: 30px;
+}
+
+/* Lists */
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  padding: 0 0 var(--footer-item-spacing);
+  margin: 0;
+  line-height: var(--footer-line-height);
+}
+
+/* Links - override global styles */
+.footer-links a,
+.footer-links a:any-link {
+  color: var(--footer-text);
+  text-decoration: none;
+  font-family: var(--footer-font-family);
+  font-size: var(--footer-font-size);
+  font-weight: 400;
+  line-height: var(--footer-line-height);
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+  color: var(--footer-text);
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 899px) {
+  .footer-links {
+    padding: 24px 16px;
+  }
+
+  .footer-links .footer-links-row {
+    flex-direction: column;
+    padding-bottom: 0;
+  }
+
+  .footer-links .footer-links-column {
+    width: 100%;
+    padding-right: 0;
+    margin-bottom: 24px;
+  }
+}

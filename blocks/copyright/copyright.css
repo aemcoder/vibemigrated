@@ -1,0 +1,86 @@
+/* Copyright Block - Dell footer legal links + copyright */
+.copyright {
+  --copyright-bg: #1a1a1a;
+  --copyright-text: #ffffff;
+  --copyright-muted: #aaaaaa;
+  --copyright-border: #505050;
+  --copyright-font-family: 'Roboto', sans-serif;
+  --copyright-link-size: 14px;
+  --copyright-text-size: 12px;
+  --copyright-padding: 24px;
+  --copyright-gap: 24px;
+
+  background-color: var(--copyright-bg);
+  color: var(--copyright-text);
+  padding: var(--copyright-padding);
+  font-family: var(--copyright-font-family);
+  font-size: var(--copyright-link-size);
+  line-height: 1.5;
+}
+
+/* Override global section/main styles */
+.copyright-container,
+.copyright-wrapper {
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+/* Links row */
+.copyright .copyright-links {
+  padding: 0;
+  margin: 0;
+}
+
+.copyright .copyright-links > div {
+  padding: 0;
+  margin: 0;
+}
+
+.copyright .copyright-links-list {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: var(--copyright-gap);
+}
+
+.copyright .copyright-links-list li {
+  margin: 0;
+  padding: 0;
+}
+
+/* Override global link styles */
+.copyright .copyright-links-list a:any-link {
+  color: var(--copyright-text);
+  text-decoration: none;
+  font-size: var(--copyright-link-size);
+  font-weight: 400;
+  font-family: var(--copyright-font-family);
+}
+
+.copyright .copyright-links-list a:hover {
+  text-decoration: underline;
+  color: #c8c8c8;
+}
+
+/* Copyright text row */
+.copyright .copyright-text {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--copyright-border);
+}
+
+.copyright .copyright-text > div {
+  padding: 0;
+  margin: 0;
+}
+
+.copyright .copyright-text p {
+  margin: 0;
+  padding: 0;
+  font-size: var(--copyright-text-size);
+  color: var(--copyright-muted);
+  font-family: var(--copyright-font-family);
+}

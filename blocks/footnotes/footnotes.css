@@ -1,0 +1,103 @@
+/* Footnotes Block
+ * Legal footnotes and disclaimer text section
+ * Adapted from Dell financing details footnotes pattern
+ */
+
+.footnotes {
+  --footnotes-bg: transparent;
+  --footnotes-text-color: var(--text-color, #131313);
+  --footnotes-font-size: 14px;
+  --footnotes-legal-font-size: 12px;
+  --footnotes-heading-size: 24px;
+  --footnotes-line-height: 1.5;
+  --footnotes-spacing: 8px;
+  --footnotes-padding: 32px 0;
+  --footnotes-max-width: 1200px;
+
+  background: var(--footnotes-bg);
+  color: var(--footnotes-text-color);
+  font-size: var(--footnotes-font-size);
+  line-height: var(--footnotes-line-height);
+  padding: var(--footnotes-padding);
+  max-width: var(--footnotes-max-width);
+  margin: 0 auto;
+}
+
+/* Override global heading styles */
+.footnotes h3,
+.footnotes .footnotes-heading {
+  font-family: var(--body-font-family, "Roboto", "Arial", sans-serif);
+  font-size: var(--footnotes-heading-size);
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.25;
+  margin-top: 0;
+  margin-bottom: 16px;
+  color: var(--footnotes-text-color);
+}
+
+/* Footnote items */
+.footnotes .footnotes-item {
+  font-size: var(--footnotes-font-size);
+  line-height: var(--footnotes-line-height);
+  margin-top: var(--footnotes-spacing);
+  margin-bottom: 0;
+  color: var(--footnotes-text-color);
+}
+
+/* Superscript footnote numbers */
+.footnotes .footnotes-number {
+  font-size: 0.75em;
+  vertical-align: super;
+  line-height: 0;
+  margin-right: 2px;
+  font-weight: 600;
+}
+
+/* Legal disclaimer text */
+.footnotes .footnotes-legal {
+  font-size: var(--footnotes-legal-font-size);
+  line-height: var(--footnotes-line-height);
+  margin-top: 16px;
+  margin-bottom: 0;
+  color: var(--dark-color, #505050);
+}
+
+.footnotes .footnotes-legal small {
+  font-size: inherit;
+}
+
+/* Override global paragraph margins for tighter spacing */
+.footnotes p {
+  margin-top: var(--footnotes-spacing);
+  margin-bottom: 0;
+}
+
+/* Links within footnotes */
+.footnotes a:any-link {
+  color: var(--link-color, #3b63fb);
+  text-decoration: underline;
+}
+
+.footnotes a:hover {
+  color: var(--link-hover-color, #1d3ecf);
+}
+
+/* Row/cell reset */
+.footnotes > div {
+  padding: 0;
+}
+
+.footnotes > div > div {
+  padding: 0;
+}
+
+/* Responsive adjustments */
+@media (width < 900px) {
+  .footnotes {
+    --footnotes-heading-size: 20px;
+    --footnotes-font-size: 13px;
+    --footnotes-legal-font-size: 11px;
+    --footnotes-padding: 24px 16px;
+  }
+}

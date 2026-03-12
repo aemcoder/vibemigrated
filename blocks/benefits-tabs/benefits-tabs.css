@@ -1,0 +1,193 @@
+/* Benefits Tabs — Dell JetBlack Theme */
+.benefits-tabs-wrapper {
+  background-color: #000;
+  margin: 0;
+  padding: 0;
+}
+
+.benefits-tabs-wrapper .benefits-tabs-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.benefits-tabs {
+  --bt-bg: #000;
+  --bt-text: #fff;
+  --bt-tab-bg: transparent;
+  --bt-tab-active-bg: #000;
+  --bt-tab-border: #555;
+  --bt-tab-active-border: #0672cb;
+  --bt-panel-bg: #000;
+  --bt-link-color: #0672cb;
+  --bt-link-hover: #0563b0;
+  --bt-heading-size: 24px;
+  --bt-body-size: 16px;
+  --bt-tab-font-size: 16px;
+
+  background-color: var(--bt-bg);
+  color: var(--bt-text);
+  font-family: var(--body-font-family);
+  padding: 48px 32px;
+}
+
+/* Tab list - horizontal scrollable row */
+.benefits-tabs .benefits-tabs-list {
+  display: flex;
+  gap: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--bt-tab-border);
+  margin-bottom: 0;
+  scrollbar-width: none;
+}
+
+.benefits-tabs .benefits-tabs-list::-webkit-scrollbar {
+  display: none;
+}
+
+/* Individual tab buttons */
+.benefits-tabs .benefits-tabs-list button {
+  flex: 0 0 auto;
+  margin: 0;
+  border: none;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding: 14px 24px;
+  background-color: var(--bt-tab-bg);
+  color: #9e9e9e;
+  font-family: var(--body-font-family);
+  font-size: var(--bt-tab-font-size);
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: center;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+  white-space: nowrap;
+}
+
+.benefits-tabs .benefits-tabs-list button p {
+  margin: 0;
+}
+
+.benefits-tabs .benefits-tabs-list button:hover {
+  color: #fff;
+  border-bottom-color: var(--bt-tab-active-border);
+}
+
+.benefits-tabs .benefits-tabs-list button[aria-selected='true'] {
+  color: #fff;
+  font-weight: 700;
+  border-bottom-color: var(--bt-tab-active-border);
+  background-color: var(--bt-tab-active-bg);
+}
+
+/* Tab panels */
+.benefits-tabs .benefits-tabs-panel {
+  padding: 32px 0;
+  background-color: var(--bt-panel-bg);
+  border: none;
+}
+
+.benefits-tabs .benefits-tabs-panel[aria-hidden='true'] {
+  display: none;
+}
+
+/* Panel content - headings */
+.benefits-tabs .benefits-tabs-panel h2,
+.benefits-tabs .benefits-tabs-panel h3,
+.benefits-tabs .benefits-tabs-panel h4 {
+  font-family: var(--body-font-family);
+  font-style: normal;
+  font-weight: 700;
+  font-size: var(--bt-heading-size);
+  line-height: 1.3;
+  color: var(--bt-text);
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+/* Panel content - paragraphs */
+.benefits-tabs .benefits-tabs-panel p {
+  font-size: var(--bt-body-size);
+  line-height: 1.6;
+  color: #ccc;
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+/* Panel content - lists */
+.benefits-tabs .benefits-tabs-panel ul {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+}
+
+.benefits-tabs .benefits-tabs-panel ul li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 8px;
+  font-size: var(--bt-body-size);
+  line-height: 1.5;
+  color: #ccc;
+}
+
+.benefits-tabs .benefits-tabs-panel ul li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--bt-link-color);
+  font-weight: 700;
+}
+
+/* Panel content - links */
+.benefits-tabs .benefits-tabs-panel a:any-link {
+  color: var(--bt-link-color);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.benefits-tabs .benefits-tabs-panel a:hover {
+  color: var(--bt-link-hover);
+  text-decoration: underline;
+}
+
+/* Button wrappers within panels */
+.benefits-tabs .benefits-tabs-panel .button-wrapper a.button:any-link {
+  border-color: var(--bt-link-color);
+  background-color: var(--bt-link-color);
+  color: #fff;
+}
+
+.benefits-tabs .benefits-tabs-panel .button-wrapper a.button:hover {
+  border-color: var(--bt-link-hover);
+  background-color: var(--bt-link-hover);
+  text-decoration: none;
+}
+
+/* Responsive adjustments */
+@media (width >= 600px) {
+  .benefits-tabs {
+    --bt-heading-size: 28px;
+    --bt-body-size: 16px;
+    --bt-tab-font-size: 16px;
+  }
+}
+
+@media (width >= 900px) {
+  .benefits-tabs {
+    --bt-heading-size: 32px;
+    --bt-body-size: 18px;
+    --bt-tab-font-size: 18px;
+
+    padding: 56px 32px;
+  }
+
+  .benefits-tabs .benefits-tabs-list button {
+    padding: 16px 32px;
+  }
+
+  .benefits-tabs .benefits-tabs-panel {
+    padding: 40px 0;
+  }
+}
