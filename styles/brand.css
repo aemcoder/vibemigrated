@@ -1,0 +1,22 @@
+:root {
+  --heading-font-family: "Roboto", Arial, Helvetica, sans-serif;
+  --body-font-family: "Roboto", Arial, sans-serif;
+  --background-color: #ffffff;
+  --text-color: #0e0e0e;
+  --link-color: #636363;
+  --link-hover-color: #0063b8;
+  --section-padding: 0px;
+  --nav-height: 46px;
+}
+
+html, body { overflow: auto !important; }
+
+/* Tighter section spacing to match Dell source */
+main > .section {
+  margin: 0;
+}
+
+main > .section > div {
+  padding-top: 0;
+  padding-bottom: 0;
+}

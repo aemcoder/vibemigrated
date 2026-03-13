@@ -1,0 +1,58 @@
+/* Disclosures Block */
+.disclosures {
+  --disclosures-text: #0e0e0e;
+  --disclosures-link: #006bbd;
+  --disclosures-font-size: 16px;
+  --disclosures-line-height: 24px;
+  --disclosures-heading-size: 32px;
+  --disclosures-heading-weight: 300;
+  --disclosures-heading-line-height: 40px;
+  --disclosures-padding: 30px 0;
+
+  color: var(--disclosures-text);
+  padding: var(--disclosures-padding);
+}
+
+.disclosures h3 {
+  font-size: var(--disclosures-heading-size);
+  font-weight: var(--disclosures-heading-weight);
+  line-height: var(--disclosures-heading-line-height);
+  margin: 0 0 16px;
+}
+
+.disclosures p {
+  font-size: var(--disclosures-font-size);
+  line-height: var(--disclosures-line-height);
+  margin: 0 0 16px;
+}
+
+.disclosures p:last-child {
+  margin-bottom: 0;
+}
+
+.disclosures sup {
+  font-size: 12px;
+  line-height: 0;
+  vertical-align: super;
+}
+
+main .disclosures a.button:any-link,
+.disclosures a {
+  color: var(--disclosures-link);
+  text-decoration: none;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+main .disclosures a.button:any-link:hover,
+.disclosures a:hover {
+  text-decoration: underline;
+}
+
+main .disclosures .button-container {
+  display: inline;
+}

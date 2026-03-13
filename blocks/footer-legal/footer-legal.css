@@ -1,0 +1,56 @@
+/* Footer Legal Links */
+.footer-legal {
+  font-size: 14px;
+  color: #636363;
+  padding: 8px 40px 28px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-legal > div > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+.footer-legal p {
+  margin: 0;
+  padding: 0;
+}
+
+.footer-legal .button-container {
+  display: inline;
+  margin-right: 20px;
+}
+
+.footer-legal a.button:any-link {
+  background: none;
+  border: none;
+  border-radius: 0;
+  color: #636363;
+  font-size: 14px;
+  font-weight: 400;
+  padding: 0;
+  margin: 0;
+  text-decoration: none;
+  white-space: nowrap;
+  display: inline;
+}
+
+.footer-legal a.button:hover,
+.footer-legal a.button:focus {
+  background: none;
+  color: #636363;
+  text-decoration: underline;
+}
+
+@media (width < 900px) {
+  .footer-legal {
+    padding: 8px 16px 20px;
+  }
+
+  .footer-legal > div > div {
+    flex-direction: column;
+    gap: 4px;
+  }
+}

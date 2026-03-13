@@ -1,0 +1,101 @@
+/* existing-account block */
+.existing-account {
+  --block-bg: #eeeeee;
+  --block-text: #000000;
+  --block-subtitle-color: #000000;
+  --block-padding: 60px 24px;
+  --block-gap: 25px;
+
+  background: var(--block-bg);
+  color: var(--block-text);
+  padding: var(--block-padding);
+  text-align: center;
+}
+
+.existing-account h2 {
+  font-family: var(--heading-font-family, sans-serif);
+  font-size: 40px;
+  font-weight: 300;
+  line-height: 48px;
+  margin: 0 5px 16px;
+  color: var(--block-text);
+}
+
+.existing-account > div:first-child p {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--block-subtitle-color);
+  margin: 0 5px 36px;
+}
+
+/* Remove section margin & add background to match source flush layout */
+main > .section:has(.existing-account-wrapper) {
+  margin: 0;
+  background: #eeeeee;
+}
+
+/* Card grid container - created by JS */
+.existing-account .existing-account-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--block-gap);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.existing-account .existing-account-card {
+  position: relative;
+  background: #000;
+  overflow: hidden;
+  aspect-ratio: 630 / 397;
+}
+
+.existing-account .existing-account-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.existing-account .existing-account-card a {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  font-size: 0;
+  color: transparent;
+  text-decoration: none;
+}
+
+/* Hide the text cells - link text is used for accessibility only */
+.existing-account .existing-account-card .existing-account-card-text {
+  display: none;
+}
+
+/* Reset button styling for links inside this block */
+main .existing-account .button-container { display: inline; }
+main .existing-account a.button:any-link {
+  background: none;
+  border: none;
+  color: transparent;
+  font-size: 0;
+  padding: 0;
+  margin: 0;
+  text-decoration: none;
+  position: absolute;
+  inset: 0;
+}
+
+/* Full-width override */
+.existing-account-wrapper {
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 899px) {
+  .existing-account .existing-account-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding: 0 16px;
+  }
+}

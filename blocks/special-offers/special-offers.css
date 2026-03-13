@@ -1,0 +1,129 @@
+/* Special Offers block — 3-column offer cards on blue background */
+
+.special-offers-wrapper {
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+
+.section:has(.special-offers) {
+  margin: 0;
+}
+
+.section:has(.special-offers) > div {
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+
+.special-offers {
+  --so-overlay-bg: #ffffff;
+  --so-text: #0e0e0e;
+  --so-heading-size: 40px;
+  --so-h3-size: 32px;
+  --so-h4-size: 24px;
+  --so-body-size: 14px;
+  --so-card-gap: 24px;
+
+  background-image: url('/drafts/images/special-financing-offer-background.png');
+  background-size: cover;
+  background-position: center;
+  background-color: #0076ce;
+  color: var(--so-text);
+  padding: 80px 24px;
+}
+
+/* White overlay panel (title + cards) */
+.special-offers .special-offers-overlay {
+  background: var(--so-overlay-bg);
+  border-radius: 12px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 30px;
+}
+
+/* Title inside overlay */
+.special-offers .special-offers-title {
+  text-align: center;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+}
+
+.special-offers h2 {
+  font-size: var(--so-heading-size);
+  font-weight: 300;
+  margin: 0;
+  color: var(--so-text);
+}
+
+/* Cards grid */
+.special-offers .special-offers-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--so-card-gap);
+}
+
+/* Individual card */
+.special-offers .special-offers-card {
+  flex: 1;
+}
+
+.special-offers h3 {
+  font-size: var(--so-h3-size);
+  font-weight: 700;
+  margin: 0 0 8px;
+  line-height: 1.3;
+}
+
+.special-offers h4 {
+  font-size: var(--so-h4-size);
+  font-weight: 700;
+  margin: 0 0 12px;
+  line-height: 1.4;
+}
+
+.special-offers p {
+  font-size: var(--so-body-size);
+  line-height: 1.6;
+  margin: 0.5em 0 0;
+}
+
+/* Reset EDS button styling for links in this block */
+main .special-offers .button-container { display: inline; }
+main .special-offers a.button:any-link {
+  background: none;
+  border: none;
+  color: var(--link-color, inherit);
+  font-size: inherit;
+  font-weight: inherit;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  text-decoration: underline;
+}
+
+@media (width >= 900px) {
+  .special-offers {
+    padding: 140px 32px;
+  }
+
+  .special-offers .special-offers-overlay {
+    padding: 48px 48px;
+  }
+
+  .special-offers .special-offers-grid {
+    flex-direction: row;
+    gap: 40px;
+  }
+
+  .special-offers .special-offers-card {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .special-offers h3 {
+    font-size: 32px;
+  }
+
+  .special-offers h4 {
+    font-size: 24px;
+  }
+}

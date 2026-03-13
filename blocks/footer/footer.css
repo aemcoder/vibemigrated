@@ -1,0 +1,32 @@
+footer {
+  background-color: #f0f0f0;
+  font-size: var(--body-font-size-xs);
+}
+
+footer .footer {
+  visibility: hidden;
+}
+
+footer .footer[data-block-status="loaded"] {
+  visibility: visible;
+}
+
+footer .footer > div {
+  margin: 0 auto;
+  max-width: 100%;
+  padding: 0;
+}
+
+footer .section {
+  margin: 0;
+}
+
+footer .section > div {
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+footer .footer p {
+  margin: 0;
+}

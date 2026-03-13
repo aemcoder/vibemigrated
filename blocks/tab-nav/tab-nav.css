@@ -1,0 +1,92 @@
+/* Tab Navigation Bar – Dell dark tab strip */
+
+.tab-nav-wrapper {
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+
+.tab-nav {
+  background: #121212;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  width: 100%;
+}
+
+.tab-nav > div {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.tab-nav > div > div {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tab-nav p {
+  margin: 0;
+  text-align: center;
+}
+
+.tab-nav a,
+main .tab-nav a.button:any-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 56px;
+  padding: 0 16px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 400;
+  font-family: var(--body-font-family);
+  text-decoration: none;
+  background: none;
+  border: none;
+  border-radius: 0;
+  margin: 0;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.tab-nav a:hover,
+main .tab-nav a.button:any-link:hover {
+  color: #1282d6;
+  text-decoration: none;
+  background: none;
+}
+
+/* Active tab indicator */
+.tab-nav > div > div:first-child a,
+main .tab-nav > div > div:first-child a.button:any-link {
+  color: #1282d6;
+  border-bottom: 3px solid #1282d6;
+}
+
+main .tab-nav .button-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+@media (max-width: 899px) {
+  .tab-nav > div {
+    flex-wrap: wrap;
+  }
+
+  .tab-nav > div > div {
+    flex: 0 0 50%;
+  }
+
+  .tab-nav a,
+  main .tab-nav a.button:any-link {
+    height: 48px;
+    font-size: 14px;
+  }
+}

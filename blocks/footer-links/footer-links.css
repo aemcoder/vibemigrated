@@ -1,0 +1,92 @@
+/* Footer Links Block */
+.footer-links {
+  --footer-bg: #f0f0f0;
+  --footer-text: #636363;
+  --footer-heading-weight: 700;
+  --footer-font-size: 14px;
+  --footer-padding: 44px 40px 20px;
+  --footer-gap: 0;
+}
+
+.footer-links {
+  color: var(--footer-text);
+  font-size: var(--footer-font-size);
+  padding: var(--footer-padding);
+  max-width: 1200px;
+  margin: 0 auto;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 20px;
+}
+
+.footer-links h3 {
+  font-size: var(--footer-font-size);
+  font-weight: var(--footer-heading-weight);
+  color: var(--footer-text);
+  margin: 0 0 8px;
+  line-height: 1.4;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+}
+
+.footer-links ul li {
+  margin: 0;
+  padding: 2px 0;
+  line-height: 1.6;
+}
+
+.footer-links a:any-link {
+  color: var(--footer-text);
+  text-decoration: none;
+  font-size: var(--footer-font-size);
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+/* Row layout - each row is a set of columns */
+.footer-links > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+/* Cells (columns) */
+.footer-links > div > div {
+  flex: 1 1 auto;
+  min-width: 180px;
+  padding-right: 20px;
+  box-sizing: border-box;
+}
+
+/* Mobile: stack columns */
+@media (width < 900px) {
+  .footer-links > div {
+    flex-direction: column;
+  }
+
+  .footer-links > div > div {
+    min-width: 100%;
+    padding-right: 0;
+  }
+
+  .footer-links {
+    padding: 24px 16px 10px;
+  }
+}
+
+@media (width >= 900px) {
+  /* First row: 3 columns (Account, Support, Connect) */
+  .footer-links > div:first-child > div {
+    flex: 1 1 25%;
+  }
+
+  /* Second row: 4 columns */
+  .footer-links > div:last-child > div {
+    flex: 1 1 25%;
+  }
+}
