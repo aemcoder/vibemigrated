@@ -1,0 +1,95 @@
+/* Footer Copyright Block Styles */
+/* Horizontal list of legal/copyright links matching Dell footer pattern */
+
+.footer-copyright {
+  --fc-text-color: rgb(99, 99, 99);
+  --fc-text-hover-color: rgb(14, 14, 14);
+  --fc-font-size: 14px;
+  --fc-line-height: 20px;
+  --fc-link-gap: 48px;
+  --fc-padding: 0 40px 28px;
+
+  padding: var(--fc-padding);
+  font-family: var(--body-font-family);
+  color: var(--fc-text-color);
+  font-size: var(--fc-font-size);
+  line-height: var(--fc-line-height);
+}
+
+/* Override section max-width and padding to allow full-width footer */
+.footer-copyright ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+}
+
+.footer-copyright li {
+  list-style: none;
+  margin: 0 var(--fc-link-gap) 0 0;
+  padding: 0 0 16px;
+  font-size: var(--fc-font-size);
+  line-height: 24px;
+}
+
+.footer-copyright li:last-child {
+  margin-right: 0;
+}
+
+.footer-copyright a:any-link {
+  color: var(--fc-text-color);
+  text-decoration: none;
+  font-size: var(--fc-font-size);
+  line-height: var(--fc-line-height);
+  font-weight: 400;
+}
+
+.footer-copyright a:hover {
+  color: var(--fc-text-hover-color);
+  text-decoration: underline;
+}
+
+/* Override global heading styles inside the block */
+.footer-copyright h1,
+.footer-copyright h2,
+.footer-copyright h3,
+.footer-copyright h4,
+.footer-copyright h5,
+.footer-copyright h6 {
+  display: none;
+}
+
+/* Override global p, ul margin */
+.footer-copyright p {
+  margin: 0;
+}
+
+/* Responsive - narrower screens */
+@media (width < 900px) {
+  .footer-copyright {
+    padding: 0 24px 24px;
+  }
+
+  .footer-copyright li {
+    margin-right: 32px;
+    padding-bottom: 12px;
+  }
+}
+
+@media (width < 600px) {
+  .footer-copyright {
+    padding: 0 16px 20px;
+  }
+
+  .footer-copyright li {
+    margin-right: 24px;
+    padding-bottom: 10px;
+    font-size: 13px;
+  }
+
+  .footer-copyright a:any-link {
+    font-size: 13px;
+  }
+}

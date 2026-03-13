@@ -1,0 +1,161 @@
+/* FAQ Accordion Block */
+
+.faq-accordion {
+  /* Design Tokens */
+  --faq-bg: transparent;
+  --faq-text: rgb(26, 26, 26);
+  --faq-text-secondary: rgb(74, 74, 74);
+  --faq-accent: rgb(0, 102, 204);
+  --faq-border: rgb(224, 224, 224);
+  --faq-tab-inactive-text: rgb(102, 102, 102);
+  --faq-tab-active-text: rgb(0, 102, 204);
+  --faq-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --faq-body-font-size: 16px;
+  --faq-body-line-height: 1.5;
+  --faq-heading-size: 20px;
+  --faq-heading-weight: 700;
+  --faq-tab-label-font-size: 16px;
+  --faq-tab-label-font-weight: 500;
+  --faq-tab-label-line-height: 1.5;
+  --faq-tab-padding-x: 24px;
+  --faq-tab-padding-y: 16px;
+  --faq-content-padding-y: 30px;
+  --faq-content-padding-x: 0;
+  --faq-margin-bottom: 16px;
+  --faq-heading-margin-bottom: 12px;
+  --faq-tab-border-bottom: 3px solid transparent;
+  --faq-tab-active-border-bottom: 3px solid rgb(0, 102, 204);
+  --faq-tab-container-border-bottom: 2px solid rgb(224, 224, 224);
+  --faq-transition: all 0.2s ease;
+
+  color: var(--faq-text);
+  font-family: var(--faq-font-family);
+  font-size: var(--faq-body-font-size);
+  line-height: var(--faq-body-line-height);
+  max-width: 1000px;
+}
+
+.faq-accordion-container {
+  width: 100%;
+}
+
+/* Tab List (horizontal tabs) */
+.faq-accordion-list {
+  display: flex;
+  gap: 0;
+  border-bottom: var(--faq-tab-container-border-bottom);
+  margin-bottom: 0;
+  background-color: var(--faq-bg);
+  flex-wrap: wrap;
+}
+
+/* Individual Tab Button */
+.faq-accordion-button {
+  padding: var(--faq-tab-padding-y) var(--faq-tab-padding-x);
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: var(--faq-tab-label-font-size) !important;
+  font-weight: var(--faq-tab-label-font-weight);
+  color: var(--faq-tab-inactive-text);
+  border-bottom: var(--faq-tab-border-bottom);
+  margin-bottom: -2px;
+  transition: var(--faq-transition);
+  font-family: var(--faq-font-family);
+  line-height: var(--faq-tab-label-line-height) !important;
+  white-space: nowrap;
+  position: relative;
+  z-index: 0;
+}
+
+.faq-accordion-button:hover {
+  color: var(--faq-text);
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+.faq-accordion-button.active {
+  color: var(--faq-tab-active-text);
+  border-bottom: var(--faq-tab-active-border-bottom);
+}
+
+.faq-accordion-button:focus-visible {
+  outline: 2px solid var(--faq-accent);
+  outline-offset: -2px;
+}
+
+/* Tab Panels Container */
+.faq-accordion-panels {
+  width: 100%;
+}
+
+/* Individual Tab Panel */
+.faq-accordion-panel {
+  display: none;
+  padding: var(--faq-content-padding-y) var(--faq-content-padding-x);
+}
+
+.faq-accordion-panel.active {
+  display: block;
+}
+
+/* Content inside panels - override global EDS styles */
+.faq-accordion-panel h1,
+.faq-accordion-panel h2,
+.faq-accordion-panel h3,
+.faq-accordion-panel h4,
+.faq-accordion-panel h5,
+.faq-accordion-panel h6 {
+  margin-top: 0;
+  margin-bottom: var(--faq-heading-margin-bottom);
+  font-family: var(--faq-font-family);
+  font-weight: var(--faq-heading-weight);
+  font-style: normal;
+  line-height: 1.25;
+  scroll-margin: 0;
+}
+
+.faq-accordion-panel h3 {
+  font-size: var(--faq-heading-size) !important;
+}
+
+.faq-accordion-panel p,
+.faq-accordion-panel ul,
+.faq-accordion-panel ol {
+  margin-top: 0;
+  margin-bottom: var(--faq-margin-bottom);
+  font-size: var(--faq-body-font-size) !important;
+  line-height: var(--faq-body-line-height);
+  color: var(--faq-text-secondary);
+  font-family: var(--faq-font-family);
+}
+
+.faq-accordion-panel li {
+  font-size: var(--faq-body-font-size) !important;
+  margin-bottom: 12px;
+}
+
+.faq-accordion-panel ul,
+.faq-accordion-panel ol {
+  padding-left: 24px;
+}
+
+.faq-accordion-panel a {
+  color: var(--faq-accent);
+  text-decoration: none;
+}
+
+.faq-accordion-panel a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive design */
+@media (width < 600px) {
+  .faq-accordion-button {
+    padding: var(--faq-tab-padding-y) 12px;
+    font-size: 14px !important;
+  }
+
+  .faq-accordion-panel {
+    padding: 24px 0;
+  }
+}

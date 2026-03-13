@@ -1,0 +1,88 @@
+/* Footer Offerings Block
+ * 4-column link grid matching Dell.com contextual footer
+ * Source: Dell.com footer - "Our Offerings / Our Company / Our Partners / Resources"
+ */
+
+/* Design tokens extracted from source */
+.footer-offerings {
+  --fo-text-color: rgb(99, 99, 99);
+  --fo-heading-weight: 700;
+  --fo-font-family: "Roboto", Arial, Helvetica, sans-serif;
+  --fo-heading-size: 14px;
+  --fo-link-size: 14px;
+  --fo-line-height: 20px;
+  --fo-heading-padding-bottom: 16px;
+  --fo-item-padding-bottom: 16px;
+  --fo-container-padding: 0 40px 44px;
+  --fo-column-padding-right: 5px;
+}
+
+/* Container */
+.footer-offerings {
+  font-family: var(--fo-font-family);
+  color: var(--fo-text-color);
+  padding: var(--fo-container-padding);
+  box-sizing: border-box;
+}
+
+/* Grid layout - 4 equal columns */
+.footer-offerings .footer-offerings-grid {
+  display: flex;
+  flex-wrap: nowrap;
+}
+
+/* Individual column */
+.footer-offerings .footer-offerings-column {
+  flex: 1 1 25%;
+  padding-right: var(--fo-column-padding-right);
+  box-sizing: border-box;
+}
+
+/* Override global heading styles for h3 */
+.footer-offerings h3 {
+  font-family: var(--fo-font-family);
+  font-size: var(--fo-heading-size);
+  font-weight: var(--fo-heading-weight);
+  font-style: normal;
+  line-height: var(--fo-line-height);
+  color: var(--fo-text-color);
+  margin: 0;
+  padding: 0 0 var(--fo-heading-padding-bottom) 0;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* Override global list styles */
+.footer-offerings ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-offerings li {
+  margin: 0;
+  padding: 0 0 var(--fo-item-padding-bottom) 0;
+  font-size: var(--fo-link-size);
+  line-height: var(--fo-line-height);
+}
+
+/* Last list items - no bottom padding */
+.footer-offerings li:last-child {
+  padding-bottom: 0;
+}
+
+/* Override global link styles */
+.footer-offerings a:any-link {
+  color: var(--fo-text-color);
+  text-decoration: none;
+  font-size: var(--fo-link-size);
+  font-family: var(--fo-font-family);
+  font-weight: 400;
+  line-height: var(--fo-line-height);
+  display: inline-block;
+}
+
+.footer-offerings a:hover {
+  color: var(--fo-text-color);
+  text-decoration: underline;
+}

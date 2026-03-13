@@ -1,0 +1,162 @@
+/* Innovation Content Block — Dell "Powering Innovation" */
+
+/* Section-level dark background — applied via section metadata */
+main .section.innovation-content-container {
+  background-color: rgb(0, 42, 88);
+  margin: 0;
+  padding: 0;
+}
+
+main .section.innovation-content-container > div {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* Block wrapper */
+.innovation-content {
+  --ic-bg: rgb(0, 42, 88);
+  --ic-text: rgb(255, 255, 255);
+  --ic-link: rgb(107, 193, 243);
+  --ic-heading-size: 40px;
+  --ic-heading-weight: 300;
+  --ic-card-heading-size: 32px;
+  --ic-body-size: 16px;
+  --ic-body-weight: 400;
+  --ic-line-height: 1.5;
+  --ic-card-gap: 32px;
+  --ic-section-padding: 40px 0 40px;
+
+  background-color: var(--ic-bg);
+  color: var(--ic-text);
+  padding: var(--ic-section-padding);
+  font-family: "Roboto", sans-serif;
+  font-size: var(--ic-body-size);
+  font-weight: var(--ic-body-weight);
+  line-height: var(--ic-line-height);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Header area (title + subtitle) */
+.innovation-content .innovation-content-header {
+  text-align: center;
+  margin-bottom: 24px;
+  max-width: 1380px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.innovation-content .innovation-content-header h2 {
+  font-size: var(--ic-heading-size);
+  font-weight: var(--ic-heading-weight);
+  line-height: 1.2;
+  margin: 0 5px 16px;
+  color: var(--ic-text);
+  font-family: "Roboto", sans-serif;
+  font-style: normal;
+}
+
+.innovation-content .innovation-content-header p {
+  font-size: var(--ic-body-size);
+  font-weight: var(--ic-body-weight);
+  line-height: var(--ic-line-height);
+  margin: 0;
+  color: var(--ic-text);
+  font-family: "Roboto", sans-serif;
+}
+
+/* Cards grid */
+.innovation-content .innovation-content-grid {
+  display: flex;
+  gap: 0;
+  justify-content: center;
+  max-width: 1380px;
+  margin: 0 auto;
+}
+
+/* Individual card */
+.innovation-content .innovation-content-card {
+  flex: 1 1 0;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+/* Card image */
+.innovation-content .innovation-content-card-image {
+  margin-bottom: 32px;
+}
+
+.innovation-content .innovation-content-card-image picture {
+  display: block;
+  line-height: 0;
+}
+
+.innovation-content .innovation-content-card-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 850 / 480;
+}
+
+/* Card body text */
+.innovation-content .innovation-content-card-body {
+  margin: 16px 0;
+}
+
+.innovation-content .innovation-content-card-body h3 {
+  font-size: var(--ic-card-heading-size);
+  font-weight: var(--ic-heading-weight);
+  line-height: 1.25;
+  margin: 0;
+  color: var(--ic-text);
+  font-family: "Roboto", sans-serif;
+  font-style: normal;
+}
+
+.innovation-content .innovation-content-card-body p {
+  font-size: var(--ic-body-size);
+  font-weight: var(--ic-body-weight);
+  line-height: var(--ic-line-height);
+  margin: 0.8em 0 0.25em;
+  color: var(--ic-text);
+  font-family: "Roboto", sans-serif;
+}
+
+/* Links in card body */
+.innovation-content .innovation-content-card-body a {
+  color: var(--ic-link);
+  text-decoration: none;
+}
+
+.innovation-content .innovation-content-card-body a:hover {
+  color: rgb(140, 210, 255);
+  text-decoration: underline;
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 899px) {
+  .innovation-content .innovation-content-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .innovation-content .innovation-content-card {
+    max-width: 100%;
+    padding: 0;
+    margin-bottom: 32px;
+  }
+
+  .innovation-content .innovation-content-header h2 {
+    font-size: 28px;
+  }
+
+  .innovation-content .innovation-content-card-body h3 {
+    font-size: 24px;
+  }
+}

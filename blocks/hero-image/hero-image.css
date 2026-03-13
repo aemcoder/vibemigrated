@@ -1,0 +1,175 @@
+/*
+ * Hero Image Block - Dell Financing Style
+ * Full-width hero with background image and text overlay
+ */
+
+/* Remove default section constraints for hero */
+.hero-image-container .hero-image-wrapper {
+  max-width: unset;
+  padding: 0;
+}
+
+/* Main block: relative container for bg image overlay */
+.hero-image {
+  --hero-min-height: 500px;
+  --hero-text-color: #fff;
+  --hero-overlay: rgba(0, 0, 0, 0.45);
+  --hero-padding-v: 64px;
+  --hero-padding-h: 48px;
+  --hero-max-content-width: 600px;
+  --hero-heading-size: 36px;
+  --hero-body-size: 18px;
+  --hero-btn-primary-bg: #0672cb;
+  --hero-btn-primary-text: #fff;
+  --hero-btn-secondary-bg: transparent;
+  --hero-btn-secondary-text: #fff;
+  --hero-btn-secondary-border: #fff;
+  --hero-btn-radius: 4px;
+  --hero-btn-padding: 12px 32px;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--hero-min-height);
+  overflow: hidden;
+  color: var(--hero-text-color);
+}
+
+/* Background picture — fills the block absolutely */
+.hero-image > picture.hero-image-bg {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+}
+
+.hero-image > picture.hero-image-bg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Dark overlay on top of image for text contrast */
+.hero-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--hero-overlay);
+  pointer-events: none;
+}
+
+/* Content wrapper sits on top of overlay */
+.hero-image .hero-image-content {
+  position: relative;
+  z-index: 2;
+  max-width: var(--hero-max-content-width);
+  padding: var(--hero-padding-v) var(--hero-padding-h);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Override global heading styles */
+.hero-image h1 {
+  font-family: var(--heading-font-family, 'Roboto', sans-serif);
+  font-size: var(--hero-heading-size);
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1.2;
+  margin: 0 0 16px;
+  color: var(--hero-text-color);
+}
+
+/* Subtitle text */
+.hero-image .hero-image-content > p {
+  font-family: var(--body-font-family, 'Roboto', sans-serif);
+  font-size: var(--hero-body-size);
+  font-weight: 400;
+  line-height: 1.6;
+  margin: 0 0 12px;
+  color: var(--hero-text-color);
+}
+
+/* Button wrappers */
+.hero-image .hero-image-content p.button-wrapper {
+  margin: 8px 0;
+  display: inline-block;
+  margin-right: 12px;
+}
+
+/* All hero buttons override global styles */
+.hero-image a.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--hero-btn-padding);
+  border-radius: var(--hero-btn-radius);
+  font-family: var(--body-font-family, 'Roboto', sans-serif);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+/* Primary CTA button */
+.hero-image a.button.primary {
+  background-color: var(--hero-btn-primary-bg);
+  color: var(--hero-btn-primary-text);
+  border: 2px solid var(--hero-btn-primary-bg);
+}
+
+.hero-image a.button.primary:hover,
+.hero-image a.button.primary:focus-visible {
+  background-color: #0560a8;
+  border-color: #0560a8;
+  color: var(--hero-btn-primary-text);
+  text-decoration: none;
+}
+
+/* Secondary CTA button */
+.hero-image a.button.secondary {
+  background-color: var(--hero-btn-secondary-bg);
+  color: var(--hero-btn-secondary-text);
+  border: 2px solid var(--hero-btn-secondary-border);
+}
+
+.hero-image a.button.secondary:hover,
+.hero-image a.button.secondary:focus-visible {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: #fff;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Responsive: smaller screens */
+@media (width < 900px) {
+  .hero-image {
+    --hero-min-height: 400px;
+    --hero-padding-v: 40px;
+    --hero-padding-h: 24px;
+    --hero-heading-size: 28px;
+    --hero-body-size: 16px;
+  }
+
+  .hero-image .hero-image-content {
+    max-width: 100%;
+  }
+
+  .hero-image .hero-image-content p.button-wrapper {
+    display: block;
+    margin-right: 0;
+  }
+}
+
+/* Large screens */
+@media (width >= 900px) {
+  .hero-image .hero-image-content {
+    padding: var(--hero-padding-v) 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+}

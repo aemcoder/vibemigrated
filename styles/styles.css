@@ -312,3 +312,21 @@ main .section.highlight {
   margin: 0;
   padding: 40px 0;
 }
+
+
+/* Section styles from migration */
+.section.hero-section {
+  background: https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/page/landing-page/dfs/dell-financing-details/finance-offer-hero-banner-desktop.png?fmt=png-alpha&wid=1600&hei=480;
+}
+
+.section.benefits-section {
+  background: rgb(18, 18, 18);
+}
+
+.section.special-offers {
+  background: https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/page/landing-page/dfs/dell-financing-details/special-financing-offer-background-desktop-2000x1066.png?fmt=png-alpha&wid=1600&hei=853;
+}
+
+.section.existing-account-info {
+  background: rgb(238, 238, 238);
+}

@@ -1,0 +1,75 @@
+/* Account Links block
+ * A 4-column grid of logo tiles, each linking to an external account page.
+ * Source: Dell financing details page - Account Links component
+ * Section background: rgb(238, 238, 238)
+ */
+
+.account-links {
+  --account-links-gap: 25px;
+  --account-links-img-width: 281px;
+  --account-links-img-height: 179px;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--account-links-gap);
+  padding: 0;
+  margin: 0;
+  max-width: 1200px;
+  font-size: 16px;
+  line-height: 24px;
+  color: rgb(0, 0, 0);
+}
+
+.account-links > div {
+  padding: 0;
+  margin: 0;
+}
+
+.account-links .account-links-card > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.account-links .account-links-card-link {
+  display: block;
+  text-decoration: none;
+  line-height: 0;
+  transition: transform 0.2s ease;
+}
+
+.account-links .account-links-card-link:hover {
+  transform: scale(1.03);
+}
+
+.account-links .account-links-card-link picture {
+  display: block;
+  line-height: 0;
+}
+
+.account-links .account-links-card-link img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+/* Responsive: 2 columns on tablet */
+@media (max-width: 900px) {
+  .account-links {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}
+
+/* Responsive: 1 column on mobile */
+@media (max-width: 600px) {
+  .account-links {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .account-links .account-links-card-link img {
+    max-width: 200px;
+  }
+}

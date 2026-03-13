@@ -1,0 +1,132 @@
+/* Footer Site Map Block
+ * Migrated from Dell.com ContextualFooter1
+ * Layout: 4-column flex layout with link lists
+ */
+
+/* -- Design Tokens (extracted from source) -- */
+.footer-site-map {
+  --fsm-bg: #f0f0f0;
+  --fsm-text: #636363;
+  --fsm-heading-weight: 700;
+  --fsm-font-family: Roboto, Arial, Helvetica, sans-serif;
+  --fsm-font-size: 14px;
+  --fsm-line-height: 20px;
+  --fsm-item-spacing: 16px;
+  --fsm-column-width: 25%;
+  --fsm-padding-inline: 40px;
+  --fsm-padding-block-end: 44px;
+  --fsm-padding-block-start: 0px;
+}
+
+/* -- Container -- */
+.footer-site-map {
+  display: flex;
+  flex-wrap: wrap;
+  background-color: var(--fsm-bg);
+  color: var(--fsm-text);
+  font-family: var(--fsm-font-family);
+  font-size: var(--fsm-font-size);
+  line-height: var(--fsm-line-height);
+  padding: var(--fsm-padding-block-start) var(--fsm-padding-inline) var(--fsm-padding-block-end);
+  box-sizing: border-box;
+  max-width: 100%;
+  width: 100%;
+}
+
+/* -- Override global section styles -- */
+.section > .footer-site-map-wrapper {
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+.section:has(.footer-site-map) {
+  margin: 0;
+}
+
+/* -- Columns -- */
+.footer-site-map > div {
+  flex: 0 0 var(--fsm-column-width);
+  max-width: var(--fsm-column-width);
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+/* -- Override global heading styles -- */
+.footer-site-map h2,
+.footer-site-map h3,
+.footer-site-map h4,
+.footer-site-map h5,
+.footer-site-map h6 {
+  font-family: var(--fsm-font-family);
+  font-size: var(--fsm-font-size);
+  font-weight: var(--fsm-heading-weight);
+  font-style: normal;
+  line-height: var(--fsm-line-height);
+  color: var(--fsm-text);
+  margin: 0;
+  padding: 0 0 var(--fsm-item-spacing);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* -- Paragraphs (override global margin) -- */
+.footer-site-map p {
+  margin: 0;
+  padding: 0;
+}
+
+/* -- Lists -- */
+.footer-site-map ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-site-map li {
+  padding: 0 0 var(--fsm-item-spacing);
+  margin: 0;
+  list-style: none;
+}
+
+/* -- Links -- */
+.footer-site-map a:any-link {
+  color: var(--fsm-text);
+  font-family: var(--fsm-font-family);
+  font-size: var(--fsm-font-size);
+  font-weight: 400;
+  line-height: var(--fsm-line-height);
+  text-decoration: none;
+  display: inline-block;
+}
+
+.footer-site-map a:hover {
+  color: var(--fsm-text);
+  text-decoration: underline;
+}
+
+/* -- Responsive: tablet -- */
+@media (max-width: 1024px) {
+  .footer-site-map {
+    --fsm-column-width: 50%;
+    --fsm-padding-inline: 24px;
+  }
+
+  .footer-site-map > div {
+    margin-bottom: 20px;
+  }
+}
+
+/* -- Responsive: mobile -- */
+@media (max-width: 600px) {
+  .footer-site-map {
+    --fsm-column-width: 100%;
+    --fsm-padding-inline: 16px;
+    flex-direction: column;
+  }
+
+  .footer-site-map > div {
+    margin-bottom: 16px;
+  }
+}
