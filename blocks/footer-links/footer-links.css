@@ -1,0 +1,171 @@
+/* Footer Links Block — Design Tokens */
+.footer-links {
+  --footer-bg: #3c3c3c;
+  --footer-text: #d2d2d2;
+  --footer-copyright-text: #ffffff;
+  --footer-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --footer-link-size: 14px;
+  --footer-copyright-size: 10px;
+  --footer-padding-top: 30px;
+  --footer-padding-x: 20px;
+  --footer-padding-bottom: 0px;
+  --footer-logo-width: 108px;
+  --footer-logo-height: 27px;
+
+  background-color: var(--footer-bg) !important;
+  font-family: var(--footer-font-family) !important;
+  padding: var(--footer-padding-top) var(--footer-padding-x) var(--footer-padding-bottom) !important;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 !important;
+  font-size: 16px !important;
+  line-height: 20px !important;
+}
+
+/* Remove section wrapper padding and apply full-bleed dark background */
+.footer-links-wrapper {
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: 100% !important;
+}
+
+.footer-links-wrapper + .section-metadata-container,
+.footer-links-wrapper ~ .section-metadata-container {
+  display: none;
+}
+
+/* Section that contains the footer-links block */
+.section:has(.footer-links-wrapper) {
+  padding: 0 !important;
+  margin: 0 !important;
+  background-color: var(--footer-bg, #3c3c3c) !important;
+}
+
+main .section:has(.footer-links-wrapper) {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Override global heading styles */
+.footer-links h1,
+.footer-links h2,
+.footer-links h3,
+.footer-links h4,
+.footer-links h5,
+.footer-links h6 {
+  font-family: var(--footer-font-family) !important;
+  font-style: normal !important;
+  color: var(--footer-text) !important;
+  margin: 0 !important;
+}
+
+/* Screen-reader only utility heading */
+.footer-links .sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Row layout: logo | links | copyright in one horizontal line */
+.footer-links .footer-links-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 20px;
+  max-width: 1280px;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+
+/* Reset all direct child divs to remove default EDS column styles */
+.footer-links > div > div {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Logo column */
+.footer-links .footer-links-logo {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+.footer-links .footer-links-logo img {
+  width: var(--footer-logo-width);
+  height: var(--footer-logo-height);
+  object-fit: contain;
+  display: block;
+}
+
+.footer-links .footer-links-logo picture {
+  display: flex;
+  align-items: center;
+}
+
+/* Links column */
+.footer-links .footer-links-nav {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-links .footer-links-nav ul,
+.footer-links ul {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px 24px !important;
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.footer-links .footer-links-nav li,
+.footer-links li {
+  margin: 0 !important;
+  padding: 0 !important;
+  white-space: nowrap;
+  list-style: none !important;
+}
+
+.footer-links a,
+.footer-links a:any-link,
+.footer-links .footer-links-nav a,
+.footer-links .footer-links-nav a:any-link {
+  color: var(--footer-text) !important;
+  text-decoration: none !important;
+  font-size: var(--footer-link-size) !important;
+  font-weight: 400 !important;
+  line-height: 20px !important;
+  font-family: var(--footer-font-family) !important;
+}
+
+.footer-links a:hover {
+  text-decoration: underline !important;
+  color: var(--footer-copyright-text) !important;
+}
+
+/* Copyright column */
+.footer-links .footer-links-copyright {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+.footer-links .footer-links-copyright p,
+.footer-links p:last-child {
+  color: var(--footer-copyright-text) !important;
+  font-size: var(--footer-copyright-size) !important;
+  line-height: 13px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  white-space: nowrap;
+  font-family: var(--footer-font-family) !important;
+}

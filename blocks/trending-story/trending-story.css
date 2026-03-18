@@ -1,0 +1,204 @@
+/* Trending Story Block */
+.trending-story {
+  --ts-text-color: #3c4242;
+  --ts-heading-size: 28px;
+  --ts-title-size: 23px;
+  --ts-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ts-font-weight: 400;
+  --ts-line-height: 1.3;
+  --ts-mulberry: #830051;
+  --ts-gap: 40px;
+  --ts-card-gap: 20px;
+
+  display: block;
+  color: var(--ts-text-color);
+  font-family: var(--ts-font-family);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 0;
+}
+
+/* Override global heading styles */
+.trending-story h2 {
+  font-family: var(--ts-font-family) !important;
+  font-style: normal !important;
+  font-weight: var(--ts-font-weight) !important;
+  font-size: var(--ts-heading-size);
+  line-height: var(--ts-line-height);
+  color: var(--ts-text-color);
+  margin: 0 0 12px;
+  letter-spacing: normal;
+}
+
+/* Override global link styles */
+.trending-story a:any-link {
+  color: var(--ts-text-color);
+  text-decoration: none;
+  font-style: normal !important;
+}
+
+.trending-story a:hover {
+  text-decoration: underline;
+}
+
+/* Override global paragraph styles */
+.trending-story p {
+  font-family: var(--ts-font-family);
+  font-size: var(--ts-title-size);
+  line-height: 30px;
+  color: var(--ts-text-color);
+  margin: 0 0 5px;
+}
+
+/* Override EDS button-container auto-decoration */
+.trending-story .button-container {
+  display: inline;
+}
+
+.trending-story p.button-container a.button {
+  color: var(--ts-text-color);
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+  font-family: inherit;
+  font-weight: inherit;
+  margin: 0;
+  white-space: normal;
+  text-decoration: none;
+}
+
+/* Main row: two columns side by side */
+.trending-story > div {
+  display: flex;
+  gap: var(--ts-gap);
+  align-items: flex-start;
+}
+
+/* Left column: featured story (~50%) */
+.trending-story-feature {
+  flex: 0 0 calc(50% - 20px);
+  max-width: calc(50% - 20px);
+}
+
+.trending-story-feature .feature-image {
+  width: 100%;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.trending-story-feature .feature-image picture {
+  display: block;
+  width: 100%;
+}
+
+.trending-story-feature .feature-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  aspect-ratio: 900 / 500;
+}
+
+.trending-story-feature p {
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+.trending-story-feature .category,
+.trending-story .article-card-text .category {
+  color: var(--ts-mulberry);
+  font-size: 16px;
+  font-style: italic;
+  margin-top: 3px;
+}
+
+/* Right column: featured articles (~50%) */
+.trending-story-articles {
+  flex: 0 0 calc(50% - 20px);
+  max-width: calc(50% - 20px);
+}
+
+/* Story list container */
+.trending-story .story-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ts-card-gap);
+}
+
+/* Individual article card: horizontal layout (image left, text right) */
+.trending-story .article-card {
+  display: flex;
+  flex-direction: row;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.trending-story .article-card-image {
+  flex: 0 0 42%;
+  max-width: 42%;
+  overflow: hidden;
+}
+
+.trending-story .article-card-image picture {
+  display: block;
+  width: 100%;
+}
+
+.trending-story .article-card-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  aspect-ratio: 900 / 500;
+}
+
+.trending-story .article-card-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.trending-story .article-card-text p {
+  font-size: 20px;
+  line-height: 1.35;
+  margin: 0 0 4px;
+}
+
+.trending-story .article-card-text .category {
+  font-size: 15px;
+}
+
+/* CTA button */
+.trending-story .trending-story-cta {
+  margin-top: 25px;
+}
+
+.trending-story .cta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--ts-mulberry) !important;
+  color: #fff !important;
+  padding: 15px 30px;
+  font-size: 18px;
+  font-family: var(--ts-font-family);
+  font-weight: var(--ts-font-weight);
+  text-decoration: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.trending-story .cta-button:hover {
+  background: #6a0042 !important;
+  text-decoration: none !important;
+}
+
+.trending-story .cta-arrow {
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 300;
+}
