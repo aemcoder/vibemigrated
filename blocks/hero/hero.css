@@ -1,37 +1,96 @@
-.hero-container .hero-wrapper {
-  max-width: unset;
+/* Hero Block — AstraZeneca hero banner */
+
+/* Override global section constraints for full-width hero */
+main > .section > .hero-wrapper {
+  max-width: 100%;
   padding: 0;
 }
 
+main > .section:has(.hero-wrapper) {
+  margin: 0;
+}
+
+/* Block root — relative container for background image overlay */
 .hero {
+  --hero-min-height: 410px;
+  --hero-text-color: #fff;
+  --hero-heading-size: 42px;
+  --hero-heading-weight: 300;
+  --hero-heading-line-height: 48px;
+  --hero-content-max-width: 1200px;
+  --hero-content-padding: 80px 40px;
+
   position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
+  width: 100%;
+  min-height: var(--hero-min-height);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+}
+
+/* Single row/cell — no visible styling */
+.hero > div {
+  position: static;
+  width: 100%;
+}
+
+/* Background image — absolutely positioned behind content */
+.hero picture {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+}
+
+.hero picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Content overlay — positioned above the image */
+.hero h1,
+.hero h2,
+.hero h3,
+.hero h4,
+.hero h5,
+.hero h6 {
+  position: relative;
+  z-index: 1;
+  max-width: var(--hero-content-max-width);
+  padding: var(--hero-content-padding);
+  margin: 0;
+  box-sizing: border-box;
+
+  /* Match source heading style */
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-style: italic;
+  font-weight: var(--hero-heading-weight);
+  color: var(--hero-text-color);
 }
 
 .hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
+  font-size: var(--hero-heading-size);
+  line-height: var(--hero-heading-line-height);
 }
 
-.hero picture {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  object-fit: cover;
-  box-sizing: border-box;
+/* Paragraph text if present */
+.hero p {
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+  font-size: 0;
 }
 
-.hero img {
-  object-fit: cover;
-  width: 100%;
-  height: 100%;
-}
-
-@media (width >= 900px) {
+/* Responsive adjustments */
+@media (max-width: 899px) {
   .hero {
-    padding: 40px 32px;
+    --hero-min-height: 300px;
+    --hero-heading-size: 32px;
+    --hero-heading-line-height: 38px;
+    --hero-content-padding: 40px 24px;
   }
 }

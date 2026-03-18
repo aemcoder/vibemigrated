@@ -1,0 +1,126 @@
+/* Video Columns Block - Two column layout: text + video/image */
+
+/* Design tokens extracted from source */
+.video-columns {
+  --vc-text-color: #3c4242;
+  --vc-bg: transparent;
+  --vc-heading-size: 23px;
+  --vc-heading-weight: 400;
+  --vc-heading-line-height: 30px;
+  --vc-body-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --vc-body-size: 16px;
+  --vc-body-line-height: 20px;
+  --vc-link-padding: 15px 45px 15px 15px;
+  --vc-link-border-radius: 2px;
+  --vc-border-color: #830051;
+}
+
+/* Wrapper override to allow full width */
+.video-columns-wrapper {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Container */
+.video-columns {
+  background: var(--vc-bg);
+  color: var(--vc-text-color);
+  font-family: var(--vc-body-font);
+  font-size: var(--vc-body-size);
+  line-height: var(--vc-body-line-height);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 0 0;
+  border-bottom: 3px solid var(--vc-border-color);
+}
+
+/* Row layout */
+.video-columns .video-columns-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  padding-bottom: 35px;
+}
+
+/* Text column */
+.video-columns .video-columns-text {
+  flex: 1 1 47%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 15px 0 0;
+}
+
+/* Media column */
+.video-columns .video-columns-media {
+  flex: 1 1 53%;
+}
+
+/* Heading overrides - global styles use serif/italic, source uses sans-serif/normal */
+.video-columns h2 {
+  font-family: var(--vc-body-font);
+  font-size: var(--vc-heading-size);
+  font-weight: var(--vc-heading-weight);
+  line-height: var(--vc-heading-line-height);
+  font-style: normal;
+  color: var(--vc-text-color);
+  margin: 10px 0;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* CTA link styled as minimal bordered button with arrow */
+.video-columns p a,
+.video-columns a.button,
+.video-columns a.button.primary {
+  display: inline-block;
+  padding: var(--vc-link-padding);
+  border: 1px solid var(--vc-text-color);
+  border-radius: var(--vc-link-border-radius);
+  color: var(--vc-text-color);
+  background: transparent;
+  text-decoration: none;
+  font-family: var(--vc-body-font);
+  font-size: var(--vc-body-size);
+  font-weight: 700;
+  line-height: var(--vc-body-line-height);
+  position: relative;
+  cursor: pointer;
+  margin-top: 40px;
+  white-space: nowrap;
+}
+
+/* Arrow indicator on the right of the CTA */
+.video-columns p a::after,
+.video-columns a.button::after,
+.video-columns a.button.primary::after {
+  content: "›";
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.video-columns p a:hover,
+.video-columns a.button:hover,
+.video-columns a.button.primary:hover {
+  background: var(--vc-text-color);
+  color: #fff;
+}
+
+/* Image styling */
+.video-columns .video-columns-media picture {
+  display: block;
+  width: 100%;
+}
+
+.video-columns .video-columns-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+  object-fit: cover;
+}

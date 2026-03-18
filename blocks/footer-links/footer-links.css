@@ -1,0 +1,149 @@
+/* Footer Links Block — AstraZeneca footer bottom region */
+
+/* Design tokens extracted from source */
+.footer-links {
+  --footer-bg: #2d2d2d;
+  --footer-text: #d2d2d2;
+  --footer-link-color: #d2d2d2;
+  --footer-link-hover: #ffffff;
+  --footer-copyright-color: #d2d2d2;
+  --footer-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --footer-font-size: 16px;
+  --footer-copyright-size: 10px;
+  --footer-line-height: 20px;
+  --footer-padding: 30px 20px 30px 20px;
+
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  font-family: var(--footer-font-family);
+  font-size: var(--footer-font-size);
+  line-height: var(--footer-line-height);
+  padding: var(--footer-padding);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* Single row: 3-column horizontal layout */
+.footer-links .footer-links-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 20px;
+}
+
+/* Column 1: Logo */
+.footer-links .footer-links-logo {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+.footer-links .footer-links-logo img {
+  display: block;
+  width: 108px;
+  height: auto;
+}
+
+.footer-links .footer-links-logo picture {
+  display: flex;
+  align-items: center;
+}
+
+/* Column 2: Navigation links */
+.footer-links .footer-links-nav {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Visually hidden heading (screen-reader only) */
+.footer-links .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Horizontal link list */
+.footer-links .footer-links-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links .footer-links-list li {
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links .footer-links-list a {
+  color: var(--footer-link-color);
+  text-decoration: none;
+  font-size: var(--footer-font-size);
+  font-weight: 400;
+  line-height: var(--footer-line-height);
+  white-space: nowrap;
+}
+
+.footer-links .footer-links-list a:hover {
+  color: var(--footer-link-hover);
+  text-decoration: underline;
+}
+
+/* Column 3: Copyright */
+.footer-links .footer-links-copyright {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  white-space: nowrap;
+}
+
+.footer-links .footer-links-copyright p {
+  font-size: var(--footer-copyright-size);
+  line-height: 13px;
+  font-weight: 400;
+  color: var(--footer-copyright-color);
+  margin: 0;
+  padding: 0;
+}
+
+/* ========================================
+   Global style overrides for EDS conflicts
+   ======================================== */
+
+/* Override global heading styles (serif font, italic, margins) */
+.footer-links h4 {
+  font-family: var(--footer-font-family) !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  margin: 0 !important;
+  padding: 0;
+}
+
+/* Override global paragraph margins */
+.footer-links p {
+  margin: 0 !important;
+}
+
+/* Override global list margins */
+.footer-links ul,
+.footer-links li {
+  margin: 0 !important;
+}
+
+/* Override global link color */
+.footer-links a {
+  color: var(--footer-link-color);
+}
