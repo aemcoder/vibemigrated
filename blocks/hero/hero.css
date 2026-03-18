@@ -1,37 +1,87 @@
-.hero-container .hero-wrapper {
-  max-width: unset;
+/* Hero Block — AstraZeneca style */
+
+/* Break hero out of EDS container to go full viewport width */
+.hero-wrapper {
+  margin: 0;
   padding: 0;
+  max-width: 100vw !important;
+  width: 100vw !important;
+  margin-left: calc(50% - 50vw) !important;
+  overflow: hidden;
+}
+
+.hero-wrapper .hero-container {
+  max-width: 100% !important;
+  padding: 0 !important;
 }
 
 .hero {
+  --hero-height: 410px;
+  --hero-text-color: #ffffff;
+  --hero-heading-size: 42px;
+  --hero-heading-weight: 300;
+  --hero-heading-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --hero-heading-line-height: 48px;
+  --hero-content-padding: 0 0 0 60px;
+
   position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
+  width: 100%;
+  height: var(--hero-height);
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
 }
 
-.hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
-}
-
-.hero picture {
+/* Image layer — covers full block */
+.hero .hero-image {
   position: absolute;
-  z-index: -1;
-  inset: 0;
-  object-fit: cover;
-  box-sizing: border-box;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
 }
 
-.hero img {
-  object-fit: cover;
+.hero .hero-image picture {
+  display: block;
   width: 100%;
   height: 100%;
 }
 
-@media (width >= 900px) {
-  .hero {
-    padding: 40px 32px;
-  }
+.hero .hero-image picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Content overlay — left-aligned, vertically centered */
+.hero .hero-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  z-index: 1;
+  padding: var(--hero-content-padding);
+  box-sizing: border-box;
+}
+
+/* Heading */
+.hero .hero-content h1,
+.hero .hero-content h2,
+.hero .hero-content h3 {
+  font-family: var(--hero-heading-family) !important;
+  font-size: var(--hero-heading-size);
+  font-weight: var(--hero-heading-weight) !important;
+  font-style: italic !important;
+  line-height: var(--hero-heading-line-height);
+  color: var(--hero-text-color);
+  margin: 0;
+  padding: 0;
+  max-width: 480px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
 }

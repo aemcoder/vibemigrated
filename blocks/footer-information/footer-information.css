@@ -1,0 +1,203 @@
+/* Footer Information Block - AstraZeneca style */
+
+/* Design tokens from source */
+.footer-information {
+  --footer-bg: #3d3d3d;
+  --footer-text: #ffffff;
+  --footer-link: #ffffff;
+  --footer-link-hover: #cccccc;
+  --footer-heading-family: "lexia", serif;
+  --footer-body-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --footer-heading-size: 23px;
+  --footer-body-size: 14px;
+  --footer-small-size: 10px;
+  --footer-heading-line-height: 30px;
+  --footer-body-line-height: 1.4;
+  --footer-padding: 0 20px;
+  --footer-social-icon-size: 40px;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  padding: var(--footer-padding);
+  font-family: var(--footer-body-family);
+  font-size: var(--footer-body-size);
+  line-height: var(--footer-body-line-height);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Override global section/main spacing */
+.footer-information.block {
+  margin: 0;
+}
+
+/* Column layout */
+.footer-information > div {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 20px;
+  width: 100%;
+}
+
+.footer-information > div > div {
+  flex: 1;
+  min-width: 0;
+}
+
+/* First column (AstraZeneca Websites) - slightly wider */
+.footer-information > div > .footer-information-sites {
+  flex: 1.2;
+}
+
+/* Last column (Social Media) - narrower */
+.footer-information > div > .footer-information-social {
+  flex: 0.8;
+}
+
+/* Override global heading styles */
+.footer-information h3 {
+  font-family: var(--footer-heading-family);
+  font-size: var(--footer-heading-size);
+  font-weight: 400;
+  line-height: var(--footer-heading-line-height);
+  color: var(--footer-text);
+  margin: 0 0 10px;
+  font-style: normal;
+}
+
+/* Links */
+.footer-information a:any-link {
+  color: var(--footer-link);
+  text-decoration: none;
+  font-size: var(--footer-body-size);
+}
+
+.footer-information a:hover {
+  color: var(--footer-link-hover);
+  text-decoration: underline;
+}
+
+/* Heading links - maintain heading style */
+.footer-information h3 a:any-link {
+  color: var(--footer-text);
+  font-size: inherit;
+}
+
+/* Paragraphs */
+.footer-information p {
+  font-size: var(--footer-small-size);
+  line-height: 13px;
+  color: var(--footer-text);
+  margin: 10px 0;
+}
+
+/* Horizontal rule (spacer) */
+.footer-information hr {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  margin: 15px 0;
+}
+
+/* Lists */
+.footer-information ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-information li {
+  padding: 2px 0;
+  line-height: 1.5;
+}
+
+/* Social Media - hide heading to match source */
+.footer-information-social h3 {
+  display: none;
+}
+
+/* Social Media Icons */
+.footer-information-social ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.footer-information-social li {
+  padding: 0;
+}
+
+.footer-information-social a.social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--footer-social-icon-size);
+  height: var(--footer-social-icon-size);
+  border: 2px solid var(--footer-text);
+  border-radius: 50%;
+  font-size: 0;
+  transition: background-color 0.2s, border-color 0.2s;
+  position: relative;
+}
+
+.footer-information-social a.social-icon::before {
+  font-size: 16px;
+  color: var(--footer-text);
+  font-family: var(--footer-body-family);
+  font-weight: 700;
+}
+
+/* Social icon labels using data attribute */
+.footer-information-social a.social-icon[data-social="linkedin"]::before {
+  content: "in";
+}
+
+.footer-information-social a.social-icon[data-social="instagram"]::before {
+  content: "\1F4F7";
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.footer-information-social a.social-icon[data-social="facebook"]::before {
+  content: "f";
+  font-size: 18px;
+}
+
+.footer-information-social a.social-icon[data-social="twitter"]::before {
+  content: "𝕏";
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.footer-information-social a.social-icon[data-social="youtube"]::before {
+  content: "▶";
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.footer-information-social a.social-icon[data-social="glassdoor"]::before {
+  content: "G";
+  font-size: 18px;
+}
+
+.footer-information-social a.social-icon:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Responsive */
+@media (max-width: 899px) {
+  .footer-information > div {
+    flex-direction: column;
+  }
+
+  .footer-information > div > div {
+    flex: none;
+    width: 100%;
+  }
+
+  .footer-information-social ul {
+    flex-direction: row;
+  }
+}
