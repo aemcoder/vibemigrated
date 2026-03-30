@@ -1,6 +1,6 @@
 /* header and nav layout */
 header .nav-wrapper {
-  background-color: var(--background-color);
+  background-color: #fff;
   width: 100%;
   z-index: 2;
   position: fixed;
@@ -33,17 +33,21 @@ header nav[aria-expanded='true'] {
 @media (width >= 900px) {
   header .nav-wrapper {
     position: relative;
+    border-bottom: 1px solid #ebefee;
   }
 
-  header nav {
-    display: flex;
-    justify-content: space-between;
-    gap: 0 32px;
+  header nav,
+  header nav[aria-expanded='true'] {
+    display: grid;
+    grid-template:
+      'brand . tools' 44px
+      'sections sections sections' auto
+      / auto 1fr auto;
+    align-items: center;
+    gap: 0;
     max-width: 1264px;
     padding: 0 32px;
-  }
-
-  header nav[aria-expanded='true'] {
+    height: auto;
     min-height: 0;
     overflow: visible;
   }
@@ -142,14 +146,14 @@ header nav[aria-expanded='true'] .nav-hamburger-icon::after {
 /* brand */
 header .nav-brand {
   grid-area: brand;
-  flex-basis: 128px;
+  flex-basis: 88px;
   font-size: var(--heading-font-size-s);
   font-weight: 700;
   line-height: 1;
 }
 
 header nav .nav-brand img {
-  width: 128px;
+  width: 88px;
   height: auto;
 }
 
@@ -174,7 +178,7 @@ header nav .nav-sections ul {
 }
 
 header nav .nav-sections ul > li {
-  font-weight: 500;
+  font-weight: 400;
 }
 
 header nav .nav-sections ul > li > ul {
@@ -190,6 +194,8 @@ header nav .nav-sections ul > li > ul > li {
     display: block;
     visibility: visible;
     white-space: nowrap;
+    border-top: 1px solid #ebefee;
+    padding: 0;
   }
 
   header nav[aria-expanded='true'] .nav-sections {
@@ -206,31 +212,46 @@ header nav .nav-sections ul > li > ul > li {
     content: '';
     display: inline-block;
     position: absolute;
-    top: 0.5em;
+    top: 1.7em;
     right: 2px;
     transform: rotate(135deg);
-    width: 6px;
-    height: 6px;
-    border: 2px solid currentcolor;
+    width: 5px;
+    height: 5px;
+    border: 1.5px solid #3c4242;
     border-radius: 0 1px 0 0;
-    border-width: 2px 2px 0 0;
+    border-width: 1.5px 1.5px 0 0;
   }
 
   header nav .nav-sections .nav-drop[aria-expanded='true']::after {
     top: unset;
-    bottom: 0.5em;
+    bottom: 0.6em;
     transform: rotate(315deg);
   }
 
   header nav .nav-sections ul {
     display: flex;
-    gap: 24px;
+    flex-wrap: wrap;
+    gap: 0 48px;
     margin: 0;
+    font-size: 16px;
+    font-family: var(--body-font-family);
+    letter-spacing: 1px;
   }
 
   header nav .nav-sections .default-content-wrapper > ul > li {
     flex: 0 1 auto;
     position: relative;
+    color: #3c4242;
+    padding: 24px 0 12px;
+  }
+
+  header nav .nav-sections .default-content-wrapper > ul > li > a {
+    text-decoration: none;
+    color: #3c4242;
+  }
+
+  header nav .nav-sections .default-content-wrapper > ul > li > a:hover {
+    color: #830051;
   }
 
   header nav .nav-sections .default-content-wrapper > ul > li > ul {
@@ -242,31 +263,61 @@ header nav .nav-sections ul > li > ul > li {
     display: block;
     position: absolute;
     left: -24px;
-    width: 200px;
-    top: 150%;
-    padding: 16px;
-    background-color: var(--light-color);
+    width: 260px;
+    top: 100%;
+    padding: 16px 24px;
+    background-color: #fff;
     white-space: initial;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+    border-top: 3px solid #830051;
   }
 
   header nav .nav-sections .default-content-wrapper > ul > li > ul::before {
-    content: '';
-    position: absolute;
-    top: -8px;
-    left: 16px;
-    width: 0;
-    height: 0;
-    border-left: 8px solid transparent;
-    border-right: 8px solid transparent;
-    border-bottom: 8px solid var(--light-color);
+    display: none;
   }
 
   header nav .nav-sections .default-content-wrapper > ul > li > ul > li {
-    padding: 8px 0;
+    padding: 6px 0;
+  }
+
+  header nav .nav-sections .default-content-wrapper > ul > li > ul > li a {
+    color: #3c4242;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+  }
+
+  header nav .nav-sections .default-content-wrapper > ul > li > ul > li a:hover {
+    color: #830051;
   }
 }
 
 /* tools */
 header nav .nav-tools {
   grid-area: tools;
+}
+
+@media (width >= 900px) {
+  header nav .nav-tools {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 14px;
+    color: #3c4242;
+  }
+
+  header nav .nav-tools p {
+    white-space: nowrap;
+  }
+
+  header nav .nav-tools a {
+    text-decoration: none;
+    color: #3c4242;
+    font-size: 13px;
+  }
+
+  header nav .nav-tools a:hover {
+    color: #830051;
+  }
 }

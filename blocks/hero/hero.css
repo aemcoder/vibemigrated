@@ -1,37 +1,79 @@
+/* Hero block — full-width background image with text overlay */
+
 .hero-container .hero-wrapper {
-  max-width: unset;
-  padding: 0;
+  max-width: 100% !important;
+  padding: 0 !important;
 }
 
 .hero {
   position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
+  min-height: 410px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
 }
 
-.hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
+/* Row: holds image cell + text cell */
+.hero > div {
+  display: contents;
 }
 
-.hero picture {
+/* Image cell — absolute positioned as background */
+.hero > div > div:first-child {
   position: absolute;
-  z-index: -1;
   inset: 0;
-  object-fit: cover;
-  box-sizing: border-box;
+  z-index: 0;
 }
 
-.hero img {
-  object-fit: cover;
+.hero > div > div:first-child picture {
+  display: block;
   width: 100%;
   height: 100%;
 }
 
+.hero > div > div:first-child img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Dark gradient overlay */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(27, 27, 27, 0.7), rgba(27, 27, 27, 0) 60%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Text cell */
+.hero > div > div:last-child {
+  position: relative;
+  z-index: 2;
+  max-width: 1280px;
+  width: 100%;
+  padding: 0 20px 40px;
+  box-sizing: border-box;
+}
+
+.hero h1 {
+  color: #fff;
+  font-size: 42px;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 48px;
+  margin: 0;
+}
+
 @media (width >= 900px) {
-  .hero {
-    padding: 40px 32px;
+  .hero > div > div:last-child {
+    padding: 0 24px 40px;
+  }
+
+  .hero h1 {
+    font-size: 45px;
+    line-height: 52px;
   }
 }

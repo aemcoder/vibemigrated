@@ -1,0 +1,79 @@
+.intro-columns {
+  --block-text: rgb(60, 66, 66);
+  --block-padding: 40px 0;
+  --block-gap: 40px;
+
+  color: var(--block-text);
+  padding: var(--block-padding);
+}
+
+.intro-columns h2 {
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1.3;
+  margin-top: 0;
+}
+
+/* Button styled as bordered CTA with arrow */
+main .intro-columns a.button:any-link {
+  display: inline-block;
+  background: transparent;
+  color: var(--block-text);
+  border: 1px solid var(--block-text);
+  border-radius: 2px;
+  padding: 15px 45px 15px 15px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: left;
+  white-space: nowrap;
+  position: relative;
+  margin: 0;
+}
+
+main .intro-columns a.button:any-link::after {
+  content: "›";
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  font-weight: 400;
+}
+
+main .intro-columns a.button:any-link:hover {
+  background: var(--block-text);
+  color: #fff;
+}
+
+main .intro-columns .button-container {
+  display: block;
+  margin-top: 24px;
+}
+
+.intro-columns img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Desktop: two columns side by side */
+@media (width >= 900px) {
+  .intro-columns > div {
+    display: flex;
+    gap: var(--block-gap);
+    align-items: center;
+  }
+
+  .intro-columns > div > div {
+    flex: 1 1 50%;
+    min-width: 0;
+  }
+}
+
+/* Mobile: stack vertically */
+@media (width < 900px) {
+  .intro-columns > div > div + div {
+    margin-top: 24px;
+  }
+}

@@ -1,0 +1,240 @@
+/* Featured Articles Block */
+.featured-articles {
+  --fa-accent: #830051;
+  --fa-text: #3c4242;
+  --fa-bg: #ffffff;
+  --fa-gap: 24px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--fa-gap);
+  color: var(--fa-text);
+  padding: 60px 0;
+}
+
+.featured-articles-wrapper {
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+
+.featured-articles-section-title {
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--fa-text);
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+/* Trending story (left column) */
+.featured-articles-trending {
+  display: flex;
+  flex-direction: column;
+}
+
+.featured-articles-trending-img {
+  width: 100%;
+  overflow: hidden;
+}
+
+.featured-articles-trending-img picture img {
+  width: 100%;
+  height: 329px;
+  display: block;
+  object-fit: cover;
+}
+
+.featured-articles-trending-text {
+  padding-top: 12px;
+}
+
+main .featured-articles-trending-text p {
+  margin-top: 0.4em;
+  margin-bottom: 0.25em;
+}
+
+main .featured-articles-trending-text .button-container {
+  display: inline;
+}
+
+main .featured-articles-trending-text a.button:any-link {
+  background: none;
+  border: none;
+  color: var(--fa-text);
+  font-size: 20px;
+  font-weight: 700;
+  padding: 0;
+  margin: 0;
+  text-decoration: none;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.3;
+}
+
+main .featured-articles-trending-text a.button:any-link:hover {
+  text-decoration: underline;
+}
+
+.featured-articles-category {
+  margin-top: 4px !important;
+}
+
+main .featured-articles-category .button-container {
+  display: inline;
+}
+
+main .featured-articles-category a.button:any-link,
+main .featured-articles .featured-articles-category a:any-link {
+  background: none;
+  border: none;
+  color: var(--fa-accent);
+  font-size: 14px;
+  font-weight: 400;
+  font-style: italic;
+  padding: 0;
+  margin: 0;
+  text-decoration: none;
+  white-space: normal;
+  text-align: left;
+}
+
+main .featured-articles-category a.button:any-link:hover,
+main .featured-articles .featured-articles-category a:any-link:hover {
+  text-decoration: underline;
+}
+
+/* Featured articles list (right column) */
+.featured-articles-list {
+  display: flex;
+  flex-direction: column;
+  padding-left: 0;
+}
+
+/* Individual article cards */
+.featured-articles-card {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.featured-articles-card-img {
+  flex: 0 0 265px;
+  overflow: hidden;
+}
+
+.featured-articles-card-img picture img {
+  width: 265px;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+}
+
+.featured-articles-card-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+main .featured-articles-card-text p {
+  margin-top: 0;
+  margin-bottom: 0.25em;
+}
+
+main .featured-articles-card-text .button-container {
+  display: inline;
+}
+
+main .featured-articles-card-text a.button:any-link {
+  background: none;
+  border: none;
+  color: var(--fa-text);
+  font-size: 16px;
+  font-weight: 700;
+  padding: 0;
+  margin: 0;
+  text-decoration: none;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.3;
+}
+
+main .featured-articles-card-text a.button:any-link:hover {
+  text-decoration: underline;
+}
+
+/* CTA Button */
+.featured-articles-cta {
+  margin-top: 16px;
+}
+
+main .featured-articles-cta .button-container {
+  display: block;
+}
+
+main .featured-articles-cta a.button:any-link {
+  display: inline-block;
+  background: var(--fa-accent);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 15px 45px 15px 15px;
+  border-radius: 2px;
+  text-decoration: none;
+  text-align: left;
+  white-space: nowrap;
+  border: none;
+  margin: 0;
+  position: relative;
+}
+
+main .featured-articles-cta a.button:any-link::after {
+  content: '›';
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  font-weight: 400;
+}
+
+main .featured-articles-cta a.button:any-link:hover {
+  opacity: 0.9;
+  background: var(--fa-accent);
+}
+
+/* Desktop: two-column layout */
+@media (width >= 900px) {
+  .featured-articles {
+    flex-direction: row;
+    gap: var(--fa-gap);
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 60px 32px;
+  }
+
+  .featured-articles-trending {
+    flex: 0 0 46%;
+  }
+
+  .featured-articles-list {
+    flex: 1;
+    padding-left: 0;
+  }
+}
+
+/* Mobile adjustments */
+@media (width < 900px) {
+  .featured-articles {
+    padding: 40px 16px;
+  }
+
+  .featured-articles-card-img {
+    flex: 0 0 140px;
+  }
+
+  .featured-articles-card-img picture img {
+    width: 140px;
+    height: 80px;
+  }
+}
