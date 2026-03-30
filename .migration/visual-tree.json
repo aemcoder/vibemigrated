@@ -1,0 +1,425 @@
+{
+  "nodeMap": {
+    "r": "body",
+    "rc1": "#skip-shortcuts",
+    "rc1c1": "#skip-shortcuts > li:nth-child(1)",
+    "rc1c2": "#skip-shortcuts > li:nth-child(2)",
+    "rc1c3": "#skip-shortcuts > li:nth-child(3)",
+    "rc2": "body > div.container.js-vis-grid",
+    "rc2c1": "body > div.container.js-vis-grid > div.nav.mainnav",
+    "rc2c1c1": "#navigation > div.navigation__wrapper > div.navigation__header-group",
+    "rc2c1c1c1": "#navigation > div.navigation__wrapper > div.navigation__header-group > div > div.navigation__header.js-navigation__header",
+    "rc2c1c1c2": "#navigation > div.navigation__wrapper > div.navigation__header-group > div > div.navigation__search.js-navigation__search.is-disabled",
+    "rc2c1c2": "#navigation > div.navigation__wrapper > div.navigation__link-wrapper.navigation__link-wrapper--primary.js-navigation__link-wrapper--primary.js-navigation__multilevel_Opted.is-disabled",
+    "rc2c2": "#main",
+    "rc2c2c1": "#main > div > div.richHeader.section",
+    "rc2c2c2": "#main > div > div:nth-child(2)",
+    "rc2c2c2c1": "#main > div > div:nth-child(2) > div > div > div > div:nth-child(1)",
+    "rc2c2c2c2": "#main > div > div:nth-child(2) > div > div > div > div.parsys_column.l-two-block--padded",
+    "rc2c2c2c3": "#main > div > div:nth-child(2) > div > div > div > div:nth-child(4)",
+    "rc2c2c2c4": "#main > div > div:nth-child(2) > div > div > div > div:nth-child(5)",
+    "rc2c2c3": "#main > div > div:nth-child(3)",
+    "rc2c2c4": "#main > div > div:nth-child(4)",
+    "rc2c2c4c1": "#main > div > div:nth-child(4) > div > div > div > div:nth-child(1)",
+    "rc2c2c4c2": "#main > div > div:nth-child(4) > div > div > div > div:nth-child(2)",
+    "rc2c2c5": "#main > div > div.homePageGridLayout4.homePageGridLayout.section",
+    "rc2c3": "body > div.container.js-vis-grid > div.footer-component",
+    "rc2c3c1": "#footer > div > div.block-wrapper.footer__top-region",
+    "rc2c3c2": "#footer > div > div.block-wrapper.footer__bottom-region"
+  },
+  "text": "r @0,0 1217x1323\n  rc1 @0,0 1217x0\n    rc1c1 [bg:color] @0,0 1217x0 \"Skip to content\"\n    rc1c2 [bg:color] @0,0 1217x0 \"Skip to navigation\"\n    rc1c3 [bg:color] @0,0 1217x0 \"Skip to footer\"\n  rc2 @0,0 1217x3160\n    rc2c1 @0,0 1217x142\n      rc2c1c1 [2x1] @0,0 1217x44\n        rc2c1c1c1 [2x1] @0,0 1217x44 \"AstraZeneca Websites Global si...\"\n        rc2c1c1c2 [3x1] @1173,-1 1217x45\n      rc2c1c2 [8x2] @0,44 1217x98 \"What science can do What scien...\"\n    rc2c2 [main] @0,142 1217x2648\n      rc2c2c1 [bg:image] @0,142 1217x410 \"What science can do\"\n      rc2c2c2 @0,552 1217x407\n        rc2c2c2c1 @0,552 1217x40\n        rc2c2c2c2 [2x1] @0,592 1217x324 \"We are transforming the future...\"\n        rc2c2c2c3 @0,916 1217x40\n        rc2c2c2c4 @0,956 1217x3\n      rc2c2c3 [2x1] @0,959 1217x641 \"Trending story Turning nature’...\"\n      rc2c2c4 @0,1600 1217x23\n        rc2c2c4c1 @0,1600 1217x3\n        rc2c2c4c2 @0,1603 1217x20\n      rc2c2c5 [3x4] @0,1623 1217x1168\n    rc2c3 [bg:color] @0,2790 1217x370\n      rc2c3c1 [3x1] @0,2830 1217x237 \"AstraZeneca Websites This webs...\"\n      rc2c3c2 [3x2] @0,3067 1217x83 \"utility links Legal notice and...\"\n",
+  "tree": {
+    "bounds": {
+      "height": 1323,
+      "width": 1217,
+      "x": 0,
+      "y": 0
+    },
+    "children": [
+      {
+        "bounds": {
+          "height": 0,
+          "width": 1217,
+          "x": 0,
+          "y": 0
+        },
+        "children": [
+          {
+            "background": {
+              "raw": "rgb(60, 66, 66) none repeat scroll 0% 0% / auto padding-box border-box",
+              "source": "css",
+              "type": "color",
+              "value": "rgb(60, 66, 66)"
+            },
+            "bounds": {
+              "height": 0,
+              "width": 1217,
+              "x": 0,
+              "y": 0
+            },
+            "children": [],
+            "selector": "#skip-shortcuts > li:nth-child(1)",
+            "tag": "LI",
+            "text": "Skip to content"
+          },
+          {
+            "background": {
+              "raw": "rgb(60, 66, 66) none repeat scroll 0% 0% / auto padding-box border-box",
+              "source": "css",
+              "type": "color",
+              "value": "rgb(60, 66, 66)"
+            },
+            "bounds": {
+              "height": 0,
+              "width": 1217,
+              "x": 0,
+              "y": 0
+            },
+            "children": [],
+            "selector": "#skip-shortcuts > li:nth-child(2)",
+            "tag": "LI",
+            "text": "Skip to navigation"
+          },
+          {
+            "background": {
+              "raw": "rgb(60, 66, 66) none repeat scroll 0% 0% / auto padding-box border-box",
+              "source": "css",
+              "type": "color",
+              "value": "rgb(60, 66, 66)"
+            },
+            "bounds": {
+              "height": 0,
+              "width": 1217,
+              "x": 0,
+              "y": 0
+            },
+            "children": [],
+            "selector": "#skip-shortcuts > li:nth-child(3)",
+            "tag": "LI",
+            "text": "Skip to footer"
+          }
+        ],
+        "className": "shortcuts",
+        "id": "skip-shortcuts",
+        "selector": "#skip-shortcuts",
+        "tag": "UL"
+      },
+      {
+        "bounds": {
+          "height": 3160,
+          "width": 1217,
+          "x": 0,
+          "y": 0
+        },
+        "children": [
+          {
+            "bounds": {
+              "height": 142,
+              "width": 1217,
+              "x": 0,
+              "y": 0
+            },
+            "children": [
+              {
+                "background": {
+                  "raw": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+                  "source": "css",
+                  "type": "color",
+                  "value": "rgb(255, 255, 255)"
+                },
+                "bounds": {
+                  "height": 44,
+                  "width": 1217,
+                  "x": 0,
+                  "y": 0
+                },
+                "children": [
+                  {
+                    "bounds": {
+                      "height": 44,
+                      "width": 1217,
+                      "x": 0,
+                      "y": 0
+                    },
+                    "children": [],
+                    "className": "navigation__header",
+                    "layout": "2x1",
+                    "selector": "#navigation > div.navigation__wrapper > div.navigation__header-group > div > div.navigation__header.js-navigation__header",
+                    "tag": "DIV",
+                    "text": "AstraZeneca Websites Global si"
+                  },
+                  {
+                    "background": {
+                      "raw": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+                      "source": "css",
+                      "type": "color",
+                      "value": "rgb(255, 255, 255)"
+                    },
+                    "bounds": {
+                      "height": 45,
+                      "width": 1217,
+                      "x": 1173,
+                      "y": -1
+                    },
+                    "children": [],
+                    "className": "navigation__search",
+                    "layout": "3x1",
+                    "selector": "#navigation > div.navigation__wrapper > div.navigation__header-group > div > div.navigation__search.js-navigation__search.is-disabled",
+                    "tag": "DIV"
+                  }
+                ],
+                "className": "navigation__header-group",
+                "layout": "2x1",
+                "selector": "#navigation > div.navigation__wrapper > div.navigation__header-group",
+                "tag": "DIV"
+              },
+              {
+                "background": {
+                  "raw": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+                  "source": "css",
+                  "type": "color",
+                  "value": "rgb(255, 255, 255)"
+                },
+                "bounds": {
+                  "height": 98,
+                  "width": 1217,
+                  "x": 0,
+                  "y": 44
+                },
+                "children": [],
+                "className": "navigation__link-wrapper",
+                "layout": "8x2",
+                "selector": "#navigation > div.navigation__wrapper > div.navigation__link-wrapper.navigation__link-wrapper--primary.js-navigation__link-wrapper--primary.js-navigation__multilevel_Opted.is-disabled",
+                "tag": "DIV",
+                "text": "What science can do What scien"
+              }
+            ],
+            "className": "nav",
+            "selector": "body > div.container.js-vis-grid > div.nav.mainnav",
+            "tag": "DIV"
+          },
+          {
+            "bounds": {
+              "height": 2648,
+              "width": 1217,
+              "x": 0,
+              "y": 142
+            },
+            "children": [
+              {
+                "background": {
+                  "raw": "rgba(0, 0, 0, 0) url(\"https://www.astrazeneca.com/content/dam/az/Investor_Relations/annual-report-2025/0-Header-image-1905x911-edit.webp/jcr:content/renditions/cq5dam.web.1200.0-Header-image-1905x911-edit.webp\") no-repeat scroll 50% 50% / cover padding-box border-box",
+                  "source": "css",
+                  "type": "image",
+                  "value": "https://www.astrazeneca.com/content/dam/az/Investor_Relations/annual-report-2025/0-Header-image-1905x911-edit.webp/jcr:content/renditions/cq5dam.web.1200.0-Header-image-1905x911-edit.webp"
+                },
+                "bounds": {
+                  "height": 410,
+                  "width": 1217,
+                  "x": 0,
+                  "y": 142
+                },
+                "children": [],
+                "className": "richHeader",
+                "selector": "#main > div > div.richHeader.section",
+                "tag": "DIV",
+                "text": "What science can do"
+              },
+              {
+                "bounds": {
+                  "height": 407,
+                  "width": 1217,
+                  "x": 0,
+                  "y": 552
+                },
+                "children": [
+                  {
+                    "bounds": {
+                      "height": 40,
+                      "width": 1217,
+                      "x": 0,
+                      "y": 552
+                    },
+                    "children": [],
+                    "className": "spacer",
+                    "selector": "#main > div > div:nth-child(2) > div > div > div > div:nth-child(1)",
+                    "tag": "DIV"
+                  },
+                  {
+                    "bounds": {
+                      "height": 324,
+                      "width": 1217,
+                      "x": 0,
+                      "y": 592
+                    },
+                    "children": [],
+                    "className": "parsys_column",
+                    "layout": "2x1",
+                    "selector": "#main > div > div:nth-child(2) > div > div > div > div.parsys_column.l-two-block--padded",
+                    "tag": "DIV",
+                    "text": "We are transforming the future"
+                  },
+                  {
+                    "bounds": {
+                      "height": 40,
+                      "width": 1217,
+                      "x": 0,
+                      "y": 916
+                    },
+                    "children": [],
+                    "className": "spacer",
+                    "selector": "#main > div > div:nth-child(2) > div > div > div > div:nth-child(4)",
+                    "tag": "DIV"
+                  },
+                  {
+                    "bounds": {
+                      "height": 3,
+                      "width": 1217,
+                      "x": 0,
+                      "y": 956
+                    },
+                    "children": [],
+                    "className": "spacer",
+                    "selector": "#main > div > div:nth-child(2) > div > div > div > div:nth-child(5)",
+                    "tag": "DIV"
+                  }
+                ],
+                "className": "contentWrapper",
+                "selector": "#main > div > div:nth-child(2)",
+                "tag": "DIV"
+              },
+              {
+                "background": {
+                  "raw": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+                  "source": "css",
+                  "type": "color",
+                  "value": "rgb(255, 255, 255)"
+                },
+                "bounds": {
+                  "height": 641,
+                  "width": 1217,
+                  "x": 0,
+                  "y": 959
+                },
+                "children": [],
+                "className": "contentWrapper",
+                "layout": "2x1",
+                "selector": "#main > div > div:nth-child(3)",
+                "tag": "DIV",
+                "text": "Trending story Turning nature’"
+              },
+              {
+                "bounds": {
+                  "height": 23,
+                  "width": 1217,
+                  "x": 0,
+                  "y": 1600
+                },
+                "children": [
+                  {
+                    "bounds": {
+                      "height": 3,
+                      "width": 1217,
+                      "x": 0,
+                      "y": 1600
+                    },
+                    "children": [],
+                    "className": "spacer",
+                    "selector": "#main > div > div:nth-child(4) > div > div > div > div:nth-child(1)",
+                    "tag": "DIV"
+                  },
+                  {
+                    "bounds": {
+                      "height": 20,
+                      "width": 1217,
+                      "x": 0,
+                      "y": 1603
+                    },
+                    "children": [],
+                    "className": "spacer",
+                    "selector": "#main > div > div:nth-child(4) > div > div > div > div:nth-child(2)",
+                    "tag": "DIV"
+                  }
+                ],
+                "className": "contentWrapper",
+                "selector": "#main > div > div:nth-child(4)",
+                "tag": "DIV"
+              },
+              {
+                "bounds": {
+                  "height": 1168,
+                  "width": 1217,
+                  "x": 0,
+                  "y": 1623
+                },
+                "children": [],
+                "className": "homePageGridLayout4",
+                "layout": "3x4",
+                "selector": "#main > div > div.homePageGridLayout4.homePageGridLayout.section",
+                "tag": "DIV"
+              }
+            ],
+            "className": "main-section",
+            "id": "main",
+            "role": "main",
+            "selector": "#main",
+            "tag": "SECTION"
+          },
+          {
+            "background": {
+              "raw": "rgb(27, 27, 27) none repeat scroll 0% 0% / auto padding-box border-box",
+              "source": "css",
+              "type": "color",
+              "value": "rgb(27, 27, 27)"
+            },
+            "bounds": {
+              "height": 370,
+              "width": 1217,
+              "x": 0,
+              "y": 2790
+            },
+            "children": [
+              {
+                "bounds": {
+                  "height": 237,
+                  "width": 1217,
+                  "x": 0,
+                  "y": 2830
+                },
+                "children": [],
+                "className": "block-wrapper",
+                "layout": "3x1",
+                "selector": "#footer > div > div.block-wrapper.footer__top-region",
+                "tag": "DIV",
+                "text": "AstraZeneca Websites This webs"
+              },
+              {
+                "bounds": {
+                  "height": 83,
+                  "width": 1217,
+                  "x": 0,
+                  "y": 3067
+                },
+                "children": [],
+                "className": "block-wrapper",
+                "layout": "3x2",
+                "selector": "#footer > div > div.block-wrapper.footer__bottom-region",
+                "tag": "DIV",
+                "text": "utility links Legal notice and"
+              }
+            ],
+            "className": "footer-component",
+            "selector": "body > div.container.js-vis-grid > div.footer-component",
+            "tag": "DIV"
+          }
+        ],
+        "className": "container",
+        "selector": "body > div.container.js-vis-grid",
+        "tag": "DIV"
+      }
+    ],
+    "className": "js-home-page",
+    "selector": "body",
+    "tag": "BODY"
+  }
+}

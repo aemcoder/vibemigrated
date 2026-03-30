@@ -1,0 +1,101 @@
+{
+  "colors": {
+    "background": "#ffffff",
+    "dark": "rgb(255, 255, 255)",
+    "light": "",
+    "link": "rgb(60, 66, 66)",
+    "linkHover": null,
+    "text": "rgb(0, 0, 0)"
+  },
+  "favicons": [
+    {
+      "rel": "shortcut icon",
+      "type": "image/x-icon",
+      "url": "https://www.astrazeneca.com/etc/designs/az/img/favicons/icon-favicon.ico"
+    },
+    {
+      "rel": "apple-touch-icon",
+      "url": "https://www.astrazeneca.com/etc/designs/az/img/favicons/icon-apple-touch-icon.png"
+    },
+    {
+      "rel": "apple-touch-icon",
+      "sizes": "57x57",
+      "url": "https://www.astrazeneca.com/etc/designs/az/img/favicons/icon-apple-touch-icon-57x57.png"
+    },
+    {
+      "rel": "apple-touch-icon",
+      "sizes": "72x72",
+      "url": "https://www.astrazeneca.com/etc/designs/az/img/favicons/icon-apple-touch-icon-72x72.png"
+    },
+    {
+      "rel": "apple-touch-icon",
+      "sizes": "76x76",
+      "url": "https://www.astrazeneca.com/etc/designs/az/img/favicons/icon-apple-touch-icon-76x76.png"
+    },
+    {
+      "rel": "apple-touch-icon",
+      "sizes": "114x114",
+      "url": "https://www.astrazeneca.com/etc/designs/az/img/favicons/icon-apple-touch-icon-114x114.png"
+    },
+    {
+      "rel": "apple-touch-icon",
+      "sizes": "120x120",
+      "url": "https://www.astrazeneca.com/etc/designs/az/img/favicons/icon-apple-touch-icon-120x120.png"
+    },
+    {
+      "rel": "apple-touch-icon",
+      "sizes": "144x144",
+      "url": "https://www.astrazeneca.com/etc/designs/az/img/favicons/icon-apple-touch-icon-144x144.png"
+    },
+    {
+      "rel": "apple-touch-icon",
+      "sizes": "152x152",
+      "url": "https://www.astrazeneca.com/etc/designs/az/img/favicons/icon-apple-touch-icon-152x152.png"
+    }
+  ],
+  "fonts": {
+    "body": {
+      "family": "lexia",
+      "familySet": "lexia, Times, \"Times New Roman\", serif"
+    },
+    "heading": {
+      "family": "lexia",
+      "familySet": "lexia, Times, \"Times New Roman\", serif"
+    },
+    "headingSizes": {
+      "l": {
+        "desktop": "23px",
+        "mobile": "24px"
+      },
+      "m": {
+        "desktop": "16px",
+        "mobile": "20px"
+      },
+      "s": {
+        "desktop": "",
+        "mobile": "18px"
+      },
+      "xl": {
+        "desktop": "23px",
+        "mobile": "28px"
+      },
+      "xs": {
+        "desktop": "",
+        "mobile": "16px"
+      },
+      "xxl": {
+        "desktop": "42px",
+        "mobile": "36px"
+      }
+    },
+    "sources": {
+      "googleFonts": [],
+      "typekit": null
+    }
+  },
+  "spacing": {
+    "contentMaxWidth": "",
+    "navHeight": "142px",
+    "sectionPadding": "0px"
+  }
+}

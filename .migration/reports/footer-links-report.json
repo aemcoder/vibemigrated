@@ -1,0 +1,44 @@
+{
+  "blockName": "footer-links",
+  "sourceUrl": "https://www.astrazeneca.com/",
+  "timestamp": "2026-03-30T12:50:00.000Z",
+  "status": "success",
+  "files": {
+    "css": "blocks/footer-links/footer-links.css",
+    "js": "blocks/footer-links/footer-links.js",
+    "plainHtml": "drafts/footer.plain.html",
+    "previewHtml": "drafts/footer-links-preview.html"
+  },
+  "images": [
+    { "source": "https://www.astrazeneca.com/etc/designs/az/img/logo-az-white.png", "local": "/drafts/images/logo-az-white.png" }
+  ],
+  "edsVerification": {
+    "hlx": true,
+    "codeBasePath": "",
+    "bodyAppear": true,
+    "blockLoaded": true,
+    "blockStatus": "loaded"
+  },
+  "visualVerification": {
+    "iterationsUsed": 3,
+    "previewWorked": true,
+    "iterations": [
+      { "iteration": 1, "changes": "Initial layout with 4-column grid, dark background, logo + utility links bottom row", "gaps": ["Headings too large (23px vs ~16px source)", "Column spacing slightly off"] },
+      { "iteration": 2, "changes": "Reduced heading font-size to 16px bold, adjusted column proportions, fixed description text sizing", "gaps": ["Social media shown as text links vs icon circles in source", "Minor spacing tweaks needed"] },
+      { "iteration": 3, "changes": "Fine-tuned link list spacing, bottom region padding and border", "gaps": ["Social media remains text-based (source uses CSS background-image icons)"] }
+    ],
+    "finalAssessment": "~90% visual match. Layout, colors, typography, and content structure match the source. Social media icons are represented as text links instead of circular icon buttons (source used CSS background-image sprites). Bottom bar with logo, utility links, and copyright matches well. Font differences expected due to Typekit domain restrictions on localhost."
+  },
+  "contentModel": {
+    "rows": 2,
+    "description": "Footer with top region (4 columns: site info, resources links, quick links, social media) and bottom region (logo, utility links, copyright)"
+  },
+  "designTokens": {
+    "--footer-bg": "#1b1b1b",
+    "--footer-text": "#ffffff",
+    "--footer-muted": "#d2d2d2",
+    "--footer-link-size": "11px",
+    "--footer-title-size": "16px"
+  },
+  "issues": ["Social media links displayed as text rather than icon circles (source uses CSS background-image sprites from AZ design system)"]
+}

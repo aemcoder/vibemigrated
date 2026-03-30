@@ -1,0 +1,45 @@
+{
+  "blockName": "featured-articles",
+  "sourceUrl": "https://www.astrazeneca.com/",
+  "timestamp": "2025-06-30T10:50:00.000Z",
+  "status": "success",
+  "files": {
+    "css": "blocks/featured-articles/featured-articles.css",
+    "js": "blocks/featured-articles/featured-articles.js",
+    "plainHtml": "drafts/featured-articles.plain.html",
+    "previewHtml": "drafts/featured-articles-preview.html"
+  },
+  "images": [
+    { "source": "https://www.astrazeneca.com/content/dam/az/wscd/next-generation-therapeutics/AZ2686_Therapeutic_Protein_RGB_Magenta_900x500.jpg", "local": "/drafts/images/AZ2686_Therapeutic_Protein_RGB_Magenta_900x500.jpg" },
+    { "source": "https://www.astrazeneca.com/content/dam/az/wscd/clinical-innovation/AZ3146--Female-Adult-11_900x500.jpg", "local": "/drafts/images/AZ3146--Female-Adult-11_900x500.jpg" },
+    { "source": "https://www.astrazeneca.com/content/dam/az/media-centre-docs/article_files/2025/AZ3051-AA-Patient-1-900x500.jpg", "local": "/drafts/images/AZ3051-AA-Patient-1-900x500.jpg" }
+  ],
+  "edsVerification": {
+    "hlx": true,
+    "codeBasePath": "",
+    "bodyAppear": true,
+    "blockLoaded": true,
+    "blockStatus": "loaded"
+  },
+  "visualVerification": {
+    "iterationsUsed": 3,
+    "previewWorked": true,
+    "iterations": [
+      { "iteration": 1, "changes": "Initial layout with two-column flex, article cards, CTA button, category styling", "gaps": ["Trending image too short", "Title font weight too light", "CTA missing arrow indicator"] },
+      { "iteration": 2, "changes": "Fixed trending image height to 329px, made title bold (700), added arrow pseudo-element to CTA, removed redundant padding-left on article list", "gaps": ["Article card spacing slightly large", "Card text font size too large"] },
+      { "iteration": 3, "changes": "Tightened card gap to 12px, reduced card margin-bottom to 16px, set card text font-size to 16px bold, increased CTA margin-top", "gaps": ["Minor font rendering differences due to Typekit domain restrictions"] }
+    ],
+    "finalAssessment": "Block achieves ~90% visual similarity to source. Two-column layout with trending story (left) and featured articles (right) renders correctly. Image sizes, typography, spacing, accent colors, and CTA button all match the source design. Font-family differences are expected due to Typekit domain restrictions on localhost."
+  },
+  "contentModel": {
+    "rows": 4,
+    "description": "Row 1: Trending story with large image + title + category link. Rows 2-3: Featured article cards with thumbnail image + title + category link. Row 4: CTA button link. JS rebuilds into two-column layout with trending card (left) and article list with cards + CTA (right)."
+  },
+  "designTokens": {
+    "--fa-accent": "#830051",
+    "--fa-text": "#3c4242",
+    "--fa-bg": "#ffffff",
+    "--fa-gap": "24px"
+  },
+  "issues": ["Font rendering differs on localhost due to Typekit domain restrictions — will resolve on production domain"]
+}

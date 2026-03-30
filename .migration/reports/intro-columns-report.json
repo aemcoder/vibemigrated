@@ -1,0 +1,41 @@
+{
+  "blockName": "intro-columns",
+  "sourceUrl": "https://www.astrazeneca.com/",
+  "timestamp": "2026-03-30T10:38:00.000Z",
+  "status": "success",
+  "files": {
+    "css": "blocks/intro-columns/intro-columns.css",
+    "js": "blocks/intro-columns/intro-columns.js",
+    "plainHtml": "drafts/intro-columns.plain.html",
+    "previewHtml": "drafts/intro-columns-preview.html"
+  },
+  "images": [
+    { "source": "https://www.astrazeneca.com/content/dam/az/wscd/impact/1_t5lxc1fg.webp/jcr:content/renditions/cq5dam.web.620.1_t5lxc1fg.webp", "local": "/drafts/images/1_t5lxc1fg.webp" }
+  ],
+  "edsVerification": {
+    "hlx": true,
+    "codeBasePath": "",
+    "bodyAppear": true,
+    "blockLoaded": true,
+    "blockStatus": "loaded"
+  },
+  "visualVerification": {
+    "iterationsUsed": 2,
+    "previewWorked": true,
+    "iterations": [
+      { "iteration": 1, "changes": "Initial CSS with flex layout, button styling, design tokens", "gaps": ["Columns align-items was flex-start instead of center"] },
+      { "iteration": 2, "changes": "Changed align-items to center for vertical centering of columns", "gaps": ["Video play overlay not migrated (decorative)", "Font rendering differs due to Typekit localhost restriction"] }
+    ],
+    "finalAssessment": "Strong visual match (~90%). Two-column layout with heading, bordered CTA button with arrow, and image renders correctly. Video play overlay omitted as it requires interactive JS. Font differences expected on localhost."
+  },
+  "contentModel": {
+    "rows": 1,
+    "description": "Single row with two cells: text column (h2 heading + CTA link) and media column (image/video thumbnail)"
+  },
+  "designTokens": {
+    "--block-text": "rgb(60, 66, 66)",
+    "--block-padding": "40px 0",
+    "--block-gap": "40px"
+  },
+  "issues": ["Video play overlay on image not migrated - would require additional JS for video player integration"]
+}

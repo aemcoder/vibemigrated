@@ -1,0 +1,76 @@
+{
+  "url": "https://www.astrazeneca.com/",
+  "fragments": [
+    {
+      "path": "/nav",
+      "children": [
+        {
+          "type": "block",
+          "name": "nav-bar",
+          "id": "rc2c1",
+          "bounds": { "x": 0, "y": 0, "width": 1217, "height": 142 }
+        }
+      ]
+    },
+    {
+      "path": "/home",
+      "children": [
+        {
+          "type": "section",
+          "children": [
+            {
+              "type": "block",
+              "name": "hero",
+              "id": "rc2c2c1",
+              "bounds": { "x": 0, "y": 142, "width": 1217, "height": 410 }
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "children": [
+            {
+              "type": "block",
+              "name": "intro-columns",
+              "id": "rc2c2c2",
+              "bounds": { "x": 0, "y": 552, "width": 1217, "height": 407 }
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "children": [
+            {
+              "type": "block",
+              "name": "featured-articles",
+              "id": "rc2c2c3",
+              "bounds": { "x": 0, "y": 959, "width": 1217, "height": 641 }
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "children": [
+            {
+              "type": "block",
+              "name": "homepage-grid",
+              "id": "rc2c2c5",
+              "bounds": { "x": 0, "y": 1623, "width": 1217, "height": 1168 }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/footer",
+      "children": [
+        {
+          "type": "block",
+          "name": "footer-links",
+          "id": "rc2c3",
+          "bounds": { "x": 0, "y": 2790, "width": 1217, "height": 370 }
+        }
+      ]
+    }
+  ]
+}

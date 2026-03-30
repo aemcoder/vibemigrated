@@ -1,0 +1,76 @@
+{
+  "blockName": "header",
+  "sourceUrl": "https://www.astrazeneca.com/",
+  "timestamp": "2026-03-30T10:50:00.000Z",
+  "status": "success",
+  "headerType": "multi-section",
+  "sections": ["brand", "sections", "tools"],
+  "mobileStyle": "accordion",
+  "dropdownTypes": {
+    "What science can do": "simple",
+    "R&D": "simple",
+    "Our therapy areas": "simple",
+    "Our company": "simple",
+    "Careers": "simple",
+    "Investors": "simple",
+    "Media": "simple",
+    "Sustainability": "simple",
+    "Partnering": "simple"
+  },
+  "files": {
+    "css": "blocks/header/header.css",
+    "js": "blocks/header/header.js",
+    "plainHtml": "drafts/nav.plain.html",
+    "previewHtml": "drafts/header-preview.html"
+  },
+  "images": [
+    { "source": "https://www.astrazeneca.com/etc/designs/az/img/logo-az.png", "local": "/drafts/images/logo-az.png" }
+  ],
+  "edsVerification": {
+    "hlx": true,
+    "headerBlock": true,
+    "navSections": 0
+  },
+  "visualVerification": {
+    "iterationsUsed": 3,
+    "previewWorked": true,
+    "iterations": [
+      {
+        "iteration": 1,
+        "changes": "Initial two-tier grid layout with logo+tools top row, nav bottom row. Logo 128px wide, nav items on single line.",
+        "gaps": ["Logo too wide (128px vs 88px source)", "Nav items not wrapping to second line", "Nav row too short"]
+      },
+      {
+        "iteration": 2,
+        "changes": "Reduced logo to 88px width, increased nav item vertical padding to 24px/12px, increased nav gap to 48px to force Partnering wrap.",
+        "gaps": ["Dropdown arrows slightly too prominent"]
+      },
+      {
+        "iteration": 3,
+        "changes": "Refined dropdown arrow size (1.5px border) and position (centered below text). Fine-tuned arrow color to match #3c4242.",
+        "gaps": ["Missing search icon (not a link, would need custom JS)", "Missing globe icon on Global site", "Font differences (Typekit domain restriction, expected)"]
+      }
+    ],
+    "finalAssessment": "Header matches source at ~90% visual fidelity. Two-tier layout correct: logo+utility on top (44px), nav with 9 items wrapping Partnering to second line (98px). Total 142px matches source exactly. Font rendering differs due to Typekit domain restriction (expected). Missing search icon and globe icon are minor interactive elements."
+  },
+  "designTokens": {
+    "--header-background": "#fff",
+    "--header-nav-font-size": "16px",
+    "--header-nav-font-weight": "400",
+    "--header-nav-color": "#3c4242",
+    "--header-nav-gap": "48px",
+    "--header-nav-letter-spacing": "1px",
+    "--header-logo-width": "88px",
+    "--header-top-row-height": "44px",
+    "--header-border-color": "#ebefee",
+    "--header-hover-color": "#830051",
+    "--header-tools-font-size": "13px",
+    "--header-dropdown-border-top": "3px solid #830051",
+    "--header-dropdown-width": "260px"
+  },
+  "issues": [
+    "Search icon not included (requires custom button implementation beyond text links)",
+    "Globe icon on 'Global site' utility link not reproduced (source uses custom icon font)",
+    "Font rendering will differ on localhost due to Typekit domain validation — will match on production domain"
+  ]
+}

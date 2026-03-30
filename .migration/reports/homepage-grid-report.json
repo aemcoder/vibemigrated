@@ -1,0 +1,66 @@
+{
+  "blockName": "homepage-grid",
+  "sourceUrl": "https://www.astrazeneca.com/",
+  "timestamp": "2026-03-30T10:55:00.000Z",
+  "status": "success",
+  "files": {
+    "css": "blocks/homepage-grid/homepage-grid.css",
+    "js": "blocks/homepage-grid/homepage-grid.js",
+    "plainHtml": "drafts/homepage-grid.plain.html",
+    "previewHtml": "drafts/homepage-grid-preview.html"
+  },
+  "images": [
+    { "source": "https://www.astrazeneca.com/content/dam/az/Investor_Relations/annual-report-2023/CEOs-Review-1280x528.jpg/jcr:content/renditions/cq5dam.web.1200.CEOs-Review-1280x528.jpg", "local": "/drafts/images/ceos-review.jpg" },
+    { "source": "https://www.astrazeneca.com/content/dam/az/Sustainability/2025/AZ2896-Office-900x500.jpg/jcr:content/renditions/cq5dam.web.1200.AZ2896-Office-900x500.jpg", "local": "/drafts/images/office-inclusion.jpg" },
+    { "source": "https://www.astrazeneca.com/content/dam/az/homepage/CAR-T-PSI-900-x-500.webp/jcr:content/renditions/cq5dam.web.1200.CAR-T-PSI-900-x-500.webp", "local": "/drafts/images/car-t-cell-therapy.webp" },
+    { "source": "https://www.astrazeneca.com/content/dam/az/homepage/H-dM_AstraZeneca_Hufton-Crow_0107-900x500.webp/jcr:content/renditions/cq5dam.web.1200.H-dM_AstraZeneca_Hufton-Crow_0107-900x500.webp", "local": "/drafts/images/discovery-centre.webp" },
+    { "source": "https://www.astrazeneca.com/content/dam/az/Sustainability/2025/Health-equity-09-banner-900-x-500.jpg/jcr:content/renditions/cq5dam.web.620.Health-equity-09-banner-900-x-500.jpg", "local": "/drafts/images/health-equity-sustainability.jpg" },
+    { "source": "https://www.astrazeneca.com/content/dam/az/what-science-can-do/LabTalk/Oncology/AZ1582_Circulating_tumour_DNA_screen.jpg/jcr:content/renditions/cq5dam.web.1200.AZ1582_Circulating_tumour_DNA_screen.jpg", "local": "/drafts/images/media-centre-lab.jpg" }
+  ],
+  "edsVerification": {
+    "hlx": true,
+    "codeBasePath": "",
+    "bodyAppear": true,
+    "blockLoaded": true,
+    "blockStatus": "loaded"
+  },
+  "visualVerification": {
+    "iterationsUsed": 3,
+    "previewWorked": true,
+    "iterations": [
+      {
+        "iteration": 1,
+        "changes": "Fixed quote marks to use proper Unicode characters, added gradient overlay on sustainability panel, hid duplicate sustainability link text, fixed cell therapy overlay background, added arrow to sustainability heading",
+        "gaps": ["Quote marks rendering not matching exactly", "Sustainability had duplicate text", "Missing gradient overlay on sustainability panel"]
+      },
+      {
+        "iteration": 2,
+        "changes": "Added arrow (›) to CTA button, added circle-i (ⓘ) indicators to link overlays on inclusion and cell therapy panels",
+        "gaps": ["Missing arrow indicators on link panels", "Quote opening marks still needed refinement"]
+      },
+      {
+        "iteration": 3,
+        "changes": "Refined quote marks with opening/closing curly quotes in magenta, added circle-i icons to View Pipeline and Explore All Science Centres links",
+        "gaps": ["Font rendering differs due to Typekit domain restrictions on localhost", "Circle-i Unicode approximation vs source SVG icon"]
+      }
+    ],
+    "finalAssessment": "~88% visual match. Grid layout proportions, colors, spacing, and content structure closely match the source. Main differences: font rendering (Typekit not loading on localhost), circle arrow icons approximated with Unicode characters vs SVG originals, and minor spacing variations in quote panel."
+  },
+  "contentModel": {
+    "rows": 7,
+    "description": "Complex flex-wrap grid with 7 panels across 3 visual rows: Row 1 has CEO quote panel (67% width, image+text) and inclusion link panel (33%). Row 2 has stats counter (24%, navy bg), cell therapy link (50%), and discovery centre link (24%). Divider line separates rows 2 and 3. Row 3 has sustainability link (67%, gradient overlay) and media centre link (33%)."
+  },
+  "designTokens": {
+    "--grid-gap": "25px",
+    "--grid-max-width": "1200px",
+    "--navy": "#003865",
+    "--text-dark": "#3c4242",
+    "--text-light": "#fff",
+    "--overlay-bg": "rgba(255, 255, 255, 0.95)"
+  },
+  "issues": [
+    "Font family differs on localhost due to Typekit domain validation - will render correctly on production domain",
+    "Circle arrow icons approximated with Unicode ⓘ character instead of source SVG icons",
+    "Blockquote content gets wrapped in extra <p> by decorateMain - works visually but DOM structure has nested <p><blockquote><p>"
+  ]
+}

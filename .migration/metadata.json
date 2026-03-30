@@ -1,0 +1,28 @@
+{
+  "canonical": "https://www.astrazeneca.com/",
+  "description": "AstraZeneca is a global, science-led biopharmaceutical business and our innovative medicines are used by millions of patients worldwide.",
+  "jsonLd": [
+    {
+      "@context": "http://schema.org",
+      "@type": "WebSite",
+      "alternateName": "AstraZeneca",
+      "name": "AstraZeneca",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "query-input": "required name=search_term_string",
+        "target": "https://www.astrazeneca.com/content/astraz/search-results.s.html?q={search_term_string}"
+      },
+      "url": "https://www.astrazeneca.com/content/astraz.html"
+    }
+  ],
+  "ogTags": {
+    "og:description": "AstraZeneca is a global, science-led biopharmaceutical business and our innovative medicines are used by millions of patients worldwide.",
+    "og:image": "https://www.astrazeneca.com/content/dam/az/homepage/AZ_RGB_H_COL_600x315.jpg",
+    "og:locale": "",
+    "og:title": "AstraZeneca - Research-Based BioPharmaceutical Company",
+    "og:type": "website",
+    "og:url": "https://www.astrazeneca.com/"
+  },
+  "title": "AstraZeneca - Research-Based BioPharmaceutical Company",
+  "twitterTags": {}
+}
