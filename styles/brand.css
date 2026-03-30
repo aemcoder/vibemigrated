@@ -1,0 +1,12 @@
+:root {
+  --heading-font-family: "lexia", serif;
+  --body-font-family: "lexia", serif;
+  --background-color: #ffffff;
+  --text-color: rgb(0, 0, 0);
+  --link-color: rgb(60, 66, 66);
+  --link-hover-color: rgb(130, 0, 80);
+  --section-padding: 0px;
+  --nav-height: 142px;
+}
+
+html, body { overflow: auto !important; }
