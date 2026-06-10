@@ -1,3 +1,8 @@
+/* hero – full-bleed with background image and scrim overlay */
+.hero-container {
+  margin: 0;
+}
+
 .hero-container .hero-wrapper {
   max-width: unset;
   padding: 0;
@@ -5,33 +10,145 @@
 
 .hero {
   position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
+  background: var(--ink);
+  overflow: hidden;
+  min-height: 560px;
+  display: flex;
+  align-items: stretch;
 }
 
-.hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
+.hero > div {
+  display: contents;
 }
 
-.hero picture {
+/* Background image – first child div containing a picture */
+.hero .hero-bg {
   position: absolute;
-  z-index: -1;
   inset: 0;
-  object-fit: cover;
-  box-sizing: border-box;
+  z-index: 0;
 }
 
-.hero img {
-  object-fit: cover;
+.hero .hero-bg picture,
+.hero .hero-bg img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
 }
 
-@media (width >= 900px) {
+/* gradient scrim */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(100deg, rgba(10 10 10 / 94%) 0%, rgba(10 10 10 / 82%) 38%, rgba(10 10 10 / 35%) 70%, rgba(10 10 10 / 15%) 100%);
+  pointer-events: none;
+}
+
+/* text content area */
+.hero .hero-body {
+  position: relative;
+  z-index: 2;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 78px 28px 86px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+}
+
+/* promo ribbon – authored as a link in the first paragraph */
+.hero .hero-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  align-self: flex-start;
+  margin-bottom: 30px;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0 0 0 / 40%);
+}
+
+.hero .hero-ribbon .ribbon-tag {
+  background: var(--yellow);
+  color: var(--ink);
+  font-family: var(--heading-font-family);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 15px;
+  padding: 9px 14px;
+  white-space: nowrap;
+}
+
+.hero .hero-ribbon .ribbon-body {
+  background: var(--white);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 16px;
+  font-family: var(--semi-condensed-font-family);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+/* heading */
+.hero h1 {
+  color: var(--white);
+  font-size: clamp(46px, 6.4vw, 92px);
+  max-width: 15ch;
+  margin: 0 0 22px;
+}
+
+.hero h1 strong {
+  color: var(--yellow);
+  font-weight: inherit;
+}
+
+/* lead paragraph */
+.hero .hero-body > p {
+  color: #d9d7d0;
+  font-size: 20px;
+  max-width: 46ch;
+  margin: 0 0 36px;
+  line-height: 1.45;
+}
+
+/* CTA buttons */
+.hero .hero-body .button-container {
+  display: inline-flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.hero .hero-body a.button {
+  margin: 0;
+}
+
+.hero .hero-body a.button.secondary {
+  border-color: rgba(255 255 255 / 55%);
+  color: var(--white);
+}
+
+.hero .hero-body a.button.secondary:hover {
+  background: var(--white);
+  color: var(--ink);
+  border-color: var(--white);
+}
+
+@media (max-width: 680px) {
   .hero {
-    padding: 40px 32px;
+    min-height: 480px;
+  }
+
+  .hero .hero-body {
+    padding: 54px 18px 60px;
+  }
+
+  .hero .hero-ribbon {
+    flex-direction: column;
+    align-items: stretch;
   }
 }

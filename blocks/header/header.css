@@ -1,82 +1,230 @@
-/* header and nav layout */
+/* ===== Wheeler header ===== */
 header .nav-wrapper {
   background-color: var(--background-color);
   width: 100%;
-  z-index: 2;
-  position: fixed;
+  z-index: 60;
+  position: sticky;
+  top: 0;
+  border-bottom: 1px solid var(--line);
+  transition: box-shadow 0.2s ease;
 }
 
+header .nav-wrapper.scrolled {
+  box-shadow: 0 8px 30px rgba(0 0 0 / 10%);
+}
+
+/* utility bar */
+header .nav-utility {
+  background: var(--ink);
+  color: #cfcdc7;
+  font-size: 13px;
+}
+
+header .nav-utility .utility-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 38px;
+}
+
+header .nav-utility a {
+  color: #cfcdc7;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+header .nav-utility a:hover {
+  color: var(--yellow);
+}
+
+header .nav-utility .u-left,
+header .nav-utility .u-right {
+  display: flex;
+  gap: 22px;
+}
+
+/* masthead */
 header nav {
   box-sizing: border-box;
-  display: grid;
-  grid-template:
-    'hamburger brand tools' var(--nav-height)
-    'sections sections sections' 1fr / auto 1fr auto;
+  display: flex;
   align-items: center;
-  gap: 0 24px;
+  gap: 26px;
   margin: auto;
-  max-width: 1248px;
-  height: var(--nav-height);
-  padding: 0 24px;
+  max-width: var(--maxw);
+  height: 84px;
+  padding: 0 28px;
   font-family: var(--body-font-family);
 }
 
-header nav[aria-expanded='true'] {
-  grid-template:
-    'hamburger brand' var(--nav-height)
-    'sections sections' 1fr
-    'tools tools' var(--nav-height) / auto 1fr;
-  overflow-y: auto;
-  min-height: 100dvh;
+/* brand */
+header .nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-shrink: 0;
 }
 
-@media (width >= 900px) {
-  header .nav-wrapper {
-    position: relative;
-  }
-
-  header nav {
-    display: flex;
-    justify-content: space-between;
-    gap: 0 32px;
-    max-width: 1264px;
-    padding: 0 32px;
-  }
-
-  header nav[aria-expanded='true'] {
-    min-height: 0;
-    overflow: visible;
-  }
-}
-
-header nav p {
-  margin: 0;
+header .nav-brand .mark {
+  font-family: var(--heading-font-family);
+  font-weight: 700;
+  font-size: 34px;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  text-transform: uppercase;
   line-height: 1;
+}
+
+header .nav-brand .cat-badge {
+  display: inline-flex;
+  align-items: center;
+  background: var(--ink);
+  color: var(--white);
+  font-family: var(--heading-font-family);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.14em;
+  padding: 5px 9px 4px;
+  margin-left: 10px;
+  position: relative;
+}
+
+header .nav-brand .cat-badge::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  border-left: 13px solid transparent;
+  border-bottom: 13px solid var(--yellow);
 }
 
 header nav a:any-link {
   color: currentcolor;
 }
 
-/* hamburger */
-header nav .nav-hamburger {
-  grid-area: hamburger;
-  height: 22px;
+/* search */
+header .nav-search {
+  flex: 1;
   display: flex;
   align-items: center;
+  gap: 10px;
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: 3px;
+  padding: 0 14px;
+  height: 46px;
+  max-width: 430px;
+}
+
+header .nav-search input {
+  border: none;
+  background: transparent;
+  width: 100%;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  outline: none;
+  color: var(--ink);
+}
+
+header .nav-search input::placeholder {
+  color: #9b9890;
+}
+
+/* phone CTA */
+header .nav-phone {
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 1.05;
+  padding-left: 8px;
+  margin-left: auto;
+}
+
+header .nav-phone .phone-label {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--steel);
+  font-weight: 600;
+}
+
+header .nav-phone .phone-number {
+  font-family: var(--heading-font-family);
+  font-weight: 700;
+  font-size: 23px;
+  color: var(--ink);
+}
+
+/* primary nav bar */
+header .nav-primary {
+  background: var(--ink);
+}
+
+header .nav-primary ul {
+  list-style: none;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+header .nav-primary a {
+  display: flex;
+  align-items: center;
+  height: 50px;
+  padding: 0 18px;
+  color: var(--white);
+  font-family: var(--semi-condensed-font-family);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 15px;
+  border-right: 1px solid rgba(255 255 255 / 7%);
+  position: relative;
+  transition: 0.15s;
+}
+
+header .nav-primary li:first-child a {
+  border-left: 1px solid rgba(255 255 255 / 7%);
+}
+
+header .nav-primary a:hover {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+header .nav-primary a.strong {
+  color: var(--yellow);
+}
+
+header .nav-primary a.strong:hover {
+  color: var(--ink);
+}
+
+/* hamburger */
+header nav .nav-hamburger {
+  display: none;
 }
 
 header nav .nav-hamburger button {
-  height: 22px;
+  height: 46px;
+  width: 46px;
   margin: 0;
-  border: 0;
-  border-radius: 0;
+  border: 1.5px solid var(--line);
+  border-radius: 3px;
   padding: 0;
-  background-color: var(--background-color);
-  color: inherit;
-  overflow: initial;
-  text-overflow: initial;
-  white-space: initial;
+  background-color: var(--white);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
 }
 
 header nav .nav-hamburger-icon,
@@ -86,187 +234,59 @@ header nav .nav-hamburger-icon::after {
   display: block;
   position: relative;
   width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentcolor;
 }
 
 header nav .nav-hamburger-icon::before,
 header nav .nav-hamburger-icon::after {
   content: '';
   position: absolute;
-  background: currentcolor;
 }
 
-header nav[aria-expanded='false'] .nav-hamburger-icon,
-header nav[aria-expanded='false'] .nav-hamburger-icon::before,
-header nav[aria-expanded='false'] .nav-hamburger-icon::after {
-  height: 2px;
-  border-radius: 2px;
-  background: currentcolor;
-}
-
-header nav[aria-expanded='false'] .nav-hamburger-icon::before {
+header nav .nav-hamburger-icon::before {
   top: -6px;
 }
 
-header nav[aria-expanded='false'] .nav-hamburger-icon::after {
+header nav .nav-hamburger-icon::after {
   top: 6px;
 }
 
-header nav[aria-expanded='true'] .nav-hamburger-icon {
-  height: 22px;
-}
-
-header nav[aria-expanded='true'] .nav-hamburger-icon::before,
-header nav[aria-expanded='true'] .nav-hamburger-icon::after {
-  top: 3px;
-  left: 1px;
-  transform: rotate(45deg);
-  transform-origin: 2px 1px;
-  width: 24px;
-  height: 2px;
-  border-radius: 2px;
-}
-
-header nav[aria-expanded='true'] .nav-hamburger-icon::after {
-  top: unset;
-  bottom: 3px;
-  transform: rotate(-45deg);
-}
-
-@media (width >= 900px) {
-  header nav .nav-hamburger {
-    display: none;
-    visibility: hidden;
-  }
-}
-
-/* brand */
-header .nav-brand {
-  grid-area: brand;
-  flex-basis: 128px;
-  font-size: var(--heading-font-size-s);
-  font-weight: 700;
-  line-height: 1;
-}
-
-header nav .nav-brand img {
-  width: 128px;
-  height: auto;
-}
-
-/* sections */
-header nav .nav-sections {
-  grid-area: sections;
-  flex: 1 1 auto;
-  display: none;
-  visibility: hidden;
-}
-
-header nav[aria-expanded='true'] .nav-sections {
-  display: block;
-  visibility: visible;
-  align-self: start;
-}
-
-header nav .nav-sections ul {
-  list-style: none;
-  padding-left: 0;
-  font-size: var(--body-font-size-s);
-}
-
-header nav .nav-sections ul > li {
-  font-weight: 500;
-}
-
-header nav .nav-sections ul > li > ul {
-  margin-top: 0;
-}
-
-header nav .nav-sections ul > li > ul > li {
-  font-weight: 400;
-}
-
-@media (width >= 900px) {
-  header nav .nav-sections {
-    display: block;
-    visibility: visible;
-    white-space: nowrap;
-  }
-
-  header nav[aria-expanded='true'] .nav-sections {
-    align-self: unset;
-  }
-
-  header nav .nav-sections .nav-drop {
-    position: relative;
-    padding-right: 16px;
-    cursor: pointer;
-  }
-
-  header nav .nav-sections .nav-drop::after {
-    content: '';
-    display: inline-block;
-    position: absolute;
-    top: 0.5em;
-    right: 2px;
-    transform: rotate(135deg);
-    width: 6px;
-    height: 6px;
-    border: 2px solid currentcolor;
-    border-radius: 0 1px 0 0;
-    border-width: 2px 2px 0 0;
-  }
-
-  header nav .nav-sections .nav-drop[aria-expanded='true']::after {
-    top: unset;
-    bottom: 0.5em;
-    transform: rotate(315deg);
-  }
-
-  header nav .nav-sections ul {
-    display: flex;
-    gap: 24px;
-    margin: 0;
-  }
-
-  header nav .nav-sections .default-content-wrapper > ul > li {
-    flex: 0 1 auto;
-    position: relative;
-  }
-
-  header nav .nav-sections .default-content-wrapper > ul > li > ul {
-    display: none;
-    position: relative;
-  }
-
-  header nav .nav-sections .default-content-wrapper > ul > li[aria-expanded='true'] > ul {
-    display: block;
-    position: absolute;
-    left: -24px;
-    width: 200px;
-    top: 150%;
-    padding: 16px;
-    background-color: var(--light-color);
-    white-space: initial;
-  }
-
-  header nav .nav-sections .default-content-wrapper > ul > li > ul::before {
-    content: '';
-    position: absolute;
-    top: -8px;
-    left: 16px;
-    width: 0;
-    height: 0;
-    border-left: 8px solid transparent;
-    border-right: 8px solid transparent;
-    border-bottom: 8px solid var(--light-color);
-  }
-
-  header nav .nav-sections .default-content-wrapper > ul > li > ul > li {
-    padding: 8px 0;
-  }
-}
-
-/* tools */
+/* sections & tools - hidden since we use our own nav structure */
+header nav .nav-sections,
 header nav .nav-tools {
-  grid-area: tools;
+  display: none;
+}
+
+@media (max-width: 960px) {
+  header .nav-primary,
+  header .nav-search,
+  header .nav-phone {
+    display: none;
+  }
+
+  header nav .nav-hamburger {
+    display: flex;
+    margin-left: auto;
+  }
+
+  header nav {
+    height: 72px;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 680px) {
+  header .nav-brand .mark {
+    font-size: 27px;
+  }
+
+  header .nav-brand .cat-badge {
+    font-size: 15px;
+  }
+
+  header .nav-utility .u-left a:not(.pill) {
+    display: none;
+  }
 }
