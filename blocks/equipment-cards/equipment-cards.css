@@ -1,0 +1,237 @@
+/* Equipment Cards block */
+.equipment-cards-container {
+  padding: 0;
+  margin: 0;
+}
+
+.equipment-cards-container .equipment-cards-wrapper {
+  padding: 0;
+}
+
+.equipment-cards {
+  background: var(--paper);
+  padding: 84px 0;
+}
+
+.equipment-cards .ec-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* Section header */
+.equipment-cards .sec-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 38px;
+}
+
+.equipment-cards .sec-head .kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--yellow-deep);
+  font-family: var(--semi-cond-font);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 13px;
+}
+
+.equipment-cards .sec-head .kicker::before {
+  content: "";
+  width: 34px;
+  height: 4px;
+  background: var(--yellow);
+}
+
+.equipment-cards .sec-head h2 {
+  font-size: clamp(34px, 4vw, 52px);
+  margin: 10px 0 0;
+}
+
+.equipment-cards .sec-head p {
+  margin: 8px 0 0;
+  color: var(--steel);
+  max-width: 52ch;
+}
+
+.equipment-cards .sec-head .view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--semi-cond-font);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 15px;
+  white-space: nowrap;
+  border-bottom: 3px solid var(--yellow);
+  padding-bottom: 4px;
+}
+
+.equipment-cards .sec-head .view-all:hover {
+  gap: 13px;
+}
+
+/* Cards grid */
+.equipment-cards .card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.equipment-cards .card-grid li {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  overflow: hidden;
+  transition: 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+
+.equipment-cards .card-grid li:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(0 0 0 / 12%);
+  border-color: #d6d3cb;
+}
+
+.equipment-cards .card-image {
+  position: relative;
+  aspect-ratio: 16/10;
+  background: var(--ink-2);
+  line-height: 0;
+}
+
+.equipment-cards .card-image picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.equipment-cards .card-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  background: var(--yellow);
+  color: var(--ink);
+  font-family: var(--semi-cond-font);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 12px;
+  padding: 5px 11px;
+  border-radius: 3px;
+}
+
+.equipment-cards .card-body {
+  padding: 20px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.equipment-cards .card-body h3 {
+  font-size: 23px;
+  line-height: 1;
+  margin: 0 0 12px;
+}
+
+.equipment-cards .card-specs {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  color: var(--steel);
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.equipment-cards .card-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.equipment-cards .card-price {
+  font-family: var(--heading-font-family);
+  font-weight: 700;
+  font-size: 27px;
+  line-height: 1;
+}
+
+.equipment-cards .card-price small {
+  display: block;
+  font-family: var(--body-font-family);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--steel);
+}
+
+.equipment-cards .card-view {
+  font-family: var(--semi-cond-font);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+}
+
+.equipment-cards .card-grid li:hover .card-view {
+  color: var(--yellow-deep);
+}
+
+/* Footer CTA */
+.equipment-cards .ec-foot {
+  display: flex;
+  justify-content: center;
+  margin-top: 44px;
+}
+
+.equipment-cards .ec-foot a.button {
+  background: var(--ink);
+  color: #fff;
+}
+
+.equipment-cards .ec-foot a.button:hover {
+  background: var(--ink-3);
+}
+
+@media (max-width: 1140px) {
+  .equipment-cards .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .equipment-cards {
+    padding: 60px 0;
+  }
+
+  .equipment-cards .ec-inner {
+    padding: 0 18px;
+  }
+
+  .equipment-cards .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .equipment-cards .sec-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

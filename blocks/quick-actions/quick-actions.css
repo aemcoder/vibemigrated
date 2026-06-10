@@ -1,0 +1,119 @@
+/* Quick Actions block */
+.quick-actions-container {
+  padding: 0;
+  margin: 0;
+}
+
+.quick-actions-container > div {
+  max-width: unset;
+  padding: 0;
+}
+
+.quick-actions-container .quick-actions-wrapper {
+  max-width: unset;
+  padding: 0;
+}
+
+.quick-actions {
+  background: var(--ink-2);
+  border-top: 4px solid var(--yellow);
+}
+
+.quick-actions ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.quick-actions ul li {
+  margin: 0;
+}
+
+.quick-actions ul li a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 26px 24px;
+  color: #fff;
+  border-right: 1px solid rgba(255 255 255 / 8%);
+  transition: 0.18s;
+  text-decoration: none;
+}
+
+.quick-actions ul li:last-child a {
+  border-right: none;
+}
+
+.quick-actions ul li a:hover {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.quick-actions .qa-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--yellow);
+  color: var(--ink);
+  border-radius: 4px;
+  transition: 0.18s;
+}
+
+.quick-actions ul li a:hover .qa-icon {
+  background: var(--ink);
+  color: var(--yellow);
+}
+
+.quick-actions .qa-icon .icon img {
+  width: 26px;
+  height: 26px;
+}
+
+.quick-actions .qa-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.quick-actions .qa-title {
+  font-family: var(--heading-font-family);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 21px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.quick-actions .qa-subtitle {
+  font-size: 13.5px;
+  color: #b6b3ab;
+}
+
+.quick-actions ul li a:hover .qa-subtitle {
+  color: var(--ink);
+}
+
+@media (max-width: 1140px) {
+  .quick-actions ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .quick-actions ul li:nth-child(3) a {
+    border-right: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .quick-actions ul {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .quick-actions ul li a {
+    border-right: none;
+    border-bottom: 1px solid rgba(255 255 255 / 8%);
+    padding: 20px 16px;
+  }
+}
