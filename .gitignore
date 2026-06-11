@@ -7,3 +7,5 @@ helix-importer-ui
 .DS_Store
 *.bak
 .idea
+# Snowflake skill: in-progress run state (committed only on close)
+.snowflake/projects/*/state.json
